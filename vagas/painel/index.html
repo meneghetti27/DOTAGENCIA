@@ -554,7 +554,7 @@ function meioTom(c){
   x.globalCompositeOperation="multiply";
   cols.forEach(([cor,f],i)=>{ x.fillStyle=cor; for(let yy=0;yy<r.height+S;yy+=S) for(let xx=0;xx<r.width+S;xx+=S){
     const cx=xx+(i*4)%S, cy=yy+(i*6)%S, d=Math.hypot(cx-r.width*.82,cy-r.height*.42)/(r.width*.55);
-    const w=.5+.5*Math.sin(cx*.012+f)*Math.cos(cy*.015-f*.7); const rad=Math.max(0,(1-d)*w*S*.55);
+    const w=.5+.5*Math.sin(cx*.012+f)*Math.cos(cy*.015-f*.7); const fx=Math.min(1,Math.max(0,(cx/r.width-.55)/.2)); const rad=Math.max(0,(1-d)*w*S*.55*fx); /* bolinhas só no lado direito: nunca em cima do texto */
     if(rad>.3){x.beginPath();x.arc(cx,cy,rad,0,7);x.fill()} } });
 }
 $("#kcontact").onchange = async e => { perfilDoc.contato = e.target.value.trim(); if(db) await db.doc("meta/perfil").set(perfilDoc).catch(()=>{}); if(atual&&kits[atual.id]) mostrarKit(atual,kits[atual.id]); toast("Contato salvo"); };
