@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Briefing do seu site | Web Clinic</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Responda o briefing para criarmos o seu site.">
+<meta name="theme-color" content="#050B18">
+<meta property="og:title" content="Briefing do seu site | Web Clinic">
+<meta property="og:description" content="As respostas que transformam você no seu site.">
+<meta property="og:image" content="https://webclinic-seven.vercel.app/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Poppins;font-weight:300;font-display:swap;src:url(fonts/poppins-300.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-display:swap;src:url(fonts/instrument-serif-italic.woff2) format('woff2')}
+:root{--bg:#050B18;--card:#0A1730;--card2:#0D1D3B;--line:#1B2F52;--line2:#28457A;--ink:#FFFFFF;--soft:#9DAAC0;--dim:#6F7F9B;--azul:#2D7FF0;--claro:#5AA2FF;--verm:#FA5F6D;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 45% at 85% 0%,rgba(45,127,240,.28),transparent 70%),radial-gradient(50% 40% at 0% 35%,rgba(90,162,255,.10),transparent 70%)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(5vw,18px,env(safe-area-inset-left));padding-right:max(5vw,18px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:#050B18;border-bottom:1px solid rgba(40,69,122,.5)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{height:36px;width:auto;flex:none;display:block}
+.prog{flex:1;display:flex;align-items:center;gap:12px}
+.prog svg{flex:1;height:24px;width:100%;overflow:visible}
+#pfg{filter:drop-shadow(0 0 6px rgba(90,162,255,.8))}
+.pct{font-size:13px;font-weight:600;color:var(--claro);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+header{padding-block:clamp(48px,9vw,96px) 32px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--claro);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;margin-bottom:26px;background:rgba(45,127,240,.08)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--claro);box-shadow:0 0 10px var(--claro)}
+h1{font-weight:300;font-size:clamp(38px,8vw,64px);line-height:1.04;letter-spacing:-.03em;margin:0 0 22px}
+h1 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:var(--claro);letter-spacing:-.01em}
+.lead{color:var(--soft);font-size:clamp(16px,2.2vw,18px);margin:0;max-width:36em}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.how div{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.how b{display:block;font-size:26px;font-weight:300;color:var(--claro);line-height:1;margin-bottom:10px}
+.how span{font-size:14px;color:var(--soft);line-height:1.45;display:block}
+nav.idx{position:sticky;top:calc(62px + env(safe-area-inset-top));z-index:15;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;scrollbar-width:none;background:var(--bg);box-shadow:0 14px 14px -4px var(--bg)}
+nav.idx::-webkit-scrollbar{display:none}
+nav.idx a{flex:none;font-size:13.5px;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap;background:var(--card);transition:all .2s}
+nav.idx a.ok{border-color:var(--azul);color:#fff;background:rgba(45,127,240,.18)}
+section{position:relative;background:linear-gradient(180deg,var(--card2),var(--card) 40%);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4.5vw,40px);margin-block:20px;scroll-margin-top:140px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.n{font-size:15px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--claro),var(--azul));border-radius:50%;width:36px;height:36px;display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px rgba(45,127,240,.14)}
+h2{font-weight:300;font-size:clamp(25px,4.6vw,32px);line-height:1.15;letter-spacing:-.02em;margin:0}
+.sd{color:var(--soft);margin:0 0 6px;font-size:15.5px}
+.why{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--claro);margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(45,127,240,.08);border:1px solid rgba(45,127,240,.22)}
+.why svg{flex:none;margin-top:3px}
+.f{margin-top:26px;padding-top:26px;border-top:1px solid rgba(27,47,82,.7)}
+.f:first-of-type{border-top:0;padding-top:0}
+.f>label,.f>.lb{display:block;font-weight:500;font-size:16px;margin-bottom:6px;color:#fff}
+.req{color:var(--claro)}
+.h{display:block;font-size:14px;color:var(--soft);margin-bottom:6px;line-height:1.55}
+.ex{display:block;font-size:13.5px;color:var(--dim);margin-bottom:12px;line-height:1.5}
+.ex b{color:var(--soft);font-weight:500}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{width:100%;font:16px/1.5 Poppins,system-ui,sans-serif;color:#fff;background:rgba(3,8,18,.55);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+textarea{min-height:110px;resize:vertical}
+textarea.big{min-height:150px}
+input:focus,textarea:focus{border-color:var(--claro);box-shadow:0 0 0 4px rgba(90,162,255,.16)}
+::placeholder{color:#4F6283}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.two .f{border-top:0;padding-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 17px;border:1px solid var(--line2);border-radius:999px;font-size:15px;color:var(--soft);background:rgba(3,8,18,.4);transition:all .15s;user-select:none;-webkit-user-select:none}
+.chips span::before{content:"";width:17px;height:17px;border:1.5px solid var(--line2);border-radius:50%;flex:none;transition:all .15s}
+.chips input[type=checkbox]+span::before{border-radius:5px}
+.chips input:checked+span{border-color:var(--claro);background:rgba(45,127,240,.18);color:#fff}
+.chips input:checked+span::before{background:var(--claro);border-color:var(--claro);box-shadow:inset 0 0 0 3px #0D1D3B}
+.chips input:focus-visible+span{outline:2px solid var(--claro);outline-offset:2px}
+.end{background:radial-gradient(90% 80% at 100% 0%,rgba(45,127,240,.35),transparent 60%),linear-gradient(180deg,#0E2550,#0A1730);border-color:var(--line2);text-align:left}
+.end p{color:#C4D2EA;margin:12px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:999px;font:600 16px Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .15s,filter .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(135deg,var(--claro),var(--azul));color:#fff;flex:1 1 280px;box-shadow:0 14px 34px -12px rgba(45,127,240,.9)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.main[disabled]{opacity:.7;cursor:wait}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line2);flex:1 1 200px}
+.msg{font-size:14.5px;margin-top:16px;min-height:1.5em;color:var(--soft)}
+.msg.err{color:var(--verm)}
+.done{text-align:center;padding-block:clamp(36px,6vw,60px)}
+.done .ic{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--claro),var(--azul));box-shadow:0 0 0 12px rgba(45,127,240,.14),0 20px 50px -10px rgba(45,127,240,.8)}
+.done h2{font-size:clamp(28px,5vw,38px)}
+.done p{color:#C4D2EA;max-width:30em;margin:14px auto 0}
+.done .btns{justify-content:center}
+footer{padding-block:28px 64px;font-size:13.5px;color:var(--dim);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--soft)}
+.reset{background:none;border:0;color:var(--dim);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.two .f+.f{margin-top:26px}.how{grid-template-columns:minmax(0,1fr)}.how div{display:flex;align-items:center;gap:14px;padding:14px 16px}.how b{margin:0;font-size:22px;flex:none;width:28px}.top .wrap{height:58px}.logo{height:32px}nav.idx{top:calc(58px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <a href="/" aria-label="Web Clinic"><svg class="logo" viewBox="26 86 190 100"><text x="120" y="124" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="40" letter-spacing="-1.8"><tspan fill="#fff">web</tspan><tspan fill="#5AA2FF">clinic</tspan></text><path d="M46 158H98L108 138L122 180L134 148L142 158H194" fill="none" stroke="#5AA2FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ <div class="prog" aria-label="Progresso do briefing">
+  <svg viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M0 12H150L158 3L168 21L176 7L182 12H300" fill="none" stroke="#1B2F52" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path id="pfg" d="M0 12H150L158 3L168 21L176 7L182 12H300" fill="none" stroke="#5AA2FF" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  <span class="pct" id="pct">0%</span>
+ </div>
+</div></div>
+
+<main class="wrap" id="app">
+<header>
+ <span class="tag"><i></i>Briefing do seu site</span>
+ <h1>Vamos transformar você no <em>seu site.</em></h1>
+ <p class="lead">Cada resposta aqui vira um pedaço do seu site: os textos, as cores, os botões e as fotos. Não existe resposta errada. Escreva do seu jeito, como se estivesse contando para um paciente. Quanto mais detalhe, mais o site fica com a sua cara.</p>
+ <div class="how">
+  <div><b>1</b><span>Responda os 7 blocos com calma. Leva uns 15 minutos.</span></div>
+  <div><b>2</b><span>Pode parar e voltar depois: tudo fica salvo neste aparelho.</span></div>
+  <div><b>3</b><span>No final, toque em enviar. As respostas chegam direto para nós.</span></div>
+ </div>
+</header>
+
+<nav class="idx" id="idx"></nav>
+<form id="form" autocomplete="on" novalidate></form>
+
+<section class="end" id="enviar">
+ <h2>Tudo pronto para enviar?</h2>
+ <p>Não precisa ter respondido tudo. O que ficou em branco a gente conversa depois. Ao enviar, suas respostas chegam organizadas para a equipe da Web Clinic.</p>
+ <div class="btns">
+  <button type="button" class="btn main" id="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar respostas</button>
+ </div>
+ <div class="msg" id="msg" aria-live="polite"></div>
+</section>
+
+<footer><span>Web Clinic · sites para profissionais da saúde · <a href="https://instagram.com/webclinicbrasil" target="_blank" rel="noopener">@webclinicbrasil</a></span><button type="button" class="reset" id="reset">Limpar respostas</button></footer>
+</main>
+
+<main class="wrap" id="ok" hidden>
+ <section class="done" style="margin-top:clamp(40px,8vw,90px)">
+  <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>Recebemos suas respostas!</h2>
+  <p>Obrigado. Agora falta só uma coisa: mande pelo WhatsApp sua logo, fotos e vídeos. A gente já começa a criar o seu site.</p>
+  <div class="btns"><a class="btn main" id="wa2" href="https://wa.me/5551989061441" target="_blank" rel="noopener">Mandar logo e fotos</a></div>
+  <p style="font-size:14px;color:var(--dim)">WhatsApp da Web Clinic: (51) 98906-1441</p>
+ </section>
+</main>
+
+<script>
+{
+const ENDPOINT='https://formsubmit.co/ajax/meneghettitom@gmail.com';
+const WA='5551989061441';
+const S=[
+ {id:'s1',t:'Identidade',d:'Como você vai ser apresentada para o paciente.',w:'É a primeira coisa que o paciente vê no topo do site e no Google. O registro profissional passa segurança e é exigido pelos conselhos.',f:[
+  {id:'nome',l:'Nome como deve aparecer no site',req:1,h:'Escreva exatamente como você quer ser chamada, com o título, se usar.',e:'Dra. Ana Souza, ou Ana Souza Odontologia',p:'Seu nome profissional'},
+  {id:'prof',l:'Profissão e especialidade',h:'Sua formação e a área em que você atua. Se tiver mais de uma, escreva todas.',e:'Dermatologista com foco em estética facial',p:'Ex.: Dentista, ortodontista'},
+  {id:'reg',l:'Registro profissional',h:'Sigla do conselho, número e estado. Se tiver RQE (especialista), coloque também. Vai no rodapé do site.',e:'CRM-RS 12345 · RQE 6789',p:'Ex.: CRO-RS 12345'},
+  {id:'logo',l:'Você já tem logo?',k:'r',o:['Tenho logo','Não tenho','Quero que criem uma'],h:'Se tiver, você manda o arquivo pelo WhatsApp no final (PNG com fundo transparente ou SVG é o ideal).'},
+  {id:'cores',l:'Cores e estilo da sua marca',h:'Se você já usa cores no Instagram ou na clínica, conte quais são. Se não tem, diga cores de que gosta e a sensação que quer passar.',e:'Nude e dourado, elegante e delicado. Ou: azul e branco, moderno e limpo',p:'Cores e sensação que você quer passar'},
+  {id:'slogan',l:'Uma frase que te representa',h:'Uma frase curta que resume seu trabalho. Pode ser algo que você já fala para os pacientes. Se não tiver, deixe em branco que a gente cria.',e:'Ciência e carinho com a sua pele',p:'Sua frase'}]},
+ {id:'s2',t:'Sobre você',d:'Vira a seção "Sobre" do site.',w:'Antes de agendar, o paciente quer saber quem vai cuidar dele. É aqui que ele decide confiar em você.',f:[
+  {id:'form',l:'Formação, pós e cursos mais importantes',k:'t',big:1,h:'Faculdade, especializações, mestrado, cursos e certificações. Coloque o nome da instituição quando lembrar. Um por linha.',e:'Medicina pela UFRGS · Residência em Dermatologia no HCPA · Curso de toxina botulínica (SBD)',p:'Um por linha'},
+  {id:'tempo',l:'Há quanto tempo você atua?',h:'Pode ser na profissão ou na especialidade.',e:'8 anos de formada, 5 em estética',p:'Ex.: 8 anos'},
+  {id:'hist',l:'Sua história, em poucas linhas',k:'t',big:1,h:'Por que você escolheu essa área? O que te move? Escreva como se estivesse contando para um paciente na primeira consulta. A gente lapida o texto depois.',e:'Escolhi a dermatologia porque vi de perto como a pele mexe com a autoestima...',p:'Conte do seu jeito'},
+  {id:'dif',l:'O que te diferencia de outros profissionais?',k:'t',h:'Pense no que os pacientes elogiam: tempo de consulta, técnica, acolhimento, tecnologia, resultado natural, atendimento humanizado...',e:'Consulta de 1 hora, sem pressa, e resultados naturais, sem exagero',p:'O que os pacientes mais elogiam'},
+  {id:'pal',l:'3 palavras que definem seu atendimento',h:'Elas guiam o tom de todos os textos e o visual do site.',e:'Acolhimento, naturalidade, precisão',p:'Palavra 1, palavra 2, palavra 3'}]},
+ {id:'s3',t:'Área de atuação',d:'O coração do site: o que você faz e para quem.',w:'Cada tratamento vira um card no site. Os 3 principais ganham destaque e são o que mais leva o paciente a agendar.',f:[
+  {id:'proc',l:'Todos os procedimentos e tratamentos que você oferece',k:'t',big:1,h:'Liste tudo, mesmo o que faz pouco. Um por linha. Se quiser, coloque uma explicação curta ao lado.',e:'Toxina botulínica · Preenchimento labial · Bioestimulador · Limpeza de pele',p:'Um por linha'},
+  {id:'top',l:'Os 3 principais, os que você mais quer vender',k:'t',big:1,h:'Para cada um, escreva em uma frase o que ele resolve para o paciente (o resultado, não a técnica).',e:'1. Botox: suaviza as linhas de expressão com resultado natural',p:'1.\n2.\n3.'},
+  {id:'pub',l:'Quem é o seu paciente ideal?',k:'t',h:'Idade, gênero, perfil, profissão, o que incomoda essas pessoas e o que elas querem alcançar. Assim os textos falam direto com elas.',e:'Mulheres de 30 a 55 anos, que trabalham fora e querem rejuvenescer sem parecer "feitas"',p:'Descreva quem você mais quer atender'}]},
+ {id:'s4',t:'Atendimento',d:'Onde, quando e como o paciente chega até você.',w:'Essas informações aparecem no site, no mapa e nos botões de agendamento. Informação errada aqui faz o paciente desistir.',f:[
+  {id:'end',l:'Endereço completo de cada local de atendimento',k:'t',h:'Rua, número, sala, bairro, cidade e CEP. Se atende em mais de um lugar, coloque todos e diga os dias de cada um.',e:'Av. Carlos Gomes, 700, sala 1203, Boa Vista, Porto Alegre, 90480-000 (seg a qui)',p:'Endereço completo'},
+  {id:'hor',l:'Dias e horários de atendimento',h:'Inclua o horário de almoço ou dias especiais, se tiver.',e:'Seg a sex, 9h às 19h · Sáb, 9h às 13h',p:'Dias e horários'},
+  {id:'mod',l:'Tipo de atendimento',k:'c',o:['Particular','Convênios','Reembolso']},
+  {id:'conv',l:'Se atende convênios, quais?',h:'Deixe em branco se for só particular.',e:'Unimed, IPE Saúde, Cassi',p:'Nomes dos convênios'},
+  {id:'onl',l:'Atende online / teleconsulta?',k:'r',o:['Sim','Não','Só retorno']},
+  {id:'ag',l:'Como o paciente agenda hoje?',k:'c',o:['WhatsApp','Telefone','Link de agenda online','Doctoralia','Secretária'],h:'Marque todos que usa. O botão principal do site vai para o canal que você preferir.'},
+  {id:'aglink',l:'Link da agenda online (se tiver)',h:'Doctoralia, iClinic, Google Agenda, Calendly...',p:'Cole o link aqui'}]},
+ {id:'s5',t:'Contatos e redes',d:'Todos os botões e links do site.',w:'Cada item vira um botão clicável no site. Deixe em branco o que você não usa.',f:[
+  {id:'wpp',l:'WhatsApp de agendamento',t:'tel',hf:1,h:'O número que vai receber os pacientes.',p:'(51) 9 0000-0000'},
+  {id:'tel',l:'Telefone fixo',t:'tel',hf:1,h:'Se tiver.',p:'(51) 0000-0000'},
+  {id:'msg',l:'Mensagem automática do WhatsApp',h:'Quando o paciente toca no botão do site, o WhatsApp já abre com essa mensagem escrita. Ajuda a saber que ele veio pelo site.',e:'Olá! Vim pelo site e gostaria de agendar uma consulta',p:'A mensagem que o paciente vai enviar'},
+  {id:'email',l:'E-mail profissional',t:'email',p:'seuemail@exemplo.com'},
+  {id:'ig',l:'Instagram',hf:1,p:'@seuperfil'},
+  {id:'fb',l:'Facebook',hf:1,p:'Link ou nome da página'},
+  {id:'tt',l:'TikTok',hf:1,p:'@seuperfil'},
+  {id:'yt',l:'YouTube',hf:1,p:'Link do canal'},
+  {id:'li',l:'LinkedIn',hf:1,p:'Link do perfil'},
+  {id:'dc',l:'Doctoralia',hf:1,p:'Link do perfil'},
+  {id:'gmn',l:'Perfil no Google (Google Meu Negócio)',h:'Pesquise seu nome no Google Maps, toque em "Compartilhar" e cole o link aqui. Usamos para o mapa e para mostrar suas avaliações.',p:'Cole o link aqui'}]},
+ {id:'s6',t:'Fotos, vídeos e provas',d:'O que mostra seu trabalho de verdade.',w:'Fotos reais vendem muito mais do que imagens de banco. Os arquivos você manda depois pelo WhatsApp, aqui é só para a gente se organizar.',f:[
+  {id:'fot',l:'Fotos suas e do consultório',k:'r',o:['Tenho fotos profissionais','Tenho fotos simples','Ainda não tenho'],h:'O ideal: fotos com boa luz, de você (rosto e corpo inteiro) e do consultório (recepção, sala, detalhes). Se não tiver, a gente te orienta como tirar.'},
+  {id:'vid',l:'Vídeos (Reels, apresentação, bastidores)',k:'r',o:['Tenho e posso mandar','Não tenho'],h:'Vídeos curtos deixam o site muito mais vivo.'},
+  {id:'dep',l:'Depoimentos de pacientes',k:'t',h:'Cole aqui elogios que recebeu (pode ser do WhatsApp ou do Google), com o primeiro nome do paciente. Também pode mandar prints depois.',e:'"Fui super bem atendida, resultado natural!" Mariana',p:'Cole os depoimentos aqui'},
+  {id:'ad',l:'Tem fotos de antes e depois autorizadas?',k:'r',o:['Sim, autorizadas','Não tenho','Prefiro não usar'],h:'Só usamos com autorização por escrito do paciente e dentro das regras do seu conselho.'},
+  {id:'faq',l:'Perguntas que os pacientes mais fazem',k:'t',big:1,h:'Vira a seção de dúvidas frequentes. Se puder, já escreva a resposta curta de cada uma.',e:'Dói? Não, usamos anestésico tópico. · Quanto tempo dura? Em média 4 a 6 meses.',p:'Pergunta e resposta, uma por linha'}]},
+ {id:'s7',t:'Preferências',d:'Para o site sair do jeito que você imagina.',w:'Saber do que você gosta, e principalmente do que não gosta, evita retrabalho e faz o site acertar de primeira.',f:[
+  {id:'ref',l:'Sites ou perfis que você acha bonitos',k:'t',h:'Pode ser de qualquer área, não só saúde. Diga o que gostou em cada um (cores, fotos, organização...).',e:'site.com.br: gosto das fotos grandes e das cores claras',p:'Links e o que você gostou'},
+  {id:'nao',l:'Algo que você não quer de jeito nenhum',k:'t',h:'Cores, tipos de foto, palavras, estilo, algo que viu em outro site e não gostou.',e:'Nada de rosa choque, nem fotos de banco com gente sorrindo forçado',p:'O que evitar'},
+  {id:'dom',l:'Você já tem domínio (www)?',k:'r',o:['Já tenho','Ainda não','Não sei o que é'],h:'Domínio é o endereço do site. Se não tiver, a gente te ajuda a escolher e registrar.'},
+  {id:'domn',l:'Qual endereço você tem ou gostaria?',e:'draanasouza.com.br',p:'Ex.: seunome.com.br'},
+  {id:'obs',l:'Algo mais que a gente precisa saber?',k:'t',h:'Promoções, prazos, um evento, uma ideia... qualquer coisa vale.',p:'Escreva à vontade'}]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const help=x=>(x.h?`<span class="h">${esc(x.h)}</span>`:'')+(x.e?`<span class="ex"><b>Exemplo:</b> ${esc(x.e)}</span>`:'');
+const field=x=>{
+ const lab=esc(x.l)+(x.req?' <span class="req">*</span>':'');
+ if(x.k==='r'||x.k==='c'){const tp=x.k==='r'?'radio':'checkbox';return `<div class="f"><span class="lb" id="lb-${x.id}">${lab}</span>${help(x)}<div class="chips" role="group" aria-labelledby="lb-${x.id}">${x.o.map((o,i)=>`<label><input type="${tp}" name="${x.id}" id="${x.id}-${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></div>`}
+ const ph=x.p?` placeholder="${esc(x.p)}"`:'';
+ const inp=x.k==='t'?`<textarea id="${x.id}" name="${x.id}"${ph}${x.big?' class="big"':''}></textarea>`:`<input type="${x.t||'text'}" id="${x.id}" name="${x.id}"${ph}${x.t==='tel'?' inputmode="tel"':''}>`;
+ return `<div class="f"><label for="${x.id}">${lab}</label>${help(x)}${inp}</div>`;
+};
+const group=fs=>{let out='',buf=[];const flush=()=>{if(buf.length){out+=buf.length===2?`<div class="f two">${buf.join('')}</div>`:buf.join('');buf=[]}};
+ fs.forEach(x=>{if(x.hf){buf.push(field(x).replace('<div class="f">','<div class="f" style="margin-top:0">'));if(buf.length===2)flush()}else{flush();out+=field(x)}});flush();return out};
+const info='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+const form=$('form');
+form.innerHTML=S.map((s,i)=>`<section id="${s.id}"><div class="sh"><span class="n">${i+1}</span><h2>${esc(s.t)}</h2></div><p class="sd">${esc(s.d)}</p><div class="why">${info}<span><b>Por que perguntamos:</b> ${esc(s.w)}</span></div>${group(s.f)}</section>`).join('');
+$('idx').innerHTML=S.map((s,i)=>`<a href="#${s.id}" id="nav-${s.id}">${i+1}. ${esc(s.t)}</a>`).join('');
+
+const all=S.flatMap(s=>s.f);
+const isC=x=>x.k==='r'||x.k==='c';
+const val=x=>isC(x)?[...form.querySelectorAll(`input[name="${x.id}"]:checked`)].map(e=>e.value).join(', '):($(x.id).value||'').trim();
+const state=()=>{const o={};all.forEach(x=>{const v=isC(x)?[...form.querySelectorAll(`input[name="${x.id}"]:checked`)].map(e=>e.value):$(x.id).value;if(v&&v.length)o[x.id]=v});return o};
+const load=o=>{if(!o)return;all.forEach(x=>{const v=o[x.id];if(v==null)return;if(isC(x))form.querySelectorAll(`input[name="${x.id}"]`).forEach(e=>{e.checked=[].concat(v).includes(e.value)});else $(x.id).value=v})};
+const text=()=>{const L=['*Briefing do site, Web Clinic*'];S.forEach((s,i)=>{const r=s.f.map(x=>[x,val(x)]).filter(r=>r[1]);if(!r.length)return;L.push('',`*${i+1}. ${s.t.toUpperCase()}*`);r.forEach(([x,v])=>L.push(`• ${x.l}: ${v.includes('\n')?'\n'+v:v}`))});return L.join('\n')};
+const pfg=$('pfg');let PL=320;try{PL=pfg.getTotalLength()}catch(e){}
+pfg.style.strokeDasharray=PL;pfg.style.strokeDashoffset=PL;pfg.style.transition='stroke-dashoffset .6s ease';
+const KEY='webclinic-briefing';
+const update=save=>{
+ const filled=all.filter(x=>val(x)).length,p=Math.round(filled/all.length*100);
+ pfg.style.strokeDashoffset=PL*(1-p/100);$('pct').textContent=p+'%';
+ S.forEach(s=>{const d=s.f.filter(x=>val(x)).length;$('nav-'+s.id).classList.toggle('ok',d>=Math.ceil(s.f.length/2))});
+ if(save){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+};
+try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+update(false);
+form.addEventListener('input',()=>update(true));
+form.addEventListener('change',()=>update(true));
+
+const msg=$('msg');
+const waFallback=()=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text());
+$('send').addEventListener('click',async()=>{
+ msg.className='msg';
+ if(!val(all[0])){msg.className='msg err';msg.textContent='Preencha pelo menos o seu nome (bloco 1) para enviar.';$('nome').focus();return}
+ const btn=$('send');btn.disabled=true;btn.lastChild.textContent='Enviando...';
+ const nome=val(all[0]);
+ const body={_subject:'Briefing do site: '+nome,_template:'table',_captcha:'false'};
+ S.forEach((s,i)=>s.f.forEach(x=>{body[`${i+1}. ${s.t} | ${x.l}`]=val(x)||'(em branco)'}));
+ try{
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erro');
+  try{localStorage.removeItem(KEY)}catch(e){}
+  $('wa2').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Acabei de enviar o briefing do site ('+nome+'). Vou mandar minha logo e fotos aqui.');
+  pfg.style.strokeDashoffset=0;$('pct').textContent='100%';$('app').hidden=true;$('ok').hidden=false;scrollTo(0,0);
+ }catch(e){
+  btn.disabled=false;btn.lastChild.textContent='Enviar respostas';
+  msg.className='msg err';
+  msg.innerHTML='Não conseguimos enviar agora. Suas respostas continuam salvas. <a href="'+waFallback()+'" target="_blank" rel="noopener" style="color:#fff">Toque aqui para enviar pelo WhatsApp</a>.';
+ }
+});
+let armed=false;
+$('reset').addEventListener('click',e=>{
+ if(!armed){armed=true;e.target.textContent='Toque de novo para apagar tudo';setTimeout(()=>{armed=false;e.target.textContent='Limpar respostas'},3000);return}
+ form.reset();try{localStorage.removeItem(KEY)}catch(x){}armed=false;e.target.textContent='Limpar respostas';update(false);
+});
+}
+</script>
+</body>
+</html>

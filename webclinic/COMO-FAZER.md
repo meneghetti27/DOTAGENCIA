@@ -96,3 +96,9 @@ no celular · variar formato entre posts vizinhos · conferir folha de contato d
 - Bio e legenda do vídeo fixado: `perfil/textos.md`.
 - Destaques na ordem de postar: `perfil/destaques-sequencia/`.
 - Vídeo entregue: `video/out/webclinic-apresentacao-v2-entregue.mp4`.
+
+## Briefing para clientes (30/11/2026)
+Página `site/briefing.html`, no ar em https://webclinic-seven.vercel.app/briefing (não aparece no menu, noindex).
+O cliente responde 7 blocos (cada pergunta com explicação + exemplo), as respostas ficam salvas no aparelho dele e, ao enviar,
+vão por e-mail para o dono via FormSubmit (formsubmit.co/ajax/<e-mail>; na 1ª vez o FormSubmit manda um e-mail de ativação que precisa ser confirmado).
+Se o envio falhar, aparece um link que manda tudo pelo WhatsApp (51) 98906-1441. Fundo navy igual ao site.
