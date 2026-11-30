@@ -147,6 +147,12 @@ button{font:inherit;color:inherit}
 .pedido{white-space:pre-wrap;font-family:var(--mono);font-size:12px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
+.progbox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:80;display:flex;gap:14px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);width:min(520px,calc(100% - 32px))}
+.progbox[hidden],.fila[hidden]{display:none}
+.progbox>div{flex:1;min-width:0}
+.pbar{height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+.zips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .best{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
 @media (max-width:860px){.best{grid-template-columns:minmax(0,1fr)}}
 .best h2,.sect{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;margin:0 0 8px}
@@ -286,10 +292,11 @@ button{font:inherit;color:inherit}
     </div>
     <div class="box">
       <h4>2 · Os PDFs das vagas</h4>
-      <p class="small">O painel monta o kit de cada vaga e baixa <b>um ZIP só</b> com todos os PDFs (portfólio e carta de cada vaga). Abre o ZIP na pasta Downloads: vira uma pasta com tudo dentro.</p>
+      <p class="small">O painel monta o kit de cada vaga (3 ao mesmo tempo) e faz os PDFs (portfólio e carta). A barra embaixo mostra quantos faltam. Quando terminar, aparecem os botões para baixar em ZIP (de 10 em 10 vagas). Se uma vaga falhar, ela é pulada e as outras continuam. Abre cada ZIP na pasta Downloads: vira a pasta com tudo dentro.</p>
       <div id="ifila"></div>
-      <div class="btnrow"><button class="apply" id="iprep"><span>MONTAR KITS E BAIXAR PDFs</span></button></div>
+      <div class="btnrow"><button class="apply" id="iprep"><span>MONTAR KITS E PDFs</span></button></div>
       <p class="small" id="iprog"></p>
+      <div class="zips" id="izips"></div>
     </div>
     <div class="box">
       <h4>3 · Cola isso no Claude do Chrome</h4>
@@ -300,6 +307,10 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="progbox" id="progbox" hidden role="status" aria-live="polite">
+  <div><b id="progtit">Preparando…</b><div class="small" id="progsub"></div><div class="pbar"><i id="pbar"></i></div></div>
+  <button class="ghost" id="progstop">Parar</button>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -474,18 +485,22 @@ function fecharKit(){ $("#kit").hidden = true; document.body.style.overflow=""; 
 $("#kclose").onclick = fecharKit;
 addEventListener("keydown", e => { if(e.key==="Escape" && !$("#kit").hidden) fecharKit(); });
 
+async function kitDados(v, sample, onText){
+  const r = await sample(prompt(v), { modelTier:"complex", cache:false, onText });
+  const kit = JSON.parse(r.text.slice(r.text.indexOf("{"), r.text.lastIndexOf("}")+1));
+  kit.feito = new Date().toISOString();
+  kits[v.id] = kit;
+  if (db) db.collection("kits").doc(v.id).set(kit).catch(()=>{});
+  if (db && (v.status||"nova")==="nova") db.collection("vagas").doc(v.id).update({status:"salva"}).catch(()=>{});
+  return kit;
+}
 async function gerarKit(v){
   $("#sheetwrap").innerHTML = `<div class="box"><h4>Montando teu portfólio para ${esc(v.empresa)}…</h4><p class="small">Lendo a vaga, escolhendo os projetos certos e escrevendo a carta. Leva uns 30 a 60 segundos.</p><div class="prog" id="prog">Pensando…</div></div>`;
   ["#kletter","#kqa","#ktips"].forEach(s=>$(s).innerHTML="");
   const sample = await claude.use("sample");
   if (!sample){ $("#sheetwrap").innerHTML = `<div class="box"><h4>Não deu pra chamar o Claude aqui.</h4><p class="small">Abre o painel pelo claude.ai (logado) para gerar o kit.</p></div>`; return; }
   try{
-    const r = await sample(prompt(v), { modelTier:"complex", cache:false, onText:({text}) => { const p=$("#prog"); if(p) p.textContent = "Escrevendo… " + text.length + " caracteres"; } });
-    const kit = JSON.parse(r.text.slice(r.text.indexOf("{"), r.text.lastIndexOf("}")+1));
-    kit.feito = new Date().toISOString();
-    kits[v.id] = kit;
-    if (db) db.collection("kits").doc(v.id).set(kit).catch(()=>{});
-    if (db && (v.status||"nova")==="nova") db.collection("vagas").doc(v.id).update({status:"salva"}).catch(()=>{});
+    const kit = await kitDados(v, sample, ({text}) => { const p=$("#prog"); if(p) p.textContent = "Escrevendo… " + text.length + " caracteres"; });
     if (atual && atual.id===v.id) mostrarKit(v, kit);
   }catch(e){
     const msg = {not_granted:"Tu não liberou o Claude neste painel. Recarrega e aceita o pedido para gerar.",rate_limited:"Muitas gerações seguidas. Espera um minuto e toca em Refazer kit."}[e.code] || "A geração falhou. Toca em Refazer kit.";
@@ -586,15 +601,15 @@ async function portfolioBlob(v){
     const old = sheet.style.width; sheet.style.width = W+"px"; meioTom($("#ht"));
     let first = true, y = 0, H = 1350;
     for (const pg of pages){
-      const cv = await html2canvas(pg, {scale:1.5, backgroundColor:"#FBFBFD", useCORS:true, windowWidth:W});
+      const cv = await html2canvas(pg, {scale:1.1, backgroundColor:"#FBFBFD", useCORS:true, windowWidth:W, logging:false});
       const h = cv.height * (W/cv.width);
       if (!first && y + h > H){ pdf.addPage([W,H]); y = 0; }
       if (h > H){ // seção maior que a página: fatia
         let off = 0; while(off < h){ if(!first||off>0){ if(y>0||off>0){pdf.addPage([W,H]); y=0;} }
           const sh = Math.min(H, h-off), c2 = document.createElement("canvas"); c2.width=cv.width; c2.height=Math.round(sh*cv.width/W);
           c2.getContext("2d").drawImage(cv,0,Math.round(off*cv.width/W),cv.width,c2.height,0,0,cv.width,c2.height);
-          pdf.addImage(c2.toDataURL("image/jpeg",.9),"JPEG",0,0,W,sh); off += sh; first=false; y = sh; }
-      } else { pdf.addImage(cv.toDataURL("image/jpeg",.9),"JPEG",0,y,W,h); y += h; first = false; }
+          pdf.addImage(c2.toDataURL("image/jpeg",.8),"JPEG",0,0,W,sh); off += sh; first=false; y = sh; }
+      } else { pdf.addImage(cv.toDataURL("image/jpeg",.8),"JPEG",0,y,W,h); y += h; first = false; }
     }
     sheet.style.width = old; meioTom($("#ht"));
     return pdf.output("blob");
@@ -733,28 +748,68 @@ $("#filago").onclick = () => { CAMPOS.forEach(k => $("#p_"+k).value = perfilDoc[
 $("#iclose").onclick = () => { $("#insc").hidden=true; document.body.style.overflow=""; };
 $("#psalva").onclick = async () => { lerCampos(); if(db){ try{ await db.doc("meta/perfil").set(perfilDoc); toast("Dados salvos"); }catch(e){ toast("Não salvou, tenta de novo."); } } pintarFila(); };
 CAMPOS.forEach(k => $("#p_"+k).addEventListener("input", () => { lerCampos(); $("#ipedido").textContent = pedido(); }));
+let parar = false, prontos = [];   // prontos = [{v, port, carta}] na ordem da fila
+function prog(tit, sub, feitos, total){
+  $("#progbox").hidden = false; $("#progtit").textContent = tit; $("#progsub").textContent = sub || "";
+  $("#pbar").style.width = total ? Math.round(100*feitos/total) + "%" : "0";
+}
+$("#progstop").onclick = () => { parar = true; $("#progtit").textContent = "Parando depois do PDF atual…"; };
 $("#iprep").onclick = async () => {
   const F = filaVagas(); if(!F.length) return; const pr = $("#iprog");
-  const downloads = await claude.use("downloads");
-  if(!downloads || !window.JSZip){ pr.textContent = "Download indisponível nesta tela. Abre o painel no navegador pelo claude.ai."; return; }
+  if(!window.JSZip){ pr.textContent = "Não carregou o gerador de ZIP. Recarrega a página."; return; }
+  parar = false; prontos = []; $("#izips").innerHTML = ""; const falhas = [];
   $("#insc").hidden = true;
-  try{
-    // todos os PDFs num ZIP só: uma confirmação de download em vez de uma por arquivo
-    const zip = new JSZip(), pasta = zip.folder(pastaZip());
-    for (const [i,v] of F.entries()){
-      pr.textContent = `Vaga ${i+1} de ${F.length}: ${v.empresa}…`;
-      await abrirKit(v);                       // gera o kit se faltar e mostra a folha
-      if(!kits[v.id]) throw {msg:`Não consegui montar o kit de ${v.empresa}.`};
-      await new Promise(r => setTimeout(r, 900));
-      pasta.file(nomePDF(v), await portfolioBlob(v));
-      const c = cartaBlob(v); if(c) pasta.file(nomeCarta(v), c);
+  // 1) kits que faltam: 3 de cada vez; falha não derruba o lote
+  const semKit = F.filter(v => !kits[v.id]);
+  if (semKit.length){
+    const sample = await claude.use("sample");
+    if (!sample){ semKit.forEach(v => falhas.push(v.empresa + " (sem kit: abre pelo claude.ai logado)")); }
+    else {
+      let feitos = 0, fila = [...semKit];
+      const worker = async () => { while (fila.length && !parar){ const v = fila.shift();
+        prog(`Escrevendo kits: ${feitos} de ${semKit.length}`, `faltam ${semKit.length-feitos} · ${v.empresa}`, feitos, semKit.length);
+        try{ await kitDados(v, sample); }
+        catch(e){ if(e?.code==="rate_limited"){ await new Promise(r=>setTimeout(r,20000)); try{ await kitDados(v, sample); }catch(e2){ falhas.push(v.empresa + " (kit não saiu)"); } }
+                  else falhas.push(v.empresa + (e?.code==="not_granted" ? " (Claude não liberado no painel)" : " (kit não saiu)")); }
+        feitos++; prog(`Escrevendo kits: ${feitos} de ${semKit.length}`, `faltam ${semKit.length-feitos}`, feitos, semKit.length);
+      } };
+      await Promise.all([worker(), worker(), worker()]);
     }
-    pr.textContent = "Juntando os PDFs num arquivo só…";
-    const blob = await zip.generateAsync({type:"blob"});
-    await downloads.save({filename: pastaZip() + ".zip", data: blob});
-    pr.textContent = `Pronto: 1 arquivo ZIP com os PDFs das ${F.length} vagas. Abre o ZIP na pasta Downloads (vira a pasta ${pastaZip()}) e copia o pedido do passo 3.`;
-  }catch(e){ pr.textContent = e?.msg || (e?.code ? "Download cancelado ou falhou ("+e.code+")." : "Algo falhou. Tenta de novo."); }
-  fecharKit(); $("#insc").hidden = false; document.body.style.overflow="hidden"; pintarFila();
+  }
+  // 2) PDFs, um por vez (precisam da tela); cada vaga que falha é pulada
+  const comKit = F.filter(v => kits[v.id]);
+  for (const [i,v] of comKit.entries()){
+    if (parar) break;
+    prog(`Fazendo PDFs: ${i} de ${comKit.length}`, `faltam ${comKit.length-i} · ${v.empresa}`, i, comKit.length);
+    try{
+      await abrirKit(v); await new Promise(r => setTimeout(r, 600));
+      prontos.push({v, port: await portfolioBlob(v), carta: cartaBlob(v)});
+    }catch(e){ falhas.push(v.empresa + " (PDF não saiu)"); }
+  }
+  fecharKit(); $("#progbox").hidden = true; $("#insc").hidden = false; document.body.style.overflow = "hidden"; pintarFila();
+  // 3) botões de download: o clique do Antônio é que confirma (download pedido 30 min depois sem clique era recusado)
+  const partes = []; for (let i = 0; i < prontos.length; i += 10) partes.push(prontos.slice(i, i+10));
+  $("#izips").innerHTML = partes.map((p,i) => `<button class="apply" data-parte="${i}"><span>BAIXAR ZIP ${partes.length>1?(i+1)+" · ":""}${p.length} VAGAS (${p.length*2} PDFs)</span></button>`).join("");
+  $("#izips").onclick = async e => {
+    const btn = e.target.closest("button[data-parte]"); if(!btn) return;
+    const i = +btn.dataset.parte, p = partes[i];
+    const downloads = await claude.use("downloads");
+    if(!downloads){ pr.textContent = "Download indisponível nesta tela. Abre o painel no navegador pelo claude.ai."; return; }
+    btn.disabled = true; btn.firstChild.textContent = "JUNTANDO…";
+    try{
+      const zip = new JSZip(), pasta = zip.folder(pastaZip());
+      p.forEach(x => { pasta.file(nomePDF(x.v), x.port); if (x.carta) pasta.file(nomeCarta(x.v), x.carta); });
+      const blob = await zip.generateAsync({type:"blob"});
+      await downloads.save({filename: pastaZip() + (partes.length>1 ? "-parte-"+(i+1) : "") + ".zip", data: blob});
+      btn.firstChild.textContent = "✓ BAIXADO";
+    }catch(err){
+      btn.disabled = false; btn.firstChild.textContent = "TENTAR DE NOVO";
+      pr.textContent = err?.code==="declined" ? "Download cancelado. Toca de novo para baixar." : "O download falhou (" + (err?.code||"erro") + "). Toca de novo.";
+    }
+  };
+  pr.textContent = (prontos.length ? `Pronto: PDFs de ${prontos.length} vaga${prontos.length>1?"s":""}. Toca no botão para baixar.` : "Nenhum PDF saiu.")
+    + (falhas.length ? ` Puladas (${falhas.length}): ` + falhas.join(", ") + ". Tenta essas de novo depois." : "")
+    + (parar ? " (Parado por ti antes do fim.)" : "");
 };
 $("#icopy").onclick = async () => { const t = pedido(); try{ await navigator.clipboard.writeText(t); toast("Pedido copiado: cola no Claude do Chrome"); }catch(e){ const r=document.createRange(); r.selectNodeContents($("#ipedido")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selecionei o texto: copia com Ctrl/Cmd+C"); } };
 $("#idone").onclick = async () => { for (const v of filaVagas()) await status(v, "aplicada"); toast("Marcadas como aplicadas"); $("#insc").hidden=true; document.body.style.overflow=""; };

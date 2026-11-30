@@ -59,3 +59,4 @@
 - A tarefa agendada lê o branch `claude/great-albattani-fy4j41`.
 - 24/11: busca passou para **1x por dia, 7h40** (pedido do dono).
 - 24/11: pedido do Chrome sem o bloco de visto/autorização (dono pediu); só a cidadania (BR, IT, PT). PDFs da inscrição saem num ZIP só (uma confirmação de download), pasta Radar-Candidaturas-AAAA-MM-DD.
+- 30/11: lote de PDFs refeito (antes uma vaga sem kit derrubava tudo e o download pedido 30 min depois não saía): kits 3 de cada vez, PDF leve (scale 1.1, jpeg .8), falha pula a vaga, barra 'faltam N', e o ZIP (de 10 em 10 vagas) só baixa no clique do dono.
