@@ -792,20 +792,31 @@ $("#iprep").onclick = async () => {
   // 3) botões de download: o clique do Antônio é que confirma (download pedido 30 min depois sem clique era recusado)
   const partes = []; for (let i = 0; i < prontos.length; i += 10) partes.push(prontos.slice(i, i+10));
   $("#izips").innerHTML = partes.map((p,i) => `<button class="apply" data-parte="${i}"><span>BAIXAR ZIP ${partes.length>1?(i+1)+" · ":""}${p.length} VAGAS (${p.length*2} PDFs)</span></button>`).join("");
-  if (prontos.length) $("#izips").insertAdjacentHTML("beforeend", `<button class="ghost" id="isoltos">Baixar os ${prontos.length*2} PDFs soltos (sem ZIP)</button>`);
+  if (false) $("#izips").insertAdjacentHTML("beforeend", `<button class="ghost" id="isoltos">Baixar os ${prontos.length*2} PDFs soltos (sem ZIP)</button>`);
   $("#izips").onclick = async e => {
     if (e.target.closest("#isoltos")){
       // um arquivo por vez: cada um pede a confirmação do navegador
       const downloads = await claude.use("downloads"); if(!downloads){ pr.textContent = "Download indisponível nesta tela."; return; }
       const arqs = prontos.flatMap(x => [[nomePDF(x.v), x.port], ...(x.carta ? [[nomeCarta(x.v), x.carta]] : [])]);
-      const b = e.target.closest("#isoltos"); b.disabled = true; let ok = 0;
-      for (const [i,[nome,blob]] of arqs.entries()){
-        b.textContent = `Baixando ${i+1} de ${arqs.length} · faltam ${arqs.length-i} (confirma cada um)`;
-        try{ await downloads.save({filename:nome, data:blob}); ok++; }
-        catch(err){ if(err?.code==="rate_limited"){ await new Promise(r=>setTimeout(r,1500)); try{ await downloads.save({filename:nome, data:blob}); ok++; }catch(e2){} }
-                    else if(err?.code==="declined"){ pr.textContent = `Parei no ${i+1}º PDF porque o download foi cancelado. ${ok} baixados.`; break; } }
+      const b = e.target.closest("#isoltos"); b.disabled = true;
+      window.__baixados = window.__baixados || new Set();          // continua de onde parou
+      const falta = arqs.filter(([n]) => !window.__baixados.has(n)); let parou = "";
+      for (const [i,[nome,blob]] of falta.entries()){
+        let tent = 0;
+        while (true){
+          b.textContent = `Baixando ${window.__baixados.size+1} de ${arqs.length} · faltam ${arqs.length-window.__baixados.size}` + (tent ? ` (esperando a liberação do navegador, ${tent*5}s)` : "");
+          try{ await downloads.save({filename:nome, data:blob}); window.__baixados.add(nome); break; }
+          catch(err){
+            if (err?.code==="rate_limited" && tent < 36){ tent++; await new Promise(r=>setTimeout(r,5000)); continue; }   // limite de downloads seguidos: espera e tenta de novo
+            parou = err?.code==="declined" ? "cancelado" : (err?.code||"erro"); break;
+          }
+        }
+        if (parou) break;
       }
-      b.disabled = false; b.textContent = `✓ ${ok} de ${arqs.length} PDFs soltos baixados · baixar de novo`;
+      b.disabled = false;
+      const n = window.__baixados.size;
+      b.textContent = n >= arqs.length ? `✓ Todos os ${arqs.length} PDFs baixados` : `Continuar: faltam ${arqs.length-n} de ${arqs.length} PDFs`;
+      if (parou) pr.textContent = `Parou (${parou}) com ${n} de ${arqs.length} baixados. Toca em "Continuar" que ele segue do ${n+1}º.`;
       return;
     }
     const btn = e.target.closest("button[data-parte]"); if(!btn) return;
