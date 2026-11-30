@@ -62,3 +62,4 @@
 - 30/11: lote de PDFs refeito (antes uma vaga sem kit derrubava tudo e o download pedido 30 min depois não saía): kits 3 de cada vez, PDF leve (scale 1.1, jpeg .8), falha pula a vaga, barra 'faltam N', e o ZIP (de 10 em 10 vagas) só baixa no clique do dono.
 - 30/11: nome do PDF leva empresa + cargo (2 vagas na mesma empresa se sobrescreviam no ZIP: Hotmart, Darkroom); botões de ZIP mantêm o número e baixam de novo; botão 'PDFs soltos' baixa um por um sem ZIP.
 - 30/11: PDFs soltos tirados (o navegador limita downloads seguidos); fica só ZIP, de 10 em 10 vagas.
+- 30/11: PDFs somiam porque ficavam só na memória e cada republicação do painel recarrega a página. Agora cada PDF é guardado no painel (capacidade assets) e o id vai em kits/<id>.pdf {v:2, port, carta}; ZIP monta dos guardados; MONTAR só faz os que faltam. Evitar republicar o painel enquanto o dono gera PDFs.
