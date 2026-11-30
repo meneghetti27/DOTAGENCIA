@@ -99,6 +99,7 @@ no celular · variar formato entre posts vizinhos · conferir folha de contato d
 
 ## Briefing para clientes (30/11/2026)
 Página `site/briefing.html`, no ar em https://webclinic-seven.vercel.app/briefing (não aparece no menu, noindex).
-O cliente responde 7 blocos (cada pergunta com explicação + exemplo), as respostas ficam salvas no aparelho dele e, ao enviar,
-vão por e-mail para o dono via FormSubmit (POST normal de formulário para formsubmit.co/<e-mail>, com _next=/briefing?enviado=1 que mostra a tela de "Recebemos"; a versão com fetch/ajax ficou travada em "Enviando..." e foi trocada; na 1ª vez o FormSubmit manda um e-mail de ativação que precisa ser confirmado).
-Se o envio falhar, aparece um link que manda tudo pelo WhatsApp (51) 98906-1441. Fundo navy igual ao site.
+O cliente responde 7 blocos (cada pergunta com explicação + exemplo); as respostas ficam salvas no aparelho dele.
+ENVIO PRINCIPAL = WhatsApp: o botão é um link wa.me/5551989061441 com todas as respostas no texto (nunca trava).
+O FormSubmit (e-mail) travou em "Enviando..." 2 vezes e nenhum e-mail chegou: hoje só vai em segundo plano (sendBeacon), sem esperar.
+Para guardar respostas num painel/e-mail de verdade precisa de um passo do dono (Vercel Blob ou chave Resend/Web3Forms).
