@@ -115,7 +115,7 @@ footer a{color:var(--soft)}
  <div class="how">
   <div><b>1</b><span>Responda os 7 blocos com calma. Leva uns 15 minutos.</span></div>
   <div><b>2</b><span>Pode parar e voltar depois: tudo fica salvo neste aparelho.</span></div>
-  <div><b>3</b><span>No final, toque em enviar. As respostas chegam direto para nós.</span></div>
+  <div><b>3</b><span>No final, toque em enviar. As respostas chegam na hora para a nossa equipe.</span></div>
  </div>
 </header>
 
@@ -124,12 +124,11 @@ footer a{color:var(--soft)}
 
 <section class="end" id="enviar">
  <h2>Tudo pronto para enviar?</h2>
- <p>Não precisa ter respondido tudo. O que ficou em branco a gente conversa depois. Ao tocar no botão, o WhatsApp abre com todas as suas respostas já organizadas. É só tocar em enviar lá.</p>
+ <p>Não precisa ter respondido tudo. O que ficou em branco a gente conversa depois. Ao enviar, suas respostas chegam direto para a equipe da Web Clinic.</p>
  <div class="btns">
-  <a class="btn main" id="send" href="https://wa.me/5551989061441" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.4-1.5-.8-2.3-1.8-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2 0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Enviar respostas pelo WhatsApp</a>
+  <button type="button" class="btn main" id="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span id="sendTx">Enviar respostas</span></button>
  </div>
  <div class="msg" id="msg" aria-live="polite"></div>
- <p style="font-size:14px;color:var(--dim);margin-top:6px">As respostas vão para a Web Clinic, (51) 98906-1441.</p>
 </section>
 
 <footer><span>Web Clinic · sites para profissionais da saúde · <a href="https://instagram.com/webclinicbrasil" target="_blank" rel="noopener">@webclinicbrasil</a></span><button type="button" class="reset" id="reset">Limpar respostas</button></footer>
@@ -138,17 +137,15 @@ footer a{color:var(--soft)}
 <main class="wrap" id="ok" hidden>
  <section class="done" style="margin-top:clamp(40px,8vw,90px)">
   <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-  <h2>Falta só tocar em enviar no WhatsApp</h2>
-  <p>Suas respostas abriram no WhatsApp, já organizadas. Toque em enviar lá. Depois, mande na mesma conversa sua logo, fotos e vídeos.</p>
-  <div class="btns"><a class="btn main" id="wa2" href="https://wa.me/5551989061441" target="_blank" rel="noopener">O WhatsApp não abriu? Toque aqui</a></div>
-  <p style="font-size:14px;color:var(--dim)"><button type="button" class="reset" id="back">Voltar e editar respostas</button></p>
+  <h2>Recebemos suas respostas!</h2>
+  <p>Obrigado. Suas respostas já chegaram para a equipe da Web Clinic. Em breve a gente entra em contato para os próximos passos.</p>
  </section>
 </main>
 
 <script>
 {
-const ENDPOINT='https://formsubmit.co/ajax/meneghettitom@gmail.com';
-const WA='5551989061441';
+const ENDPOINT='https://api.web3forms.com/submit';
+const KEY3='dd3bd5db-bd5d-4477-99e7-e26d41ac4f63';
 const S=[
  {id:'s1',t:'Identidade',d:'Como você vai ser apresentada para o paciente.',w:'É a primeira coisa que o paciente vê no topo do site e no Google. O registro profissional passa segurança e é exigido pelos conselhos.',f:[
   {id:'nome',l:'Nome como deve aparecer no site',req:1,h:'Escreva exatamente como você quer ser chamada, com o título, se usar.',e:'Dra. Ana Souza, ou Ana Souza Odontologia',p:'Seu nome profissional'},
@@ -178,7 +175,6 @@ const S=[
  {id:'s5',t:'Contatos e redes',d:'Todos os botões e links do site.',w:'Cada item vira um botão clicável no site. Deixe em branco o que você não usa.',f:[
   {id:'wpp',l:'WhatsApp de agendamento',t:'tel',hf:1,h:'O número que vai receber os pacientes.',p:'(51) 9 0000-0000'},
   {id:'tel',l:'Telefone fixo',t:'tel',hf:1,h:'Se tiver.',p:'(51) 0000-0000'},
-  {id:'msg',l:'Mensagem automática do WhatsApp',h:'Quando o paciente toca no botão do site, o WhatsApp já abre com essa mensagem escrita. Ajuda a saber que ele veio pelo site.',e:'Olá! Vim pelo site e gostaria de agendar uma consulta',p:'A mensagem que o paciente vai enviar'},
   {id:'email',l:'E-mail profissional',t:'email',p:'seuemail@exemplo.com'},
   {id:'ig',l:'Instagram',hf:1,p:'@seuperfil'},
   {id:'fb',l:'Facebook',hf:1,p:'Link ou nome da página'},
@@ -223,7 +219,6 @@ const val=x=>isC(x)?[...form.querySelectorAll(`input[name="${x.id}"]:checked`)].
 const state=()=>{const o={};all.forEach(x=>{const v=isC(x)?[...form.querySelectorAll(`input[name="${x.id}"]:checked`)].map(e=>e.value):$(x.id).value;if(v&&v.length)o[x.id]=v});return o};
 const load=o=>{if(!o)return;all.forEach(x=>{const v=o[x.id];if(v==null)return;if(isC(x))form.querySelectorAll(`input[name="${x.id}"]`).forEach(e=>{e.checked=[].concat(v).includes(e.value)});else $(x.id).value=v})};
 const text=()=>{const L=['*Briefing do site, Web Clinic*'];S.forEach((s,i)=>{const r=s.f.map(x=>[x,val(x)]).filter(r=>r[1]);if(!r.length)return;L.push('',`*${i+1}. ${s.t.toUpperCase()}*`);r.forEach(([x,v])=>L.push(`• ${x.l}: ${v.includes('\n')?'\n'+v:v}`))});return L.join('\n')};
-const waFallback=()=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text());
 const pfg=$('pfg');let PL=320;try{PL=pfg.getTotalLength()}catch(e){}
 pfg.style.strokeDasharray=PL;pfg.style.strokeDashoffset=PL;pfg.style.transition='stroke-dashoffset .6s ease';
 const KEY='webclinic-briefing';
@@ -231,7 +226,6 @@ const update=save=>{
  const filled=all.filter(x=>val(x)).length,p=Math.round(filled/all.length*100);
  pfg.style.strokeDashoffset=PL*(1-p/100);$('pct').textContent=p+'%';
  S.forEach(s=>{const d=s.f.filter(x=>val(x)).length;$('nav-'+s.id).classList.toggle('ok',d>=Math.ceil(s.f.length/2))});
- $('send').href=waFallback();
  if(save){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
 };
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
@@ -240,18 +234,26 @@ form.addEventListener('input',()=>update(true));
 form.addEventListener('change',()=>update(true));
 
 const msg=$('msg');
-const showOk=()=>{
- $('wa2').href=waFallback();
- pfg.style.strokeDashoffset=0;$('pct').textContent='100%';$('app').hidden=true;$('ok').hidden=false;scrollTo(0,0);
-};
-$('back').addEventListener('click',()=>{$('ok').hidden=true;$('app').hidden=false;update(false);$('enviar').scrollIntoView()});
-$('send').addEventListener('click',e=>{
+const showOk=()=>{pfg.style.strokeDashoffset=0;$('pct').textContent='100%';$('app').hidden=true;$('ok').hidden=false;scrollTo(0,0)};
+let sending=false;
+$('send').addEventListener('click',async()=>{
+ if(sending)return;
  msg.className='msg';
  const nome=val(all[0]);
- if(!nome){e.preventDefault();msg.className='msg err';msg.textContent='Preencha pelo menos o seu nome (bloco 1) para enviar.';$('nome').focus();return}
- $('send').href=waFallback();
- try{const fd=new FormData();fd.append('_subject','Briefing do site: '+nome);fd.append('_template','table');fd.append('_captcha','false');S.forEach((s,i)=>s.f.forEach(x=>fd.append(`${i+1}. ${s.t} | ${x.l}`,val(x)||'(em branco)')));navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,fd)}catch(x){}
- setTimeout(showOk,300);
+ if(!nome){msg.className='msg err';msg.textContent='Preencha pelo menos o seu nome (bloco 1) para enviar.';$('nome').focus();return}
+ sending=true;const btn=$('send');btn.disabled=true;$('sendTx').textContent='Enviando...';
+ const body={access_key:KEY3,subject:'Briefing do site: '+nome,from_name:'Briefing Web Clinic',botcheck:''};
+ S.forEach((s,i)=>s.f.forEach(x=>{body[`${i+1}. ${s.t} | ${x.l}`]=val(x)||'(em branco)'}));
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
+ try{
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.success)throw new Error(j.message||'erro');
+  try{localStorage.removeItem(KEY)}catch(e){}
+  showOk();
+ }catch(e){
+  msg.className='msg err';msg.textContent='Não conseguimos enviar agora. Suas respostas continuam salvas neste aparelho. Verifique a internet e toque em enviar de novo.';
+ }finally{clearTimeout(to);sending=false;btn.disabled=false;$('sendTx').textContent='Enviar respostas'}
 });
 let armed=false;
 $('reset').addEventListener('click',e=>{

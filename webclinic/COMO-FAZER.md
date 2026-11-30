@@ -100,6 +100,7 @@ no celular · variar formato entre posts vizinhos · conferir folha de contato d
 ## Briefing para clientes (30/11/2026)
 Página `site/briefing.html`, no ar em https://webclinic-seven.vercel.app/briefing (não aparece no menu, noindex).
 O cliente responde 7 blocos (cada pergunta com explicação + exemplo); as respostas ficam salvas no aparelho dele.
-ENVIO PRINCIPAL = WhatsApp: o botão é um link wa.me/5551989061441 com todas as respostas no texto (nunca trava).
-O FormSubmit (e-mail) travou em "Enviando..." 2 vezes e nenhum e-mail chegou: hoje só vai em segundo plano (sendBeacon), sem esperar.
-Para guardar respostas num painel/e-mail de verdade precisa de um passo do dono (Vercel Blob ou chave Resend/Web3Forms).
+ENVIO = automático por e-mail via Web3Forms (api.web3forms.com/submit, access key pública no HTML, chega no Gmail do dono).
+Ele NÃO quer WhatsApp no envio (nem botão nem mensagem pronta) e mandou tirar a pergunta "mensagem automática do WhatsApp".
+FormSubmit travou 2 vezes e não entregou: não usar. Botão tem limite de 15 s e mostra erro, nunca fica girando.
+Web3Forms bloqueia chamadas de servidor: só funciona no navegador.
