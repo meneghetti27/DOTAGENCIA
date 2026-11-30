@@ -100,5 +100,5 @@ no celular · variar formato entre posts vizinhos · conferir folha de contato d
 ## Briefing para clientes (30/11/2026)
 Página `site/briefing.html`, no ar em https://webclinic-seven.vercel.app/briefing (não aparece no menu, noindex).
 O cliente responde 7 blocos (cada pergunta com explicação + exemplo), as respostas ficam salvas no aparelho dele e, ao enviar,
-vão por e-mail para o dono via FormSubmit (formsubmit.co/ajax/<e-mail>; na 1ª vez o FormSubmit manda um e-mail de ativação que precisa ser confirmado).
+vão por e-mail para o dono via FormSubmit (POST normal de formulário para formsubmit.co/<e-mail>, com _next=/briefing?enviado=1 que mostra a tela de "Recebemos"; a versão com fetch/ajax ficou travada em "Enviando..." e foi trocada; na 1ª vez o FormSubmit manda um e-mail de ativação que precisa ser confirmado).
 Se o envio falhar, aparece um link que manda tudo pelo WhatsApp (51) 98906-1441. Fundo navy igual ao site.

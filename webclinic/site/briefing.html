@@ -129,6 +129,7 @@ footer a{color:var(--soft)}
   <button type="button" class="btn main" id="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar respostas</button>
  </div>
  <div class="msg" id="msg" aria-live="polite"></div>
+ <p style="font-size:14px;color:var(--dim);margin-top:6px">Prefere mandar pelo WhatsApp? <a href="#" id="waAlt" target="_blank" rel="noopener" style="color:var(--soft)">Toque aqui</a> e as respostas vão prontas para (51) 98906-1441.</p>
 </section>
 
 <footer><span>Web Clinic · sites para profissionais da saúde · <a href="https://instagram.com/webclinicbrasil" target="_blank" rel="noopener">@webclinicbrasil</a></span><button type="button" class="reset" id="reset">Limpar respostas</button></footer>
@@ -146,7 +147,7 @@ footer a{color:var(--soft)}
 
 <script>
 {
-const ENDPOINT='https://formsubmit.co/ajax/meneghettitom@gmail.com';
+const ENDPOINT='https://formsubmit.co/meneghettitom@gmail.com';
 const WA='5551989061441';
 const S=[
  {id:'s1',t:'Identidade',d:'Como você vai ser apresentada para o paciente.',w:'É a primeira coisa que o paciente vê no topo do site e no Google. O registro profissional passa segurança e é exigido pelos conselhos.',f:[
@@ -222,6 +223,7 @@ const val=x=>isC(x)?[...form.querySelectorAll(`input[name="${x.id}"]:checked`)].
 const state=()=>{const o={};all.forEach(x=>{const v=isC(x)?[...form.querySelectorAll(`input[name="${x.id}"]:checked`)].map(e=>e.value):$(x.id).value;if(v&&v.length)o[x.id]=v});return o};
 const load=o=>{if(!o)return;all.forEach(x=>{const v=o[x.id];if(v==null)return;if(isC(x))form.querySelectorAll(`input[name="${x.id}"]`).forEach(e=>{e.checked=[].concat(v).includes(e.value)});else $(x.id).value=v})};
 const text=()=>{const L=['*Briefing do site, Web Clinic*'];S.forEach((s,i)=>{const r=s.f.map(x=>[x,val(x)]).filter(r=>r[1]);if(!r.length)return;L.push('',`*${i+1}. ${s.t.toUpperCase()}*`);r.forEach(([x,v])=>L.push(`• ${x.l}: ${v.includes('\n')?'\n'+v:v}`))});return L.join('\n')};
+const waFallback=()=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text());
 const pfg=$('pfg');let PL=320;try{PL=pfg.getTotalLength()}catch(e){}
 pfg.style.strokeDasharray=PL;pfg.style.strokeDashoffset=PL;pfg.style.transition='stroke-dashoffset .6s ease';
 const KEY='webclinic-briefing';
@@ -229,6 +231,7 @@ const update=save=>{
  const filled=all.filter(x=>val(x)).length,p=Math.round(filled/all.length*100);
  pfg.style.strokeDashoffset=PL*(1-p/100);$('pct').textContent=p+'%';
  S.forEach(s=>{const d=s.f.filter(x=>val(x)).length;$('nav-'+s.id).classList.toggle('ok',d>=Math.ceil(s.f.length/2))});
+ $('waAlt').href=waFallback();
  if(save){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
 };
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
@@ -237,26 +240,26 @@ form.addEventListener('input',()=>update(true));
 form.addEventListener('change',()=>update(true));
 
 const msg=$('msg');
-const waFallback=()=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text());
-$('send').addEventListener('click',async()=>{
+const showOk=nome=>{
+ $('wa2').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Acabei de enviar o briefing do site'+(nome?' ('+nome+')':'')+'. Vou mandar minha logo e fotos aqui.');
+ pfg.style.strokeDashoffset=0;$('pct').textContent='100%';$('app').hidden=true;$('ok').hidden=false;scrollTo(0,0);
+};
+if(/[?&]enviado=1/.test(location.search)){
+ let nome='';try{nome=(JSON.parse(localStorage.getItem(KEY)||'{}').nome)||'';localStorage.removeItem(KEY)}catch(e){}
+ showOk(nome);try{history.replaceState(null,'',location.pathname)}catch(e){}
+}
+$('send').addEventListener('click',()=>{
  msg.className='msg';
- if(!val(all[0])){msg.className='msg err';msg.textContent='Preencha pelo menos o seu nome (bloco 1) para enviar.';$('nome').focus();return}
- const btn=$('send');btn.disabled=true;btn.lastChild.textContent='Enviando...';
  const nome=val(all[0]);
- const body={_subject:'Briefing do site: '+nome,_template:'table',_captcha:'false'};
- S.forEach((s,i)=>s.f.forEach(x=>{body[`${i+1}. ${s.t} | ${x.l}`]=val(x)||'(em branco)'}));
- try{
-  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erro');
-  try{localStorage.removeItem(KEY)}catch(e){}
-  $('wa2').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Acabei de enviar o briefing do site ('+nome+'). Vou mandar minha logo e fotos aqui.');
-  pfg.style.strokeDashoffset=0;$('pct').textContent='100%';$('app').hidden=true;$('ok').hidden=false;scrollTo(0,0);
- }catch(e){
-  btn.disabled=false;btn.lastChild.textContent='Enviar respostas';
-  msg.className='msg err';
-  msg.innerHTML='Não conseguimos enviar agora. Suas respostas continuam salvas. <a href="'+waFallback()+'" target="_blank" rel="noopener" style="color:#fff">Toque aqui para enviar pelo WhatsApp</a>.';
- }
+ if(!nome){msg.className='msg err';msg.textContent='Preencha pelo menos o seu nome (bloco 1) para enviar.';$('nome').focus();return}
+ const btn=$('send');btn.disabled=true;btn.lastChild.textContent='Enviando...';
+ const f=document.createElement('form');f.method='POST';f.action=ENDPOINT;f.acceptCharset='UTF-8';f.hidden=true;
+ const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
+ add('_subject','Briefing do site: '+nome);add('_template','table');add('_captcha','false');
+ add('_next',location.origin+location.pathname+'?enviado=1');
+ S.forEach((s,i)=>s.f.forEach(x=>add(`${i+1}. ${s.t} | ${x.l}`,val(x)||'(em branco)')));
+ document.body.appendChild(f);f.submit();
+ setTimeout(()=>{btn.disabled=false;btn.lastChild.textContent='Enviar respostas';msg.className='msg';msg.innerHTML='Demorando? <a href="'+waFallback()+'" target="_blank" rel="noopener" style="color:#fff">Envie pelo WhatsApp</a>. Suas respostas continuam salvas.'},15000);
 });
 let armed=false;
 $('reset').addEventListener('click',e=>{
