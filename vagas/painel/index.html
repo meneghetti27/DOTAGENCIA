@@ -568,7 +568,9 @@ $("#kpdf").onclick = async () => {
   try{ const nome = await baixarPDF(atual); m.textContent = "PDF pronto: " + nome; }
   catch(e){ m.textContent = e?.msg || (e?.code==="dismissed"||e?.code==="declined" ? "Download cancelado." : "Não consegui gerar o PDF. Tenta de novo."); }
 };
-function nomeCarta(v){ return `Antonio-Meneghetti-${ptBR(v)?"Carta":"Cover-Letter"}-${(v.empresa||"vaga").replace(/[^\w]+/g,"-")}.pdf`; }
+// empresa + cargo no nome: duas vagas na mesma empresa não podem gerar o mesmo arquivo (um apagava o outro no ZIP)
+function slugVaga(v){ const t = (x,n) => (x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").slice(0,n); return t(v.empresa||"vaga",30) + "-" + t(v.titulo,40); }
+function nomeCarta(v){ return `Antonio-Meneghetti-${ptBR(v)?"Carta":"Cover-Letter"}-${slugVaga(v)}.pdf`; }
 async function baixarCarta(v){
   const blob = cartaBlob(v); if(!blob) return;
   const downloads = await claude.use("downloads"); if(!downloads) return;
@@ -585,7 +587,7 @@ function cartaBlob(v){
   pdf.text(pdf.splitTextToSize(k.cover_letter, 480), 56, 130, {lineHeightFactor:1.5});
   return pdf.output("blob");
 }
-function nomePDF(v){ return `Antonio-Meneghetti-${ptBR(v)?"Portfolio-PT":"Portfolio"}-${(v.empresa||"vaga").replace(/[^\w]+/g,"-")}.pdf`; }
+function nomePDF(v){ return `Antonio-Meneghetti-${ptBR(v)?"Portfolio-PT":"Portfolio"}-${slugVaga(v)}.pdf`; }
 async function baixarPDF(v){
   const downloads = await claude.use("downloads");
   if(!downloads) throw {msg:"Download indisponível nesta tela. Abre o painel no navegador pelo claude.ai."};
@@ -790,21 +792,40 @@ $("#iprep").onclick = async () => {
   // 3) botões de download: o clique do Antônio é que confirma (download pedido 30 min depois sem clique era recusado)
   const partes = []; for (let i = 0; i < prontos.length; i += 10) partes.push(prontos.slice(i, i+10));
   $("#izips").innerHTML = partes.map((p,i) => `<button class="apply" data-parte="${i}"><span>BAIXAR ZIP ${partes.length>1?(i+1)+" · ":""}${p.length} VAGAS (${p.length*2} PDFs)</span></button>`).join("");
+  if (prontos.length) $("#izips").insertAdjacentHTML("beforeend", `<button class="ghost" id="isoltos">Baixar os ${prontos.length*2} PDFs soltos (sem ZIP)</button>`);
   $("#izips").onclick = async e => {
+    if (e.target.closest("#isoltos")){
+      // um arquivo por vez: cada um pede a confirmação do navegador
+      const downloads = await claude.use("downloads"); if(!downloads){ pr.textContent = "Download indisponível nesta tela."; return; }
+      const arqs = prontos.flatMap(x => [[nomePDF(x.v), x.port], ...(x.carta ? [[nomeCarta(x.v), x.carta]] : [])]);
+      const b = e.target.closest("#isoltos"); b.disabled = true; let ok = 0;
+      for (const [i,[nome,blob]] of arqs.entries()){
+        b.textContent = `Baixando ${i+1} de ${arqs.length} · faltam ${arqs.length-i} (confirma cada um)`;
+        try{ await downloads.save({filename:nome, data:blob}); ok++; }
+        catch(err){ if(err?.code==="rate_limited"){ await new Promise(r=>setTimeout(r,1500)); try{ await downloads.save({filename:nome, data:blob}); ok++; }catch(e2){} }
+                    else if(err?.code==="declined"){ pr.textContent = `Parei no ${i+1}º PDF porque o download foi cancelado. ${ok} baixados.`; break; } }
+      }
+      b.disabled = false; b.textContent = `✓ ${ok} de ${arqs.length} PDFs soltos baixados · baixar de novo`;
+      return;
+    }
     const btn = e.target.closest("button[data-parte]"); if(!btn) return;
     const i = +btn.dataset.parte, p = partes[i];
     const downloads = await claude.use("downloads");
     if(!downloads){ pr.textContent = "Download indisponível nesta tela. Abre o painel no navegador pelo claude.ai."; return; }
-    btn.disabled = true; btn.firstChild.textContent = "JUNTANDO…";
+    const nomeZip = pastaZip() + (partes.length>1 ? "-parte-"+(i+1) : "") + ".zip", rot = partes.length>1 ? "ZIP "+(i+1) : "ZIP";
+    btn.disabled = true; btn.firstChild.textContent = rot + ": JUNTANDO…";
     try{
       const zip = new JSZip(), pasta = zip.folder(pastaZip());
       p.forEach(x => { pasta.file(nomePDF(x.v), x.port); if (x.carta) pasta.file(nomeCarta(x.v), x.carta); });
       const blob = await zip.generateAsync({type:"blob"});
-      await downloads.save({filename: pastaZip() + (partes.length>1 ? "-parte-"+(i+1) : "") + ".zip", data: blob});
-      btn.firstChild.textContent = "✓ BAIXADO";
+      await downloads.save({filename: nomeZip, data: blob});
+      btn.disabled = false; btn.style.opacity = ".6";
+      btn.firstChild.textContent = `✓ ${rot} BAIXADO (${p.length*2} PDFs) · baixar de novo`;
+      const falta = [...$("#izips").querySelectorAll("button")].filter(b => !b.textContent.includes("✓")).length;
+      pr.textContent = falta ? `${rot} salvo como ${nomeZip}. Falta${falta>1?"m":""} ${falta} ZIP${falta>1?"s":""}: toca no próximo botão.` : `Pronto: todos os ZIPs baixados (${prontos.length} vagas). Abre cada um na pasta Downloads.`;
     }catch(err){
-      btn.disabled = false; btn.firstChild.textContent = "TENTAR DE NOVO";
-      pr.textContent = err?.code==="declined" ? "Download cancelado. Toca de novo para baixar." : "O download falhou (" + (err?.code||"erro") + "). Toca de novo.";
+      btn.disabled = false; btn.firstChild.textContent = `${rot}: TENTAR DE NOVO`;
+      pr.textContent = err?.code==="declined" ? `${rot}: download cancelado. Toca de novo para baixar.` : err?.code==="rate_limited" ? `${rot}: ainda tem uma janela de download aberta. Confirma ou fecha ela e toca de novo.` : `${rot}: o download falhou (${err?.code||"erro"}). Toca de novo.`;
     }
   };
   pr.textContent = (prontos.length ? `Pronto: PDFs de ${prontos.length} vaga${prontos.length>1?"s":""}. Toca no botão para baixar.` : "Nenhum PDF saiu.")
