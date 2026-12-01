@@ -12,7 +12,7 @@ F = {"brudy": "groovy/brudy_retro.otf", "magic": "groovy/magic_retro.ttf", "shri
 K = "#0A0A0C"
 def linha(txt, px, amp=.12, per=1.0, fase=0.0, arco=0.0, y=0, x=0, fonte=None):
     return dict(txt=txt, px=px, amp=amp, per=per, fase=fase, arco=arco, y=y, x=x, fonte=fonte)
-def svg(linhas, fonte, fill=L, sombra=U, n=None, ang=45, contorno=None, cw=0, gap=None):
+def svg(linhas, fonte, fill=L, sombra=U, n=None, ang=45, contorno=None, cw=0, gap=None, giro=-6):
     ff = "".join(f"@font-face{{font-family:{k};src:url('file://{A/'fontes'/v}')}}" for k, v in F.items())
     defs, uses = [], []
     for i, l in enumerate(linhas):
@@ -36,7 +36,7 @@ def svg(linhas, fonte, fill=L, sombra=U, n=None, ang=45, contorno=None, cw=0, ga
     js = ("document.fonts.ready.then(()=>setTimeout(()=>{const g=document.getElementById('g');const b=g.getBBox();const s=document.querySelector('svg');"
           "const m=60;s.setAttribute('viewBox',(b.x-m)+' '+(b.y-m)+' '+(b.width+2*m)+' '+(b.height+2*m));},200))")
     return (f"<!doctype html><html><head><meta charset=utf-8><style>{ff}body{{margin:0;width:1500px;height:1800px;background:radial-gradient(ellipse 60% 45% at 50% 45%,#1E1229 0%,#0A0A0C 72%)}}"
-            f"svg{{transform:rotate(-6deg);position:absolute;left:110px;top:200px;width:1280px;height:1400px}}</style></head><body><svg><defs>{''.join(defs)}</defs><g id=g>{''.join(camadas)}</g></svg><script>{js}</script></body></html>")
+            f"svg{{transform:rotate({giro}deg);position:absolute;left:110px;top:200px;width:1280px;height:1400px}}</style></head><body><svg><defs>{''.join(defs)}</defs><g id=g>{''.join(camadas)}</g></svg><script>{js}</script></body></html>")
 def LAY(k):
     W = lambda t, px, arco=.12, amp=.05, per=2, fase=0, y=0, x=0: linha(t, px, 0 if len(t) <= 4 else amp, per, fase, arco * (.5 if len(t) <= 4 else 1), y * (1.25 if px >= 320 and len(t) <= 3 else 1), x, fonte=("shrik" if t[-1].isdigit() else None))
     return [
