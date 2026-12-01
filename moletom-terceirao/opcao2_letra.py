@@ -8,7 +8,7 @@ import opcao2_comp as oc
 oc.pula = lambda t, k0=0: t
 def palavra(w, ano_px, ano="2027"):
     return (f'<div style="display:grid;justify-items:center">'
-            f'<div class=l style="font-size:400px">TER</div><div class=l style="font-size:400px">CEI</div><div class=l style="font-size:400px;margin-top:.0em">RÃO</div>'
+            f'<div class=l style="font-size:400px">TER</div><div class=l style="font-size:400px">CEI</div><div class=l style="font-size:400px;margin-top:.0em;position:relative;left:.06em">RÃO</div>'
             '</div>')  # sem ano por enquanto (dono)
 oc.palavra = palavra
 AQUI = Path(__file__).parent; OUT = AQUI / "opcao2/so-letra"; OUT.mkdir(parents=True, exist_ok=True)
