@@ -177,3 +177,9 @@ alfabeto embaralhando, convites abrindo em leque, cursor próprio, botão magné
 Republicar: mesmo `file_path` com `root=motion` e a lista de `img/*` em `files`.
 - **Versão offline**: `final/terceirao-2027-apresentacao-offline.html` (6 MB, um arquivo só: GSAP/ScrollTrigger/Lenis, fontes e imagens embutidos em base64). Abre com duplo clique, sem internet. Testado com rede desligada.
 - Dono: "essa animada não gostei muito" → manter a **apresentação estática (PDF)** como oficial. Versão com motion fica só como histórico.
+
+## OPÇÃO 2 do moletom (mesma turma) — letra GROOVY
+Dono: mesma escrita (TER/CEI/RÃO + 27) e mesmas cores (preto + roxo), letra retrô/groovy. Refs: moletom DNY "TERCEIRÃO" bolha,
+camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estrelas na manga), alfabetos "Staying Alive"/"Groovy".
+- `python3 opcao2_letras.py` → `opcao2/letras/` (12 fontes de `fontes/groovy/`, retas, sem giro). Cursivas descartadas (ilegíveis).
+- Acento sumia (bolinha preta): span da linha com `top:-.35em;padding-top:.35em` pro degradê cobrir o til.
