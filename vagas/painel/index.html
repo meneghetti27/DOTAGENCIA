@@ -294,7 +294,7 @@ button{font:inherit;color:inherit}
       <h4>2 · Os PDFs das vagas</h4>
       <p class="small">O painel monta o kit de cada vaga (3 ao mesmo tempo) e faz os PDFs (portfólio e carta). A barra embaixo mostra quantos faltam. Quando terminar, aparecem os botões para baixar em ZIP (de 10 em 10 vagas). Se uma vaga falhar, ela é pulada e as outras continuam. Abre cada ZIP na pasta Downloads: vira a pasta com tudo dentro.</p>
       <div id="ifila"></div>
-      <div class="btnrow"><button class="apply" id="iprep"><span>MONTAR KITS E PDFs</span></button></div>
+      <div class="btnrow"><button class="apply" id="iprep"><span>MONTAR KITS E PDFs</span></button><button class="ghost" id="iapaga">Apagar todos os kits e PDFs</button></div>
       <p class="small" id="iprog"></p>
       <div class="zips" id="izips"></div>
     </div>
@@ -680,7 +680,11 @@ async function marcarEnvio(v, tipo){
   if(!db) return toast("Sem conexão com o banco.");
   const agora = new Date().toISOString();
   try{
-    if (tipo==="enviada") await db.collection("vagas").doc(v.id).update({status:"aplicada", status_em:agora, enviada_em:agora, envio:{estado:"enviada"}});
+    if (tipo==="enviada"){
+      await db.collection("vagas").doc(v.id).update({status:"aplicada", status_em:agora, enviada_em:agora, envio:{estado:"enviada"}});
+      const k = kits[v.id], assets = await claude.use("assets");
+      if (k?.pdf && assets){ for (const a of [k.pdf.port, k.pdf.carta]) if (a) assets.delete(a).catch(()=>{}); db.collection("kits").doc(v.id).update({pdf:null}).catch(()=>{}); }
+    }
     else if (tipo==="pulada") await db.collection("vagas").doc(v.id).update({envio:{estado:"pulada", em:agora}});
     else if (tipo==="volta") await db.collection("vagas").doc(v.id).update({status:"fila", envio:{estado:""}, enviada_em:""});
   }catch(e){ toast("Não salvou, toca de novo."); }
@@ -867,6 +871,21 @@ $("#iprep").onclick = async () => {
     + (parar ? " (Parado por ti antes do fim: toca em MONTAR de novo pra continuar.)" : "");
 };
 $("#icopy").onclick = async () => { const t = pedido(); try{ await navigator.clipboard.writeText(t); toast("Pedido copiado: cola no Claude do Chrome"); }catch(e){ const r=document.createRange(); r.selectNodeContents($("#ipedido")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selecionei o texto: copia com Ctrl/Cmd+C"); } };
+// apaga kits e PDFs guardados (pede 2 toques pra não apagar sem querer)
+$("#iapaga").onclick = async e => {
+  const b = e.currentTarget, n = Object.keys(kits).length;
+  if (!n){ toast("Não tem kit guardado."); return; }
+  if (!b.dataset.ok){ b.dataset.ok = "1"; b.textContent = `Toca de novo pra apagar os ${n} kits`; setTimeout(() => { delete b.dataset.ok; b.textContent = "Apagar todos os kits e PDFs"; }, 5000); return; }
+  delete b.dataset.ok; b.disabled = true;
+  const assets = await claude.use("assets"); let i = 0;
+  for (const [id, k] of Object.entries(kits)){
+    b.textContent = `Apagando ${++i} de ${n}…`;
+    try{ if (assets && k.pdf){ for (const a of [k.pdf.port, k.pdf.carta]) if (a) await assets.delete(a).catch(()=>{}); }
+         if (db) await db.collection("kits").doc(id).delete(); }catch(err){}
+  }
+  kits = {}; b.disabled = false; b.textContent = "Apagar todos os kits e PDFs"; $("#izips").innerHTML = "";
+  $("#iprog").textContent = "Kits e PDFs apagados. Os próximos saem do zero."; pintarFila(); render();
+};
 $("#insc").addEventListener("click", e => { const b = e.target.closest("button[data-env]"); if(!b) return; const v = vagas.find(x => x.id===b.dataset.id); if(v) marcarEnvio(v, b.dataset.env); });
 $("#idone").onclick = async () => { for (const v of filaVagas()) await status(v, "aplicada"); toast("Marcadas como aplicadas"); $("#insc").hidden=true; document.body.style.overflow=""; };
 

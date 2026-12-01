@@ -64,3 +64,4 @@
 - 30/11: PDFs soltos tirados (o navegador limita downloads seguidos); fica só ZIP, de 10 em 10 vagas.
 - 30/11: PDFs somiam porque ficavam só na memória e cada republicação do painel recarrega a página. Agora cada PDF é guardado no painel (capacidade assets) e o id vai em kits/<id>.pdf {v:2, port, carta}; ZIP monta dos guardados; MONTAR só faz os que faltam. Evitar republicar o painel enquanto o dono gera PDFs.
 - 30/11: progresso de envio salvo no painel: cada vaga tem código [Rxxxx] e botões ✓ Enviada / Pulei (Enviada = status aplicada + enviada_em); barra 'Enviadas X de Y'; pedido do Chrome manda marcar no painel depois de cada envio e só traz as que faltam.
+- 01/12: botão 'Apagar todos os kits e PDFs' (2 toques); vaga marcada ✓ Enviada sai da fila e tem os PDFs apagados.
