@@ -176,3 +176,4 @@ versões e aplicações na **horizontal presas no scroll** (parallax dentro dos 
 alfabeto embaralhando, convites abrindo em leque, cursor próprio, botão magnético, cartão com tilt 3D, grão animado e partículas.
 Republicar: mesmo `file_path` com `root=motion` e a lista de `img/*` em `files`.
 - **Versão offline**: `final/terceirao-2027-apresentacao-offline.html` (6 MB, um arquivo só: GSAP/ScrollTrigger/Lenis, fontes e imagens embutidos em base64). Abre com duplo clique, sem internet. Testado com rede desligada.
+- Dono: "essa animada não gostei muito" → manter a **apresentação estática (PDF)** como oficial. Versão com motion fica só como histórico.
