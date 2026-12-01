@@ -34,7 +34,7 @@ body{{margin:0;width:1500px;height:1800px;background:{bg};color:{c}}}
 .p{{font-family:O;font-weight:600;font-size:30px;letter-spacing:.22em;margin-top:6px}}
 </style></head><body><div id=b>
 <div class=t>Terceirão</div>
-<div class=r><span>Turma</span>{escudo(c, bg, 150)}<span>2027</span></div>
+<div class=r style="font-size:120px"><span>Turma</span><span style="font-size:170px;position:relative;top:16px">&amp;</span><span>2027</span></div>
 {capelo(c, bg)}
 <div class=k>COLÉGIO MÃE DE DEUS · PORTO ALEGRE · RS</div>
 <div class=a>Os Formandos</div><div class=p>3º ANO · ENSINO MÉDIO · EST. 2027</div>
