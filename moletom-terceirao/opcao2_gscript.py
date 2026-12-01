@@ -43,9 +43,9 @@ def svg(palavras, fonte, bloco="#24142F", ang=40, ext=.17, borda=.10, anel=None,
 def LAYS(c1, c2, c3):
     return [
      [W("Terceirão", 320, c1, arco=.07), W("2027", 210, c3, 260, 190, -.03)],
-     [W("Ter", 230, c2, -190, -175), W("cei", 360, c1, 0, 0, .04), W("rão", 290, c3, 190, 190), W("2027", 140, c2, -200, 250, fonte="shrik")],
-     [W("Terceirão", 320, c1, 0, 0, .1), W("2027", 160, c2, -330, -215, fonte="shrik", rot=-6)],
-     [W("Tercei", 340, c1, 0, 0, .05), W("rão", 300, c3, 220, 205), W("2027", 150, c2, -300, -245, fonte="shrik", rot=-6)],
+     [W("Ter", 230, c2, -190, -175), W("cei", 360, c1, 0, 0, .04), W("rão", 290, c3, 235, 205), W("2027", 140, c2, -200, 250, fonte="shrik")],
+     [W("Terceirão", 320, c1, 0, 0, .1), W("2027", 160, c2, -420, -255, fonte="shrik", rot=-6)],
+     [W("Tercei", 340, c1, 0, 0, .05), W("rão", 300, c3, 220, 205), W("2027", 150, c2, -380, -290, fonte="shrik", rot=-6)],
      [W("Terceirão", 320, c1, 0, 0, .15), W("2027", 210, c3, 0, 215, -.1, fonte="shrik")],
     ]
 CORES = [(L, B, R), (B, L, R), (R, L, B), (L, R, B), (B, R, L)]
