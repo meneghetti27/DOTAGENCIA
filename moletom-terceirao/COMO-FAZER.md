@@ -201,3 +201,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Opção 2 = **02 com borda (3D)**. 20 variações de logo estilo ref "Groovy" (`python3 opcao2_logo.py` → `opcao2/logo/`): cores, sombra (comprimento/direção), contorno, inclinação, entrelinha encaixada, contorno externo.
 - Favoritos do logo da opção 2: 02, 04, 07, 09, 17, 20 → `opcao2/logo/favoritos/`.
 - Opção 2: favoritos com **2027 pequeno** no mesmo estilo (sombra 40% do tamanho, centralizado): `python3 opcao2_logo_ano.py` → `opcao2/logo/com-ano/`.
+- 2027 da opção 2: números da **Cherry Bomb One** (o 7 da masa_groovy é menor que os outros dígitos), 200px, sombra 50%.
