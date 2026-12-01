@@ -9,7 +9,7 @@ OUT = A / "opcao2/logo/gscript"
 F = F | {"yellow": "script/yellowtail.woff2"}
 def W(txt, px, cor, x=0, y=0, arco=0.0, fonte=None, rot=0):
     return dict(txt=txt, px=px, cor=cor, x=x, y=y, arco=arco, fonte=fonte, rot=rot)
-def svg(palavras, fonte, bloco="#24142F", ang=40, ext=.17, borda=.10, anel=None, seed=3):
+def svg(palavras, fonte, bloco="#24142F", ang=40, ext=.17, borda=.10, anel=None, seed=3, ls=0, fundo=True):
     ff = "".join(f"@font-face{{font-family:{k};src:url('file://{A/'fontes'/v}')}}" for k, v in F.items())
     defs, txt = [], []
     for i, w in enumerate(palavras):
@@ -19,7 +19,7 @@ def svg(palavras, fonte, bloco="#24142F", ang=40, ext=.17, borda=.10, anel=None,
             yy = -w["arco"] * w["px"] * math.cos(math.pi * max(-1, min(1, u)))
             pts.append(f"{xx + w['x']:.1f},{yy + w['y']:.1f}")
         defs.append(f'<path id=p{i} d="M{" L".join(pts)}"/>')
-        txt.append(f'<text style="font-family:{w["fonte"] or fonte};font-size:{w["px"]}px" text-anchor=middle transform="rotate({w["rot"]} {w["x"]} {w["y"]})"><textPath href="#p{i}" startOffset="50%">{w["txt"]}</textPath></text>')
+        txt.append(f'<text style="font-family:{w["fonte"] or fonte};font-size:{w["px"]}px;letter-spacing:{ls if not w["txt"].isdigit() else 0}em" text-anchor=middle transform="rotate({w["rot"]} {w["x"]} {w["y"]})"><textPath href="#p{i}" startOffset="50%">{w["txt"]}</textPath></text>')
     tudo = "".join(txt); px = max(w["px"] for w in palavras); sw = borda * px * 2; n = int(ext * px)
     dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     cam = []
@@ -38,7 +38,7 @@ def svg(palavras, fonte, bloco="#24142F", ang=40, ext=.17, borda=.10, anel=None,
           "const m=70;s.setAttribute('viewBox',(b.x-m)+' '+(b.y-m)+' '+(b.width+2*m)+' '+(b.height+2*m));},250))")
     grao = ("<svg style='position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.35'><filter id=gg><feTurbulence type=fractalNoise baseFrequency='.9' numOctaves='2'/>"
             "<feColorMatrix type=saturate values='0'/></filter><rect width='100%' height='100%' filter='url(#gg)'/></svg>")
-    return (f"<!doctype html><html><head><meta charset=utf-8><style>{ff}body{{margin:0;width:1500px;height:1800px;overflow:hidden;background:radial-gradient(ellipse 60% 45% at 50% 45%,#1E1229 0%,#0A0A0C 72%)}}"
+    return (f"<!doctype html><html><head><meta charset=utf-8><style>{ff}body{{margin:0;width:1500px;height:1800px;overflow:hidden;background:{'radial-gradient(ellipse 60% 45% at 50% 45%,#1E1229 0%,#0A0A0C 72%)' if fundo else 'transparent'}}}"
             f"#a{{position:absolute;left:90px;top:180px;width:1320px;height:1440px}}</style></head><body><svg id=a><defs>{''.join(defs)}{filtro}</defs><g filter='url(#imp)'><g id=g>{''.join(cam)}</g></g></svg><script>{js}</script></body></html>")
 def LAYS(c1, c2, c3):
     return [
