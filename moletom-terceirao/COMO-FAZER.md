@@ -208,3 +208,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 
 ### Opção 2: 40 logos groovy (motor novo)
 - `opcao2_motor.py` (curvas por letra, camadas 3D/listras/eco/neon) + `opcao2_groovy40.py` -> `opcao2/logo/groovy-curvas/` (A = curvadas, B = bem diferentes). Til do Ã some se a linha RÃO encostar no CEI: dar +0.1em de espaço.
+- Mais 40 (C01–C40): `opcao2_groovy40c.py` combina fonte × curva × acabamento × layout × cor. Fontes retiradas por quebrarem: your_groovy, retro_boldy (pontas), chemy.

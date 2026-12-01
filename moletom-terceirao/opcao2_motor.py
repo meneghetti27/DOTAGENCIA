@@ -21,8 +21,8 @@ def _spans(l, fonte):
         u = 0 if n == 1 else (i - (n - 1) / 2) / ((n - 1) / 2)
         cv, a = l["curva"], l["amp"]
         y = {"arco": -a * (1 - u * u), "sorriso": a * (1 - u * u) - a, "onda": a * math.sin(math.pi * u), "onda2": a * math.sin(2 * math.pi * u * .75),
-             "sobe": -a * u, None: 0}[cv]
-        r = {"arco": l["rot"] * u, "sorriso": -l["rot"] * u, "onda": l["rot"] * math.cos(math.pi * u), "onda2": l["rot"] * math.cos(2 * math.pi * u * .75), "sobe": -l["rot"], None: l["rot"] * u}[cv]
+             "sobe": -a * u, "pula": a * (1 if i % 2 else -1) * .5, None: 0}[cv]
+        r = {"arco": l["rot"] * u, "sorriso": -l["rot"] * u, "onda": l["rot"] * math.cos(math.pi * u), "onda2": l["rot"] * math.cos(2 * math.pi * u * .75), "sobe": -l["rot"], "pula": l["rot"] * (1 if i % 2 else -1), None: l["rot"] * u}[cv]
         s = 1 + l["barriga"] * (1 - u * u)
         if f7 and c in "27": s *= 1.28 if c == "7" else 1.12
         out.append(f'<span class=ch style="transform:translateY({y:.3f}em) rotate({r:.2f}deg) scale({s:.3f});transform-origin:50% 80%">{c}</span>')
