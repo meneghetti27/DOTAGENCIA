@@ -195,3 +195,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Opção 2 "tamanhos errados": as linhas não podem ser esticadas cada uma pra mesma largura nem ter escala/giro por letra. Agora as 3 linhas usam o mesmo tamanho de fonte, centralizadas, com o ano embaixo.
 - Opção 2: escolhidas 1/3/8 (groovy_orange, masa_groovy, retro_groovy). Linhas com a **mesma largura** (scaleX), respiro de .14em antes do RÃO pro til não grudar no CEI.
 - Opção 2: **sem o 2027** por enquanto (dono: "tá horrível, tira, depois a gente vê").
+- Opção 2 estilo ref "Groovy" (`python3 opcao2_3d.py` → `opcao2/groovy3d/`): recheio lilás #E4CFF7, contorno e sombra 3D longa sólida em roxo #996BB3 (no fundo preto a sombra escura sumia, então invertemos os tons da ref).
