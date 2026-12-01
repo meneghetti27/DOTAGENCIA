@@ -183,3 +183,7 @@ Dono: mesma escrita (TER/CEI/RÃO + 27) e mesmas cores (preto + roxo), letra ret
 camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estrelas na manga), alfabetos "Staying Alive"/"Groovy".
 - `python3 opcao2_letras.py` → `opcao2/letras/` (12 fontes de `fontes/groovy/`, retas, sem giro). Cursivas descartadas (ilegíveis).
 - Acento sumia (bolinha preta): span da linha com `top:-.35em;padding-top:.35em` pro degradê cobrir o til.
+- **Opção 2 refeita (dono: "horrível, compare com as referências")**: as refs são **serigrafia chapada de 1 cor**, sem contorno branco,
+  sem sombra 3D e sem degradê. As letras ficam empilhadas, centralizadas e apertadas, e "pulam" (onda na linha de base).
+  O ano vai pequeno embaixo, em sem serifa pesada, com brilhos na mesma cor. `python3 opcao2_flat.py` → `opcao2/flat/`.
+  A versão com acabamento de adesivo (`opcao2/letras/`) foi reprovada.
