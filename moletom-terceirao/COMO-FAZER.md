@@ -217,3 +217,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 ## Opção 3 (estilo merch vintage, ref "Workation / Business & Coffee")
 - `opcao3_arte.py` -> `opcao3/`. Script grande (Norican), "Turma & 2027" (Grand Hotel + & Yellowtail), prédio em linha desenhado à mão em SVG inspirado na foto do colégio (blocos brancos + árvores + tabela de basquete), linhas em Space Mono. 1 cor (roxo ou lilás) + versão de peito.
 - Cidade/endereço do colégio NÃO confirmados: não colocar endereço sem o dono confirmar.
+- v4 (`opcao3_capelo.py` -> `opcao3/v4/`): composição compacta igual à ref + vetor de linha no meio (capelo + diploma com fita + estrelinhas), ideia do dono. Desenho do prédio reprovado ("muito ruim").
