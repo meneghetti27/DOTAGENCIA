@@ -256,7 +256,7 @@ button{font:inherit;color:inherit}
     </aside>
   </div>
 </div>
-<div class="fila" id="fila" hidden><span><b id="filan">0</b> para inscrever</span><button class="apply" id="filago"><span>PREPARAR INSCRIÇÃO →</span></button></div>
+<div class="fila" id="fila" hidden><span><b id="filan">0</b> para inscrever</span><button class="ghost" id="filaclr" style="background:transparent;color:inherit;border-color:currentColor">Esvaziar</button><button class="apply" id="filago"><span>PREPARAR INSCRIÇÃO →</span></button></div>
 
 <div class="insc" id="insc" hidden>
   <div class="kitbar"><button class="ghost" id="iclose">← Vagas</button><div class="t">Inscrição com o Claude no Chrome</div><span></span></div>
@@ -294,7 +294,7 @@ button{font:inherit;color:inherit}
       <h4>2 · Os PDFs das vagas</h4>
       <p class="small">O painel monta o kit de cada vaga (3 ao mesmo tempo) e faz os PDFs (portfólio e carta). A barra embaixo mostra quantos faltam. Quando terminar, aparecem os botões para baixar em ZIP (de 10 em 10 vagas). Se uma vaga falhar, ela é pulada e as outras continuam. Abre cada ZIP na pasta Downloads: vira a pasta com tudo dentro.</p>
       <div id="ifila"></div>
-      <div class="btnrow"><button class="apply" id="iprep"><span>MONTAR KITS E PDFs</span></button><button class="ghost" id="iapaga">Apagar todos os kits e PDFs</button></div>
+      <div class="btnrow"><button class="apply" id="iprep"><span>MONTAR KITS E PDFs</span></button><button class="ghost" id="iapaga">Apagar todos os kits e PDFs</button><button class="ghost" id="iesvazia">Esvaziar a fila</button></div>
       <p class="small" id="iprog"></p>
       <div class="zips" id="izips"></div>
     </div>
@@ -871,6 +871,16 @@ $("#iprep").onclick = async () => {
     + (parar ? " (Parado por ti antes do fim: toca em MONTAR de novo pra continuar.)" : "");
 };
 $("#icopy").onclick = async () => { const t = pedido(); try{ await navigator.clipboard.writeText(t); toast("Pedido copiado: cola no Claude do Chrome"); }catch(e){ const r=document.createRange(); r.selectNodeContents($("#ipedido")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selecionei o texto: copia com Ctrl/Cmd+C"); } };
+// tira todas as vagas da fila (voltam pra Salvas); 2 toques
+async function esvaziar(b, rotulo){
+  const F = filaVagas(); if(!F.length){ toast("A fila já está vazia."); return; }
+  if (!b.dataset.ok){ b.dataset.ok = "1"; b.textContent = `Toca de novo: tirar ${F.length} da fila`; setTimeout(() => { delete b.dataset.ok; b.textContent = rotulo; }, 5000); return; }
+  delete b.dataset.ok; b.disabled = true; let i = 0;
+  for (const v of F){ b.textContent = `Tirando ${++i} de ${F.length}…`; try{ await db.collection("vagas").doc(v.id).update({status:"salva", envio:{estado:""}}); }catch(e){} }
+  b.disabled = false; b.textContent = rotulo; toast("Fila vazia. As vagas foram pra Salvas.");
+}
+$("#filaclr").onclick = e => esvaziar(e.currentTarget, "Esvaziar");
+$("#iesvazia").onclick = e => esvaziar(e.currentTarget, "Esvaziar a fila");
 // apaga kits e PDFs guardados (pede 2 toques pra não apagar sem querer)
 $("#iapaga").onclick = async e => {
   const b = e.currentTarget, n = Object.keys(kits).length;
