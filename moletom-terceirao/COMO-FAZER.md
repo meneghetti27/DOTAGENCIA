@@ -219,3 +219,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Cidade/endereço do colégio NÃO confirmados: não colocar endereço sem o dono confirmar.
 - v4 (`opcao3_capelo.py` -> `opcao3/v4/`): composição compacta igual à ref + vetor de linha no meio (capelo + diploma com fita + estrelinhas), ideia do dono. Desenho do prédio reprovado ("muito ruim").
 - v5 (`opcao3_v5.py` -> `opcao3/v5/`): costas no esquema da ref (escudinho no lugar do "&", como a placa AC) + FRENTE = escudo redondo estilo clube (pedido do dono) com as mesmas escritas.
+- Ícones SVG feitos no código (30 opções em `opcao3/meios/`) REPROVADOS: "extremamente feios". O que funciona: ilustração em gravura/traço de verdade (`opcao3/gravura/`, fotos de banco convertidas em 1 cor). Atenção: são imagens de banco (alamy/dreamstime/getty) -> para produção, licenciar ou gerar própria com IA.
