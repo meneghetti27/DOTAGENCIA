@@ -205,3 +205,6 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 
 ### Opção 2: ano (2027)
 - Cherry Bomb pequeno reprovado ("não combina"). 8 jeitos testados no logo 20 em `opcao2/logo/ano-opcoes/` (`opcao2_ano_opcoes.py`); aguardando escolha.
+
+### Opção 2: 40 logos groovy (motor novo)
+- `opcao2_motor.py` (curvas por letra, camadas 3D/listras/eco/neon) + `opcao2_groovy40.py` -> `opcao2/logo/groovy-curvas/` (A = curvadas, B = bem diferentes). Til do Ã some se a linha RÃO encostar no CEI: dar +0.1em de espaço.
