@@ -67,3 +67,4 @@
 - 01/12: botão 'Apagar todos os kits e PDFs' (2 toques); vaga marcada ✓ Enviada sai da fila e tem os PDFs apagados.
 - 01/12: botão 'Esvaziar' (barra da fila e passo 2, 2 toques): tira todas da fila e manda pra Salvas.
 - 01/12 (relatório do Chrome: 2 de 20 enviadas): campos CPF, benefícios e autorização de login (Google/LinkedIn/código do e-mail/criar conta) no passo 1, usados no pedido; painel não deixa pôr na fila vaga com mesma empresa+cargo já na fila ou enviada, e o pedido tira repetidas; agente compara com TODAS as vagas do painel para não trazer repost.
+- 01/12: cada vaga mostra 'inscrição: fácil / LinkedIn / site da empresa / pede conta/CPF'; pedido sai em lotes de 5 com as fáceis primeiro; Pulei tem motivo (fechada → encerrada, já enviada → aplicada, login, CPF, teste, outro) e o painel resume os motivos; aviso de vaga há 3+ dias na fila; Chrome confere se está aberta/já aplicada antes de preencher.

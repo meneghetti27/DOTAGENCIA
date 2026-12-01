@@ -410,6 +410,7 @@ function card(v){ return `
           ${v.plataforma?(v.exige_conta?`<span class="pill conta">pede login · ${esc(v.plataforma)}</span>`:`<span class="pill ok">✓ ${/LinkedIn/.test(v.plataforma)?"":"sem cadastro · "}${esc(v.plataforma)}</span>`):""}
           ${v.tipo?`<span class="pill">${esc(v.tipo)}</span>`:""}
           ${v.area?`<span class="pill">${esc(v.area)}</span>`:""}
+          <span class="pill ${dific(v).n===0?"ok":dific(v).n===2?"conta":""}">${dific(v).n===0?"✓ ":""}inscrição: ${dific(v).t}</span>
           ${(v.etiquetas||[]).filter(t=>!/exige conta/.test(t)).map(t=>`<span class="pill tag">${esc(t)}</span>`).join("")}
           ${kits[v.id]?`<span class="pill">kit pronto</span>`:""}
         </div>
@@ -680,6 +681,16 @@ Return ONLY a JSON array: [{"url":"","titulo":"","empresa":"","local":"","data":
 
 /* ---------- inscrição em lote (Claude in Chrome) ---------- */
 const CAMPOS = ["nome","email","tel","linkedin","cidade","salario","inicio","cpf","beneficios","login","empresa","cargo","salario_brl","salario_eur","anos","anos_ux","idiomas","pronomes","padroes","r_growth","r_falha","r_saas","r_sistema","r_ia","r_lideranca"];
+// dificuldade de inscrição: fácil (formulário único) primeiro; conta/CPF por último
+function dific(v){
+  const u = (v.link_aplicar||v.url||"").toLowerCase(), pl = (v.plataforma||"").toLowerCase();
+  if (/gupy|solides|inhire|kenoby|quickin|vagas\.com|infojobs|catho|geekhunter|trampos/.test(u+pl) || v.exige_conta) return {n:2, t:"pede conta/CPF"};
+  if (/greenhouse|lever|ashby|workable/.test(u+pl)) return {n:0, t:"fácil"};
+  if (/linkedin/.test(u+pl)) return {n:1, t:"LinkedIn"};
+  return {n:1, t:"site da empresa"};
+}
+const diasNaFila = v => v.status_em ? Math.floor((Date.now()-new Date(v.status_em))/864e5) : 0;
+const MOTIVOS = {fechada:"vaga fechada", login:"pediu login/conta", cpf:"pediu CPF", teste:"teste/vídeo/captcha", repetida:"já enviada antes", outro:"outro motivo"};
 function chave(v){ return (v.empresa||"").toLowerCase().replace(/[^a-z0-9]/g,"") + "|" + (v.titulo||"").toLowerCase().replace(/\s*[-–|(\[].*$/,"").replace(/[^a-z0-9]/g,""); }
 function filaVagas(){ return vagas.filter(v => v.status==="fila"); }
 // código curto por vaga: o Claude no Chrome acha a linha certa no painel por ele
@@ -695,7 +706,8 @@ async function marcarEnvio(v, tipo){
       const k = kits[v.id], assets = await claude.use("assets");
       if (k?.pdf && assets){ for (const a of [k.pdf.port, k.pdf.carta]) if (a) assets.delete(a).catch(()=>{}); db.collection("kits").doc(v.id).update({pdf:null}).catch(()=>{}); }
     }
-    else if (tipo==="pulada") await db.collection("vagas").doc(v.id).update({envio:{estado:"pulada", em:agora}});
+    else if (tipo.startsWith("pulada")){ const m = tipo.split(":")[1]||"outro";
+      await db.collection("vagas").doc(v.id).update(m==="fechada" ? {status:"encerrada", status_em:agora, envio:{estado:"pulada", motivo:m, em:agora}} : m==="repetida" ? {status:"aplicada", status_em:agora, envio:{estado:"pulada", motivo:m, em:agora}} : {envio:{estado:"pulada", motivo:m, em:agora}}); }
     else if (tipo==="volta") await db.collection("vagas").doc(v.id).update({status:"fila", envio:{estado:""}, enviada_em:""});
   }catch(e){ toast("Não salvou, toca de novo."); }
 }
@@ -705,9 +717,11 @@ function pintarFila(){
   const E = enviadasHoje(), tot = F.length + E.length, pul = F.filter(v => v.envio?.estado==="pulada").length;
   $("#envbox").hidden = !tot;
   $("#envtit").textContent = `Enviadas: ${E.length} de ${tot}` + (pul ? ` · puladas: ${pul}` : "") + ` · faltam ${F.length-pul}`;
+  const mot = {}; F.filter(v => v.envio?.estado==="pulada").forEach(v => mot[v.envio.motivo||"outro"] = (mot[v.envio.motivo||"outro"]||0)+1);
+  if (Object.keys(mot).length) $("#envtit").textContent += " · puladas por: " + Object.entries(mot).map(([k,n]) => `${MOTIVOS[k]||k} ${n}`).join(", ");
   $("#envbar").style.width = tot ? Math.round(100*E.length/tot) + "%" : "0";
   $("#envlist").innerHTML = E.map(v => `<div class="frow"><div style="min-width:0"><b>✓ ${esc(v.titulo)}</b><div class="small">${cod(v)} · ${esc(v.empresa)} · enviada ${new Date(v.enviada_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</div></div><button class="ghost" data-env="volta" data-id="${esc(v.id)}">Não foi, desfazer</button></div>`).join("");
-  $("#ifila").innerHTML = F.length ? F.map(v => `<div class="frow"><div style="min-width:0"><b>${v.envio?.estado==="pulada"?"⏭ ":""}${esc(v.titulo)}</b><div class="small">${cod(v)} · ${esc(v.empresa)} · ${esc(v.plataforma||v.fonte||"")} · <span class="estado ${pdfPronto(v)?"pronto":""}">${pdfPronto(v)?"PDF pronto":kits[v.id]?"kit pronto":"sem kit"}</span></div></div><span class="btnrow" style="margin:0">${v.envio?.estado==="pulada"?`<button class="ghost" data-env="volta" data-id="${esc(v.id)}">Voltar pra fila</button>`:`<button class="sel" data-env="enviada" data-id="${esc(v.id)}" aria-label="Marcar ${cod(v)} como enviada">✓ Enviada</button><button class="ghost" data-env="pulada" data-id="${esc(v.id)}">Pulei</button>`}</span></div>`).join("") : `<p class="small">Nenhuma vaga na fila.${E.length?" Todas as de hoje foram enviadas.":""}</p>`;
+  $("#ifila").innerHTML = F.length ? F.map(v => `<div class="frow"><div style="min-width:0"><b>${v.envio?.estado==="pulada"?"⏭ ":""}${esc(v.titulo)}</b><div class="small">${cod(v)} · ${esc(v.empresa)} · inscrição: ${dific(v).t}${v.envio?.estado==="pulada"?" · pulada: "+(MOTIVOS[v.envio.motivo]||"outro"):""}${diasNaFila(v)>=3?` · <span style="color:var(--warn)">${diasNaFila(v)} dias na fila (pode ter fechado)</span>`:""} · <span class="estado ${pdfPronto(v)?"pronto":""}">${pdfPronto(v)?"PDF pronto":kits[v.id]?"kit pronto":"sem kit"}</span></div></div><span class="btnrow" style="margin:0">${v.envio?.estado==="pulada"?`<button class="ghost" data-env="volta" data-id="${esc(v.id)}">Voltar pra fila</button>`:`<button class="sel" data-env="enviada" data-id="${esc(v.id)}" aria-label="Marcar ${cod(v)} como enviada">✓ Enviada</button>${Object.entries(MOTIVOS).map(([k,t])=>`<button class="ghost" data-env="pulada:${k}" data-id="${esc(v.id)}" title="Pulei: ${t}">Pulei: ${t}</button>`).join("")}`}</span></div>`).join("") : `<p class="small">Nenhuma vaga na fila.${E.length?" Todas as de hoje foram enviadas.":""}</p>`;
   $("#ipedido").textContent = pedido();
   mostrarZips();
 }
@@ -717,7 +731,9 @@ function pedido(){
   const falta = ["nome","email"].filter(k => !p[k]);
   if(falta.length) return "Preenche e salva teus dados no passo 1 (falta: " + falta.join(", ") + ").";
   const ja = new Set(vagas.filter(x => x.status==="aplicada").map(chave)), vistas = new Set();
-  const F2 = F.filter(v => v.envio?.estado!=="pulada" && !ja.has(chave(v)) && !vistas.has(chave(v)) && vistas.add(chave(v)));
+  const todas = F.filter(v => v.envio?.estado!=="pulada" && !ja.has(chave(v)) && !vistas.has(chave(v)) && vistas.add(chave(v)))
+    .sort((a,b) => dific(a).n - dific(b).n || (b.nota||0) - (a.nota||0));
+  const LOTE = 5, F2 = todas.slice(0, LOTE), resto = todas.length - F2.length;
   if(!F2.length) return "Nenhuma vaga para enviar (todas enviadas ou puladas).";
   const linhas = F2.map((v,i) => { const k = kits[v.id]||{};
     return `### Vaga ${i+1} [${cod(v)}]: ${v.titulo} — ${v.empresa}
@@ -727,12 +743,15 @@ Carta em PDF (se o campo de carta for upload): ${nomeCarta(v)}
 Cover letter (colar no campo de carta, se houver):
 ${k.cover_letter||"(sem carta: escreve 3 frases curtas sobre por que combino, em inglês)"}
 ${(k.qa||[]).length?"Respostas prontas:\n"+k.qa.map(x=>"- "+x.q+" → "+x.a).join("\n"):""}`; }).join("\n\n");
-  return `Me inscreve nestas ${F2.length} vagas, uma por vez, em abas novas. Eu já revisei e aprovei todas, pode enviar.
+  return `Me inscreve nestas ${F2.length} vagas, uma por vez, em abas novas. Eu já revisei e aprovei todas, pode enviar.${resto?` (É um lote de ${F2.length}; depois tem mais ${resto}. Lote pequeno pra não travar.)`:""}
 
 PROGRESSO (OBRIGATÓRIO, é o que salva o andamento se o Chrome fechar)
 - Deixa aberta a aba do Radar de Vagas (https://claude.ai/artifact/A7oWm5gPpGMQZcaEEU8Sjq), na tela "Inscrição com o Claude no Chrome".
 - Logo depois de CADA envio confirmado, volta nessa aba e clica em "✓ Enviada" na linha da vaga com o código entre colchetes (ex.: [${cod(F2[0])}]). Se pular a vaga, clica em "Pulei". Só então abre a próxima.
-- Se tu estiver recomeçando este pedido, primeiro olha essa aba: vaga que já aparece como enviada ✓ não se envia de novo.
+- Se pular, usa o botão do motivo certo: "Pulei: vaga fechada", "Pulei: pediu login/conta", "Pulei: pediu CPF", "Pulei: teste/vídeo/captcha", "Pulei: já enviada antes" ou "Pulei: outro motivo".
+- ANTES de preencher cada vaga: confere se ela ainda está aberta e se eu já não me inscrevi (aparece "você já se candidatou"/"already applied"). Se fechou ou já foi, marca o Pulei certo e vai pra próxima, sem perder tempo.
+- Se tu estiver recomeçando este pedido, primeiro olha essa aba: vaga que já aparece como enviada ✓ não se envia de novo.${resto?`
+- Quando terminar este lote, me avisa: "lote pronto, faltam ${resto}". Eu copio o próximo.`:""}
 
 MEUS DADOS
 Nome: ${p.nome}
