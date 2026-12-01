@@ -187,3 +187,7 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   sem sombra 3D e sem degradê. As letras ficam empilhadas, centralizadas e apertadas, e "pulam" (onda na linha de base).
   O ano vai pequeno embaixo, em sem serifa pesada, com brilhos na mesma cor. `python3 opcao2_flat.py` → `opcao2/flat/`.
   A versão com acabamento de adesivo (`opcao2/letras/`) foi reprovada.
+- **Opção 2, composição igual às refs** (`python3 opcao2_comp.py [fonte]` → `opcao2/comp/<fonte>/`): peito (palavra + 2027 + brilho),
+  **costas A** (palavra grande + anel atravessando + planeta + smile derretendo + estrela xadrez + brilhos), **costas B**
+  (globo + TERCEIRÃO numa faixa + 2027 + xadrez), manga com estrelas descendo; mockups `mockup-A/B.png`.
+  Fontes testadas: groovy_orange, masa_groovy, groovy_clouds. Entrelinha -.04em (mais apertado o til some no CEI).
