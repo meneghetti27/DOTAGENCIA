@@ -4,12 +4,19 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import opcao2_comp as oc
+# mesmo tamanho em todas as linhas (as refs não esticam cada linha pra mesma largura) e sem escala/giro por letra
+oc.pula = lambda t, k0=0: t
+def palavra(w, ano_px, ano="2027"):
+    return (f'<div style="display:grid;justify-items:center">'
+            f'<div class=l style="font-size:400px">TER</div><div class=l style="font-size:400px">CEI</div><div class=l style="font-size:400px">RÃO</div>'
+            f'<div class=a style="font-size:{ano_px}px">{ano}</div></div>')
+oc.palavra = palavra
 AQUI = Path(__file__).parent; OUT = AQUI / "opcao2/so-letra"; OUT.mkdir(parents=True, exist_ok=True)
 FONTES = ["groovy_orange.otf", "groovy_clouds.otf", "masa_groovy.ttf", "g_cherry-bomb-one.ttf", "chubby_and_groovy.ttf", "groovy_vibes.otf",
           "hippie_mods.otf", "retro_groovy.ttf", "retrovibes.ttf", "g_shrikhand.ttf", "retro_cool.otf", "hippie_vintage.otf"]
 FUNDO = "<div style='position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 45%,#1E1229 0%,#0A0A0C 72%)'></div>"
 def um(f, nome, fundo):
-    corpo = ((FUNDO if fundo else "") + '<div id=blk style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1200px">' + oc.palavra(1000, 230) + '</div>'
+    corpo = ((FUNDO if fundo else "") + '<div id=blk style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1200px">' + oc.palavra(0, 190) + '</div>'
              + "<script>document.fonts.ready.then(()=>setTimeout(()=>{const b=document.getElementById('blk');const r=b.getBoundingClientRect();"
              + "const k=Math.min(1,1460/r.height,1180/r.width);b.style.transform='translate(-50%,-50%) scale('+k+')';},150))</script>")
     p = OUT / f"_{nome}.html"; p.write_text(oc.BASE.format(fg=oc.FG, fo=oc.FO, f=f, w=1500, h=1800, c=oc.C, corpo=corpo))
