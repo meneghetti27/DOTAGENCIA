@@ -198,3 +198,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Opção 2 estilo ref "Groovy" (`python3 opcao2_3d.py` → `opcao2/groovy3d/`): recheio lilás #E4CFF7, contorno e sombra 3D longa sólida em roxo #996BB3 (no fundo preto a sombra escura sumia, então invertemos os tons da ref).
 - Opção 2: **escolhida a 02 (masa_groovy)**; manter as 3 (chapada e 3D). PDF: `opcao2/terceirao-opcao2-versoes.pdf`.
 - Opção 2: RÃO colado no CEI (sem respiro extra entre as linhas; letter-spacing normal). Dono: "RÃO longe do CEI", não do Ã.
+- Opção 2 = **02 com borda (3D)**. 20 variações de logo estilo ref "Groovy" (`python3 opcao2_logo.py` → `opcao2/logo/`): cores, sombra (comprimento/direção), contorno, inclinação, entrelinha encaixada, contorno externo.
