@@ -16,7 +16,7 @@ timeout 600000), nunca com `run_in_background`: a tarefa agendada não volta soz
    `/tmp/abertas.json` → `python3 vagas/checar.py /tmp/abertas.json` → para cada id devolvido, `update` {status:"encerrada"}
    (com `if_version`).
 1. Leituras: `get meta/vistos` → `ids` em `/tmp/vistos.json` (guarde o `version`); `get meta/empresas` → `/tmp/extras.json`
-   (se não existir, `{}`); `query vagas` com where status == "aplicada" → `/tmp/aplicadas.json` como lista de {empresa, titulo}.
+   (se não existir, `{}`); `query vagas` (TODAS, qualquer status, paginando) → `/tmp/aplicadas.json` como lista de {empresa, titulo}: assim vaga com mesma empresa + cargo que já apareceu no painel (enviada, na fila, salva ou descartada) não volta como "nova" (24/11: Hotmart, Capgemini e Monks vieram repetidas e Raicom/V4 voltaram depois de enviadas).
 2. `python3 vagas/buscar.py /tmp/vistos.json --extras /tmp/extras.json --aplicadas /tmp/aplicadas.json --relatorio /tmp/rel.json > /tmp/novas.json`
    (leva uns 5–8 min; timeout de 10). Fontes:
    - gringas: páginas de vaga das empresas (`empresas.json` + `meta/empresas`), Himalayas e Remotar só quando o link cai no

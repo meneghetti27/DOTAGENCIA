@@ -66,3 +66,4 @@
 - 30/11: progresso de envio salvo no painel: cada vaga tem código [Rxxxx] e botões ✓ Enviada / Pulei (Enviada = status aplicada + enviada_em); barra 'Enviadas X de Y'; pedido do Chrome manda marcar no painel depois de cada envio e só traz as que faltam.
 - 01/12: botão 'Apagar todos os kits e PDFs' (2 toques); vaga marcada ✓ Enviada sai da fila e tem os PDFs apagados.
 - 01/12: botão 'Esvaziar' (barra da fila e passo 2, 2 toques): tira todas da fila e manda pra Salvas.
+- 01/12 (relatório do Chrome: 2 de 20 enviadas): campos CPF, benefícios e autorização de login (Google/LinkedIn/código do e-mail/criar conta) no passo 1, usados no pedido; painel não deixa pôr na fila vaga com mesma empresa+cargo já na fila ou enviada, e o pedido tira repetidas; agente compara com TODAS as vagas do painel para não trazer repost.

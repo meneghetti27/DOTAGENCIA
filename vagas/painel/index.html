@@ -272,6 +272,9 @@ button{font:inherit;color:inherit}
         <label>Cidade e país<input id="p_cidade" placeholder="Porto Alegre, Brazil"></label>
         <label>Pretensão salarial (USD)<input id="p_salario" placeholder="ex.: US$ 3.000/mês ou US$ 40k/ano"></label>
         <label class="full">Quando pode começar<input id="p_inicio" placeholder="2 weeks notice"></label>
+        <label>CPF (vagas brasileiras pedem)<input id="p_cpf" inputmode="numeric" placeholder="000.000.000-00"></label>
+        <label>Benefícios que tens hoje (alguns formulários perguntam)<input id="p_beneficios" placeholder="ex.: nenhum / vale-refeição / plano de saúde"></label>
+        <label class="full">Login nos sites de vaga (Gupy, Sólides, Trampos, InHire…)<select id="p_login" class="contact"><option value="sim">Pode entrar com meu Google/LinkedIn, usar código do meu e-mail e criar conta se precisar</option><option value="nao">Não criar conta: pula a vaga</option></select></label>
         <label>Empresa atual<input id="p_empresa"></label>
         <label>Cargo atual<input id="p_cargo"></label>
         <label>Pretensão em R$ (CLT)<input id="p_salario_brl"></label>
@@ -429,7 +432,13 @@ $("#app").onclick = async e => {
   const b = e.target.closest(".job button[data-a]"); if(!b) return;
   const id = b.closest(".job").dataset.id, v = vagas.find(x=>x.id===id);
   if (b.dataset.a==="aplicar") return abrirKit(v);
-  if (b.dataset.a==="fila") return status(v, v.status==="fila" ? "salva" : "fila");
+  if (b.dataset.a==="fila"){
+    if (v.status!=="fila"){
+      const ig = vagas.find(x => x.id!==v.id && chave(x)===chave(v) && (x.status==="fila" || x.status==="aplicada"));
+      if (ig){ toast(ig.status==="aplicada" ? "Tu já te inscreveu nessa (mesma empresa e cargo)." : "Essa já está na fila (mesma empresa e cargo)."); return; }
+    }
+    return status(v, v.status==="fila" ? "salva" : "fila");
+  }
   await status(v, b.dataset.a);
 };
 async function status(v, s){
@@ -670,7 +679,8 @@ Return ONLY a JSON array: [{"url":"","titulo":"","empresa":"","local":"","data":
 };
 
 /* ---------- inscrição em lote (Claude in Chrome) ---------- */
-const CAMPOS = ["nome","email","tel","linkedin","cidade","salario","inicio","empresa","cargo","salario_brl","salario_eur","anos","anos_ux","idiomas","pronomes","padroes","r_growth","r_falha","r_saas","r_sistema","r_ia","r_lideranca"];
+const CAMPOS = ["nome","email","tel","linkedin","cidade","salario","inicio","cpf","beneficios","login","empresa","cargo","salario_brl","salario_eur","anos","anos_ux","idiomas","pronomes","padroes","r_growth","r_falha","r_saas","r_sistema","r_ia","r_lideranca"];
+function chave(v){ return (v.empresa||"").toLowerCase().replace(/[^a-z0-9]/g,"") + "|" + (v.titulo||"").toLowerCase().replace(/\s*[-–|(\[].*$/,"").replace(/[^a-z0-9]/g,""); }
 function filaVagas(){ return vagas.filter(v => v.status==="fila"); }
 // código curto por vaga: o Claude no Chrome acha a linha certa no painel por ele
 function cod(v){ let h = 0; for (const c of v.id) h = (h*31 + c.charCodeAt(0)) >>> 0; return "R" + h.toString(36).toUpperCase().slice(-4); }
@@ -706,7 +716,8 @@ function pedido(){
   if(!F.length) return "Marca pelo menos uma vaga.";
   const falta = ["nome","email"].filter(k => !p[k]);
   if(falta.length) return "Preenche e salva teus dados no passo 1 (falta: " + falta.join(", ") + ").";
-  const F2 = F.filter(v => v.envio?.estado!=="pulada");
+  const ja = new Set(vagas.filter(x => x.status==="aplicada").map(chave)), vistas = new Set();
+  const F2 = F.filter(v => v.envio?.estado!=="pulada" && !ja.has(chave(v)) && !vistas.has(chave(v)) && vistas.add(chave(v)));
   if(!F2.length) return "Nenhuma vaga para enviar (todas enviadas ou puladas).";
   const linhas = F2.map((v,i) => { const k = kits[v.id]||{};
     return `### Vaga ${i+1} [${cod(v)}]: ${v.titulo} — ${v.empresa}
@@ -752,7 +763,9 @@ BANCO DE RESPOSTAS ABERTAS (adaptar à pergunta real, sem inventar números ou e
 
 REGRAS
 - Se o link for do LinkedIn: usa a Candidatura simplificada (Easy Apply) e envia o PDF indicado como currículo. Se o botão levar para o site da empresa, segue lá. Desmarca "Seguir empresa". Na tela de revisão, confere tudo (dados salvos da conta podem vir errados).
-- Vaga brasileira (Gupy, Trampos, InHire, Solides, Vagas.com): se eu já estiver logado, segue; se pedir para CRIAR conta nova com senha, pula e anota. Responde em português.
+- Vaga brasileira (Gupy, Trampos, InHire, Sólides, Vagas.com): responde em português. ${p.login!=="nao" ? "LOGIN AUTORIZADO: se pedir login, usa \"Entrar com Google\" ou \"Entrar com LinkedIn\" (já estou logado no Chrome) ou \"Entrar sem senha\" com o código que chega no meu e-mail (abre o e-mail e pega). Se precisar CRIAR conta nesses sites, pode criar com meus dados. Se exigir senha nova, cria uma forte e me mostra no fim." : "Se pedir para CRIAR conta, pula e anota."}
+- CPF: ${p.cpf ? p.cpf : "não tenho salvo: preenche o resto, deixa a aba aberta e me avisa no fim para eu digitar"}.
+- Benefícios atuais (se perguntar): ${p.beneficios || "nenhum"}.
 - Mesma empresa já aplicada antes: só aplica se o cargo for diferente.
 - Em cada vaga: abre o link do formulário, preenche os campos com meus dados, anexa o PDF indicado no campo de currículo (Resume/CV) e, se houver campo de portfólio, usa o link do portfólio. Cola a cover letter no campo de carta.
 - Perguntas de diversidade (gênero, raça, deficiência, veterano): "Prefer not to say"/"Decline to self-identify".
@@ -781,7 +794,7 @@ PEGADINHAS DE FORMULÁRIO (aprendidas na prática, segue sempre)
 
 ${linhas}`;
 }
-$("#filago").onclick = () => { CAMPOS.forEach(k => $("#p_"+k).value = perfilDoc[k]||""); pintarFila(); $("#insc").hidden=false; document.body.style.overflow="hidden"; };
+$("#filago").onclick = () => { CAMPOS.forEach(k => $("#p_"+k).value = perfilDoc[k] || (k==="login" ? "sim" : "")); pintarFila(); $("#insc").hidden=false; document.body.style.overflow="hidden"; };
 $("#iclose").onclick = () => { $("#insc").hidden=true; document.body.style.overflow=""; };
 $("#psalva").onclick = async () => { lerCampos(); if(db){ try{ await db.doc("meta/perfil").set(perfilDoc); toast("Dados salvos"); }catch(e){ toast("Não salvou, tenta de novo."); } } pintarFila(); };
 CAMPOS.forEach(k => $("#p_"+k).addEventListener("input", () => { lerCampos(); $("#ipedido").textContent = pedido(); }));
