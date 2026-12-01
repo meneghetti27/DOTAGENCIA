@@ -42,11 +42,9 @@ def html(cor, peito=False, fundo="#0A0A0C"):
     s = .32 if peito else 1
     corpo = f'''
 <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale({s});width:1300px;text-align:center;color:{cor}">
-  <div style="font-family:nor;font-size:300px;line-height:.9;margin-bottom:-30px;transform:rotate(-4deg);position:relative;left:-60px">Terceirão</div>
-  <div style="position:relative;height:430px;margin-top:10px">
-    <div style="position:absolute;left:330px;top:-10px;font-family:gh;font-size:120px;white-space:nowrap">Turma <span style="font-family:yt;font-size:130px">&amp;</span> 2027</div>
-    <svg viewBox="-90 -20 990 345" style="position:absolute;left:150px;top:105px;width:1000px">{predio(cor, 3.2, fundo if fundo != "transparent" else "#0A0A0C")}</svg>
-  </div>
+  <div style="font-family:nor;font-size:300px;line-height:.9;margin-bottom:-10px;transform:rotate(-4deg);position:relative;left:-20px">Terceirão</div>
+  <div style="font-family:gh;font-size:130px;margin-top:20px;white-space:nowrap">Turma <span style="font-family:yt;font-size:140px">&amp;</span> 2027</div>
+  <div style="width:760px;height:3px;background:currentColor;margin:50px auto 40px"></div>
   <div style="font-family:mono;font-size:40px;letter-spacing:.14em;margin-top:30px">COLÉGIO MÃE DE DEUS · ENSINO MÉDIO</div>
   <div style="font-family:nor;font-size:118px;line-height:1.1;margin-top:4px">Os Formandos</div>
   <div style="font-family:mono;font-size:36px;letter-spacing:.2em;margin-top:6px">3º ANO · EST. 2027</div>
