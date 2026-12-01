@@ -191,3 +191,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   **costas A** (palavra grande + anel atravessando + planeta + smile derretendo + estrela xadrez + brilhos), **costas B**
   (globo + TERCEIRÃO numa faixa + 2027 + xadrez), manga com estrelas descendo; mockups `mockup-A/B.png`.
   Fontes testadas: groovy_orange, masa_groovy, groovy_clouds. Entrelinha -.04em (mais apertado o til some no CEI).
+- Opção 2: dono quer **só a letra** (sem planeta/smile/globo/xadrez/brilhos) e **apresentada como a arte da opção 1** (fundo escuro com brilho), **não no moletom**. `python3 opcao2_letra.py` → `opcao2/so-letra/` (12 fontes, PNG com fundo + transparente).
