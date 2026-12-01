@@ -212,3 +212,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 
 ### Opção 2: script groovy anos 70 em onda (ref stickers Discover/Groovy/Funky)
 - `opcao2_wavy.py` -> `opcao2/logo/wavy/D01..D40`. SVG textPath (cursiva continua ligada) + sombra sólida deslocada. Fontes script em `fontes/script/` (npm @fontsource). Melhores: brudy_retro, magic_retro, shrikhand. Ano sempre em shrikhand (7 claro). Palavra curta (Ter/cei/rão) sem onda, só arco leve, senão as letras se separam.
+- Ref "The Groovy Script": `opcao2_gscript.py` (100 modelos G001-G100 em `opcao2/logo/gscript/`), palavras em cores diferentes num bloco escuro único (contorno + extrusão) e textura de tinta falhada (feTurbulence; atributos do filtro SEMPRE entre aspas, senão `result=n/` quebra). 30 melhores em `opcao2/logo/top30/`.
