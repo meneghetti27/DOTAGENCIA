@@ -194,3 +194,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Opção 2: dono quer **só a letra** (sem planeta/smile/globo/xadrez/brilhos) e **apresentada como a arte da opção 1** (fundo escuro com brilho), **não no moletom**. `python3 opcao2_letra.py` → `opcao2/so-letra/` (12 fontes, PNG com fundo + transparente).
 - Opção 2 "tamanhos errados": as linhas não podem ser esticadas cada uma pra mesma largura nem ter escala/giro por letra. Agora as 3 linhas usam o mesmo tamanho de fonte, centralizadas, com o ano embaixo.
 - Opção 2: escolhidas 1/3/8 (groovy_orange, masa_groovy, retro_groovy). Linhas com a **mesma largura** (scaleX), respiro de .14em antes do RÃO pro til não grudar no CEI.
+- Opção 2: **sem o 2027** por enquanto (dono: "tá horrível, tira, depois a gente vê").
