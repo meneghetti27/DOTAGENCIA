@@ -4,7 +4,7 @@ import opcao2_wavy as w, opcao2_wavy_e as e
 from opcao2_motor import render, L
 from pathlib import Path
 l, f, o = w.V[30]
-ls = e.esc(0, "2027", 130, arcos=(0, 0, 0), gap_y=300, ano_dx=0, ano_arco=0); ls[1]["px"] = 420; ls[1]["y"] += 85; ls[2]["y"] += 130; ls[-1]["y"] += 190
+ls = e.esc(0, "2027", 130, arcos=(0, 0, 0), gap_y=300, ano_dx=0, ano_arco=0); ls[1]["px"] = 420; ls[1]["y"] += 25; ls[2]["y"] += 20; ls[-1]["y"] += 50
 o = dict(o); o["giro"] = 0
 h = w.svg(ls, f, **o)
 i = h.rindex("2027</textPath>"); j = h.rindex('<text style="', 0, i)
