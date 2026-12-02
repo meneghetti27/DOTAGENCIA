@@ -135,6 +135,25 @@ erros = [("errado-esticar", "Esticar"), ("errado-cor", "Trocar cores"), ("errado
 pag(bloco("Cuidados", "O que<br><em>não fazer.</em>", "Tamanho mínimo: 8 cm impresso e 180 px na tela. O símbolo 27: 3 cm / 48 px.", w=560)
     + '<div style="position:absolute;left:760px;right:110px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">'
     + "".join(f'<div><div class=card style="height:300px"><img class=img src="{U(M/(e+".png"))}"><i style="position:absolute;inset:0;background:linear-gradient(45deg,transparent 49.4%,#FA5F6D 49.4% 50.6%,transparent 50.6%)"></i></div><div style="margin-top:12px;font-family:K;font-size:16px;color:rgba(237,231,242,.7)">✕ {t}</div></div>' for e, t in erros) + "</div>")
+# ===== Novas versões de arte (combinações A, B, C) =====
+FE = AQUI / "final-escolhas"; TR = FE / "transparentes"; AP = FE / "aplicacoes"
+COMB = [("A", "Groovy<br><em>desgastado.</em>", "Ter / cei / rão empilhado em cursiva anos 70 com textura de tinta gasta; 2027 lilás logo abaixo. No peito, Terceirão 2027 no mesmo acabamento."),
+        ("B", "Bolha<br><em>retrô.</em>", "TER / CEI / RÃO em letra de bolha 3D nas costas; no peito, Terceirão 2027 em script limpo."),
+        ("C", "Merch<br><em>vintage.</em>", "Composição de clube: Terceirão em cursiva, Turma & 2027, capelo e linhas da escola. No peito, escudo redondo.")]
+pag(bloco("Novas versões", "Três caminhos<br><em>novos.</em>", "Além da assinatura em grafite, a turma tem três combinações de costas + peito para escolher.", y=330, w=720)
+    + '<div style="position:absolute;left:900px;right:110px;top:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">'
+    + "".join(f'<div><div class=card style="height:560px;background:#0E0B12"><img src="{U(TR/(c+"-costas.png"))}" style="position:absolute;inset:30px;width:calc(100% - 60px);height:calc(100% - 60px);object-fit:contain"></div><div style="margin-top:14px;font-family:K;font-size:18px;color:rgba(237,231,242,.8)">Combinação {c}</div></div>' for c, _, _ in COMB) + "</div>")
+for c, h2, t in COMB:
+    pag(bloco(f"Combinação {c}", h2, t, w=560, y=280)
+        + foto(U(TR/f"{c}-costas.png"), 760, 130, 620, 820, "contain", 50, "#0E0B12")
+        + foto(U(TR/f"{c}-frente.png"), 1410, 130, 400, 400, "contain", 40, "#0E0B12")
+        + f'<div style="position:absolute;left:760px;top:965px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">COSTAS</div><div style="position:absolute;left:1410px;top:545px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">PEITO</div>'
+        + foto(U(AP/f"{c}-costas-close.png"), 1410, 590, 400, 360, "cover", 0))
+    pag(bloco(f"Combinação {c}", "No<br><em>moletom.</em>", "Arte grande nas costas e a assinatura menor no peito esquerdo.", w=480, y=300)
+        + foto(U(AP/f"{c}-moletom.png"), 680, 233, 1130, 615, "contain", 0, "#fff"))
+    pag(bloco(f"Combinação {c}", "Camiseta<br><em>e boné.</em>", "A arte das costas na camiseta e a do peito no boné.", w=480, y=300)
+        + foto(U(AP/f"{c}-camiseta.png"), 680, 160, 560, 760, "cover", 0)
+        + foto(U(AP/f"{c}-bone.png"), 1270, 160, 540, 760, "cover", 0))
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),
     flt=f'<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>' + flt(T27, 1080, 200, 700, -6))
