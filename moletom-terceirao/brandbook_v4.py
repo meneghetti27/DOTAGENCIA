@@ -140,18 +140,18 @@ FE = AQUI / "final-escolhas"; TR = FE / "transparentes"; AP = FE / "aplicacoes"
 COMB = [("A", "Groovy<br><em>desgastado.</em>", "Ter / cei / rão empilhado em cursiva anos 70 com textura de tinta gasta; 2027 lilás logo abaixo. No peito, Terceirão 2027 no mesmo acabamento."),
         ("B", "Bolha<br><em>retrô.</em>", "TER / CEI / RÃO em letra de bolha 3D nas costas; no peito, Terceirão 2027 em script limpo."),
         ("C", "Merch<br><em>vintage.</em>", "Composição de clube: Terceirão em cursiva, Turma & 2027, capelo e linhas da escola. No peito, escudo redondo.")]
-pag(bloco("Novas versões", "Três caminhos<br><em>novos.</em>", "Além da assinatura em grafite, a turma tem três combinações de costas + peito para escolher.", y=330, w=720)
-    + '<div style="position:absolute;left:900px;right:110px;top:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">'
-    + "".join(f'<div><div class=card style="height:560px;background:#0E0B12"><img src="{U(TR/(c+"-costas.png"))}" style="position:absolute;inset:30px;width:calc(100% - 60px);height:calc(100% - 60px);object-fit:contain"></div><div style="margin-top:14px;font-family:K;font-size:18px;color:rgba(237,231,242,.8)">Combinação {c}</div></div>' for c, _, _ in COMB) + "</div>")
+pag(bloco("Novas versões", "Três caminhos<br><em>novos.</em>", "Além da assinatura em grafite, a turma tem três combinações de costas + peito para escolher. Cada uma é apresentada a seguir.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
 for c, h2, t in COMB:
     pag(bloco(f"Combinação {c}", h2, t, w=560, y=280)
         + foto(U(TR/f"{c}-costas.png"), 760, 130, 620, 820, "contain", 50, "#0E0B12")
         + foto(U(TR/f"{c}-frente.png"), 1410, 130, 400, 400, "contain", 40, "#0E0B12")
         + f'<div style="position:absolute;left:760px;top:965px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">COSTAS</div><div style="position:absolute;left:1410px;top:545px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">PEITO</div>'
         + foto(U(AP/f"{c}-costas-close.png"), 1410, 590, 400, 360, "cover", 0))
-    pag(bloco(f"Combinação {c}", "No<br><em>moletom.</em>", "Arte grande nas costas e a assinatura menor no peito esquerdo.", w=480, y=300)
-        + foto(U(AP/f"{c}-moletom.png"), 680, 233, 1130, 615, "contain", 0, "#fff"))
-    pag(bloco(f"Combinação {c}", "Camiseta<br><em>e boné.</em>", "A arte das costas na camiseta e a do peito no boné.", w=480, y=300)
+    pag(bloco(f"Combinação {c}", "No<br><em>moletom.</em>", ("Terceirão 2027 grande, ocupando o peito inteiro; Ter / cei / rão nas costas." if c == "A" else "Arte grande nas costas e a assinatura menor no peito esquerdo."), w=480, y=300)
+        + (foto(U(AP/f"{c}-moletom.png"), 640, 233, 640, 615, "contain", 0, "#fff") + foto(U(AP/f"{c}-frente-close.png"), 1310, 233, 500, 615, "cover", 0)
+           + '<div style="position:absolute;left:1310px;top:865px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">DETALHE DA FRENTE</div>'
+           if c == "A" else foto(U(AP/f"{c}-moletom.png"), 680, 233, 1130, 615, "contain", 0, "#fff")))
+    pag(bloco(f"Combinação {c}", "Camiseta<br><em>e boné.</em>", "Assinatura no peito, como escudo de time, e no boné.", w=480, y=300)
         + foto(U(AP/f"{c}-camiseta.png"), 680, 160, 560, 760, "cover", 0)
         + foto(U(AP/f"{c}-bone.png"), 1270, 160, 540, 760, "cover", 0))
 # fim
