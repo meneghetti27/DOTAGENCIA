@@ -159,6 +159,15 @@ for c, h2, t in COMB:
 pag(bloco("Digital", "Stories<br><em>da turma.</em>", "Contagem para os 100 dias, baile e formatura: cada combinação vira um modelo de story.", w=520, y=300)
     + '<div style="position:absolute;left:760px;right:110px;top:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px">'
     + "".join(f'<div class=card style="aspect-ratio:1080/1920"><img class=img src="{U(AP/(c+"-story.png"))}"></div>' for c in "ABC") + "</div>")
+pag(bloco("Festas", "Convites<br><em>das festas.</em>", "100 dias, baile e formatura: cada combinação assina um evento da turma.", w=480, y=300)
+    + '<div style="position:absolute;left:720px;right:110px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">'
+    + "".join(f'<div class=card style="aspect-ratio:1080/1500"><img class=img src="{U(AP/(c+"-convite.png"))}"></div>' for c in "ABC") + "</div>")
+pag(bloco("Festas", "Ingressos<br><em>com canhoto.</em>", "Número de série, picote e a assinatura do peito no canhoto.", w=480, y=300)
+    + '<div style="position:absolute;left:1000px;width:740px;top:110px;display:grid;gap:20px">'
+    + "".join(f'<div class=card style="aspect-ratio:1600/600"><img class=img src="{U(AP/(c+"-ingresso.png"))}"></div>' for c in "ABC") + "</div>")
+pag(bloco("Digital", "Feed<br><em>da turma.</em>", "Grade de 9 posts: cada linha é uma combinação, alternando costas, peito e chamadas.", w=480, y=300)
+    + '<div style="position:absolute;left:1060px;top:80px;width:690px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'
+    + "".join(f'<div style="aspect-ratio:1080/1350;overflow:hidden;border-radius:6px"><img src="{U(AP/f"feed-{i}.png")}" style="display:block;width:100%;height:100%;object-fit:cover"></div>' for i in range(1, 10)) + "</div>")
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),
     flt=f'<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>' + flt(T27, 1080, 200, 700, -6))

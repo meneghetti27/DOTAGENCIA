@@ -223,3 +223,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Combinação A (final-escolhas/): costas = arte 10 alinhada, cei maior, linhas coladas, textura gasta, 2027 lilás pequeno e curvado embaixo (posição P08). Frente = arte 12.
 - Brand book (`brandbook_v4.py`, 32 págs) agora tem as combinações A/B/C: abertura + por combinação (artes costas/peito, moletom, camiseta+boné). Mockups: `final-escolhas/mockups_combos.py`.
 - Aplicações extras A/B/C (`final-escolhas/aplicacoes_premium.py`): adesivos de vinil em superfícies reais (C em vinil ESCURO: traço lilás some no branco) + stories. Brand book agora 36 págs.
+- Mais aplicações A/B/C (`final-escolhas/impressos_combos.py`): convites, ingressos com canhoto, feed 3x3. Brand book 39 págs.
