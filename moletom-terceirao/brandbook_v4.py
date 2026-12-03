@@ -145,7 +145,7 @@ for c, h2, t in COMB:
     pag(bloco(f"Combinação {c}", h2, t, w=560, y=280)
         + foto(U(TR/f"{c}-costas.png"), 760, 130, 620, 820, "contain", 50, "#0E0B12")
         + foto(U(TR/f"{c}-frente.png"), 1410, 130, 400, 400, "contain", 40, "#0E0B12")
-        + f'<div style="position:absolute;left:760px;top:965px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">COSTAS</div><div style="position:absolute;left:1410px;top:545px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">PEITO</div>'
+        + f'<div style="position:absolute;left:1410px;top:965px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">NO MOLETOM</div><div style="position:absolute;left:760px;top:965px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">COSTAS</div><div style="position:absolute;left:1410px;top:545px;font-family:K;font-size:16px;color:rgba(237,231,242,.6)">PEITO</div>'
         + foto(U(AP/f"{c}-costas-close.png"), 1410, 590, 400, 360, "cover", 0))
     pag(bloco(f"Combinação {c}", "No<br><em>moletom.</em>", ("Terceirão 2027 grande, ocupando o peito inteiro; Ter / cei / rão nas costas." if c == "A" else "Arte grande nas costas e a assinatura menor no peito esquerdo."), w=480, y=300)
         + (foto(U(AP/f"{c}-moletom.png"), 640, 233, 640, 615, "contain", 0, "#fff") + foto(U(AP/f"{c}-frente-close.png"), 1310, 233, 500, 615, "cover", 0)
@@ -154,6 +154,11 @@ for c, h2, t in COMB:
     pag(bloco(f"Combinação {c}", "Camiseta<br><em>e boné.</em>", "Assinatura no peito, como escudo de time, e no boné.", w=480, y=300)
         + foto(U(AP/f"{c}-camiseta.png"), 680, 160, 560, 760, "cover", 0)
         + foto(U(AP/f"{c}-bone.png"), 1270, 160, 540, 760, "cover", 0))
+    pag(bloco(f"Combinação {c}", "Adesivos<br><em>de vinil.</em>", ("Vinil escuro com fio branco de recorte: o traço fino da arte continua legível." if c == "C" else "Vinil com recorte branco: costas e peito viram adesivos para muro, caderno e garrafa."), w=480, y=300)
+        + foto(U(AP/f"{c}-adesivos.png"), 680, 233, 1130, 636, "cover", 0))
+pag(bloco("Digital", "Stories<br><em>da turma.</em>", "Contagem para os 100 dias, baile e formatura: cada combinação vira um modelo de story.", w=520, y=300)
+    + '<div style="position:absolute;left:760px;right:110px;top:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px">'
+    + "".join(f'<div class=card style="aspect-ratio:1080/1920"><img class=img src="{U(AP/(c+"-story.png"))}"></div>' for c in "ABC") + "</div>")
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),
     flt=f'<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>' + flt(T27, 1080, 200, 700, -6))

@@ -222,3 +222,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Ícones SVG feitos no código (30 opções em `opcao3/meios/`) REPROVADOS: "extremamente feios". O que funciona: ilustração em gravura/traço de verdade (`opcao3/gravura/`, fotos de banco convertidas em 1 cor). Atenção: são imagens de banco (alamy/dreamstime/getty) -> para produção, licenciar ou gerar própria com IA.
 - Combinação A (final-escolhas/): costas = arte 10 alinhada, cei maior, linhas coladas, textura gasta, 2027 lilás pequeno e curvado embaixo (posição P08). Frente = arte 12.
 - Brand book (`brandbook_v4.py`, 32 págs) agora tem as combinações A/B/C: abertura + por combinação (artes costas/peito, moletom, camiseta+boné). Mockups: `final-escolhas/mockups_combos.py`.
+- Aplicações extras A/B/C (`final-escolhas/aplicacoes_premium.py`): adesivos de vinil em superfícies reais (C em vinil ESCURO: traço lilás some no branco) + stories. Brand book agora 36 págs.
