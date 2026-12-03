@@ -36,7 +36,7 @@ def escudo(c, bg, var, size):
 <g fill="{c}" font-family="O" font-size="44" letter-spacing="6" font-weight="600">
 <text text-anchor="middle"><textPath href="#top{var}" startOffset="50%">{topo}</textPath></text>
 <text text-anchor="middle"><textPath href="#bot{var}" startOffset="50%">{base}</textPath></text>
-<path d="M46 291 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/><path d="M526 291 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+<path d="M60 269 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/><path d="M540 269 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
 <text x="300" y="335" text-anchor="middle" font-family="S" font-size="{100 if centro=='Terceirão' else 88}" font-weight="400" letter-spacing="0" transform="rotate(-8 300 320)">{centro}</text>
 <text x="300" y="392" text-anchor="middle" font-size="30" letter-spacing="8">{"TURMA 2027" if est!=2 else "EST. 2027"}</text></g>
 {cap_small(c, bg, 300, 195, .85)}</svg>'''

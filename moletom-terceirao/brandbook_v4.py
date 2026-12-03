@@ -139,7 +139,7 @@ pag(bloco("Cuidados", "O que<br><em>não fazer.</em>", "Tamanho mínimo: 8 cm im
 FE = AQUI / "final-escolhas"; TR = FE / "transparentes"; AP = FE / "aplicacoes"
 COMB = [("A", "Groovy<br><em>desgastado.</em>", "Ter / cei / rão empilhado em cursiva anos 70 com textura de tinta gasta; 2027 lilás logo abaixo. No peito, Terceirão 2027 no mesmo acabamento."),
         ("B", "Bolha<br><em>retrô.</em>", "TER / CEI / RÃO em letra de bolha 3D nas costas; no peito, Terceirão 2027 em script limpo."),
-        ("C", "Merch<br><em>vintage.</em>", "Composição de clube: Terceirão em cursiva, Turma & 2027, capelo e linhas da escola. No peito, escudo redondo.")]
+        ("C", "Merch<br><em>vintage.</em>", "Composição de clube: Terceirão em cursiva, Turma de 2027, capelo e linhas da escola. No peito, escudo redondo.")]
 pag(bloco("Novas versões", "Três caminhos<br><em>novos.</em>", "Além da assinatura em grafite, a turma tem três combinações de costas + peito para escolher. Cada uma é apresentada a seguir.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
 for c, h2, t in COMB:
     pag(bloco(f"Combinação {c}", h2, t, w=560, y=280)
