@@ -77,3 +77,25 @@ só Instagram, nunca Facebook; no fim listar tudo que ficou agendado.
 - Gato noir (estilo 9: chapado P&B + vermelho, jazz): a v2 (falas com Kling 3 Pro, celular chapado, persianas) foi aprovada ("tá bom o final").
   A v3 com o roteiro trocado ("como assim você sabe das coisas antes de acontecer?" + gato calado + "Contratado") o dono não curtiu.
   Lição: Kling 3 Pro sincroniza boca, mas cada geração inventa uma voz; falas do mesmo personagem precisam sair no mesmo plano.
+
+## Legenda de EVENTO (modelo do dono, 03/12/2026)
+TÍTULO EM CAIXA ALTA (nome do evento / "X NO LOCAL!") + 2–3 emojis 🚨‼️🃏
+
+Parágrafo curto de convite: "A Plágio convida vocês pra..." / "Convidamos a todos pra mais uma edição..."
+→ marca o produtor (@atocreative, @block.office...) e o artista principal;
+→ uma frase vendendo a atração ("ninguém menos que...", "diretamente do RJ", "pela primeira vez em Porto Alegre");
+→ às vezes um gancho: "SÁBADO TEM E NÃO É TBT!", "vulgo amanhã", "essa vai ser histórica!"
+
+📅 dia de mês (dia da semana)
+⏰ 23h - 06h
+📌 Nome do local
+📍 Rua, número
+
+🕺🏽 LINE-UP 🕺🏽 (ou 🔈 / 🚨 / DJ SET)
+- @artista
+
+🎟️ Ingressos a partir do link nos stories (com desconto / cupom Plágio)
+🔞 / Apoio / Arte por @... (quando tem)
+
+🐈‍⬛
+Exemplo: `evento-sonora-bass/legenda.txt` (baile da Fuga Bar, 04/12).
