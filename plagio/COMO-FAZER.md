@@ -98,4 +98,4 @@ Parágrafo curto de convite: "A Plágio convida vocês pra..." / "Convidamos a t
 🔞 / Apoio / Arte por @... (quando tem)
 
 🐈‍⬛
-Exemplo: `evento-sonora-bass/legenda.txt` (baile da Fuga Bar, 04/12).
+Exemplo: `evento-sonora-breck/legenda.txt` (baile da Fuga Bar, 04/12).
