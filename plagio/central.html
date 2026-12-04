@@ -178,7 +178,8 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px 
     vivos.forEach(function(p){
       var c=el('article','card'+(p.status==='aprovado'?' aprovado':''));
       if(p.programado===false)c.appendChild(el('div','tarja','Não está programado ainda'));
-      if(p.imagem){var img=el('img');img.src=p.imagem;img.alt='Arte do '+p.titulo;img.loading='lazy';c.appendChild(img)}
+      if(p.video){var vd=el('video');vd.src=p.video;vd.controls=true;vd.playsInline=true;vd.preload='metadata';if(p.imagem)vd.poster=p.imagem;vd.style.cssText='width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--panel);border:1px solid var(--line);display:block';c.appendChild(vd)}
+      else if(p.imagem){var img=el('img');img.src=p.imagem;img.alt='Arte do '+p.titulo;img.loading='lazy';c.appendChild(img)}
       else c.appendChild(el('div','ph','sem imagem'));
       var b=el('div','body');
       var m=el('div','meta');
