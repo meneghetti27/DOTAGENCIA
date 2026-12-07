@@ -33,7 +33,7 @@ hC = (f"<!doctype html><html><head><meta charset=utf-8><style>{FFc}body{{margin:
       f".t{{font-family:S;font-size:290px;line-height:1;-webkit-text-stroke:12px {L}}} .y{{font-family:S;font-size:190px;line-height:1;-webkit-text-stroke:8px {L}}}</style></head>"
       f"<body><div id=b><div class=t>Terceirão</div><div class=y>2027</div><div style='margin-top:40px'>{cap.capelo(L, '#0A0A0C')}</div></div></body></html>")
 hF = o3.frente(0, L).replace("script/norican.woff2", "script/satisfy.woff2")
-hF = re.sub(r'<text x="300" y="392"[^>]*>TURMA 2027</text>', '', hF).replace('y="335" text-anchor="middle" font-family="S"', 'y="365" text-anchor="middle" font-family="S"')
+hF = re.sub(r'<text x="300" y="392"[^>]*>TURMA 2027</text>', '', hF).replace('font-family="S" font-size="100"', 'font-family="S" font-size="84"')
 lista += [("C-costas", hC), ("C-frente", hF)]
 render(lista, OUT)
 # bolha: 10 versões do 27 embaixo
