@@ -92,6 +92,11 @@ No site, o único exemplo de cliente é a **Dra. Victoria** (prints em `site/img
 Fundo **claro** (branco/gelo), azul `#2D7FF0` + navy, Poppins, vetores 2D próprios, fotos do Pexels.
 As regras de fundo escuro / League Gothic / Anton deste arquivo valem **só para a dot**.
 
+## MOLETOM TERCEIRÃO (cliente do dono, NÃO segue as cores da dot)
+Tudo em **`moletom-terceirao/`**, receita em `moletom-terceirao/COMO-FAZER.md`. **Moletom preto**; roxo `#996BB3` = cor das artes. Fazer **identidade visual (gráficos)**, sem mockup no moletom.
+Turma quer **grafite (não pixação)**, referências só de letra, **sem animal**. **Letra escolhida: 04 Bloco gordo (graffiti_youth)**, **Versão final em `moletom-terceirao/final/`** (manual de marca PDF, artes, variações, negativo, vetor, mockup em foto real). Mockup sempre com foto real, nunca desenhado.
+(Trabalho feito originalmente na branch `claude/amazing-wright-6y9fx8`; trazido para cá em 2026-12-07.)
+
 ## A agência
 
 - Nome: **dot.** (sempre minúsculo, com o ponto azul no final)
