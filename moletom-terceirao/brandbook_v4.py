@@ -137,9 +137,9 @@ pag(bloco("Cuidados", "O que<br><em>não fazer.</em>", "Tamanho mínimo: 8 cm im
     + "".join(f'<div><div class=card style="height:300px"><img class=img src="{U(M/(e+".png"))}"><i style="position:absolute;inset:0;background:linear-gradient(45deg,transparent 49.4%,#FA5F6D 49.4% 50.6%,transparent 50.6%)"></i></div><div style="margin-top:12px;font-family:K;font-size:16px;color:rgba(237,231,242,.7)">✕ {t}</div></div>' for e, t in erros) + "</div>")
 # ===== Novas versões de arte (combinações A, B, C) =====
 FE = AQUI / "final-escolhas"; TR = FE / "transparentes"; AP = FE / "aplicacoes"
-COMB = [("A", "Groovy<br><em>desgastado.</em>", "Ter / cei / rão em cursiva anos 70, letra lilás mais fina com borda branca e textura de tinta gasta; 2027 logo abaixo. No peito, Terceirão 2027 no mesmo acabamento."),
-        ("B", "Bolha<br><em>retrô.</em>", "TER / CEI / RÃO em letra de bolha 3D nas costas, com o 27 do primeiro design embaixo; no peito, Terceirão 2027 em script limpo."),
-        ("C", "Merch<br><em>vintage.</em>", "Costas só com Terceirão e 2027 retos, na mesma letra da logo redonda, e o capelo embaixo. No peito, o escudo redondo.")]
+COMB = [("A", "Groovy<br><em>desgastado.</em>", "Ter / cei / rão empilhado em cursiva anos 70 com textura de tinta gasta; 2027 lilás logo abaixo. No peito, Terceirão 2027 no mesmo acabamento."),
+        ("B", "Bolha<br><em>retrô.</em>", "TER / CEI / RÃO em letra de bolha 3D nas costas; no peito, Terceirão 2027 em script limpo."),
+        ("C", "Merch<br><em>vintage.</em>", "Composição de clube: Terceirão em cursiva, Turma de 2027, capelo e linhas da escola. No peito, escudo redondo.")]
 pag(bloco("Novas versões", "Três caminhos<br><em>novos.</em>", "Além da assinatura em grafite, a turma tem três combinações de costas + peito para escolher. Cada uma é apresentada a seguir.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
 for c, h2, t in COMB:
     pag(bloco(f"Combinação {c}", h2, t, w=560, y=280)
@@ -168,7 +168,6 @@ pag(bloco("Festas", "Ingressos<br><em>com canhoto.</em>", "Número de série, pi
 pag(bloco("Digital", "Feed<br><em>da turma.</em>", "Grade de 9 posts: cada linha é uma combinação, alternando costas, peito e chamadas.", w=480, y=300)
     + '<div style="position:absolute;left:1060px;top:80px;width:690px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'
     + "".join(f'<div style="aspect-ratio:1080/1350;overflow:hidden;border-radius:6px"><img src="{U(AP/f"feed-{i}.png")}" style="display:block;width:100%;height:100%;object-fit:cover"></div>' for i in range(1, 10)) + "</div>")
-pag(f'<img src="{U(FE/"prancheta-votacao.png")}" style="position:absolute;left:50%;top:80px;transform:translateX(-50%);height:900px;width:auto;border-radius:20px">')
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),
     flt=f'<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>' + flt(T27, 1080, 200, 700, -6))
