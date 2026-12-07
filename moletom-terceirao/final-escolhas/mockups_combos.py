@@ -9,9 +9,9 @@ def base(p, k):
     im = Image.open(p).convert("RGB")
     return im.resize((im.width * k, im.height * k), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 55, 2)).convert("RGBA")
 # por combinação: costas (cx, cy, larg) · frente moletom (cx, cy, larg) · camiseta peito (cx, cy, larg) · boné (cx, cy, larg)
-CFG = {"A": dict(costas=(467, 182, 74), frente=(180, 124, 108), cam=(790, 262, 135), bone=(688, 375, 300)),
+CFG = {"A": dict(costas=(467, 182, 74), frente=(180, 124, 108), cam=(790, 262, 120), bone=(688, 375, 300)),
        "B": dict(costas=(467, 175, 96), frente=(215, 120, 34), cam=(690, 300, 290), bone=(688, 375, 280)),
-       "C": dict(costas=(467, 172, 128), frente=(205, 120, 34), cam=(790, 262, 120), bone=(688, 340, 220))}
+       "C": dict(costas=(467, 178, 118), frente=(205, 120, 34), cam=(790, 262, 110), bone=(688, 340, 220))}
 for c, g in CFG.items():
     costas = Image.open(T / f"{c}-costas.png").convert("RGBA"); frente = Image.open(T / f"{c}-frente.png").convert("RGBA")
     K = 4; b = base(FOTO, K)
