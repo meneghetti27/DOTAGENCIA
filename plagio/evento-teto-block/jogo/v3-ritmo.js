@@ -1,21 +1,24 @@
 // VERSÃO 3 · JOGO DE RITMO "B2B HERO" (versão dinâmica)
 const ASSETS=['t-bandana-128','t-bandana-96','t-bandana-64','t-gorro-64','t-jaqueta-64','t-corpo-64','t-gorro-96','t-jaqueta-96','block-creme-48','block-creme-80','block-preto-16','block-amarelo-32'];
-const BPM=window.BPM||128, BT=60/BPM, M0=1.6, BEAT=x=>M0+x*BT;
-const N0=BEAT(4), BUILD=BEAT(14), SOLO0=BEAT(16), SOLO1=BEAT(24), FIMB=BEAT(28), RES=FIMB+0.3, CTA=17.6;
+// andamento e grade da música "CULPA DO FUSO" (Teto, WIU & Franco): 172 BPM, a música entra em N0 (tempo forte)
+const BPM=window.BPM||172.08, BT=60/BPM, M0=1.6, BEAT=x=>M0+x*BT;
+const N0=BEAT(4), BUILD=BEAT(24), SOLO0=BEAT(28), SOLO1=BEAT(36), FIMB=BEAT(36), RES=FIMB+0.3, CTA=17.6;
 const VIAGEM=0.95, YH=146, YL=396, WF=64, WL=240;
 const CORES=[P.r,P.o,P.y,P.c];
 const NOTAS=[];{const r=rnd(21);
-  for(let e=8;e<28;e++){const t=BEAT(e/2);if(e%2&&r()<0.3)continue;const l=Math.floor(r()*4);
-    if(e%8===0){NOTAS.push({t,l,d:0});NOTAS.push({t,l:(l+2)%4,d:0});continue}
-    if(e%8===4){NOTAS.push({t,l,d:BT*1.5});e+=2;continue}
+  // parte A: colcheias (tempo 4 a 24), acorde no tempo forte de cada meio compasso, nota longa no 2º tempo
+  for(let e=8;e<48;e++){const t=BEAT(e/2),q=e-8;if(e%2&&r()<0.3)continue;const l=Math.floor(r()*4);
+    if(q%8===0){NOTAS.push({t,l,d:0});NOTAS.push({t,l:(l+2)%4,d:0});continue}
+    if(q%16===12){NOTAS.push({t,l,d:BT*1.5});e+=3;continue}
     NOTAS.push({t,l,d:0})}
-  const esc=[0,1,2,3,2,1,0,1,3,2,1,0,1,2,3,2];
-  for(let s=0;s<32;s++){const t=BEAT(16+s/4);if(s%4===3&&r()<0.5)continue;if(s%8===0){NOTAS.push({t,l:0,d:0,st:1});NOTAS.push({t,l:3,d:0,st:1});continue}NOTAS.push({t,l:esc[s%16],d:0,st:1})}
-  for(let e=48;e<56;e++){const t=BEAT(e/2);if(e%2===0){const l=Math.floor(r()*3);NOTAS.push({t,l,d:0});NOTAS.push({t,l:l+1,d:0})}else NOTAS.push({t,l:Math.floor(r()*4),d:0})}
+  // solo (tempo 28 a 36): escadinha em colcheias, rajada em semicolcheias no fim
+  const esc=[0,1,2,3,2,1,0,1,3,2,1,0];
+  for(let s=0;s<12;s++){const t=BEAT(28+s/2);if(s%4===0){NOTAS.push({t,l:0,d:0,st:1});NOTAS.push({t,l:3,d:0,st:1});continue}NOTAS.push({t,l:esc[s],d:0,st:1})}
+  const raj=[0,1,2,3,3,2,1,0];for(let s=0;s<8;s++)NOTAS.push({t:BEAT(34+s/4),l:raj[s],d:0,st:1});
   for(let l=0;l<4;l++)NOTAS.push({t:FIMB,l,d:0,st:1,fim:1});
   NOTAS.sort((a,b)=>a.t-b.t)}
 const TOTAL=NOTAS.length;
-const B2B=[[4,'TETO & AFROGROOVE'],[7.5,'BERTOI & NAOMI B'],[11,'SZIGO & COPPETTI'],[17,'LUIZZA & ELLE P'],[20.5,'MO & COCOA MAMI'],[24,'KALFANI'],[26,'DREE']];
+const B2B=[[4,'TETO & AFROGROOVE',4.5],[9,'BERTOI & NAOMI B',4.5],[14,'SZIGO & COPPETTI',4.5],[19,'LUIZZA & ELLE P',4.5],[28.4,'MO & COCOA MAMI',2.8],[31.2,'KALFANI',2.4],[33.6,'DREE',2.4]];
 const FOTOS=['t-gorro-64','t-bandana-64','t-jaqueta-64','t-corpo-64'];
 const MARCOS=[10,25,50,75,100,125];
 function lane(z,l){const y=YH+(YL-YH)*z,w=WF+(WL-WF)*z,x0=135-w/2;return[x0+w*(l+0.5)/4,y,w/4,x0,w]}
@@ -85,7 +88,7 @@ function cena(t){
       if(t<N0){const k=Math.floor((t-M0)/BT);const q=((t-M0)/BT)%1;const s=['3','2','1','GO!'][k]||'';txt(s,135,200,(k===3?26:34)*(1+0.5*(1-eo(q))),k===3?P.y:P.c,'center','ps',P.r,2)}
       if(c>0)txt(c+'',135,92,16+pulso*6,star?P.y:P.c,'center','ps',P.r,1.5),txt('COMBO',135,124,6,P.c);
       for(const mk of MARCOS){const n=NOTAS[mk-1];if(n){const q=seg(t,n.t,n.t+0.7);if(q>0&&q<1)txt(mk+' COMBO!',135,250-q*20,12*(1+0.4*(1-eo(clamp(q*4)))),P.y,'center','ps',P.r,1.5)}}
-      for(const [b0,nm] of B2B){const q=seg(bt,b0,b0+3);if(q>0&&q<1&&!(bt>=14&&bt<16.5)){const sl=eb(clamp(q*6)),sa=clamp((q-0.85)/0.15);const x=135+(1-sl)*280-sa*300;
+      for(const [b0,nm,du] of B2B){const q=seg(bt,b0,b0+du);if(q>0&&q<1){const sl=eb(clamp(q*6)),sa=clamp((q-0.85)/0.15);const x=135+(1-sl)*280-sa*300;
         txt('B2B NO PALCO',x,176,6,P.o,'center','ps',P.k);txt(nm,x,190,nm.length>12?9:12,P.c,'center','ps',P.r,1.5)}}
       if(build||(t>=SOLO0&&t<SOLO0+0.6)){const q=eb(seg(t,BUILD+0.1,BUILD+0.45));txt('SOLO',190,215,10+14*q,P.y,'center','ps',P.r,2);txt('DO TETO!',190,250,6+6*q,P.c,'center','ps',P.r,1.5);
         if(blink(t,6))txt('PREPARA...',190,290,6,P.o)}
@@ -95,7 +98,7 @@ function cena(t){
   // 2 · resultado
   if(t<CTA){const T=t-RES;degrade([P.k,P.d,P.m],0,LH);const pr=eb(seg(T,.5,.85));CAM.x=Math.sin(t*90)*6*Math.exp(-Math.max(0,T-.6)*6)*(T>.6?1:0);
     caixa(16,170,238,250,P.k,P.y,P.r);im('t-bandana-96',158-80*(1-eo(seg(T,0,.4))),60);confete(t,5);
-    return()=>{txt('FULL COMBO!',135,24,9,blink(t,4)?P.y:P.o);txt('RESULTADO',20,64,10,P.c,'left');txt('RANK',20,100,8,P.o,'left');txt('S',72,92+10*(1-pr),Math.max(1,10+32*pr),P.y,'left','ps',P.r,2);
+    return()=>{txt('FULL COMBO!',135,24,9,blink(t,4)?P.y:P.o);txt('RESULTADO',20,64,10,P.c,'left');txt('RANK',20,100,8,P.o,'left');txt('BLOCADO',122,132+8*(1-pr),Math.max(1,8+18*pr),P.y,'center','ps',P.r,2);
       const cnt=x=>Math.round(x*eo(seg(T,.3,1.2)));
       const L=[['NOTAS',cnt(TOTAL)+'/'+TOTAL],['MAX COMBO',cnt(TOTAL)+''],['DATA','13 DEZ - DOM'],['HORA','23H30-06H'],['LOCAL','GASPAR MARTINS'],['','242 - POA']];
       L.forEach((r,i)=>{if(T>0.3+i*0.15){txt(r[0],28,188+i*36,7,P.o,'left','ps',null);txt(r[1],242,188+i*36,7,P.c,'right','ps',P.k)}})}}

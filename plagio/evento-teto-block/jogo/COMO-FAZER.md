@@ -3,7 +3,14 @@
 3 versões 9:16 (1080×1920, 20 s, 30 fps, trilha chiptune original), estética pixel nas cores do flyer.
 - `v1-luta`: jogo de luta (insert coin → título → escolha seu B2B → VS → round da festa 23:30→06:00 → card de infos → continue? Sympla).
 - `v2-plataforma`: Teto correndo por POA batendo em blocos da Block que soltam os B2Bs, chega no prédio do after → convidados coletados → Sympla.
-- `v3-ritmo`: jogo de ritmo (escolha a música → pista com notas e combo, B2Bs no palco → resultado rank S com infos → Sympla).
+- `v3-ritmo` (a escolhida pelo dono, "mt foda"): jogo de ritmo (escolha a música → 3-2-1-GO → pista com notas e combo, B2Bs no palco →
+  SOLO DO TETO + star power → FULL COMBO → resultado **rank BLOCADO** (pedido do dono) com infos → ingresso com carimbo SYMPLA).
+  **Com a música do Teto** ("CULPA DO FUSO", Teto, WIU & Franco): o dono gravou a tela do YouTube e mandou; o áudio fica fora do repositório.
+  O jogo está no andamento dela (172 BPM, `BPM` em `v3-ritmo.js`): menu + contagem em chiptune, a música entra em N0 junto com a 1ª nota
+  (tempo forte = 0,777 s da gravação, achado com librosa), segue mais baixa no resultado/CTA. Efeitos de acerto percussivos
+  (não brigam com o tom da música), arpejo dos marcos em fá# menor (tom da música), BLOCADO e carimbo por cima.
+  `python3 trilha_ritmo.py FRAMES/v3-ritmo.notas.json saida.wav musica.wav 0.777 172.08` e depois ffmpeg com os frames.
+  Sem a música: `video/v3-ritmo-chiptune.mp4` (versão anterior, 128 BPM).
 
 Como gerar:
 1. `python3 preparar.py` (retrato do flyer, logo Block em pixel) e `python3 preparar_fotos.py` (fotos do Teto em `fotos/` → recorte rembg → pixel na rampa do flyer).
