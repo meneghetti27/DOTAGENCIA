@@ -96,9 +96,19 @@ Tudo em **`plagio/evento-teto-block/jogo/COMO-FAZER.md`** (motor `engine.js`, re
 - Reprovado: `v3-szigo` (reskin do jogo de ritmo com paredão).
 
 ## Jogo ATO Creative (pool party)
-Vôlei na piscina 3D em primeira pessoa (three.js 0.160, tudo procedural, sem assets): `ato-creative/jogo/index.html`,
+**Vôlei na piscina em PIXEL ART** (canvas 216 px de largura ampliado sem suavizar, tudo procedural, sem assets): `ato-creative/jogo/index.html`,
 publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no mesmo link). Quando o dono manda um prompt de cena, é a **aparência do jogo**, não pra gerar imagem.
-Cenário = **pousada de madeira na Praia do Rosa** (chalés em palafita, morros verdes, mar ao fundo, deck de madeira, guarda-sol de palha, varal de lâmpadas); a mansão branca moderna foi reprovada ("horrível"). **Bola em pixel art** azul/branco/amarelo com contorno preto (sprite redesenhado girando), pedido do dono. Gente estilizada (não realista: o realista do Block Hunt foi reprovado). Marca ATO = placeholder laranja `#FF6A2B` até chegar o logo.
+- **Controle = tocar/arrastar pros lados** (setas/A-D no PC) pra ficar embaixo da bola; a batida é automática. Ponta do braço manda na diagonal, bem no meio = CORTADA. 7 pontos.
+  Reprovados: clicar na hora certa (timing) e o visual 3D three.js ("esse visual tá mt ruim", "tem que ser de pixel").
+- Visão de trás do seu jogador (boné vermelho), quadra em perspectiva, 2 rivais do outro lado da rede "ATO CREATIVE".
+- Cenário = **pousada de madeira na Praia do Rosa** (chalés de telhado vermelho nos morros, mar azul petróleo com barbatana de tubarão, sol vermelho
+  em retícula, deck, bar de palha, varal de lâmpadas, palmeiras, DJ com caixas pulsando e galera dançando na batida). A mansão branca foi reprovada.
+- **Bola em pixel art** azul/branco/amarelo com contorno preto (referência do dono).
+- **Identidade da ATO** (PDF em `ato-creative/identidade/`): festa de rap/trap com cara de cartaz de rua (xerox, retícula, contorno preto, papel rasgado).
+  Cores: vermelho `#E0283C` (sombra `#C8102E`), preto `#0D0D0D`, cinza-papel `#D9D6CF`, osso `#F2EFE8`, azul petróleo `#2C5C8A` (edição Tour de Verão).
+  Logo = "ATO" preto condensado num círculo vermelho com contorno grosso (selo). Mascote = palhaço saindo da caixa. Títulos Anton; textos Press Start 2P.
+  Edições = mundos (Tour de Verão = praia/tubarão/azul petróleo, com Praia do Rosa no line-up). Logo e mascote são da ATO: usar com autorização.
+- Música = chiptune trap 140 BPM gerado no Web Audio; `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
 
 ## Jogo Block Office (Block Hunt)
 Agora é um **arcade quebra-tijolo da collab BLOCK OFFICE × HARD JEANS SANTO**: ideia em `block-office/ARCADE-IDEIA.md` (o Block Hunt 3D foi substituído; histórico em `block-office/COMO-FAZER.md`).
