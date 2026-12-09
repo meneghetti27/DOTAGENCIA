@@ -34,3 +34,15 @@ Pedido do dono: ênfase no Szigo, "ele é do funk", música dele e **sem tanta �
   "GRAVE NO TALO" no lugar de star power; rank BLOCADO; final de 7 s com Block no topo, ingresso "SZIGO B2B COPPETTI" no canhoto, Szigo + Coppetti e "SZIGO CONVIDA".
 - Fotos: `fotos/szigo-bone.jpg`, `fotos/szigo-carro.jpg`, `fotos/coppetti.jpg` (recorte do print do Instagram dela) →
   `python3 preparar_fotos.py fotos/szigo-bone.jpg s-bone ...` (Coppetti com gama 0.8 porque a roupa é escura: `c-rosto`, `c-dj`).
+
+## v4 · "CORRIDA PRO AFTER" — edição DJ SZIGO (a v3-szigo foi reprovada: "não curti, faz uma muito melhor, diferente dessa")
+`v4-corrida.js` + `trilha_corrida.py` → `video/v4-corrida-szigo.mp4` (28 s). Jogo de corrida pseudo-3D (estrada linha a linha, curvas, sol nascendo,
+skyline com a chaminé do Gasômetro), carro rebaixado com **porta-malas aberto e dois subwoofers** pulsando, placa SZIGO.
+- 0–1,4 s título "DJ SZIGO / CORRIDA PRO AFTER" · 1,4–2,8 s PILOTO DJ SZIGO × COPILOTO COPPETTI (o B2B vira dupla de rally) ·
+  2,8–4,6 s semáforo PREPARA-3-2-1 nos tempos da música · **VAI! em 4,632 s = o grave da "Salseiro" caindo** (a música toca desde o início).
+- Postes passam em cada tempo; ultrapassa os carros do line-up (nome em cima de cada um, Teto é só mais um) e a posição vai de 7/7 a 1/7;
+  Coppetti grita as falas pelo rádio ("PASSA ELE!", "DIREITA FORTE!", "SEGURA O GRAVE...", "SOLTA O NITRO!!"); na pausa do grave carrega o NITRO
+  e na volta dele (12,02 s) entra o nitro com pórticos de luz em cada tempo; relógio 23:30 → 06:00 com o céu amanhecendo.
+- Chegada na faixa "CHEGADA / GASPAR MARTINS 242" em 17,55 s → PRIMEIRO LUGAR → painel com piloto/copiloto/data/hora/destino e **RANK BLOCADO** (19,40 s)
+  → **tela final de 21,25 a 28 s**: Block, AFTER RAP IN CENA, data/hora/endereço, line-up completo com SZIGO B2B COPPETTI em destaque, INGRESSOS NO SYMPLA, carro parado, Szigo + Coppetti, "SZIGO CONVIDA".
+- `FRAMES=/tmp/x node render.js v4-corrida 28` · `python3 trilha_corrida.py saida.wav salseiro.wav 4.632 130.02` · ffmpeg junta.
