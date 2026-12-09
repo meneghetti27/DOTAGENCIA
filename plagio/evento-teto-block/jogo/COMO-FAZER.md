@@ -22,3 +22,15 @@ Como gerar:
 3. `FRAMES=/tmp/x ./montar.sh v1-luta luta 12.4:hit ...` (gera `trilha.py` + junta no `video/`).
 Motor comum em `engine.js` (buffer 270×480 ampliado 4×, texto Press Start 2P por cima; a fonte não tem acento: escrever sem acento).
 Sprite do Teto: gorro vermelho, óculos vermelho, camiseta branca e corrente (das fotos que o dono mandou).
+
+## Edição DJ SZIGO (funk) — `v3-szigo` (para o Szigo postar)
+Pedido do dono: ênfase no Szigo, "ele é do funk", música dele e **sem tanta ênfase no Teto** (Teto fica só como uma faixa do line-up).
+- Música: **"Salseiro"** (DJ SZIGO e outros), 130 BPM, gravação de tela do Spotify mandada pelo dono (fica fora do repositório).
+  A introdução com voz (0–4,63 s da gravação) toca na escolha do baile e na contagem; **o grave cai em N0 junto com a 1ª nota**.
+  Depois de 23,09 s da gravação repete os 2 últimos compassos. `python3 trilha_szigo.py FRAMES/v3-szigo.notas.json saida.wav salseiro.wav 4.632 130.02`.
+- Jogo (`v3-szigo.js`, cópia adaptada do v3): "ESCOLHA O BAILE", P1: DJ SZIGO, "SALSEIRO - DJ SZIGO / BPM 130 - MODO FUNK", evento "AFTER RAP IN CENA";
+  contagem 3-2-1-VAI! com **Szigo B2B Coppetti** entrando dos lados; notas no **tamborzão** (semicolcheias 3-3-2); **paredão de som** pulsando
+  dos dois lados da pista; faixa "NO PALCO AGORA / SZIGO & COPPETTI" abre a pista; "SEQUENCIA DO SZIGO!" + "AUMENTA O GRAVE" no lugar do solo;
+  "GRAVE NO TALO" no lugar de star power; rank BLOCADO; final de 7 s com Block no topo, ingresso "SZIGO B2B COPPETTI" no canhoto, Szigo + Coppetti e "SZIGO CONVIDA".
+- Fotos: `fotos/szigo-bone.jpg`, `fotos/szigo-carro.jpg`, `fotos/coppetti.jpg` (recorte do print do Instagram dela) →
+  `python3 preparar_fotos.py fotos/szigo-bone.jpg s-bone ...` (Coppetti com gama 0.8 porque a roupa é escura: `c-rosto`, `c-dj`).
