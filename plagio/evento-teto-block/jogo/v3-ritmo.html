@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c"></canvas>
+<script src="engine.js"></script><script src="v3-ritmo.js"></script>
+<script>Promise.all([load(ASSETS),document.fonts.load('32px "Press Start 2P"'),document.fonts.load('700 32px Silkscreen')]).then(()=>document.fonts.ready).then(()=>{window.frame=t=>render(t,cena);frame(0);window.PRONTO=true})</script>
+</body></html>
