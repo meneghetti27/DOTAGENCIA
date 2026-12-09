@@ -1,8 +1,10 @@
 // VERSÃO 3 · JOGO DE RITMO "B2B HERO" (versão dinâmica)
 const ASSETS=['t-bandana-128','t-bandana-96','t-bandana-64','t-gorro-64','t-jaqueta-64','t-corpo-64','t-gorro-96','t-jaqueta-96','block-creme-48','block-creme-80','block-preto-16','block-amarelo-32'];
 // andamento e grade da música "CULPA DO FUSO" (Teto, WIU & Franco): 172 BPM, a música entra em N0 (tempo forte)
-const BPM=window.BPM||172.08, BT=60/BPM, M0=1.6, BEAT=x=>M0+x*BT;
-const N0=BEAT(4), BUILD=BEAT(24), SOLO0=BEAT(28), SOLO1=BEAT(36), FIMB=BEAT(36), RES=FIMB+0.3, CTA=17.6;
+// abertura mais calma (pedido do dono): escolha da música até M0=3,2 s, contagem 3-2-1-GO de 2 em 2 tempos, música + notas em N0
+// tela final parada por 7 s (CTA de 21 a 28 s)
+const BPM=window.BPM||172.08, BT=60/BPM, M0=3.2, N0=M0+8*BT, G0=N0-4*BT, BEAT=x=>G0+x*BT;
+const BUILD=BEAT(24), SOLO0=BEAT(28), SOLO1=BEAT(36), FIMB=BEAT(36), RES=FIMB+0.3, CTA=21.0;
 const VIAGEM=0.95, YH=146, YL=396, WF=64, WL=240;
 const CORES=[P.r,P.o,P.y,P.c];
 const NOTAS=[];{const r=rnd(21);
@@ -28,13 +30,13 @@ function confete(t,seed){const r=rnd(seed);for(let i=0;i<70;i++){const x=(r()*LW
 function combo(t){let c=0;for(const n of NOTAS)if(n.t<=t)c++;return c}
 function mult(c,t){const base=c<10?1:c<20?2:c<30?3:4;return (t>=SOLO0&&t<SOLO1)?base*2:base}
 function cena(t){
-  const bt=(t-M0)/BT, fase=((bt%1)+1)%1, pulso=t>M0&&t<RES?Math.exp(-fase*7):0;
+  const bt=(t-G0)/BT, fase=((bt%1)+1)%1, pulso=t>M0&&t<RES?Math.exp(-fase*7):0;
   // 0 · escolha da música (rápida)
-  if(t<M0){px(0,0,LW,LH,P.k);degrade([P.k,P.d],0,LH);const sel=t<0.45?0:1,ok=t>0.9;
+  if(t<M0){px(0,0,LW,LH,P.k);degrade([P.k,P.d],0,LH);const sel=t<0.9?0:t<1.5?1:t<2.0?2:1,ok=t>2.2;const fi=Math.min(1,t/0.3);
     const L=[['SONORA BRECK','JA TOCOU'],['AFTER TETO x BLOCK','13 DEZ - 23H30'],['RAP IN CENA DIA 1','12 DEZ'],['RAP IN CENA DIA 2','13 DEZ']];
     L.forEach((it,i)=>{const on=i===sel;caixa(14,120+i*64,242,54,on?P.d:P.k,on?(ok&&blink(t,10)?P.c:P.y):P.m,on?P.r:P.k);if(i===1)im('t-bandana-64',20,122+i*64)});
-    estrelas(92,224,5,P.y);if(ok){CAM.z=1+eo(seg(t,1.1,1.6))*0.6;CAM.y=-(eo(seg(t,1.1,1.6)))*30}
-    const fl=seg(t,1.45,1.6);if(fl>0)px(0,0,LW,LH,`rgba(246,232,196,${fl})`);
+    estrelas(92,224,5,P.y);if(ok){CAM.z=1+eo(seg(t,2.6,3.2))*0.6;CAM.y=-(eo(seg(t,2.6,3.2)))*30}
+    if(fi<1)px(0,0,LW,LH,`rgba(18,12,10,${1-fi})`);const fl=seg(t,3.0,3.2);if(fl>0)px(0,0,LW,LH,`rgba(246,232,196,${fl})`);
     return()=>{txt('ESCOLHA A MUSICA',135,60,9,P.y);
       L.forEach((it,i)=>{const on=i===1;txt(it[0],on?92:28,132+i*64,7,i===sel?P.c:P.m,'left','ps',P.k);txt(it[1],on?92:28,(on?146:152)+i*64,6,i===sel?P.o:P.g,'left','ps',null)});
       txt('BPM '+Math.round(BPM)+' - EXPERT',135,400,7,P.c);if(ok)txt('START!',135,430,14,P.y,'center','ps',P.r,1.5)}}
@@ -85,7 +87,7 @@ function cena(t){
     return()=>{const [c,mu]=POS;let sc=0;for(let i=0;i<c;i++)sc+=1312*mult(i,NOTAS[i].t);
       txt('SCORE',262,40,6,P.c,'right');txt(String(sc).padStart(7,'0'),262,52,8,P.y,'right');txt(relogio(seg(t,N0,FIMB)),262,68,7,P.o,'right');
       txt('TETO',44,116,6,P.c);txt('x'+mu,23,373,8,P.k,'center','ps',null);txt('HYPE',261,158,5,P.c);
-      if(t<N0){const k=Math.floor((t-M0)/BT);const q=((t-M0)/BT)%1;const s=['3','2','1','GO!'][k]||'';txt(s,135,200,(k===3?26:34)*(1+0.5*(1-eo(q))),k===3?P.y:P.c,'center','ps',P.r,2)}
+      if(t<N0){const k=Math.floor((t-M0)/(2*BT));const q=((t-M0)/(2*BT))%1;const s=['3','2','1','GO!'][k]||'';txt(s,135,200,(k===3?26:34)*(1+0.5*(1-eo(q))),k===3?P.y:P.c,'center','ps',P.r,2)}
       if(c>0)txt(c+'',135,92,16+pulso*6,star?P.y:P.c,'center','ps',P.r,1.5),txt('COMBO',135,124,6,P.c);
       for(const mk of MARCOS){const n=NOTAS[mk-1];if(n){const q=seg(t,n.t,n.t+0.7);if(q>0&&q<1)txt(mk+' COMBO!',135,250-q*20,12*(1+0.4*(1-eo(clamp(q*4)))),P.y,'center','ps',P.r,1.5)}}
       for(const [b0,nm,du] of B2B){const q=seg(bt,b0,b0+du);if(q>0&&q<1){const sl=eb(clamp(q*6)),sa=clamp((q-0.85)/0.15);const x=135+(1-sl)*280-sa*300;
@@ -103,15 +105,15 @@ function cena(t){
       const L=[['NOTAS',cnt(TOTAL)+'/'+TOTAL],['MAX COMBO',cnt(TOTAL)+''],['DATA','13 DEZ - DOM'],['HORA','23H30-06H'],['LOCAL','GASPAR MARTINS'],['','242 - POA']];
       L.forEach((r,i)=>{if(T>0.3+i*0.15){txt(r[0],28,188+i*36,7,P.o,'left','ps',null);txt(r[1],242,188+i*36,7,P.c,'right','ps',P.k)}})}}
   // 3 · CTA com ingresso
-  {const T=t-CTA;degrade([P.r,P.o,P.y],0,LH);const tk=eo(seg(T,0,.35)),st=seg(T,.55,.7);CAM.z=1+0.03*Math.exp(-((T*2.13)%1)*7);
+  {const T=t-CTA;degrade([P.r,P.o,P.y],0,LH);const tk=eo(seg(T,0,.35)),st=seg(T,.55,.7);CAM.z=1+0.025*Math.exp(-((((t-G0)/(2*BT))%1+1)%1)*7);
     if(T>.62){CAM.x=Math.sin(t*90)*5*Math.exp(-(T-.62)*6);CAM.y=Math.cos(t*80)*5*Math.exp(-(T-.62)*6)}
     // ingresso
     const ty=110+(1-tk)*-200;px(18,ty,234,128,P.k);px(20,ty+2,230,124,P.c);px(20,ty+2,230,22,P.r);for(let x=24;x<250;x+=8)px(x,ty+86,4,1,P.k);px(18,ty+60,4,8,P.k);px(248,ty+60,4,8,P.k);
     im('block-preto-16',226,ty+6);
     im('t-jaqueta-96',2,350);im('block-creme-80',172,358);
     return()=>{txt('INGRESSO',30,ty+8,7,P.c,'left','ps',null);txt('AFTER TETO x BLOCK',135,ty+34,8,P.k,'center','ps',null);txt('13 DEZ - DOMINGO - 23H30',135,ty+54,6,P.m,'center','ps',null);
-      txt('RUA GASPAR MARTINS, 242 - POA',135,ty+70,5,P.m,'center','ps',null);txt('ADMIT ONE - 18+',135,ty+100,6,P.k,'center','ps',null);
-      if(T>.55){m.save();m.translate(200*S,(ty+70)*S);m.rotate(-0.25);const z=1+2*(1-eo(st));m.scale(z,z);m.globalAlpha=Math.min(1,st*2);m.strokeStyle=P.r;m.lineWidth=4*S;m.strokeRect(-46*S,-14*S,92*S,28*S);
+      txt('RUA GASPAR MARTINS, 242 - POA',135,ty+70,5,P.m,'center','ps',null);txt('ADMIT ONE - 18+',30,ty+100,6,P.k,'left','ps',null);
+      if(T>.55){m.save();m.translate(204*S,(ty+104)*S);m.rotate(-0.25);const z=1+2*(1-eo(st));m.scale(z,z);m.globalAlpha=Math.min(1,st*2);m.strokeStyle=P.r;m.lineWidth=4*S;m.strokeRect(-46*S,-14*S,92*S,28*S);
         m.font=`${10*S}px "Press Start 2P"`;m.textAlign='center';m.textBaseline='middle';m.fillStyle=P.r;m.fillText('SYMPLA',0,S);m.restore()}
       txt('GARANTA O SEU',135,262,9,P.k,'center','ps',P.c);txt('NO SYMPLA',135,282,13,P.c,'center','ps',P.r,1.5);txt('LINK NOS STORIES',135,312,7,P.k,'center','ps',null);
       if(blink(t,2))txt('PLAY AGAIN?',135,335,7,P.c,'center','ps',P.k);txt('PLAGIO CONVIDA',135,458,6,P.k,'center','ps',P.c)}}

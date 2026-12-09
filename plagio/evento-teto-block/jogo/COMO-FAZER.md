@@ -10,7 +10,11 @@
   (tempo forte = 0,777 s da gravação, achado com librosa), segue mais baixa no resultado/CTA. Efeitos de acerto percussivos
   (não brigam com o tom da música), arpejo dos marcos em fá# menor (tom da música), BLOCADO e carimbo por cima.
   `python3 trilha_ritmo.py FRAMES/v3-ritmo.notas.json saida.wav musica.wav 0.777 172.08` e depois ffmpeg com os frames.
-  Sem a música: `video/v3-ritmo-chiptune.mp4` (versão anterior, 128 BPM).
+  **28 s** (pedido do dono: "começo rápido demais" + "no final algo que fica uns 7 segundos"): escolha da música até 3,2 s
+  (cursor passeia e confirma), contagem 3-2-1-GO de 2 em 2 tempos, gameplay 6,0→17,1 s, resultado até 21 s, **tela final parada
+  de 21 a 28 s** (ingresso com data/hora/endereço legíveis; carimbo SYMPLA no canhoto para não cobrir as infos).
+  A gravação só tem ~16 s com batida: a trilha usa 5 compassos a partir do tempo forte e depois repete os 2 últimos (corte no tempo forte).
+  Sem a música: `video/v3-ritmo-chiptune.mp4` (versão anterior, 128 BPM, 20 s).
 
 Como gerar:
 1. `python3 preparar.py` (retrato do flyer, logo Block em pixel) e `python3 preparar_fotos.py` (fotos do Teto em `fotos/` → recorte rembg → pixel na rampa do flyer).

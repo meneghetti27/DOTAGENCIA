@@ -6,12 +6,12 @@ python3 trilha_ritmo.py notas.json saida.wav [musica offset_s bpm]
 Sem música: chiptune. Com música: menu chiptune + contagem 3-2-1-GO, a música do Teto entra em N0 junto com as notas,
 continua mais baixa no resultado/CTA, e os efeitos (batidas percussivas, marcos de combo, BLOCADO, carimbo) ficam por cima."""
 import numpy as np, wave, json, sys, subprocess
-SR=44100; D=20.0; N=int(SR*D); rng=np.random.default_rng(3)
+SR=44100; D=28.0; N=int(SR*D); rng=np.random.default_rng(3)
 notas=json.load(open(sys.argv[1])); saida=sys.argv[2]; musica=sys.argv[3] if len(sys.argv)>3 else None
 OFF=float(sys.argv[4]) if len(sys.argv)>4 else 0.0
 BPM=float(sys.argv[5]) if len(sys.argv)>5 else 172.08
-BT=60/BPM; M0=1.6; B=lambda x:M0+x*BT
-N0,BUILD,SOLO0,SOLO1,FIMB=B(4),B(24),B(28),B(36),B(36); RES=FIMB+0.3; CTA=17.6
+BT=60/BPM; M0=3.2; N0=M0+8*BT; G0=N0-4*BT; B=lambda x:G0+x*BT
+BUILD,SOLO0,SOLO1,FIMB=B(24),B(28),B(36),B(36); RES=FIMB+0.3; CTA=21.0
 base=np.zeros(N); fx=np.zeros(N)
 f=lambda m:440*2**((m-69)/12)
 def put(buf,t0,sig):
@@ -29,13 +29,19 @@ def varredura(dur,f0,f1,v=.2): n=int(dur*SR); t=np.arange(n)/SR; fr=f0+(f1-f0)*t
 def env(t0,t1,v0,v1):                                   # rampa de volume para a música
     a,b=int(t0*SR),int(t1*SR); g=np.ones(N); g[:a]=v0; g[a:b]=np.linspace(v0,v1,max(0,b-a)); g[b:]=v1; return g
 # ---------- MENU (antes da contagem) ----------
-for i,m in enumerate([78,73]): put(base,0.1+i*.12,tom(.1,f(m),'sq',2)*.28)
-put(base,0.45,tom(.08,f(81),'sq',1)*.32); put(base,0.9,tom(.25,f(85),'sq',1)*.36)
-put(base,0.9,riser(M0-0.9,.25))
+for i,m in enumerate([78,73]): put(base,0.15+i*.12,tom(.1,f(m),'sq',2)*.28)
+for tt,m in ((0.9,81),(1.5,83),(2.0,81)): put(base,tt,tom(.07,f(m),'sq',1)*.3)        # cursor andando
+put(base,2.2,tom(.3,f(85),'sq',1)*.36); put(base,2.32,tom(.3,f(90),'sq',1)*.3)          # confirma
+put(base,2.3,riser(M0-2.3,.28))
 if musica:
-    raw=subprocess.run(['ffmpeg','-v','error','-ss',str(OFF),'-i',musica,'-t',str(D-N0),'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout
-    s=np.frombuffer(raw,'<i2').astype(float)/32768; s=s/np.max(np.abs(s))*.85
-    s[:int(.012*SR)]*=np.linspace(0,1,int(.012*SR))
+    raw=subprocess.run(['ffmpeg','-v','error','-i',musica,'-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout
+    full=np.frombuffer(raw,'<i2').astype(float)/32768; full=full/np.max(np.abs(full))*.85
+    # a gravação só tem ~16 s com batida: 5 compassos de 8 tempos a partir de OFF e depois loop dos 2 últimos (troca no tempo forte)
+    def trecho(a,b):
+        x=full[int(round(a*SR)):int(round(b*SR))].copy(); k=int(.008*SR); x[:k]*=np.linspace(0,1,k); x[-k:]*=np.linspace(1,0,k); return x
+    C=8*BT; partes=[trecho(OFF,OFF+5*C)]; laco=trecho(OFF+3*C,OFF+5*C)
+    while sum(map(len,partes))<(D-N0)*SR: partes.append(laco)
+    s=np.concatenate(partes)
     mus=np.zeros(N); a=int(N0*SR); mus[a:a+len(s)]=s[:N-a]
     # resultado e CTA: a música continua, mais baixa, para os efeitos aparecerem
     mus*=env(RES,RES+0.25,1,.5)*env(CTA,CTA+0.2,1,1.15)
@@ -60,7 +66,7 @@ else:
     put(base,BUILD,riser(SOLO0-BUILD,.35))
     for tt in (SOLO0,FIMB): put(base,tt,ruido(1.4,3)*.4); put(base,tt,kick(.9))
 # ---------- EFEITOS (sempre) ----------
-for k,m in enumerate([78,78,78,90]): put(fx,B(k),tom(.1 if k<3 else .3,f(m),'sq',1.5)*.4); put(fx,B(k),kick(.5))   # 3 2 1 GO
+for k,m in enumerate([78,78,78,90]): put(fx,M0+k*2*BT,tom(.1 if k<3 else .3,f(m),'sq',1.5)*.4); put(fx,M0+k*2*BT,kick(.5))   # 3 2 1 GO
 put(fx,M0-0.15,varredura(.18,300,1500,.25))
 for n in notas:                                           # batida de acerto: percussiva (não briga com o tom da música)
     t=n['t']
@@ -78,7 +84,7 @@ put(fx,FIMB,varredura(.6,300,2000,.08)); put(fx,FIMB,ruido(1.2,3)*.25); put(fx,F
 for i in range(8): put(fx,RES+0.3+i*0.11,tom(.04,f(90+i%3*3),'sq',1)*.06)   # contagem dos números
 put(fx,RES+0.6,kick(1.0)); put(fx,RES+0.6,ruido(.5,8)*.35)                  # BLOCADO
 put(fx,CTA,varredura(.25,1500,300,.12)); put(fx,CTA+0.6,kick(1.0)); put(fx,CTA+0.6,ruido(.35,10)*.4)   # carimbo SYMPLA
-out=base+fx; fim=int((D-0.9)*SR); out[fim:]*=np.linspace(1,0,N-fim)
+out=base+fx; fim=int((D-1.5)*SR); out[fim:]*=np.linspace(1,0,N-fim)
 out=np.tanh(out*1.25)/np.tanh(1.25)                       # limitador suave: a música fica na frente
 out=out/np.max(np.abs(out))*.95
 with wave.open(saida,'wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype('<i2').tobytes())
