@@ -83,6 +83,18 @@ pílulas de vidro com os serviços, e os **posts e o site reais da dot** como pr
 Título atrás do animal: as pontas das orelhas cobrem só a base da 2ª linha (`desloc_recorte` ajusta).
 Texto com atitude ligado ao animal ("A DOT CAÇA / CLIENTE PRA VOCÊ.").
 
+## ⭐ VÍDEOS EM GAME PIXEL-ART PRA EVENTO (aprovado pelo dono: "SHOOOOW, guarda tudo isso")
+Tudo em **`plagio/evento-teto-block/jogo/COMO-FAZER.md`** (motor `engine.js`, render Playwright, trilhas em numpy, músicas em `musicas/`).
+- **Aprovados**: `video/v3-ritmo.mp4` (jogo de ritmo do Teto: rank BLOCADO, 28 s, final parado 7 s) e
+  **`video/v4-corrida-szigo.mp4`** (jogo de corrida pro DJ Szigo, o mais elogiado: carro rebaixado com paredão no porta-malas,
+  Coppetti de copiloto, rivais = line-up, NITRO na volta do grave, chegada no endereço, tela final com line-up completo).
+- Regras que o dono cobrou: pixel art nas cores do flyer; 9:16, **~28 s com tela final parada ~7 s** (infos legíveis, nada cobrindo data/endereço);
+  começo sem pressa; **música do próprio artista** (o dono manda gravação de tela; detectar BPM/tempo forte com librosa e sincronizar notas/cortes
+  na batida, o grave/drop cai junto com a ação principal); efeitos sonoros por cima sem desafinar (percussivos);
+  versão de um DJ do line-up = **ênfase nele, os outros (inclusive o headliner) iguais**; estética do gênero dele (funk → carro/paredão);
+  quando o dono diz "não curti / faz uma muito melhor, diferente", trocar o **conceito de jogo**, não só reskin.
+- Reprovado: `v3-szigo` (reskin do jogo de ritmo com paredão).
+
 ## Jogo Block Office (Block Hunt)
 Agora é um **arcade quebra-tijolo da collab BLOCK OFFICE × HARD JEANS SANTO**: ideia em `block-office/ARCADE-IDEIA.md` (o Block Hunt 3D foi substituído; histórico em `block-office/COMO-FAZER.md`).
 
