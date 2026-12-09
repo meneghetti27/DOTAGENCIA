@@ -95,6 +95,11 @@ Tudo em **`plagio/evento-teto-block/jogo/COMO-FAZER.md`** (motor `engine.js`, re
   quando o dono diz "não curti / faz uma muito melhor, diferente", trocar o **conceito de jogo**, não só reskin.
 - Reprovado: `v3-szigo` (reskin do jogo de ritmo com paredão).
 
+## Jogo ATO Creative (pool party)
+Vôlei na piscina 3D em primeira pessoa (three.js 0.160, tudo procedural, sem assets): `ato-creative/jogo/index.html`,
+publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no mesmo link). Quando o dono manda um prompt de cena, é a **aparência do jogo**, não pra gerar imagem.
+Gente estilizada (não realista: o realista do Block Hunt foi reprovado). Marca ATO = placeholder laranja `#FF6A2B` até chegar o logo.
+
 ## Jogo Block Office (Block Hunt)
 Agora é um **arcade quebra-tijolo da collab BLOCK OFFICE × HARD JEANS SANTO**: ideia em `block-office/ARCADE-IDEIA.md` (o Block Hunt 3D foi substituído; histórico em `block-office/COMO-FAZER.md`).
 
