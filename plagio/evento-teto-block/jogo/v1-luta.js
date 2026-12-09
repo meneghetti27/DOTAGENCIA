@@ -1,5 +1,5 @@
 // VERSÃO 1 · JOGO DE LUTA "AFTER FIGHTER"
-const ASSETS=['teto-128','teto-96','teto-48','block-creme-80','block-creme-48','block-preto-48','block-amarelo-32'];
+const ASSETS=['t-corpo-128','t-bandana-128','t-gorro-40','t-gorro-96','block-creme-80','block-creme-48','block-preto-48','block-amarelo-32'];
 const SEL=[['TETO','B2B AFROGROOVE'],['AFROGROOVE','DJ CABANECO'],['BERTOI','B2B NAOMI B'],['NAOMI B','B2B BERTOI'],['SZIGO','B2B COPPETTI'],['COPPETTI','B2B SZIGO'],
  ['LUIZZA','B2B ELLE P'],['ELLE P','B2B LUIZZA'],['MO','B2B COCOA MAMI'],['COCOA MAMI','B2B MO'],['KALFANI','SOLO'],['DREE','SOLO']];
 const ini=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2);
@@ -26,10 +26,10 @@ function cena(t){
   if(t<9.0){const T=t-4.0;px(0,0,LW,LH,P.k);degrade([P.k,P.d],0,LH);const sel=Math.min(11,Math.floor(T/0.38));const [nm,par]=SEL[sel];
     // painel do retrato
     caixa(55,34,160,214,P.d,P.y,P.r);
-    if(sel===0){im('teto-128',71,42)}else{const r=rnd(sel*31);for(let y=42;y<242;y+=8)for(let x=63;x<207;x+=8)px(x,y,8,8,(x/8+y/8)%2?P.m:P.d);px(95,70,80,70,P.k);px(80,135,110,107,P.k);px(100,62,70,18,P.r);px(160,70,22,8,P.r)}
+    if(sel===0){degrade([P.r,P.o,P.y],42,242,63,207);im('t-corpo-128',71,34)}else{const r=rnd(sel*31);for(let y=42;y<242;y+=8)for(let x=63;x<207;x+=8)px(x,y,8,8,(x/8+y/8)%2?P.m:P.d);px(95,70,80,70,P.k);px(80,135,110,107,P.k);px(100,62,70,18,P.r);px(160,70,22,8,P.r)}
     // grade 4x3
     for(let i=0;i<12;i++){const c=i%4,l=Math.floor(i/4),x=14+c*62,y=262+l*40;const on=i===sel;
-      caixa(x,y,56,34,i===0?P.r:P.d,on?(blink(t,6)?P.y:P.c):P.m,on?P.o:P.k);if(i===0)b.drawImage(IMG['teto-48'],0,14,48,22,x+4,y+6,48,22)}
+      caixa(x,y,56,34,i===0?P.r:P.d,on?(blink(t,6)?P.y:P.c):P.m,on?P.o:P.k);if(i===0)b.drawImage(IMG['t-gorro-40'],0,0,40,28,x+8,y+3,40,28)}
     const ok=seg(T,4.55,4.7);if(ok>0&&ok<1)px(0,0,LW,LH,P.c+'aa');
     return()=>{txt('ESCOLHA SEU B2B',135,12,8,P.y);
       for(let i=1;i<12;i++){const c=i%4,l=Math.floor(i/4);txt(ini(SEL[i][0]),14+c*62+28,262+l*40+12,8,i===sel?P.y:P.c,'center','ps',P.k)}
@@ -41,7 +41,7 @@ function cena(t){
   if(t<11.0){const T=t-9.0;const pl=eo(seg(T,0,.4)),pr=eo(seg(T,.1,.5)),pv=eb(seg(T,.45,.75));const [sx,sy]=tremor(t,9.5,.4,8);
     degrade([P.m,P.r,P.r,P.o],0,LH,0,136);degrade([P.o,P.y,P.y,P.o],0,LH,134,LH);
     for(let i=0;i<LH;i+=3)px(132+Math.round(Math.sin(i*.3+t*20)*3),i,6,3,P.k);
-    im('teto-96',-100+120*pl+sx,95+sy);im('block-preto-48',270-90*pr+sx,170+sy,1.4);
+    im('t-bandana-128',-130+130*pl+sx,105+sy);im('block-preto-48',270-90*pr+sx,170+sy,1.4);
     faiscas(t,5,40,135,240,60);
     return()=>{txt('VS',135+sx,300+sy,10+30*pv,P.r,'center','ps',P.c,2);txt('TETO',68,260,12,P.c,'center','ps',P.k,1.5);txt('BLOCK',202,260,12,P.k,'center','ps',P.c,1);
       txt('13.12 - DOMINGO',135,385,9,P.c,'center','ps',P.k);txt('RUA GASPAR MARTINS, 242',135,410,6,P.k,'center','ss',P.c)}}
@@ -71,7 +71,7 @@ function cena(t){
       txt('AFTER DO RAP IN CENA',135,335,6,P.y,'center','ss')}}
   // 6 · CTA
   {const T=t-17.6;degrade([P.r,P.o,P.y],0,LH);const n=Math.max(0,9-Math.floor(T*4));const pz=eb(seg(T,0,.35));
-    px(0,150,LW,170,P.k);im('block-creme-80',95,330);
-    return()=>{txt('CONTINUE?',135,90,12,P.k,'center','ps',P.c,1);txt('INGRESSOS',135,170,12+8*pz,P.y,'center','ps',P.r,2);txt('NO SYMPLA',135,222,12+8*pz,P.c,'center','ps',P.r,2);
-      txt('LINK NOS STORIES',135,280,7,P.o);txt('PLAGIO CONVIDA',135,445,6,P.k,'center','ps',P.c);if(blink(t,2))txt('PRESS START',135,400,8,P.k,'center','ps',P.c)}}
+    px(0,150,LW,170,P.k);im('t-gorro-96',12,344);im('block-creme-80',165,360);
+    return()=>{txt('CONTINUE?',135,70,12,P.k,'center','ps',P.c,1);if(blink(t,2))txt('PRESS START',135,115,8,P.k,'center','ps',P.c);txt('INGRESSOS',135,170,12+8*pz,P.y,'center','ps',P.r,2);txt('NO SYMPLA',135,222,12+8*pz,P.c,'center','ps',P.r,2);
+      txt('LINK NOS STORIES',135,280,7,P.o);txt('PLAGIO CONVIDA',135,455,6,P.k,'center','ps',P.c)}}
 }
