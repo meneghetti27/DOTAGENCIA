@@ -1,5 +1,5 @@
 <title>ATO Pool Party</title>
-<meta name="claude:search" content="Jogo 3D de vôlei na piscina em primeira pessoa, feito para a ATO Creative. Você vê os próprios braços dentro da água turquesa e toca na hora certa para devolver a bola por cima da rede, mirando para o lado onde os rivais não estão. Cenário de pool party ao pôr do sol com coqueiros, guarda-sóis, mansão branca, DJ e galera dançando na borda. Estilo arcade de esporte de praia.">
+<meta name="claude:search" content="Jogo 3D de vôlei na piscina em primeira pessoa, feito para a ATO Creative, numa pousada de madeira nos morros da Praia do Rosa. Você vê os próprios braços dentro da água turquesa e toca na hora certa para devolver a bola por cima da rede, mirando para o lado onde os rivais não estão. Cenário de pool party ao pôr do sol com chalés de madeira, morros verdes, mar ao fundo, varal de lâmpadas, DJ e galera dançando na borda. A bola é em pixel art. Estilo arcade de esporte de praia.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@ const pm = new THREE.PMREMGenerator(R);
 const envS = new THREE.Scene(); const sky2 = new Sky(); sky2.scale.setScalar(800); envS.add(sky2);
 for (const k in su) sky2.material.uniforms[k].value = su[k].value;
 S.environment = pm.fromScene(envS).texture;
-S.fog = new THREE.Fog(0xf3b58f, 60, 260);
+S.fog = new THREE.Fog(0xf3c4a0, 70, 320);
 const sol = new THREE.DirectionalLight(0xffd2a6, 2.6);
 sol.position.copy(SUN).multiplyScalar(40); sol.castShadow = true;
 sol.shadow.mapSize.set(2048, 2048); const sc = sol.shadow.camera; sc.left = -22; sc.right = 22; sc.top = 22; sc.bottom = -22; sc.far = 120; sol.shadow.bias = -0.0005;
@@ -107,8 +107,9 @@ const tex = (w, h, f) => { const c = document.createElement('canvas'); c.width =
 
 // ---------- piscina ----------
 const PW = 10, PL = 18; // x -5..5, z -9..9
-const pedra = M(0xf2ede4, { roughness: 0.85 });
-const deck = M(0xd8c3a5, { roughness: 0.9 });
+const pedra = M(0xd9cbb2, { roughness: 0.85 });
+const deckT = tex(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#a8774e' : '#b5835a'; g.fillRect(0, i * 32, w, 31); g.fillStyle = '#5b3a22'; g.fillRect(0, i * 32 + 31, w, 1); } }); deckT.wrapS = deckT.wrapT = THREE.RepeatWrapping; deckT.repeat.set(40, 40);
+const deck = new THREE.MeshStandardMaterial({ map: deckT, roughness: 0.9 });
 box(60, 0.3, 60, deck, 0, 0.1, -6).receiveShadow = true;
 // borda (anel em volta da água)
 box(PW + 1.6, 0.36, 0.8, pedra, 0, 0.2, -PL / 2 - 0.4); box(PW + 1.6, 0.36, 0.8, pedra, 0, 0.2, PL / 2 + 0.4);
@@ -186,17 +187,46 @@ for (const [x, z, h] of [[-8, 6, 7.5], [-9.5, -3, 8.5], [-8.2, -12, 7], [8.5, 5,
 const listra = tex(256, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#FF6A2B'; g.fillRect(i * w / 8, 0, w / 8, h); } });
 const almofada = M(0xffffff, { roughness: .8 }), madeira = M(0x8a5a3a, { roughness: .7 });
 function lounger(x, z, ry) { const g = new THREE.Group(); g.position.set(x, 0.25, z); g.rotation.y = ry; box(.7, .12, 1.4, madeira, 0, .3, .2, g); box(.66, .08, 1.3, almofada, 0, .4, .2, g); const enc = box(.66, .08, .7, almofada, 0, .58, -.75, g); enc.rotation.x = .7; S.add(g); }
-function guarda(x, z) { const c = new THREE.Mesh(new THREE.ConeGeometry(1.5, .6, 16, 1, true), new THREE.MeshStandardMaterial({ map: listra, side: THREE.DoubleSide, roughness: .8 })); c.position.set(x, 2.6, z); c.castShadow = true; S.add(c); const p = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 2.4), M(0xeeeeee)); p.position.set(x, 1.4, z); S.add(p); }
+function guarda(x, z) { const c = new THREE.Mesh(new THREE.ConeGeometry(1.6, .9, 10, 1, true), M(0xc9a35f, { side: THREE.DoubleSide, roughness: 1, flatShading: true })); c.position.set(x, 2.6, z); c.castShadow = true; S.add(c); const p = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 2.4), madeira); p.position.set(x, 1.4, z); S.add(p); }
 for (let i = 0; i < 4; i++) { lounger(-7, 3 - i * 3.2, Math.PI / 2); lounger(7, 3 - i * 3.2, -Math.PI / 2); if (i % 2 == 0) { guarda(-7.8, 1.4 - i * 3.2); guarda(7.8, 1.4 - i * 3.2); } }
 
-// ---------- mansão moderna ----------
-const branco = M(0xf7f5f0, { roughness: .8 }), vidro = new THREE.MeshStandardMaterial({ color: 0x5f7f99, metalness: .9, roughness: .08, envMapIntensity: 1.4 });
-box(30, 4, 8, branco, 0, 2.2, -27); box(30, .3, 10, branco, 0, 4.3, -26.5); box(22, 3.6, 7, branco, -3, 6.2, -28); box(24, .3, 9, branco, -3, 8.1, -27.5);
-box(26, 3, .1, vidro, 0, 1.8, -22.95); box(18, 2.8, .1, vidro, -3, 6.1, -24.45);
-const luzQuente = new THREE.MeshBasicMaterial({ color: 0xffc98a });
-for (let i = 0; i < 6; i++) box(2.6, 2.4, .05, luzQuente, -11 + i * 4.4, 1.8, -22.9);
-// mar no horizonte
-const mar = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), M(0x2c6f8e, { roughness: .15, metalness: .4 })); mar.rotation.x = -Math.PI / 2; mar.position.set(0, -0.2, -230); S.add(mar);
+// ---------- Praia do Rosa: pousada de madeira nos morros verdes, baía lá embaixo ----------
+const tabua = tex(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { const c = 120 + ((i * 37) % 30); g.fillStyle = `rgb(${c + 40},${c},${c - 40})`; g.fillRect(0, i * 32, w, 31); g.fillStyle = 'rgba(60,35,20,.6)'; g.fillRect(0, i * 32 + 31, w, 1); for (let k = 0; k < 14; k++) { g.fillStyle = 'rgba(70,40,20,.18)'; g.fillRect((k * 53 + i * 29) % w, i * 32 + 4 + (k % 5) * 5, 30 + (k % 3) * 20, 1); } } });
+tabua.wrapS = tabua.wrapT = THREE.RepeatWrapping;
+const madeiraC = new THREE.MeshStandardMaterial({ map: tabua, roughness: .85 });
+const telhado = M(0x4a3a2c, { roughness: .9 }), janela = new THREE.MeshBasicMaterial({ color: 0xffc27a });
+const verde = [0x3d7a3a, 0x2f6a35, 0x4f8c3f, 0x3b6f2c].map(c => M(c, { roughness: 1, flatShading: true }));
+// morros (costões da Praia do Rosa)
+function morro(x, z, rx, h, rz) { const g = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2); const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); const n = Math.sin(pos.getX(i) * 7 + x) * Math.cos(pos.getZ(i) * 6 + z) * .06; pos.setXYZ(i, pos.getX(i) * (1 + n), y * (1 + n * 2), pos.getZ(i) * (1 + n)); } g.computeVertexNormals(); const m = new THREE.Mesh(g, verde[(rnd() * 4) | 0]); m.scale.set(rx, h, rz); m.position.set(x, -.5, z); m.receiveShadow = true; S.add(m); return m; }
+morro(-48, -60, 34, 22, 40); morro(52, -55, 36, 26, 38); morro(-30, -95, 30, 14, 20); morro(35, -110, 40, 18, 22); morro(0, -170, 90, 30, 30);
+morro(-40, -10, 22, 16, 30); morro(42, -8, 24, 18, 30); morro(-34, 26, 20, 12, 18); morro(36, 28, 22, 13, 18);
+// mata atlântica: moitas
+const moitaG = new THREE.IcosahedronGeometry(1, 0);
+function moita(x, z, s = 1) { for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(moitaG, verde[(rnd() * 4) | 0]); m.scale.setScalar(s * (.6 + rnd() * .6)); m.position.set(x + (rnd() - .5) * s * 1.6, .3 + s * .4 + rnd() * s * .4, z + (rnd() - .5) * s * 1.6); m.castShadow = true; S.add(m); } }
+for (let i = 0; i < 26; i++) { const lado = i % 2 ? 1 : -1; moita(lado * (11 + rnd() * 9), 12 - rnd() * 34, .8 + rnd() * .9); }
+for (let i = 0; i < 18; i++) moita(-20 + rnd() * 40, -16 - rnd() * 6, .7 + rnd() * .7);
+// chalés de madeira sobre palafitas
+function chale(x, z, ry, y0 = .25) {
+  const g = new THREE.Group(); g.position.set(x, y0, z); g.rotation.y = ry; S.add(g);
+  for (const sx of [-1.6, 1.6]) for (const sz of [-1.4, 1.4]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 1.4), madeiraC); p.position.set(sx, .7, sz); g.add(p); }
+  box(3.6, .15, 4.4, madeiraC, 0, 1.4, .4, g);
+  box(3.2, 2.2, 3, madeiraC, 0, 2.55, 0, g);
+  for (const s of [-1, 1]) { const t = box(2.2, .12, 3.6, telhado, s * .95, 4.05, 0, g); t.rotation.z = -s * .62; }
+  box(.9, 1.1, .05, janela, -.7, 2.6, 1.53, g); box(.7, 1.6, .05, M(0x3b2a1e), .8, 2.3, 1.53, g);
+  for (let i = 0; i < 6; i++) box(.06, .7, .06, madeiraC, -1.7 + i * .68, 1.8, 2.55, g);
+  box(3.6, .08, .08, madeiraC, 0, 2.15, 2.55, g);
+}
+chale(-16, -4, .5); chale(-18, -14, .3, 1.2); chale(17, -3, -.5); chale(19, -13, -.3, 1.2); chale(-26, 4, .9, 2.5); chale(27, 6, -.9, 2.6); chale(-8, -20, .1, .6); chale(9, -21, -.1, .6);
+// recepção da pousada atrás do DJ: casa grande de madeira com varanda
+box(14, 3.4, 5, madeiraC, 0, 1.95, -19.5); for (const s of [-1, 1]) { const t = box(8.4, .16, 6, telhado, s * 3.7, 4.6, -19.5); t.rotation.z = -s * .35; }
+for (let i = 0; i < 4; i++) box(1.6, 1.4, .05, janela, -4.8 + i * 3.2, 2.1, -16.97);
+// baía, areia e mar
+const areia = new THREE.Mesh(new THREE.PlaneGeometry(400, 30), M(0xeadcbc, { roughness: 1 })); areia.rotation.x = -Math.PI / 2; areia.position.set(0, -.3, -60); S.add(areia);
+const mar = new THREE.Mesh(new THREE.PlaneGeometry(900, 400), M(0x1f7a8c, { roughness: .12, metalness: .35 })); mar.rotation.x = -Math.PI / 2; mar.position.set(0, -.4, -270); S.add(mar);
+// pergolado com varal de lâmpadas sobre a piscina
+const fio = new THREE.MeshBasicMaterial({ color: 0x222222 }), lamp = new THREE.MeshBasicMaterial({ color: 0xffd38a });
+for (const z of [-7, -2.5, 2, 6.5]) { for (const x of [-6.6, 6.6]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.09, .11, 4.2), madeiraC); p.position.set(x, 2.3, z); p.castShadow = true; S.add(p); }
+  for (let i = 0; i <= 22; i++) { const u = i / 22, x = -6.6 + u * 13.2, y = 4.3 - Math.sin(u * Math.PI) * .9; const b = new THREE.Mesh(new THREE.SphereGeometry(i % 2 ? .02 : .07, 6, 4), i % 2 ? fio : lamp); b.position.set(x, y, z); S.add(b); } }
 
 // ---------- cabine do DJ ----------
 const dj = new THREE.Group(); dj.position.set(0, 0.25, -12.6); S.add(dj);
@@ -241,9 +271,30 @@ const rivais = [pessoa({ x: -1.8, y: -.75, z: -3.6, ry: 0, mulher: true }), pess
 rivais.forEach(r => { r.alvo = r.g.position.x; r.base = r.g.position.x; r.bate = 0; });
 
 // ---------- bola ----------
-const bolaT = tex(512, 256, (g, w, h) => { const cs = ['#ffffff', '#FF6A2B', '#ffffff', '#19D3D0', '#ffffff', '#FFD23F']; for (let i = 0; i < 6; i++) { g.fillStyle = cs[i]; g.fillRect(i * w / 6, 0, w / 6, h); } });
-const bola = new THREE.Mesh(new THREE.SphereGeometry(.15, 32, 20), new THREE.MeshStandardMaterial({ map: bolaT, roughness: .45 }));
-bola.castShadow = true; S.add(bola);
+// bola em pixel art (azul, branco, amarelo, contorno preto), redesenhada girando
+const BC = document.createElement('canvas'); BC.width = BC.height = 26; const bg = BC.getContext('2d');
+const bolaT = new THREE.CanvasTexture(BC); bolaT.magFilter = bolaT.minFilter = THREE.NearestFilter; bolaT.generateMipmaps = false; bolaT.colorSpace = THREE.SRGBColorSpace;
+const PAINEL = [['#3b6fd1', '#2a52a8'], ['#e9e9e9', '#b9b9bf'], ['#f6d23a', '#cfa520'], ['#e9e9e9', '#b9b9bf']];
+function desenhaBola(rot) {
+  const id = bg.createImageData(26, 26), d = id.data, c = 12.5, R0 = 12;
+  for (let y = 0; y < 26; y++) for (let x = 0; x < 26; x++) {
+    const dx = (x - c) / R0, dy = (y - c) / R0, r = Math.hypot(dx, dy), k = (y * 26 + x) * 4; if (r > 1) continue;
+    let col;
+    if (r > .86) col = '#111111';
+    else {
+      const rr = r / .86, ux = dx / .86, uy = dy / .86, lon = Math.asin(THREE.MathUtils.clamp(ux / Math.sqrt(Math.max(1 - uy * uy, .02)), -1, 1)) + rot;
+      const f = (lon / (Math.PI / 4)) % 4, pi = ((Math.floor(f) % 4) + 4) % 4, fr = f - Math.floor(f);
+      if (uy > .62 && uy < .78) col = '#111111'; else if (uy > .78) col = '#c4c4ca';
+      else if (fr < .09 && rr < .97) col = '#111111';
+      else { const sombra = ux * .55 + uy * .45 > .35; col = PAINEL[pi][sombra ? 1 : 0]; if (ux < -.2 && uy < -.25 && ux * ux + uy * uy < .5 && pi % 2) col = '#ffffff'; }
+    }
+    const n = parseInt(col.slice(1), 16); d[k] = n >> 16; d[k + 1] = (n >> 8) & 255; d[k + 2] = n & 255; d[k + 3] = 255;
+  }
+  bg.putImageData(id, 0, 0); bolaT.needsUpdate = true;
+}
+desenhaBola(0);
+const bola = new THREE.Sprite(new THREE.SpriteMaterial({ map: bolaT, fog: false }));
+bola.scale.set(.42, .42, 1); S.add(bola); let bolaRot = 0, bolaPasso = -1;
 const sombra = new THREE.Mesh(new THREE.CircleGeometry(.2, 24), new THREE.MeshBasicMaterial({ color: 0x003344, transparent: true, opacity: .35, depthWrite: false })); sombra.rotation.x = -Math.PI / 2; sombra.position.y = .01; S.add(sombra);
 const alvoRing = new THREE.Mesh(new THREE.RingGeometry(.32, .4, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .0, depthWrite: false })); alvoRing.rotation.x = -Math.PI / 2; alvoRing.position.y = .02; S.add(alvoRing);
 
@@ -374,7 +425,7 @@ function frame() {
   bracosFP.visible = G.estado !== 'menu';
   // bola
   if (G.voo) {
-    const p = posVoo(G.voo, agora); bola.position.copy(p); bola.rotation.x += dt * 9; bola.rotation.z += dt * 4;
+    const p = posVoo(G.voo, agora); bola.position.copy(p); bolaRot += dt * 5; const q8 = Math.floor(bolaRot / (Math.PI / 16)); if (q8 !== bolaPasso) { bolaPasso = q8; desenhaBola(q8 * Math.PI / 16); }
     sombra.position.set(p.x, .01, p.z); sombra.material.opacity = .35 * THREE.MathUtils.clamp(1 - p.y / 4, .2, 1);
     const u = (agora - G.voo.t0) / G.voo.dur;
     if (G.estado === 'vindo') {
