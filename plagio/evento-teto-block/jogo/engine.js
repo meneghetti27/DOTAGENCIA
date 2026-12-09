@@ -20,7 +20,9 @@ function txt(s,x,y,size=8,cor=P.c,al='center',font='ps',sombra=P.k,sh=1){
 function blink(t,hz=2){return Math.floor(t*hz*2)%2===0}
 function caixa(x,y,w,h,fundo=P.k,borda=P.c,b2=P.r){px(x,y,w,h,borda);px(x+1,y+1,w-2,h-2,b2);px(x+2,y+2,w-4,h-4,fundo)}
 let POS=null;
-function render(t,cena){b.clearRect(0,0,LW,LH);m.clearRect(0,0,W,H);const top=cena(t)||(()=>{});m.drawImage(bc,0,0,W,H);top();
+const CAM={z:1,x:0,y:0};
+function render(t,cena){b.clearRect(0,0,LW,LH);m.clearRect(0,0,W,H);CAM.z=1;CAM.x=0;CAM.y=0;const top=cena(t)||(()=>{});
+  m.fillStyle=P.k;m.fillRect(0,0,W,H);m.save();m.translate(W/2+CAM.x*S,H/2+CAM.y*S);m.scale(CAM.z,CAM.z);m.translate(-W/2,-H/2);m.drawImage(bc,0,0,W,H);top();m.restore();
   // pós: scanlines + vinheta + grão
   m.fillStyle='rgba(0,0,0,0.16)';for(let y=0;y<H;y+=S)m.fillRect(0,y+S-1,W,1);
   const g=m.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.45)');m.fillStyle=g;m.fillRect(0,0,W,H);
