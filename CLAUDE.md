@@ -110,7 +110,7 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   Edições = mundos (Tour de Verão = praia/tubarão/azul petróleo, com Praia do Rosa no line-up). Logo e mascote são da ATO: usar com autorização.
 - Música = chiptune trap 140 BPM gerado no Web Audio; `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
 - **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, **título "ATO TOUR DE VERÃO"** (selo ATO grande + TOUR / DE / VERÃO em Anton; o dono pediu, antes era POOL PARTY) em Anton
-  osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", bobo da corte (mural: taça, garrafa, pé na caixa ATO) 2x sob holofote, instruções curtas e botão JOGAR.
+  osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", **logo oficial da ATO em pixel** (letras brancas formando o círculo, arquivo do dono em `ato-creative/identidade/logo-ato-oficial.png`, máscara 108 px em `LOGO_B`, contorno preto, retícula vermelha e brilho passando) no lugar do bobo da corte ("joker feio", reprovado), instruções curtas e botão JOGAR.
   O cartão de papel antigo foi reprovado ("feio, quero mais pika").
   **Capa v2** (pedido "melhora a capa"): raios saem do selo ATO (o selo é o sol, com ondas de som), TOUR DE / VERÃO entrando com animação e tremida,
   palmeiras em silhueta, mar azul petróleo com barbatana de tubarão passando, "5 JOGOS" com os ícones dos jogos, galera em silhueta pulando na batida embaixo.

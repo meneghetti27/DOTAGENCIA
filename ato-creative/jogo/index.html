@@ -255,46 +255,13 @@ function spriteCartas() {
   gr(s, 9, 19, 7, 5, '#b8b0a0'); gr(s, 9, 20, 7, 1, C.red);
   contorno(s, C.ink); return tocanvas(s);
 }
-function spriteBobo() {
-  const s = grade(56, 92), V = C.red, V2 = C.red2, V3 = C.red3, PE = '#e8c3a0', PE2 = '#c08f68', OU = '#e0b84a', cx = 26;
-  // caixa ATO
-  gr(s, 30, 66, 24, 22, '#c9a878'); gr(s, 30, 66, 24, 2, '#e0c49a'); gr(s, 51, 68, 3, 20, '#9c7d55');
-  ge(s, 41, 77, 8, 5.5, C.osso); for (let a = 0; a < 6.3; a += .05) gp(s, 41 + Math.cos(a) * 8, 77 + Math.sin(a) * 5.5, C.ink);
-  txt3g(s, 36, 75);
-  // perna de apoio (esq) e perna levantada na caixa
-  gr(s, 18, 62, 6, 22, V2); gr(s, 18, 62, 2, 22, V); gl(s, 26, 60, 34, 62, V, 5); gr(s, 33, 58, 6, 8, V2);
-  // sapatos com ponta e guizos
-  gr(s, 14, 84, 11, 4, V3); gl(s, 14, 85, 9, 81, V3, 2); ge(s, 8.5, 80.5, 1.5, 1.5, OU);
-  gr(s, 32, 63, 12, 3, V3); gl(s, 44, 63, 48, 59, V3, 2); ge(s, 48.5, 58.5, 1.5, 1.5, OU);
-  // túnica com barra serrilhada
-  for (let y = 38; y < 62; y++) { const hw = 9 + (y - 38) * .3; for (let x = Math.round(cx - hw); x < Math.round(cx + hw); x++) gp(s, x, y, x > cx + 3 ? V2 : V); }
-  for (let x = 16; x < 38; x++) if (x % 4 < 2) { gp(s, x, 62, V); gp(s, x, 63, V); }
-  gr(s, 17, 50, 19, 2, C.ink); gr(s, cx - 1, 50, 3, 2, OU);
-  // gola de babado com guizos
-  for (let k = 0; k < 7; k++) { const x = 15 + k * 3.4; ge(s, x, 37, 2.4, 2.2, k % 2 ? C.osso : '#d9d6cf'); }
-  for (const x of [15, 22, 30, 37]) ge(s, x + .5, 40.5, 1.3, 1.3, OU);
-  // braço esq levantando a taça
-  gl(s, 16, 40, 10, 30, V, 4); gl(s, 10, 30, 9, 21, V2, 4); ge(s, 9, 19, 2.2, 2.2, PE);
-  gr(s, 6, 9, 7, 2, OU); gr(s, 7, 11, 5, 3, OU); gr(s, 8, 14, 3, 1, OU); gr(s, 9, 15, 1, 4, OU); gr(s, 7, 18, 5, 1, OU); gr(s, 7, 9, 5, 1, C.red3);
-  // braço dir segurando garrafa
-  gl(s, 36, 41, 42, 48, V2, 4); gl(s, 42, 48, 45, 42, V2, 4); ge(s, 45.5, 41, 2.2, 2.2, PE2);
-  gr(s, 44, 26, 4, 12, '#2f4a2a'); gr(s, 45, 21, 2, 5, '#2f4a2a'); gr(s, 44, 30, 4, 3, C.osso); gp(s, 45, 27, '#5f8a52');
-  // cabeça: rosto de perfil com nariz comprido
-  ge(s, cx, 29, 6, 6.5, PE); gr(s, cx + 3, 25, 3, 9, PE2); gl(s, cx - 5, 29, cx - 11, 31, PE, 2); gp(s, cx - 12, 31, PE2);
-  gp(s, cx - 3, 27, C.ink); gr(s, cx - 4, 32, 5, 1, C.ink); gp(s, cx, 33, C.red3); gr(s, cx - 3, 26, 3, 1, C.ink);
-  // chapéu de 3 pontas com guizos
-  gr(s, cx - 7, 21, 14, 3, V2);
-  gl(s, cx - 6, 21, cx - 15, 12, V, 4); gl(s, cx, 21, cx + 1, 7, V2, 4); gl(s, cx + 6, 21, cx + 16, 13, V, 4);
-  ge(s, cx - 16.5, 11.5, 2, 2, OU); ge(s, cx + 1.5, 5.5, 2, 2, OU); ge(s, cx + 17.5, 12.5, 2, 2, OU);
-  contorno(s, C.ink); return tocanvas(s);
-}
 function spriteGarrafa() {
   const s = grade(10, 22); gr(s, 1, 8, 8, 14, JG.g1); gr(s, 2, 9, 2, 12, JG.g2); gr(s, 3, 3, 4, 5, JG.g1); gr(s, 3, 0, 4, 3, C.ink2);
   gr(s, 1, 11, 8, 7, JG.or); gr(s, 2, 12, 6, 5, JG.cr); gp(s, 3, 13, C.ink); gp(s, 6, 13, C.ink); gr(s, 4, 14, 2, 2, C.ink); gp(s, 4, 12, C.ink); gp(s, 5, 12, C.ink);
   contorno(s, C.ink); return tocanvas(s);
 }
 const GARRAFA = spriteGarrafa(), NUG = spriteMini({ pele: PELES[3], corCab: C.ink, cabelo: 'balde', corBone: C.red, baixo: C.ink, oculos: C.ink, camisa: C.az }, 0);
-const INFL = spriteInflavel(), PALH = spritePalhacoMad(), CART = spriteCartas(), BOBO = spriteBobo();
+const INFL = spriteInflavel(), PALH = spritePalhacoMad(), CART = spriteCartas();
 const SPR_EU = { parado: [spriteJogador('parado')], anda: [spriteJogador('anda', 0), spriteJogador('anda', 1)], bate: [spriteJogador('bate')] };
 const CFG_RIV = [{ pe: '#7a4a2e', pe2: '#52301c', cab: C.ink, estilo: 'longo', top: C.az, baixo: C.az, oculos: C.red }, { pe: '#e2a87e', pe2: '#bd8058', cab: '#d9b26a', estilo: 'longo', top: C.red, baixo: C.red, oculos: C.ink }];
 const SPR_RIV = CFG_RIV.map(o => ({ parado: spriteRival(o, 'parado'), anda: spriteRival(o, 'anda'), bate: spriteRival(o, 'bate') }));
@@ -997,6 +964,30 @@ function galeraSil(yb, t) {
     const up = (Math.floor(bt * 2 + i) % 4) < 2; if (i % 2 === 0) { R(g, x - 6, y - (up ? 7 : 3), 2, up ? 12 : 8, cor); R(g, x + 5, y - (up ? 3 : 7), 2, up ? 8 : 12, cor); } else if (i % 5 === 1) { R(g, x + 5, y - 6, 2, 11, cor); R(g, x + 4, y - 8, 4, 2, cor); }
     if (i % 7 === 3 && up) { R(g, x + 5, y - 10, 1, 3, C.osso); } }
 }
+// logo oficial da ATO (letras brancas formando o círculo) em pixel: máscara 108×108 tirada do arquivo do dono
+const LOGO_D = 108, LOGO_B = 'AAAAAAAAP8AAAAAAAAAAAAAAAf//+AAAAAAAAAAAAAH////4AAAAAAAAAAAA/////8AAAAAAAAAAAH/////8IAAAAAAAAAAf/////8IAAAAAAAAAB//////4AgAAAAAAAAH//////8A4AAAAAAAAP//////8AcAAAAAAAAx//////8AfAAAAAAABh//////8A/gAAAAAAGD//////8B/4AAAAAAOD//////8D/8AAAAAAcD//////8H/+AAAAAA8H//////8P//AAAAAB8H//////4P//gAAAAD8H//////4f//wAAAAH8H//////4f//4AAAAP8H//////4///8AAAAf8H//////4///+AAAA/8P////wfx////AAAB/8P////gAB////gAAB/8P/h//AAB////gAAD/8P4B//AAD////wAAH/8HgA//AAD////4AAH/8AAA//AAD////4AAP/8AAB//AAD////8AAf/+AAA//AAH//j/+AAf/+AAA//AAH//A/+AA//+AAA//AAH/+Af/AA//+AAB//AAH/8AP/AB//+AAB//AAP/8AH/gB//+AAB//AAP/4AD/gD//+AAB//AAP/4AD/wD///AAB//AAP/wAB/wD///AAB//AAP/wAB/wH///AAB//AAP/wAA/4H///AAB/+AAf/gAA/4H///AAB/+AAf/gAAf4P///gAB//AAf/gAAf8P///gAB/+AAf/gAAf8P///gAB/+AAf/gAAP8P///gAB/+AAf/AAAP8f+f/gAB/+AAf/AAAP+f+f/wAB/+AA//AAAP+f+f/wAB/+AA//AAAP+f+P/wAB/+AA//AAAH+f+P/4AB/+AA/+AAAH+f+P/4AB/+AA/+AAAH+f+H/4AB/+AA/+AAAH+/8H/4AB/+AA/+AAAH//+H/8AB/+AA/+AAAH//8D/8AB/+AA/+AAAH//8D/8AB/+AA/+AAAH//8B/+AB/+AA/+AAAH//8B/+AB/+AA/+AAAH//+B/+AA/+AA/8AAAH//+A//AA/+AA/8AAAH/f+A//AA/+AB/8AAAH+f+Af/AA/+AB/8AAAH+f+Af/AA/+AB/8AAAH+f+AP/gA/+AB/8AAAH+f+AP/gA/+AB/8AAAP+f+AP/wA/+AB/8AAAP+f+AH/wA/+AB/8AAAP+P+AH/wA/+AB/8AAAP8P/AH/4A/+AB/8AAAf8P/AD/4A/+AB/8AAAf8P/gH/4A/+AB/8AAAf8H/x//8A/+AB/8AAAf4H////8A/+AB/8AAA/4H////8A/+AB/8AAA/4D////+A/+AB/8AAB/wD////+A/+AA/8AAB/wD////+Af+AA/+AAB/wB/////Af+AA/+AAD/gB/////Af+AA/+AAH/gA/////Af+AA/+AAH/AA/////gf+AA/+AAP/AAf////gf+AA/+AAP+AAf////gf+AA//AAf8AAP////wf+AA//AA/8AAH////wf+AA//AB/4AAH/AP/wf+AA//gD/wAAD/AA/4P+AA//wP/wAAB/gAf4P+AA//8//gAAB/gAf4P+AAf////AAAA/wAP8P+AAf////AAAAfwAH8P+AAf///+AAAAP4AH8P+AAf///8AAAAH8AD+P+AAP///4AAAAD8AD+P+AAP///wAAAAB+AB/P+AAP///gAAAAA/AB/H+AAP///AAAAAAfAA/H+AAH//+AAAAAAPAA/H+AAH//8AAAAAAHAAfn+AAD//4AAAAAABgAfn+AAD//gAAAAAAA4AP/+AAB//AAAAAAAAOAP/+AAA/8AAAAAAAADgH/+AAAf4AAAAAAAAAgH/+AAAfAAAAAAAAAACH/+AAA8AAAAAAAAAAD//+AADgAAAAAAAAAAAf/+AAiAAAAAAAAAAAAD//BwgAAAAAAAAAAAAAf/BwAAAAAAAAAAAAAAAOAAAAAAAAA';
+let LOGOc = null, LOGOm = null, LOGOt = null;
+function logoATO() {
+  if (LOGOc) return LOGOc; const D = LOGO_D, bin = atob(LOGO_B), cc = (D - 1) / 2, r = D / 2, P = 4, S = D + 2 * P + 3;
+  const let_ = (i, j) => i >= 0 && j >= 0 && i < D && j < D && (bin.charCodeAt((j * D + i) >> 3) >> (7 - ((j * D + i) & 7))) & 1;
+  LOGOc = mk(S, S); const x = LOGOc.getContext('2d'), id = x.createImageData(S, S), d = id.data;
+  LOGOm = mk(S, S); const xm = LOGOm.getContext('2d'), im = xm.createImageData(S, S);
+  const [ink, red, red2, red3, osso, pap] = [C.ink, C.red, C.red2, C.red3, C.osso, C.papel].map(hex);
+  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+    const u = i - P, v = j - P, dd = Math.hypot(u - cc, v - cc), ds = Math.hypot(u - 3 - cc, v - 3 - cc); let col = null;
+    if (ds <= r + 3) col = ink;
+    if (dd <= r + 3) col = ink;
+    if (dd <= r + 1) { col = (u - cc + v - cc) / (2 * r) + .15 > bay(u, v) * 1.4 ? red2 : red; if (let_(u - 2, v - 2) && dd <= r) col = red3; }
+    if (let_(u, v)) { col = (!let_(u + 1, v) || !let_(u, v + 1)) ? pap : osso; const q = (j * S + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = im.data[q + 3] = 255; }
+    if (col) { const q = (j * S + i) * 4; d[q] = col[0]; d[q + 1] = col[1]; d[q + 2] = col[2]; d[q + 3] = 255; }
+  }
+  x.putImageData(id, 0, 0); xm.putImageData(im, 0, 0); LOGOt = mk(S, S); LOGOc.cc = P + cc; return LOGOc;
+}
+// desenha o logo com brilho passando nas letras de tempos em tempos
+function poeLogo(cx, cy, t) {
+  const lg = logoATO(), x0 = Math.round(cx - lg.cc), y0 = Math.round(cy - lg.cc); g.drawImage(lg, x0, y0);
+  const f = (t % 3.2) / .7; if (f < 1) { const S = lg.width, tx = LOGOt.getContext('2d'), sx = -30 + f * (S + 60); tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, S, S); tx.drawImage(LOGOm, 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#ffffff'; for (let j = 0; j < S; j++) tx.fillRect(Math.round(sx - j * .5), j, 7, 1); tx.globalCompositeOperation = 'source-over'; g.drawImage(LOGOt, x0, y0); }
+}
 const CAPAS = [
 function (oy, pulo) {
   const ap = oy < 8, T0 = Math.max(oy + 2, 10), sR = ap ? 16 : 19, sT = ap ? 40 : 43, sV = ap ? 66 : 72;
@@ -1018,10 +1009,8 @@ function (oy, pulo) {
   { const r = Math.max(1, Math.round(sR * s1)); selo(g, CX - 2, ySelo - pulo, r); }
   R(g, 0, oy + 162, W, 12, C.ink); txt3(g, 'POOL PARTY · PRAIA DO ROSA', CX, oy + 166, C.osso, 'c');
   galeraSil(H - 22, T_);
-  disco(g, 62, oy + 272, 49, C.ink); disco(g, 62, oy + 272, 48, C.osso);
-  for (let y = oy + 214; y < oy + 334; y += 3) for (let x = 4; x < 122; x += 3) { const d = Math.hypot(x - 62, y - oy - 272); if (d > 50 && d < 60 && hash(x, y) < (60 - d) / 10) P1(g, x, y, C.osso); }
-  g.drawImage(BOBO, 6, oy + 176 - pulo * 2, 112, 184);
-  if (Math.floor(T_ * 4) % 2) { P1(g, 22, oy + 186, C.osso); P1(g, 30, oy + 180, C.osso); P1(g, 14, oy + 196, C.osso); }
+  { const lx = 63, ly = oy + 262 - pulo * 2; for (let y = ly - 72; y < ly + 72; y += 3) for (let x = 3; x < 124; x += 3) { const d = Math.hypot(x - lx, y - ly); if (d > 60 && d < 72 && hash(x, y) < (72 - d) / 12) P1(g, x, y, C.osso); } poeLogo(lx, ly, T_); }
+  if (Math.floor(T_ * 4) % 2) { P1(g, 14, oy + 206, C.osso); R(g, 112, oy + 214, 1, 3, C.osso); R(g, 111, oy + 215, 3, 1, C.osso); P1(g, 12, oy + 318, C.osso); }
   poe(rot('5 JOGOS', FA, 18, { cor: C.osso, borda: C.ink, sombra: C.ink }), 167, oy + 178);
   JOGOS.forEach(([, id], i) => { const cx = i < 4 ? 150 + (i % 2) * 34 : 167, cy = oy + 225 + Math.floor(i / 2) * 30 + Math.round(Math.sin(T_ * 3 + i * 1.3) * 1); iconeJogo(id, cx, cy, i); });
   const pr = Math.floor(T_ * 2) % 2, tj = rot('JOGAR', FA, 20, { cor: C.osso }); R(g, 127, oy + 305, 82, 28, C.ink); R(g, 125 + pr, oy + 303 + pr, 82, 28, C.ink); R(g, 126 + pr, oy + 304 + pr, 80, 26, C.osso); R(g, 128 + pr, oy + 306 + pr, 76, 22, C.ink); poe(tj, 166 + pr, oy + 309 + pr);
@@ -1034,7 +1023,7 @@ function telas() {
   if (!fontesOk) return;
   const oy = Math.round((H - 384) / 2);
   if (G.tela === 'inicio') {
-    CAPAS[0](oy, (T_ * 140 / 60) % 1 < .15 ? 1 : 0); papel(0, H - 22, W, 22, 9); txt3(g, 'VÔLEI · ALTINHA · AREIA · TRILHA · SURF', CX, H - 17, C.ink, 'c'); txt3(g, 'BATE O RECORDE E MARCA A @ATOCREATIVE', CX, H - 10, C.red, 'c');
+    achata(); CAPAS[0](oy, (T_ * 140 / 60) % 1 < .15 ? 1 : 0); papel(0, H - 22, W, 22, 9); txt3(g, 'VÔLEI · ALTINHA · AREIA · TRILHA · SURF', CX, H - 17, C.ink, 'c'); txt3(g, 'BATE O RECORDE E MARCA A @ATOCREATIVE', CX, H - 10, C.red, 'c');
   } else {
     const ven = G.eu > G.eles; cartaoFim(oy, 260);
     poe(rot(ven ? 'VOCÊ VENCEU!' : 'PERDEU!', FA, 32, { cor: ven ? C.red : C.ink, borda: ven ? C.ink : null, sombra: ven ? C.ink : C.red }), CX, oy + 54);
