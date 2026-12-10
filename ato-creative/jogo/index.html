@@ -1,4 +1,4 @@
-<title>ATO Pool Party</title>
+<title>ATO Tour de Verão</title>
 <meta name="claude:search" content="Jogo de vôlei na piscina em pixel art feito para a ATO Creative, edição Tour de Verão na Praia do Rosa. Você vê seu jogador de costas dentro da água e toca ou arrasta para os lados para ficar embaixo da bola: a ponta dos braços manda a bola na diagonal e o meio vira cortada. Pousada de madeira com chalés nos morros, sol vermelho, mar azul petróleo, DJ e galera dançando no deck. Visual de cartaz de rua em vermelho, preto e cinza-papel, como um arcade retrô.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +12,8 @@
    LAYOUT canvas em pé centralizado; no celular ocupa a altura toda */
 html,body{height:100%;margin:0;overflow:hidden;background:#0d0d0d}
 body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#caixa{position:fixed;inset:0;display:grid;place-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#0d0d0d}
-#tela{display:block;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;cursor:pointer}
+#caixa{position:fixed;inset:0;display:grid;place-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:radial-gradient(ellipse at 50% 45%,rgba(13,13,13,0) 25%,rgba(13,13,13,.8) 100%),radial-gradient(circle,rgba(13,13,13,.4) 1.4px,transparent 1.9px) 0 0/7px 7px,repeating-conic-gradient(from 0deg at 50% 45%,#c8102e 0 7.5deg,#a00c25 7.5deg 15deg),#86091f}
+#tela{display:block;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;cursor:pointer;box-shadow:0 0 0 4px #0d0d0d,0 24px 70px rgba(0,0,0,.7)}
 </style>
 <div id="caixa"><canvas id="tela" tabindex="0" aria-label="ATO Pool Party: toque ou arraste para os lados para ficar embaixo da bola"></canvas></div>
 <script>

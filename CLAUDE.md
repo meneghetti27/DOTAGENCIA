@@ -112,6 +112,11 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
 - **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, **título "ATO TOUR DE VERÃO"** (selo ATO grande + TOUR / DE / VERÃO em Anton; o dono pediu, antes era POOL PARTY) em Anton
   osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", bobo da corte (mural: taça, garrafa, pé na caixa ATO) 2x sob holofote, instruções curtas e botão JOGAR.
   O cartão de papel antigo foi reprovado ("feio, quero mais pika").
+  **Capa v2** (pedido "melhora a capa"): raios saem do selo ATO (o selo é o sol, com ondas de som), TOUR DE / VERÃO entrando com animação e tremida,
+  palmeiras em silhueta, mar azul petróleo com barbatana de tubarão passando, "5 JOGOS" com os ícones dos jogos, galera em silhueta pulando na batida embaixo.
+  No PC o fundo da página é o mesmo cartaz (raios vermelhos com retícula) em volta do jogo.
+- **Telas de fim**: cartão com fita e selo ATO, rank como carimbo vermelho torto, estrelas de meta (1 a 3 por jogo, mostradas também no menu) e
+  botões **DE NOVO** (joga o mesmo jogo de novo) e **MENU**. Vibração no celular em ponto perdido, cortada e vitória.
 - **Enfeites reais das festas** em pixel: boneco inflável de arlequim no canto direito; recortes de madeira (palhaço triste e mão com cartas A-T-O-♥) dos lados do DJ.
 - **Botão MENU** (aba vermelha no canto de cima, ou Esc) em todos os jogos volta pro menu.
 - **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = MUITA fumaça (baforadas grandes e anéis), tela tremendo e quadra encolhe 15 s com boias) e
