@@ -113,7 +113,7 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   intro calma 0–4,40 s (batida 9 = grave entra = `TR.D`), depois loop de 8 compassos do grave até a volta (`TR.L1` = batida 41). `batida()` segue a música, então bobo, galera, DJ e borda do DROP pulam no tempo dela.
   Reage ao jogo: volume sobe no rally/DROP e no DROP entra um grave extra em cada batida. O chiptune antigo só toca se a música não decodificar. Pra trocar a música: mesma receita (librosa pra BPM/fase/drop, loop de compassos inteiros).
 - **Abertura de fliperama** (pedido "faz a 9 afuuu"): o jogo abre com **cortinas vermelhas de teatro fechadas** (`cortinas(e, sobe)`: veludo com dobras, sanefa com franja dourada e selo ATO,
-  "TOCA PRA / ENTRAR NA FESTA" em dourado, bobo espiando pela fresta, embaixo "UMA PRODUÇÃO @ATOCREATIVE" (pedido do dono, no lugar de PRAIA DO ROSA); a porta antiga com fios no escuro foi reprovada: "esse começo n ta legal"). O toque libera o som e as cortinas **abrem** (som de cortina),
+  "TOCA PRA / ENTRAR NA FESTA" em dourado, bobo espiando pela fresta, embaixo "UMA PRODUÇÃO @ATOCREATIVE" (pedido do dono, no lugar de PRAIA DO ROSA); 3 **refletores** no chão do palco jogando círculos de luz que varrem a cortina, com facho (some quando a cortina abre); a porta antiga com fios no escuro foi reprovada: "esse começo n ta legal"). O toque libera o som e as cortinas **abrem** (som de cortina),
   presas nas laterais com cordão dourado; quando o bobo puxa os fios, as cortinas sobem e o título desce.
   Depois, sincronizado com a intro da música: holofote acende piscando → o bobo marionete desce pelos fios e quica → "HA! HA! HA!" → ele puxa os fios e "TOUR DE" / "VERÃO" descem pendurados →
   tela treme com vermelho piscando nas 2 últimas batidas → **no grave**: flash branco, tremida, confete, capa inteira aparece e o bobo voa pro canto dele. Toque pula (a música vai direto pro grave).
@@ -159,6 +159,8 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
 - **ALTINHA é com pé, joelho, ombro e cabeça (nunca mão)**: cada toque sorteia a parte (`PARTE`), a bola chega na altura dela e o boneco faz a pose (`spriteMini` frames 3 pé, 4 joelho, 5 ombro, 6 cabeça);
   as amigas também. Falas (as antigas foram reprovadas: "as falas dele estão ruins"): DE PÉ! / DE JOELHO! / DE OMBRO! / DE CABEÇA!, no toque perfeito DE LETRA! / JOELHINHO! / OMBRINHO! / CABECINHA!,
   a galera comenta em dourado (BAH, TRI! / BAGUAL! / ISSO, GURI!...) e quem passa fala TOMA! / VAI, GURI! / É TUA!. Só 1 fala na tela por vez.
+  **Mais natural** ("a bola só ia reta"): bola faz curva, as amigas andam pra receber e se mexem paradas, trocam passe entre elas e fazem embaixadinha (até 2 toques antes de voltar pra você).
+  **Tubarão no mar** escrevendo "ATO CREATIVE" com sangue (`tubaraoSangue`): barbatana passa letra por letra deixando rastro vermelho em degrau, fica uns segundos e some; repete a cada 17 s.
 - Falas das rivais quando ELAS fazem ponto (pedido do dono, com mais chance de sair): **"VAI TU TI FUDE!", "TÁ, TE ENTENDI!", "TOMA, PAI!"**.
 - **Rivais com personalidade** (pedido: "girias gauchas"): **JU** (morena, biquíni azul) e **DUDA** (loira, biquíni vermelho), balão de fala com o nome
   (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) com gírias gaúchas (BAH, TCHÊ, TRILEGAL, BAGUAL, CAPAZ,

@@ -1151,19 +1151,24 @@ function dropFx(oy) {
   if (G.flashCapa > 0) { g.globalAlpha = clamp(G.flashCapa, 0, 1) ** 1.5; R(g, 0, 0, W, H, C.osso); g.globalAlpha = 1; G.flashCapa -= dt * 3.2; }
 }
 // cortinas vermelhas de teatro (veludo com dobras, sanefa com franja dourada, luz da ribalta)
-const CORT = mk(1, 1); let CORTd = null; const CPAL = ['#2e020c', '#5c0616', '#86091f', '#a80e26', '#c8102e', '#e0283c', '#f2525f'].map(hex), OURO = ['#7a5418', '#b8862e', '#f2c94c', '#fff0a8'].map(hex);
+const CORT = mk(1, 1); let CORTd = null; const LUZP = ['#f2525f', '#ff7f7a', '#ffb29a', '#ffe2c4'].map(hex), CPAL = ['#2e020c', '#5c0616', '#86091f', '#a80e26', '#c8102e', '#e0283c', '#f2525f'].map(hex), OURO = ['#7a5418', '#b8862e', '#f2c94c', '#fff0a8'].map(hex);
 function cortinas(e, sobe, t) {
   if (CORT.width !== W || CORT.height !== H) { CORT.width = W; CORT.height = H; CORTd = CORT.getContext('2d').createImageData(W, H); }
   const d = CORTd.data; d.fill(0); const oy = Math.round((H - 384) / 2), topo = 9, chao = H - 12, tieY = oy + 236, nF = 6.5, fecha = 1 - e;
   const put = (x, y, c) => { if (x < 0 || x >= W || y < 0 || y >= H) return; const q = (y * W + x) * 4; d[q] = c[0]; d[q + 1] = c[1]; d[q + 2] = c[2]; d[q + 3] = 255; };
   const tom = (x, y, v, pal) => { const f = clamp(v, 0, .999) * (pal.length - 1), i = Math.floor(f); return pal[f - i > bay(x, y) ? i + 1 : i]; };
   const larg = CX + 2 + (22 - CX - 2) * e;
+  // refletores varrendo a cortina: mancha de luz + facho saindo do chão
+  const SP = fecha > .05 ? [0, 1, 2].map(i => { const sx = [30, CX, W - 30][i], sy = chao - 7, cx = CX + Math.sin(t * .55 + i * 2.2) * 80, cy = oy + 150 + Math.sin(t * .8 + i * 1.7) * 72; return { sx, sy, cx, cy, r: 27, dx: cx - sx, dy: cy - sy, l2: (cx - sx) ** 2 + (cy - sy) ** 2 }; }) : [];
+  const luz = (px, y) => { let L = 0; for (const q of SP) { const dd = Math.hypot(px - q.cx, (y - q.cy) * 1.15); L += dd < q.r - 3 ? .95 - .25 * (dd / q.r) ** 2 : dd < q.r ? .7 * (q.r - dd) / 3 : dd < q.r + 9 ? .12 * (q.r + 9 - dd) / 9 : 0;
+    const qx = px - q.sx, qy = y - q.sy, u = (qx * q.dx + qy * q.dy) / q.l2; if (u > 0 && u < 1) { const pd = Math.abs(qx * q.dy - qy * q.dx) / Math.sqrt(q.l2), w = 2 + q.r * .85 * u; if (pd < w) L += .38 * (1 - pd / w) * (.4 + .6 * u); } } return L * fecha; };
+  const tomL = (x, y, v) => v < 1 ? tom(x, y, v, CPAL) : tom(x, y, (v - 1) / .75, LUZP);
   for (let y = topo + 14; y < chao; y++) {
     const bw = Math.round(larg + e * (y > tieY ? (y - tieY) * .17 : (tieY - y) * .05) - e * 8 * Math.exp(-(((y - tieY) / 15) ** 2)));
     for (let x = 0; x < bw; x++) { const xr = x / Math.max(bw, 1);
       for (const lado of [0, 1]) { const px = lado ? W - 1 - x : x, ph = xr * nF * 6.2832 + Math.sin(y * .022 + t * .9 + lado * 2) * .55 * fecha + lado;
         let v = .5 + .36 * Math.cos(ph) - .3 * Math.exp(-(y - topo - 14) / 16) + .28 * Math.exp(-(chao - y) / 42) * fecha + .3 * Math.max(0, 1 - Math.hypot(px - CX, (y - oy - 200) * .8) / 95) * fecha - (xr > .97 ? .25 : 0);
-        if (y >= chao - 4) put(px, y, (px + y) % 3 === 0 ? OURO[0] : OURO[y === chao - 4 ? 3 : 2]); else put(px, y, tom(px, y, v, CPAL)); } }
+        if (y >= chao - 4) put(px, y, (px + y) % 3 === 0 ? OURO[0] : OURO[y === chao - 4 ? 3 : 2]); else put(px, y, SP.length ? tomL(px, y, v - .14 * fecha + luz(px, y)) : tom(px, y, v, CPAL)); } }
     if (e > .3) for (const lado of [0, 1]) if (Math.abs(y - tieY) < 2) for (let k = -2; k <= 4; k++) put(lado ? W - 1 - (bw + k - 3) : bw + k - 3, y, OURO[2 + (k & 1)]);
   }
   if (e > .3) for (const lado of [0, 1]) { const bw = Math.round(larg - e * 8); for (let j = 0; j < 9; j++) for (let k = -1; k <= 1; k++) put(lado ? W - 1 - (bw + 1 + k) : bw + 1 + k, tieY + 2 + j, OURO[j > 6 ? 1 : 2 - (k === 1 ? 1 : 0)]); }
@@ -1173,6 +1178,9 @@ function cortinas(e, sobe, t) {
       const v = .52 + .34 * Math.cos((y - topo - 3) / (fundo - topo - 3) * 9.4) - .22 * Math.abs(fr - .5); put(x, y, tom(x, y, v, CPAL)); }
     if (x % 54 === 0 || x % 54 === 53) for (let j = 0; j < 8; j++) put(x, topo + 15 + j, OURO[j > 5 ? 3 : 2]); }
   CORT.getContext('2d').putImageData(CORTd, 0, 0); g.drawImage(CORT, 0, -Math.round(sobe));
+  for (const q of SP) { const x = q.sx, y = chao - 4 - Math.round(sobe), a = Math.atan2(q.dy, q.dx), lx = Math.round(x + Math.cos(a) * 4), ly = Math.round(y - 5 + Math.sin(a) * 3);
+    const bx = Math.round(x + Math.cos(a) * 6), by = Math.round(y - 7 + Math.sin(a) * 6);
+    R(g, x - 5, y - 2, 11, 2, C.ink); R(g, x - 1, y - 6, 3, 5, C.ink); disco(g, x, y - 7, 5, C.ink); disco(g, x, y - 7, 4, '#2f2f36'); disco(g, bx, by, 3.5, C.ink); disco(g, bx, by, 2.5, '#fff0a8'); disco(g, bx, by, 1.5, '#ffffff'); }
   if (fontesOk && sobe < 40) selo(g, CX, topo + 13 - Math.round(sobe), 11);
 }
 function telaAbertura() {
@@ -1732,25 +1740,56 @@ function isoFundo() {
   for (const [cx2, cy2] of [[200, 196], [206, 200]]) { const [px, py] = isoP(cx2, cy2); for (const dx of [-1, 1]) { elip(x, px + dx * 2, py, 1, 2, IC.ol); P1(x, px + dx * 2, py, dx < 0 ? C.red : C.az); } }
   ISOBG = c; return c;
 }
+// tubarão escrevendo "ATO CREATIVE" com sangue no mar (altinha)
+let TUBM = null;
+function tubaraoSangue(tm) {
+  if (!fontesOk || tm < 2) return;
+  if (!TUBM) { const cv = rot('ATO CREATIVE', FA, 17, { cor: '#ffffff' }), w = cv.width, h = cv.height, dd = cv.getContext('2d').getImageData(0, 0, w, h).data, on = (i, j) => i >= 0 && j >= 0 && i < w && j < h && dd[(j * w + i) * 4 + 3] > 100;
+    const mx = mk(8, 8).getContext('2d'), TX = 'ATO CREATIVE'; mx.font = `17px ${FA}`; const ini = [...TX].map((_, k) => cv.ax + mx.measureText(TX.slice(0, k)).width - 1);
+    const cols = [], halo = [], off = []; for (let i = 0; i < w; i++) { const c = [], hc = []; for (let j = 0; j < h; j++) { if (on(i, j)) c.push(j); else if (on(i - 1, j - 1)) hc.push(j); } let k = 0; while (k + 1 < ini.length && ini[k + 1] <= i) k++; cols.push(c); halo.push(hc); off.push(Math.round(k * 3.2)); }
+    TUBM = { w, h, cols, halo, off, mid: cols.map(c => c.length ? c.reduce((a, b) => a + b, 0) / c.length : h / 2) }; }
+  const { w, h, cols, halo, off, mid } = TUBM, CY = 17, ph = (tm - 2) % CY, x0 = ISOO.x + 4, y0 = Math.max(48, ISOO.y - 176), WR = 6, vel = (w + 8) / WR;
+  const prog = ph < WR ? ph * vel - 4 : w + 4, al = ph < 11 ? 1 : ph < 13 ? 1 - (ph - 11) / 2 : 0;
+  if (al > 0) { g.globalAlpha = al;
+    for (let i = 0; i < Math.min(w, Math.floor(prog)); i++) { const age = (prog - i) / vel, yb = y0 + off[i];
+      if (age > .4) { g.globalAlpha = al * (age > 1.2 ? .7 : .35); for (const j of halo[i]) P1(g, x0 + i, yb + j, '#5e0612'); g.globalAlpha = al; }
+      for (const j of cols[i]) { const r = hash(i, j * 7); P1(g, x0 + i, yb + j, age < .25 ? '#ff4a5a' : r < .14 ? '#a50f1f' : '#d0132f'); } }
+    g.globalAlpha = 1; }
+  // barbatana: escreve e depois vai embora pra direita
+  const fp = ph < WR ? prog + 3 : ph < 9 ? w + 3 + (ph - WR) * 30 : -1;
+  if (fp >= 0 && fp < w + 80) { const ic = clamp(Math.round(fp), 0, w - 1), fx = Math.round(x0 + fp), fy = Math.round(y0 + (fp < w ? off[ic] + mid[ic] : fp * .45 + h / 2) - 4 + Math.sin(T_ * 7) * 2);
+    for (let j = 0; j < 7; j++) { const xa = fx - Math.round(j * .9), xb = fx + Math.round(j * .25); R(g, xa, fy + j, xb - xa + 1, 1, '#3d4a57'); P1(g, xa, fy + j, '#6b7a88'); }
+    P1(g, fx, fy - 1, '#3d4a57'); R(g, fx - 8, fy + 7, 13, 1, '#e8fbf6'); for (let k = 1; k < 5; k++) if (Math.floor(T_ * 10 + k) % 3) P1(g, fx - 8 - k * 2, fy + 7 + (k & 1), '#e8fbf6');
+    if (ph < WR && Math.random() < .35) G.parts.push({ x: fx - 3, y: fy + 6, vx: -10 - Math.random() * 15, vy: -12 - Math.random() * 14, cor: Math.random() < .6 ? '#c8102e' : '#7a0817', v: .5, g: 60 }); }
+}
 const PARTE = [{ n: 'DE PÉ!', top: 'DE LETRA!', h: 6, f: 3 }, { n: 'DE JOELHO!', top: 'JOELHINHO!', h: 11, f: 4 }, { n: 'DE OMBRO!', top: 'OMBRINHO!', h: 18, f: 5 }, { n: 'DE CABEÇA!', top: 'CABECINHA!', h: 24, f: 6 }];
 const parteAl = () => PARTE[Math.floor(Math.random() * PARTE.length)];
 const GALERA_AL = ['BAH, TRI!', 'BAGUAL!', 'ISSO, GURI!', 'QUE TRI!', 'CAPAZ!', 'TCHÊ!', 'BAH, MERMÃO!'], PASSA_AL = ['TOMA!', 'VAI, GURI!', 'SEGURA ESSA!', 'É TUA!', 'OLHA ELA!'];
 MINI.altinha = {
   rot: 'TOQUES',
-  ini() { isoFundo(); ISOO = { x: CX, y: Math.round(H * .5) }; this.p = { x: 28, y: 28 }; this.amigos = [{ x: -32, y: -30, f: 0 }, { x: -34, y: 26, f: 0 }, { x: 26, y: -34, f: 0 }]; this.kick = 0; this.vida = 1; this.bola = null; this.prt = PARTE[0]; this.passe(0, .6); const s0 = isoP(this.p.x, this.p.y); M.alvo = s0[0]; M.alvoY = s0[1]; },
+  ini() { isoFundo(); ISOO = { x: CX, y: Math.round(H * .5) }; this.p = { x: 28, y: 28 }; this.amigos = [[-32, -30], [-34, 26], [26, -34]].map(([x, y]) => ({ x, y, hx: x, hy: y, tx: x, ty: y, idle: Math.random() * 2, f: 0, anda: 0 })); this.cad = 0; this.tub = { t0: T_ - 2 }; this.kick = 0; this.vida = 1; this.bola = null; this.prt = PARTE[0]; this.passe(0, .6); const s0 = isoP(this.p.x, this.p.y); M.alvo = s0[0]; M.alvoY = s0[1]; },
   fala(txt, cor, x, y) { G.msgs = G.msgs.filter(m => m.tipo !== 'p'); G.msgs.push({ tipo: 'p', txt, cor, t: 0, x, y }); },
-  passe(de, extra = 0) { const a = this.amigos[de], R0 = Math.min(9 + M.pts * 1.1, 32), an = Math.random() * 6.28, tx = clamp(this.p.x + Math.cos(an) * R0 * Math.random(), -40, 40), ty = clamp(this.p.y + Math.sin(an) * R0 * Math.random(), -40, 40); this.prt = parteAl(); const ap = a.prt || PARTE[3]; this.bola = { x0: a.x, y0: a.y, h0: ap.h, x1: tx, y1: ty, h1: this.prt.h, T: Math.max(.8, 1.65 - M.pts * .018) + extra, t: 0, A: 42 + Math.random() * 24, para: 'eu' }; a.f = .3;
+  passe(de, extra = 0) { const a = this.amigos[de], R0 = Math.min(9 + M.pts * 1.1, 32), an = Math.random() * 6.28, tx = clamp(this.p.x + Math.cos(an) * R0 * Math.random(), -40, 40), ty = clamp(this.p.y + Math.sin(an) * R0 * Math.random(), -40, 40); this.prt = parteAl(); const ap = a.prt || PARTE[3]; this.bola = { x0: a.x, y0: a.y, h0: ap.h, x1: tx, y1: ty, h1: this.prt.h, T: Math.max(.8, 1.65 - M.pts * .018) + extra, t: 0, A: 42 + Math.random() * 24, para: 'eu', cv: extra ? 0 : this.curva() }; a.f = .3; a.idle = .4 + Math.random();
     if (M.pts > 0 && Math.random() < .4) { const [sx, sy] = isoP(a.x, a.y, 34); this.fala(Math.random() < .5 ? ap.n : PASSA_AL[Math.floor(Math.random() * PASSA_AL.length)], C.osso, sx, sy); } som('rival'); },
+  pertoDe(a) { const an = Math.random() * 6.28, r = 4 + Math.random() * 9; a.tx = clamp(a.hx + Math.cos(an) * r, -46, 46); a.ty = clamp(a.hy + Math.sin(an) * r, -46, 46); a.idle = 99; return [a.tx, a.ty]; },
+  curva() { return (Math.random() - .5) * 18; },
+  amigaToca(de) { const a = this.amigos[de], ap = a.prt || PARTE[3]; a.f = .3; a.idle = .4 + Math.random();
+    if (this.cad < 2 && M.pts > 1 && Math.random() < .42) { this.cad++;
+      if (Math.random() < .35) { a.prt = parteAl(); this.bola = { x0: a.x, y0: a.y, h0: ap.h, x1: a.x + (Math.random() - .5) * 3, y1: a.y + (Math.random() - .5) * 3, h1: a.prt.h, T: .5, t: 0, A: 22, para: de, cv: 0 }; a.idle = 99; if (Math.random() < .5) { const [sx, sy] = isoP(a.x, a.y, 34); this.fala(Math.random() < .5 ? 'EMBAIXADINHA!' : ap.n, C.osso, sx, sy); } som('bate'); return; }
+      const k = [0, 1, 2].filter(i => i !== de)[Math.floor(Math.random() * 2)], q = this.amigos[k], [lx, ly] = this.pertoDe(q); q.prt = parteAl();
+      this.bola = { x0: a.x, y0: a.y, h0: ap.h, x1: lx, y1: ly, h1: q.prt.h, T: .75 + Math.random() * .35, t: 0, A: 34 + Math.random() * 22, para: k, cv: this.curva() }; som('rival');
+      if (Math.random() < .3) { const [sx, sy] = isoP(a.x, a.y, 34); this.fala(ap.n, C.osso, sx, sy); } return; }
+    this.cad = 0; this.passe(de); },
   raio() { return Math.max(10, 13.5 - M.pts * .1); },
   bot() { ISOO = { x: CX, y: Math.round(H * .5) }; const b = this.bola; if (b && b.para === 'eu') { const [sx, sy] = isoP(b.x1 + 1, b.y1); M.alvo = sx; M.alvoY = sy; } },
   passo(dt) {
     ISOO = { x: CX, y: Math.round(H * .5) }; const [ax, ay] = isoInv(M.alvo, M.alvoY ?? H / 2); let tx = ax, ty = ay; const r = Math.hypot(tx, ty); if (r > 46) { tx *= 46 / r; ty *= 46 / r; }
     const dx = tx - this.p.x, dy = ty - this.p.y, dd = Math.hypot(dx, dy), st = Math.min(dd, 80 * dt); if (dd > .01) { this.p.x += dx / dd * st; this.p.y += dy / dd * st; } this.anda = dd > 1.5;
-    const sp = isoP(this.p.x, this.p.y); M.x = sp[0]; M.y = sp[1]; this.kick -= dt; this.amigos.forEach(a => a.f -= dt);
+    const sp = isoP(this.p.x, this.p.y); M.x = sp[0]; M.y = sp[1]; this.kick -= dt; this.amigos.forEach(a => { a.f -= dt; a.idle -= dt; if (a.idle <= 0) { a.idle = 1.4 + Math.random() * 2.2; a.tx = a.hx + (Math.random() - .5) * 12; a.ty = a.hy + (Math.random() - .5) * 12; } const ex = a.tx - a.x, ey = a.ty - a.y, ed = Math.hypot(ex, ey), vs = a.idle > 50 ? 75 : 26, st2 = Math.min(ed, vs * dt); if (ed > .01) { a.x += ex / ed * st2; a.y += ey / ed * st2; } a.anda = ed > .6; });
     const b = this.bola; if (!b) return; b.t += dt;
     if (!b.cai && b.t >= b.T) {
-      if (b.para === 'eu') { const off = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y); if (off <= this.raio()) { M.pts++; this.kick = .3; const de = Math.floor(Math.random() * 3), a = this.amigos[de]; a.prt = parteAl(); this.bola = { x0: b.x1, y0: b.y1, h0: this.prt.h, x1: a.x, y1: a.y, h1: a.prt.h, T: Math.max(.6, 1 - M.pts * .01), t: 0, A: 50, para: de }; som(off < 4 ? 'cortada' : 'bate'); impacto(off < 4 ? .14 : .06, off < 4 ? 1.6 : .8, off < 4 ? .05 : 0, off < 4 ? .03 : 0); this.fala(off < 4 ? this.prt.top : this.prt.n, off < 4 ? C.red : C.osso, M.x, M.y - 40); if (off < 4 && Math.random() < .5) { const q = this.amigos[(de + 1) % 3], [qx, qy] = isoP(q.x, q.y, 34); setTimeout(() => { if (G.tela === 'mini' && M.tipo === 'altinha') this.fala(GALERA_AL[Math.floor(Math.random() * GALERA_AL.length)], '#f2c94c', qx, qy); }, 450); } if (M.pts % 10 === 0) { grito(M.pts + ' TOQUES!', C.red); confete(); } } else if (this.vida > 0 && M.pts > 0) { this.vida = 0; const de = Math.floor(Math.random() * 3), a = this.amigos[de]; a.f = .5; a.prt = parteAl(); this.bola = { x0: b.x1, y0: b.y1, h0: 6, x1: a.x, y1: a.y, h1: a.prt.h, T: .9, t: 0, A: 40, para: de }; grito('UFA! SALVARAM!', C.red); som('bate'); impacto(.3, 2.5, .12); } else { b.cai = true; b.hv = 0; b.h = b.h1; } }
-      else this.passe(b.para);
+      if (b.para === 'eu') { const off = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y); if (off <= this.raio()) { M.pts++; this.kick = .3; const de = Math.floor(Math.random() * 3), a = this.amigos[de], [lx, ly] = this.pertoDe(a); a.prt = parteAl(); this.bola = { cv: this.curva(), x0: b.x1, y0: b.y1, h0: this.prt.h, x1: lx, y1: ly, h1: a.prt.h, T: Math.max(.6, 1 - M.pts * .01), t: 0, A: 50, para: de }; som(off < 4 ? 'cortada' : 'bate'); impacto(off < 4 ? .14 : .06, off < 4 ? 1.6 : .8, off < 4 ? .05 : 0, off < 4 ? .03 : 0); this.fala(off < 4 ? this.prt.top : this.prt.n, off < 4 ? C.red : C.osso, M.x, M.y - 40); if (off < 4 && Math.random() < .5) { const q = this.amigos[(de + 1) % 3], [qx, qy] = isoP(q.x, q.y, 34); setTimeout(() => { if (G.tela === 'mini' && M.tipo === 'altinha') this.fala(GALERA_AL[Math.floor(Math.random() * GALERA_AL.length)], '#f2c94c', qx, qy); }, 450); } if (M.pts % 10 === 0) { grito(M.pts + ' TOQUES!', C.red); confete(); } } else if (this.vida > 0 && M.pts > 0) { this.vida = 0; const de = Math.floor(Math.random() * 3), a = this.amigos[de]; a.f = .5; a.prt = parteAl(); const [lx, ly] = this.pertoDe(a); this.bola = { cv: 0, x0: b.x1, y0: b.y1, h0: 6, x1: lx, y1: ly, h1: a.prt.h, T: .9, t: 0, A: 40, para: de }; grito('UFA! SALVARAM!', C.red); som('bate'); impacto(.3, 2.5, .12); } else { b.cai = true; b.hv = 0; b.h = b.h1; } }
+      else this.amigaToca(b.para);
     }
     if (b.cai) { b.hv += 300 * dt; b.h -= b.hv * dt; if (b.h <= 0) { b.h = 0; const [sx, sy] = isoP(b.x1, b.y1); for (let i = 0; i < 12; i++) G.parts.push({ x: sx, y: sy, vx: (Math.random() - .5) * 60, vy: -30 - Math.random() * 40, cor: IC.arM2, v: .6, g: 200 }); som('agua'); acabaMini('CAIU NA AREIA!'); } }
   },
@@ -1759,13 +1798,14 @@ MINI.altinha = {
     const sw = 3 + 3 * Math.sin(t * 1.2);
     for (let wx = -260; wx < 260; wx++) { const c0 = costa(wx), a = isoP(wx, c0 - sw), b2 = isoP(wx, c0 - sw - 9 - Math.sin(t * 1.2 + 1) * 2); if (a[0] < -2 || a[0] > W + 2) continue; P1(g, a[0], a[1], '#ffffff'); P1(g, a[0], a[1] + 1, IC.m0); if (hash(wx >> 2, 3) < .6) P1(g, b2[0], b2[1], '#e8fbf6'); }
     for (let i = 0; i < 24; i++) { const [sx, sy] = isoP(-200 + hash(i, 1) * 300, -90 - hash(i, 2) * 160); if (Math.sin(t * 3 + i * 2) > .7) { P1(g, sx, sy, '#ffffff'); P1(g, sx + 1, sy, '#ffffff'); } }
+    tubaraoSangue(M.t);
     { const a = t * .5, fx = -60 + Math.cos(a) * 50, fy = -150 + Math.sin(a) * 25, [sx, sy] = isoP(fx, fy); for (let j = 0; j < 7; j++) R(g, sx - j / 2, sy - 7 + j, j / 2 + 1, 1, j < 1 ? C.osso : '#5a7f96'); R(g, sx - 5, sy, 11, 1, '#e8fbf6'); }
     for (let i = 0; i < 3; i++) { const x = ((t * 12 + i * 90) % (W + 40)) - 20, y = 40 + i * 22 + Math.sin(t * 2 + i) * 3, a = Math.floor(t * 6 + i) % 2; P1(g, x, y, C.osso); P1(g, x - 1, y - a, C.osso); P1(g, x + 1, y - a, C.osso); P1(g, x - 2, y - 1 + a, IC.ol); P1(g, x + 2, y - 1 + a, IC.ol); }
     const b = this.bola, gal = galPraia(), beat = Math.floor(batida()), itens = [];
     for (const [wx, wy, k, fl] of [[236, 150, 0, 0], [246, 166, 2, 1], [228, 168, 3, 0]]) { const [sx, sy] = isoP(wx, wy); if (sy > H + 4) continue; elip(g, sx, sy, 5, 2, IC.arM2); g.save(); if (fl) { g.translate(sx * 2, 0); g.scale(-1, 1); } poeMini(gal[k][(beat + k) % 4 === 0 ? 2 : 0], sx, sy + 1, 1); g.restore(); }
-    this.amigos.forEach((a, i) => itens.push({ k: a.x + a.y, f: () => { const [sx, sy] = isoP(a.x, a.y); elip(g, sx, sy, 6, 2, IC.arM2); poeMini(gal[i][a.f > 0 ? (a.prt || PARTE[3]).f : (beat + i) % 4 === 0 ? 2 : 0], sx, sy + 1, 1); } }));
+    this.amigos.forEach((a, i) => itens.push({ k: a.x + a.y, f: () => { const [sx, sy] = isoP(a.x, a.y); elip(g, sx, sy, 6, 2, IC.arM2); poeMini(gal[i][a.f > 0 ? (a.prt || PARTE[3]).f : a.anda ? (Math.floor(T_ * 8 + i) % 2 ? 2 : 0) : (beat + i) % 4 === 0 ? 2 : 0], sx, sy + 1, 1); } }));
     itens.push({ k: this.p.x + this.p.y, f: () => { const [sx, sy] = isoP(this.p.x, this.p.y); elip(g, sx, sy, 7, 2, IC.arM2); poeMini(SPR_EU_P[this.kick > 0 ? this.prt.f : this.anda ? (Math.floor(T_ * 8) % 2 ? 2 : 0) : 0], sx, sy + 1, 1); } });
-    if (b) { const u = Math.min(1, b.t / b.T), bx = b.cai ? b.x1 : b.x0 + (b.x1 - b.x0) * u, by = b.cai ? b.y1 : b.y0 + (b.y1 - b.y0) * u, bh = b.cai ? b.h : b.h0 + (b.h1 - b.h0) * u + 4 * b.A * u * (1 - u);
+    if (b) { const u = Math.min(1, b.t / b.T), bl = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) || 1, cvo = b.cai ? 0 : (b.cv || 0) * Math.sin(Math.PI * u), bx = b.cai ? b.x1 : b.x0 + (b.x1 - b.x0) * u - (b.y1 - b.y0) / bl * cvo, by = b.cai ? b.y1 : b.y0 + (b.y1 - b.y0) * u + (b.x1 - b.x0) / bl * cvo, bh = b.cai ? b.h : b.h0 + (b.h1 - b.h0) * u + 4 * b.A * u * (1 - u);
       const [gx, gy] = isoP(bx, by); elip(g, gx, gy, Math.max(1, 4 - bh / 30), Math.max(1, 2 - bh / 60), IC.arM2);
       if (b.para === 'eu' && !b.cai) { const [rx, ry] = isoP(b.x1, b.y1), ok = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y) <= this.raio(); anel(g, rx, ry, 14, 7, ok ? C.osso : C.red, 2); }
       itens.push({ k: bx + by + .5, f: () => { const [sx, sy] = isoP(bx, by, bh); g.drawImage(BOLA[9][Math.floor(T_ * 10) & 7], Math.round(sx - 4), Math.round(sy - 4)); } }); }
