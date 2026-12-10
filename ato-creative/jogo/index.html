@@ -87,6 +87,15 @@ function rot(str, fonte, tam, o = {}) {
   for (let j = 0; j < oh; j++) for (let i = 0; i < ow; i++) { const si = i - b + x0, sj = j - b + y0; let col = null; if (sh && dil(si - sh, sj - sh)) col = cs; if (b && dil(si, sj)) col = cb; if (at(si, sj)) col = cf; if (col) { const q = (j * ow + i) * 4; D[q] = col[0]; D[q + 1] = col[1]; D[q + 2] = col[2]; D[q + 3] = 255; } }
   c2.putImageData(id, 0, 0); if (fontesOk) CACHE.set(k, cv); return cv;
 }
+// mãozinha de tutorial (mostra o gesto de arrastar nos primeiros segundos)
+const MAO = ['...XX......', '..XOOX.....', '..XOOX.....', '..XOOXXX...', '..XOOXOOXX.', 'XXXOOXOOXOX', 'XOOOOOOOXOX', 'XOOOOOOOOOX', '.XOOOOOOOOX', '.XOOOOOOOX.', '..XOOOOOOX.', '..XOOOOOX..', '...XXXXXX..'];
+let MAOc = null;
+function maozinha(t, dois) {
+  if (!MAOc) { MAOc = mk(11, 13); const x = MAOc.getContext('2d'); MAO.forEach((l, j) => [...l].forEach((ch, i) => { if (ch !== '.') P1(x, i, j, ch === 'X' ? C.ink : C.osso); })); }
+  const a = t * 2.6, hx = Math.round(CX + Math.sin(a) * 34), hy = Math.round(H - 54 + (dois ? Math.sin(a * 2) * 6 : 0));
+  for (let k = 1; k <= 3; k++) { const b = a - k * .18; R(g, Math.round(CX + Math.sin(b) * 34) - 1, Math.round(H - 54 + (dois ? Math.sin(b * 2) * 6 : 0)) - 1, 2, 2, k === 1 ? C.osso : C.papel); }
+  anel(g, hx, hy, 7, 3, C.red, 1); g.drawImage(MAOc, hx - 8, hy - 2, 22, 26);
+}
 const poe = (cv, x, y, al = 'c', c = g) => c.drawImage(cv, Math.round(al === 'c' ? x - cv.width / 2 : al === 'd' ? x - cv.width : x), Math.round(y));
 
 // ---------- bola em pixel (referência do dono) ----------
@@ -712,7 +721,7 @@ function hud() {
     poe(rot(String(G.eu), FA, 20, { cor: C.red, borda: C.ink }), CX - 27, 22); poe(rot(String(G.eles), FA, 20, { cor: C.ink }), CX + 27, 23); selo(g, CX, 27, 7);
     if (G.nug > 0) barra(4, 'ICE NUG', '#d6f0ff', G.nug / T_NUG); if (G.jag > 0) barra(W - 52, 'JÄGER', JG.or, G.jag / T_JAG);
     if (G.rally >= 3) poe(rot('RALLY ' + G.rally, FP, 8, { cor: C.osso, borda: C.ink }), CX, 47);
-    if (G.fase !== 'jogo' && G.eu + G.eles === 0 && G.tFase > .3) poe(rot('ARRASTA PRO LADO', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (G.fase !== 'jogo' && G.eu + G.eles === 0 && G.tFase > .3) { poe(rot('ARRASTA PRO LADO', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16); maozinha(T_, false); }
   }
   for (const m of G.msgs) {
     if (m.tipo === 'j') { tituloJag(m.t); continue; }
@@ -991,7 +1000,7 @@ MINI.areia = {
     if (this.cal > .35) { const k = (this.cal - .35) / .65, ew = Math.round(10 + 30 * k); for (let y = 9; y < H; y += 1) for (let x = 0; x < ew; x++) { const f = 1 - x / ew; if (bay(x, y) < f * f * .8 * k) { P1(g, x, y, f > .6 && k > .6 ? C.red : '#e8823c'); P1(g, W - 1 - x, y, f > .6 && k > .6 ? C.red : '#e8823c'); } } }
     R(g, 5, 48, 12, 124, C.ink); R(g, 6, 49, 10, 122, C.osso); const hb = Math.round(118 * this.cal); for (let j = 0; j < hb; j++) R(g, 7, 169 - j, 8, 1, j / 118 > .7 ? C.red : j / 118 > .4 ? '#e8823c' : '#f0c060'); for (let j = 20; j < 118; j += 20) R(g, 13, 169 - j, 3, 1, C.ink); disco(g, 11, 176, 8, C.ink); disco(g, 11, 176, 7, this.cal > .7 ? C.red : '#e8823c'); txt3(g, 'PÉ', 11, 174, C.osso, 'c'); if (this.cal > .55) for (let i = 0; i < 3; i++) { const fx = 7 + i * 4, fh = 3 + Math.round(Math.abs(Math.sin(t * 9 + i * 2)) * 4); R(g, fx, 47 - fh, 2, fh, i === 1 ? '#f0c060' : C.red); } else txt3(g, 'PÉ', 11, 41, C.ink, 'c');
     { const bx = W - 13, k = clamp(this.dist / 250, 0, 1); R(g, bx, 48, 9, 124, C.ink); R(g, bx + 1, 49, 7, 122, '#e8cfa0'); const hb = Math.round(120 * k); R(g, bx + 1, 170 - hb, 7, hb + 1, IC.m2); for (let j = 0; j < hb; j += 3) P1(g, bx + 2 + (j % 5), 169 - j, IC.m0); euTopoMini(bx + 4, 168 - hb); for (let x = bx - 1; x < bx + 10; x++) P1(g, x, 44 + Math.round(Math.sin(x * .9 + t * 4)), IC.m2); txt3(g, 'MAR', bx + 4, 38, C.ink, 'c'); }
-    if (M.t < 3 && fontesOk) poe(rot('PISA NA CANGA E SOMBRA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (M.t < 3 && fontesOk) { poe(rot('PISA NA CANGA E SOMBRA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16); if (M.t < 2.6 || Math.floor(M.t * 8) % 2) maozinha(M.t, true); }
   }
 };
 function euTopoMini(x, y) { disco(g, x, y, 3, C.ink); disco(g, x, y, 2, C.red); }
@@ -1190,7 +1199,7 @@ MINI.trilha = {
     R(g, 3, 13, 68, 16, C.ink); txt3(g, 'TRALHA ' + this.pilha.length, 6, 15, C.osso); this.pilha.forEach((k, i) => { const sp = tralha(k), w = 7, h = Math.max(2, Math.round(sp.height * w / sp.width)); g.drawImage(sp, 6 + i * 7, 27 - h, w, h); });
     R(g, W - 8, 48, 3, 120, C.ink); R(g, W - 7, 49, 1, 118, C.g3); disco(g, W - 7, 49 + Math.round(118 * clamp(M.pts / 400, 0, 1)), 3, C.red); txt3(g, 'MAR', W - 7, 172, C.az, 'c');
     if (this.fora && Math.floor(t * 6) % 2) txt3(g, 'VOLTA PRA TRILHA!', CX, this.PY + 14, C.red, 'c');
-    if (M.t < 3 && fontesOk) poe(rot('FICA NA TRILHA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (M.t < 3 && fontesOk) { poe(rot('FICA NA TRILHA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16); if (M.t < 2.6 || Math.floor(M.t * 8) % 2) maozinha(M.t, false); }
   }
 };
 // ---------- altinha isométrica ----------
@@ -1305,7 +1314,7 @@ MINI.altinha = {
       if (b.para === 'eu' && !b.cai) { const [rx, ry] = isoP(b.x1, b.y1), ok = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y) <= this.raio(); anel(g, rx, ry, 14, 7, ok ? C.osso : C.red, 2); }
       itens.push({ k: bx + by + .5, f: () => { const [sx, sy] = isoP(bx, by, bh); g.drawImage(BOLA[9][Math.floor(T_ * 10) & 7], Math.round(sx - 4), Math.round(sy - 4)); } }); }
     itens.sort((p, q) => p.k - q.k).forEach(i => i.f());
-    if (M.t < 3 && fontesOk) poe(rot('VAI ONDE A BOLA CAI', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (M.t < 3 && fontesOk) { poe(rot('VAI ONDE A BOLA CAI', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16); if (M.t < 2.6 || Math.floor(M.t * 8) % 2) maozinha(M.t, true); }
   }
 };
 // ---------- surf ----------
@@ -1407,7 +1416,7 @@ MINI.surf = {
     if (this.tubo && this.CORT) for (let x = Math.round(this.p.x - 13); x < this.p.x + 13; x++) { if (hash(x, 0) >= .38) continue; const so = hash(x, 1) * 60; for (let y = Math.round(this.p.y - 21); y < this.p.y + 6; y++) if (this.CORT(x, y) < 1 && (y + t * 46 + so) % 15 < 7) P1(g, x, y, '#d8f6f0'); }
     if (this.tubo && Math.floor(t * 8) % 2) txt3(g, 'TUBO X3', this.p.x, this.p.y + 8, C.osso, 'c');
     txt3(g, 'ONDA ' + this.onda, 6, 14, C.ink); 
-    if (M.t < 3 && fontesOk) poe(rot('ARRASTA O SURFISTA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (M.t < 3 && fontesOk) { poe(rot('ARRASTA O SURFISTA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16); if (M.t < 2.6 || Math.floor(M.t * 8) % 2) maozinha(M.t, true); }
   }
 };
 // ---------- entrada ----------
