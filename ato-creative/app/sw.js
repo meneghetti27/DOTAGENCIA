@@ -1,6 +1,6 @@
 // Service worker do ATO Tour de Verão (gerado pelo build.py: não editar sw.js, editar sw.modelo.js)
 // Jogo abre offline depois da 1ª visita. Ranking (/api) sempre pela rede. Telão sempre pela rede.
-const V = 'ato-86b8a3f9ed';
+const V = 'ato-e3f7dc2bc6';
 const BASE = ['/', '/manifest.webmanifest', '/icones/icon-192.png', '/icones/icon-512.png', '/icones/apple-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

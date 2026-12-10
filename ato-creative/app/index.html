@@ -29,7 +29,7 @@
 html,body{height:100%;margin:0;overflow:hidden;background:#0d0d0d}
 body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #caixa{position:fixed;inset:0;display:grid;place-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:radial-gradient(ellipse at 50% 45%,rgba(13,13,13,0) 25%,rgba(13,13,13,.8) 100%),radial-gradient(circle,rgba(13,13,13,.4) 1.4px,transparent 1.9px) 0 0/7px 7px,repeating-conic-gradient(from 0deg at 50% 45%,#c8102e 0 7.5deg,#a00c25 7.5deg 15deg),#86091f}
-#tela{display:block;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;cursor:pointer;box-shadow:0 0 0 4px #0d0d0d,0 24px 70px rgba(0,0,0,.7)}
+#tela{display:block;image-rendering:auto;outline:none;cursor:pointer;box-shadow:0 0 0 4px #0d0d0d,0 24px 70px rgba(0,0,0,.7)}
 #story{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(13,13,13,.94);font-family:'Press Start 2P',monospace;color:#f2efe8;text-align:center}
 #story.on,#ios.on{display:flex}
 #ios{position:fixed;inset:0;z-index:21;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(13,13,13,.94);font-family:'Press Start 2P',monospace;color:#f2efe8;text-align:center}
@@ -79,7 +79,7 @@ const buf = mk(W, 384), g = buf.getContext('2d', { willReadFrequently: true });
 const L1 = mk(W, 384), L2 = mk(W, 384), L3 = mk(W, 384), REDE = mk(W, 384);
 
 // ---------- primitivas pixel ----------
-function R(c, x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+function R(c, x, y, w, h, col) { if (c === g && w >= W && h >= H - 9 && HDL.length) achata(); c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 function P1(c, x, y, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), 1, 1); }
 function disco(c, cx, cy, r, col) { cx = Math.round(cx); cy = Math.round(cy); c.fillStyle = col; const n = Math.ceil(r); for (let dy = -n; dy <= n; dy++) { const q = r * r - dy * dy; if (q < 0) continue; const hw = Math.floor(Math.sqrt(q) + .35); c.fillRect(cx - hw, cy + dy, 2 * hw + 1, 1); } }
 function elip(c, cx, cy, rx, ry, col) { cx = Math.round(cx); cy = Math.round(cy); c.fillStyle = col; const n = Math.ceil(ry); for (let dy = -n; dy <= n; dy++) { const q = 1 - (dy / ry) ** 2; if (q < 0) continue; const hw = Math.floor(rx * Math.sqrt(q) + .35); c.fillRect(cx - hw, cy + dy, 2 * hw + 1, 1); } }
@@ -121,7 +121,9 @@ function rot(str, fonte, tam, o = {}) {
   const dil = (i, j) => { for (let a = -b; a <= b; a++) for (let c = -b; c <= b; c++) if (at(i + a, j + c)) return 1; return 0; };
   const cf = hex(o.cor || C.ink), cb = hex(o.borda || C.ink), cs = hex(o.sombra || C.ink);
   for (let j = 0; j < oh; j++) for (let i = 0; i < ow; i++) { const si = i - b + x0, sj = j - b + y0; let col = null; if (sh && dil(si - sh, sj - sh)) col = cs; if (b && dil(si, sj)) col = cb; if (at(si, sj)) col = cf; if (col) { const q = (j * ow + i) * 4; D[q] = col[0]; D[q + 1] = col[1]; D[q + 2] = col[2]; D[q + 3] = 255; } }
-  c2.putImageData(id, 0, 0); if (yt >= 0) cv.acc = Math.max(0, yt - y0); if (fontesOk) CACHE.set(k, cv); return cv;
+  c2.putImageData(id, 0, 0); if (yt >= 0) cv.acc = Math.max(0, yt - y0);
+  const o0 = 4 + Math.ceil(tam * .4); cv.arg = [str, fonte, tam, o, acs]; cv.ax = 4 - x0 + b; cv.ay = o0 - y0 + b; cv.ytr = yt >= 0 ? yt - o0 : 0;
+  if (fontesOk) { if (CACHE.size > 400) CACHE.clear(); CACHE.set(k, cv); } return cv;
 }
 // mãozinha de tutorial (mostra o gesto de arrastar nos primeiros segundos)
 const MAO = ['...XX......', '..XOOX.....', '..XOOX.....', '..XOOXXX...', '..XOOXOOXX.', 'XXXOOXOOXOX', 'XOOOOOOOXOX', 'XOOOOOOOOOX', '.XOOOOOOOOX', '.XOOOOOOOX.', '..XOOOOOOX.', '..XOOOOOX..', '...XXXXXX..'];
@@ -132,7 +134,32 @@ function maozinha(t, dois) {
   for (let k = 1; k <= 3; k++) { const b = a - k * .18; R(g, Math.round(CX + Math.sin(b) * 34) - 1, Math.round(H - 54 + (dois ? Math.sin(b * 2) * 6 : 0)) - 1, 2, 2, k === 1 ? C.osso : C.papel); }
   anel(g, hx, hy, 7, 3, C.red, 1); g.drawImage(MAOc, hx - 8, hy - 2, 22, 26);
 }
-const poe = (cv, x, y, al = 'c', c = g) => c.drawImage(cv, Math.round(al === 'c' ? x - cv.width / 2 : al === 'd' ? x - cv.width : x), Math.round(y - (cv.acc || 0)));
+const poe = (cv, x, y, al = 'c', c = g) => poeR(cv, Math.round(al === 'c' ? x - cv.width / 2 : al === 'd' ? x - cv.width : x), Math.round(y - (cv.acc || 0)), cv.width, cv.height, c);
+// ---------- camada de texto HD: o texto é desenhado na resolução real da tela, por cima da arte em pixel ----------
+let TS = 2, HDoff = false; const tbuf = mk(1, 1), tctx = tbuf.getContext('2d'), HDL = [], HSC = [mk(1, 1), mk(1, 1), mk(1, 1), mk(1, 1)];
+function hdIni(s = clamp(Math.ceil(tela.width / W - .05), 2, 5), hh = H) { if (s !== TS || tbuf.width !== W * s || tbuf.height !== hh * s) { TS = s; tbuf.width = W * s; tbuf.height = hh * s; } else { tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalAlpha = 1; tctx.clearRect(0, 0, tbuf.width, tbuf.height); } HDL.length = 0; }
+function hsc(i, w, h) { const c = HSC[i]; if (c.width < w || c.height < h) { c.width = Math.max(c.width, w); c.height = Math.max(c.height, h); } const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w + 2, h + 2); return x; }
+function tinge(src, w, h, col) { const x = hsc(3, w, h); x.drawImage(src, 0, 0, w, h, 0, 0, w, h); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; return HSC[3]; }
+function rotHD(cv) {
+  const S = TS; if (cv.hd && cv.hdS === S) return cv.hd;
+  const [str, fonte, tam, o, acs] = cv.arg, T = tam * S, w = (cv.width + 2) * S, h = (cv.height + 2) * S, ox = (cv.ax + 1) * S, oyo = (cv.ay + 1) * S, b = o.borda ? S : 0, sh = o.sombra ? 2 * S : 0;
+  const a = hsc(0, w, h); a.font = `${o.peso ? o.peso + ' ' : ''}${T}px ${fonte}`; a.textBaseline = 'top'; a.fillStyle = '#fff'; a.fillText(str, ox, oyo);
+  if (acs.length) { const u = T / 8, yt = oyo + cv.ytr * S; for (const [i, k] of acs) for (const [ax, ay] of ACPX[k]) a.fillRect(ox + i * T + ax * u, yt + ay * u, u, u); }
+  let D = HSC[0]; if (b) { const hx = hsc(1, w, h); for (let d = -b; d <= b; d++) hx.drawImage(HSC[0], 0, 0, w, h, d, 0, w, h); const dx = hsc(2, w, h); for (let d = -b; d <= b; d++) dx.drawImage(HSC[1], 0, 0, w, h, 0, d, w, h); D = HSC[2]; }
+  const F = mk(w, h), f = F.getContext('2d');
+  if (sh) f.drawImage(tinge(D, w, h, o.sombra), 0, 0, w, h, sh, sh, w, h);
+  if (b) f.drawImage(tinge(D, w, h, o.borda), 0, 0, w, h, 0, 0, w, h);
+  f.drawImage(tinge(HSC[0], w, h, o.cor || C.ink), 0, 0, w, h, 0, 0, w, h);
+  cv.hd = F; cv.hdS = S; return F;
+}
+function hdPoe(cv, dx, dy, dw, dh, T, al) { const hv = rotHD(cv), sx = dw / cv.width, sy = dh / cv.height, S = TS; tctx.setTransform(T.a * S, T.b * S, T.c * S, T.d * S, T.e * S, T.f * S); tctx.globalAlpha = al; tctx.drawImage(hv, dx - sx, dy - sy, (cv.width + 2) * sx, (cv.height + 2) * sy); }
+function poeR(cv, dx, dy, dw = cv.width, dh = cv.height, c = g) {
+  if (c !== g || HDoff || !cv.arg) { c.drawImage(cv, dx, dy, dw, dh); return; }
+  const T = g.getTransform(), al = g.globalAlpha; HDL.push([cv, dx, dy, dw, dh, T, al]); hdPoe(cv, dx, dy, dw, dh, T, al);
+}
+// algo vai cobrir a tela: os textos HD que já estão viram pixel embaixo (mantém a ordem das camadas)
+function achata() { if (!HDL.length) return; const T0 = g.getTransform(), a0 = g.globalAlpha; for (const [cv, dx, dy, dw, dh, T, al] of HDL) { g.setTransform(T); g.globalAlpha = al; g.drawImage(cv, dx, dy, dw, dh); } g.setTransform(T0); g.globalAlpha = a0; HDL.length = 0; tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalAlpha = 1; tctx.clearRect(0, 0, tbuf.width, tbuf.height); }
+function escurece() { achata(); g.fillStyle = C.ink; for (let y = 9; y < H; y++) for (let x = (y & 1); x < W; x += 2) g.fillRect(x, y, 1, 1); }
 
 // ---------- bola em pixel (referência do dono) ----------
 const PB = [['#3b6fd1', '#2a52a8'], ['#ececec', '#b9b9c2'], ['#f6d23a', '#cfa520'], ['#ececec', '#b9b9c2']];
@@ -308,7 +335,7 @@ function montaGalera() {
 let rL = [], rR = [];
 function selo(c, x, y, r) {
   disco(c, x + 1, y + 1, r + 1, C.ink); disco(c, x, y, r + 1, C.ink); disco(c, x, y, r, C.red);
-  if (r >= 10 && fontesOk) { const t = rot('ATO', FA, Math.round(r * 1.15), { cor: C.ink }); const hh = Math.round(t.height * 1.45); c.drawImage(t, Math.round(x - t.width / 2), Math.round(y - hh / 2), t.width, hh); }
+  if (r >= 10 && fontesOk) { const t = rot('ATO', FA, Math.round(r * 1.15), { cor: C.ink }); const hh = Math.round(t.height * 1.45); poeR(t, Math.round(x - t.width / 2), Math.round(y - hh / 2), t.width, hh, c); }
   else txt3(c, 'ATO', x, y - 2, C.ink, 'c');
 }
 function chale(c, x, y, w, tel) {
@@ -475,7 +502,7 @@ function desenhaCelebra(t) {
   const c = G.celebra; if (!c) return;
   for (const f of c.fogos) { R(g, f.x, f.y, 1, 3, C.osso); for (let k = 1; k < 6; k++) P1(g, Math.round(f.x + Math.sin(f.y * .3 + k) * .6), Math.round(f.y + 3 + k * 2), k < 3 ? '#f2c94c' : C.red); }
   if (c.ganhou && c.t > .35) { const u = clamp((c.t - .35) / .2, 0, 1), im = rot('CAMPEÃO!', FA, 40, { cor: C.osso, borda: C.ink }), sh = rot('CAMPEÃO!', FA, 40, { cor: C.red }), sc = 2.2 - 1.2 * u, w = Math.round(im.width * sc), h = Math.round(im.height * sc), y = 50 + Math.round(Math.sin(t * 5) * 1.5);
-    for (let k = 4; k >= 1; k--) g.drawImage(sh, Math.round(CX - w / 2 + k), y + k, w, h); g.drawImage(im, Math.round(CX - w / 2), y, w, h);
+    for (let k = 4; k >= 1; k--) poeR(sh, Math.round(CX - w / 2 + k), y + k, w, h); poeR(im, Math.round(CX - w / 2), y, w, h);
     if (u >= 1) { const s2 = rot('O ROSA É TEU, TCHÊ!', FP, 8, { cor: C.osso, borda: C.ink }); R(g, CX - s2.width / 2 - 3, y + h + 3, s2.width + 6, s2.height + 4, C.ink); poe(s2, CX, y + h + 5); } }
 }
 function respingo(X, z, f = 1) { if (G.tela === 'sim') return; const p = P(X, z); for (let i = 0; i < 18 * f; i++) G.parts.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 70 * p.s, vy: -(40 + Math.random() * 70) * p.s * f, cor: Math.random() < .5 ? C.osso : C.azW, v: .9, g: 220 }); G.parts.push({ anel: 1, x: p.x, y: p.y, s: p.s, v: .7, t: 0 }); }
@@ -723,7 +750,7 @@ function npc(t) {
   P1(g, q.ex, q.ey - 1, Math.floor(t * 6) % 2 ? JG.or : C.red);
   if (n.est === 'espera') {
     const tt = rot('UM TRAGO?', FP, 8, { cor: C.ink }), bx = clamp(q.x - tt.width / 2, 2, W - tt.width - 6), by = q.y - 46;
-    R(g, bx - 1, by - 1, tt.width + 6, tt.height + 6, C.ink); R(g, bx, by, tt.width + 4, tt.height + 4, C.osso); g.drawImage(tt, bx + 2, by + 2); R(g, clamp(q.x - 1, bx + 2, bx + tt.width), by + tt.height + 4, 3, 3, C.ink);
+    R(g, bx - 1, by - 1, tt.width + 6, tt.height + 6, C.ink); R(g, bx, by, tt.width + 4, tt.height + 4, C.osso); poeR(tt, bx + 2, by + 2); R(g, clamp(q.x - 1, bx + 2, bx + tt.width), by + tt.height + 4, 3, 3, C.ink);
     if (Math.floor(t * 3) % 2 && fontesOk) poe(rot(n.lado > 0 ? 'VAI PRA DIREITA >>' : '<< VAI PRA ESQUERDA', FP, 8, { cor: '#d6f0ff', borda: C.ink }), CX, H - 16);
   }
 }
@@ -805,9 +832,11 @@ function papel(x, y, w, h, s0) {
 }
 const CARIMBO = new Map();
 function carimbo(txt, cx, cy, ang, cor = C.red) {
-  let cv = CARIMBO.get(txt + cor); if (!cv && fontesOk) { const t = rot(txt, FP, 8, { cor }), w = t.width + 16, h = 22; cv = mk(w, h); const x = cv.getContext('2d'); R(x, 0, 0, w, h, cor); R(x, 1, 1, w - 2, h - 2, C.papel); R(x, 3, 3, w - 6, h - 6, cor); R(x, 4, 4, w - 8, h - 8, C.papel); x.drawImage(t, 8, 7 - (t.acc || 0)); const id = x.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const px = i % w, py = Math.floor(i / w), noTxt = px >= 7 && px < 9 + t.width && py >= 6 && py < 8 + t.height; if (!noTxt && id.data[i * 4 + 3] && hash(px, py + 7) < .07) id.data[i * 4 + 3] = 0; } x.putImageData(id, 0, 0); CARIMBO.set(txt + cor, cv); }
+  const hd = !HDoff, ck = txt + cor + (hd ? '|hd' : ''); let cv = CARIMBO.get(ck); const t = fontesOk ? rot(txt, FP, 8, { cor }) : null;
+  if (!cv && t) { const w = t.width + 16, h = 22; cv = mk(w, h); const x = cv.getContext('2d'); R(x, 0, 0, w, h, cor); R(x, 1, 1, w - 2, h - 2, C.papel); R(x, 3, 3, w - 6, h - 6, cor); R(x, 4, 4, w - 8, h - 8, C.papel); if (!hd) x.drawImage(t, 8, 7 - (t.acc || 0)); const id = x.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const px = i % w, py = Math.floor(i / w), noTxt = px >= 7 && px < 9 + t.width && py >= 6 && py < 8 + t.height; if (!noTxt && id.data[i * 4 + 3] && hash(px, py + 7) < .07) id.data[i * 4 + 3] = 0; } x.putImageData(id, 0, 0); CARIMBO.set(ck, cv); }
   if (!cv) return; const n = Math.ceil(cv.width / 16), x0 = Math.round(cx - cv.width / 2), y0 = Math.round(cy - cv.height / 2), dir = ang < 0 ? -1 : 1, dg = Math.abs(ang) > .02 ? 1 : 0;
   for (let k = 0; k < n; k++) { const sw = Math.min(16, cv.width - k * 16), dy = Math.round((k - (n - 1) / 2) * dir * dg); g.drawImage(cv, k * 16, 0, sw, cv.height, x0 + k * 16, y0 + dy, sw, cv.height); }
+  if (hd) { g.save(); g.translate(x0 + cv.width / 2, y0 + cv.height / 2); g.rotate(Math.atan2(dir * dg, 16)); poeR(t, 8 - cv.width / 2, 7 - (t.acc || 0) - cv.height / 2); g.restore(); }
 }
 
 // ---------- TOP 5 de fliperama (por aparelho: serve pro totem/tablet da festa) ----------
@@ -854,12 +883,12 @@ function fundoStory() {
 }
 function pintaStory() {
   const vol = G.tela === 'fim', id = vol ? 'volei' : M.tipo, nome = JOGOS.find(j => j[1] === id)[0];
-  g.save(); g.beginPath(); g.rect(0, 0, W, 384); g.clip(); g.imageSmoothingEnabled = false; g.drawImage(fundoStory(), 0, 0);
+  hdIni(5, 384); g.save(); g.beginPath(); g.rect(0, 0, W, 384); g.clip(); g.imageSmoothingEnabled = false; g.drawImage(fundoStory(), 0, 0);
   for (let k = 0; k < 3; k++) anel(g, CX, 40, 26 + k * 7, 26 + k * 7, C.red3, 2);
   selo(g, CX, 40, 20); titulo2('ATO TOUR DE VERÃO', CX, 66, 26, C.osso, C.ink, 4);
   R(g, 0, 100, W, 13, C.ink); txt3(g, 'POOL PARTY · PRAIA DO ROSA', CX, 104, C.osso, 'c');
   papel(18, 124, 180, 176, 21);
-  const tn = rot(nome, FA, 18, { cor: C.ink }), wn = Math.min(160, tn.width); g.drawImage(tn, Math.round(CX - wn / 2), 132, wn, tn.height);
+  const tn = rot(nome, FA, 18, { cor: C.ink }), wn = Math.min(160, tn.width); poeR(tn, Math.round(CX - wn / 2), 132, wn, tn.height);
   if (vol) {
     const ven = G.eu > G.eles; poe(rot(`${G.eu} × ${G.eles}`, FA, 50, { cor: ven ? C.red : C.ink, borda: C.ink, sombra: ven ? C.ink : C.red }), CX, 156);
     poe(rot(ven ? 'VENCI JU E DUDA' : 'PERDI PRA JU E DUDA', FP, 8, { cor: C.ink2 }), CX, 212); poe(rot(G.cortadas + ' CORTADAS · RALLY ' + G.maiorRally, FP, 8, { cor: C.ink2 }), CX, 226);
@@ -873,7 +902,7 @@ function pintaStory() {
   iconeJogo(id, 38, 290, 1);
   R(g, 0, 308, W, 15, C.ink); poe(rot('BATE ESSA SE FOR CAPAZ!', FP, 8, { cor: C.osso }), CX, 311);
   titulo2('MARCA A @ATOCREATIVE', CX, 330, 20, C.osso, C.ink, 3); galeraSil(384, T_);
-  const out = mk(1080, 1920), ox = out.getContext('2d'); ox.imageSmoothingEnabled = false; ox.drawImage(buf, 0, 0, W, 384, 0, 0, 1080, 1920); g.restore();
+  const out = mk(1080, 1920), ox = out.getContext('2d'); ox.imageSmoothingEnabled = false; ox.drawImage(buf, 0, 0, W, 384, 0, 0, 1080, 1920); ox.imageSmoothingEnabled = true; ox.drawImage(tbuf, 0, 0, 1080, 1920, 0, 0, 1080, 1920); g.restore(); hdIni();
   return out;
 }
 const stEl = document.getElementById('story'), stImg = document.getElementById('stImg'), stShare = document.getElementById('stShare');
@@ -946,7 +975,7 @@ function telaVS() {
   if (t > .45) { const u = eo((t - .45) / .25), xl = Math.round(50 - (1 - u) * 110); titulo2('ATO', xl, oy + 250, 34, C.osso, C.ink, 4); titulo2('CREATIVE', xl, oy + 288, 18, C.osso, C.ink, 3); if (t > .8) poe(rot('JU E DUDA', FP, 8, { cor: '#9fd0ff', borda: C.ink }), xl, oy + 312); }
   if (t > .42) { const u = clamp((t - .42) / .13, 0, 1), sc = 3 - 2 * u, vs = rot('VS', FA, 54, { cor: C.osso, borda: C.ink }), sh = rot('VS', FA, 54, { cor: C.ink }), w = Math.round(vs.width * sc), h = Math.round(vs.height * sc), tr = t < .9 ? Math.round(Math.sin(t * 90) * 2 * (1 - (t - .55) / .35)) : 0;
     if (u >= 1 && !G.vsBum) { G.vsBum = 1; impacto(.3, 3, .06, .05); som('cortada'); G.flash = .12; G.flashCor = C.osso; }
-    g.globalAlpha = u; g.drawImage(sh, Math.round(CX - w / 2 + 4 + tr), Math.round(oy + 190 - h / 2 + 4), w, h); g.drawImage(vs, Math.round(CX - w / 2 + tr), Math.round(oy + 190 - h / 2), w, h); g.globalAlpha = 1; }
+    g.globalAlpha = u; poeR(sh, Math.round(CX - w / 2 + 4 + tr), Math.round(oy + 190 - h / 2 + 4), w, h); poeR(vs, Math.round(CX - w / 2 + tr), Math.round(oy + 190 - h / 2), w, h); g.globalAlpha = 1; }
   if (t > .7) { const im = rot('PRIMEIRO A 7 VENCE', FP, 8, { cor: C.osso, borda: C.ink }); R(g, CX - im.width / 2 - 3, oy + 360, im.width + 6, im.height + 4, C.ink); poe(im, CX, oy + 362); }
   if (t > 1 && Math.floor(T_ * 3) % 2) txt3(g, 'TOCA PRA PULAR', W - 4, H - 8, C.osso, 'd');
   if (G.flash > 0) { G.flash -= 1 / 60; g.globalAlpha = clamp(G.flash * 4, 0, .8); R(g, 0, 0, W, H, G.flashCor); g.globalAlpha = 1; }
@@ -1019,7 +1048,7 @@ function (oy, pulo) {
 }];
 function telas() {
   if (G.tela === 'jogo' || G.tela === 'sim') return;
-  if (G.tela !== 'inicio') for (let y = 9; y < H; y++) for (let x = (y & 1); x < W; x += 2) { g.fillStyle = C.ink; g.fillRect(x, y, 1, 1); }
+  if (G.tela !== 'inicio') escurece();
   if (!fontesOk) return;
   const oy = Math.round((H - 384) / 2);
   if (G.tela === 'inicio') {
@@ -1060,10 +1089,10 @@ function laçoMini(dt) {
   if (G.tela === 'mini') { papel(CX - 34, 12, 68, 28, 4); txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, 15, C.ink, 'c'); poe(rot(String(M.pts), FA, 16, { cor: C.red, borda: C.ink }), CX, 21); }
   for (const m of G.msgs) { if (m.tipo === 'g') { if (m.t > 1.2 && Math.floor(m.t * 12) % 2) continue; poe(rot(m.txt, FA, 26, { cor: m.cor, borda: C.ink, sombra: C.ink }), CX, 64 - (m.t < .15 ? Math.round((1 - m.t / .15) * 10) : 0)); } else { const im = rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }), mx = Math.round(clamp(m.x, im.width / 2 + 3, W - im.width / 2 - 3)), my = Math.round(m.y - m.t * 18); R(g, mx - im.width / 2 - 2, my - 1, im.width + 4, im.height + 2, 'rgba(13,13,13,.62)'); poe(im, mx, my); } }
   if (G.tela === 'fimMini') {
-    for (let y = 9; y < H; y++) for (let x = (y & 1); x < W; x += 2) { g.fillStyle = C.ink; g.fillRect(x, y, 1, 1); }
+    escurece();
     const oy = Math.round((H - 384) / 2); cartaoFim(oy, 260); painelTop(oy);
     if (M.ent && G.tFim > .5) { telaNome(oy); return; }
-    const mt = rot(M.motivo, FA, 26, { cor: C.ink, sombra: C.red }); g.drawImage(mt, Math.round(CX - Math.min(176, mt.width) / 2), oy + 56, Math.min(176, mt.width), mt.height);
+    const mt = rot(M.motivo, FA, 26, { cor: C.ink, sombra: C.red }); poeR(mt, Math.round(CX - Math.min(176, mt.width) / 2), oy + 56, Math.min(176, mt.width), mt.height);
     poe(rot(M.tipo === 'trilha' || M.motivo === 'CHEGOU NO MAR!' ? 'PONTOS' : (MINI[M.tipo].rot || 'PONTOS'), FP, 8, { cor: C.ink2 }), CX, oy + 98); poe(rot(String(M.pts), FA, 50, { cor: C.red, borda: C.ink, sombra: C.ink }), CX, oy + 110);
     { const ne = nEst(M.tipo, M.pts), mt2 = META[M.tipo]; for (let k = 0; k < 3; k++) { const ap = G.tFim > .4 + k * .25, pop = ap && G.tFim < .55 + k * .25 ? 2 : 0; estrela(CX - 22 + k * 22, oy + 166, 7 + pop, ap && k < ne); } if (mt2) poe(rot(ne < 3 ? 'MAIS 1 ESTRELA: ' + mt2[ne] : '3 ESTRELAS!', FP, 8, { cor: ne < 3 ? C.ink2 : C.red }), CX, oy + 176); }
     if (M.rec) { const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 200); g.scale(sc, sc); carimbo("NOVO RECORDE!", 0, 0, -.08); g.restore(); }
@@ -1710,7 +1739,9 @@ function quadro(agora) {
   requestAnimationFrame(quadro); try { quadro2(agora); } catch (e) { if (!quadro.n) console.error(e); quadro.n = (quadro.n || 0) + 1; if (G.tela === 'mini' || G.tela === 'fimMini') G.tela = 'menu'; }
 }
 function quadro2(agora) {
-  if (PAUSA) { ult = agora; const kp = nitido(), d = kp ? upx : dctx, dw = kp ? W * kp : tela.width, dh = kp ? H * kp : tela.height; d.imageSmoothingEnabled = false; d.drawImage(buf, 0, 0, dw, dh); d.drawImage(PAUSA, 0, 0, dw, dh); if (Math.floor(agora / 500) % 2) d.drawImage(PAUSA.dica, 0, 0, dw, dh); if (kp) { dctx.imageSmoothingEnabled = true; dctx.drawImage(UP, 0, 0, tela.width, tela.height); } return; }
+  if (PAUSA) { ult = agora; const pisca = Math.floor(agora / 500) % 2; let kp = nitido(); if (kp) { upx.drawImage(buf, 0, 0, W * kp, H * kp); dctx.imageSmoothingEnabled = true; dctx.drawImage(UP, 0, 0, tela.width, tela.height); } else { dctx.imageSmoothingEnabled = false; dctx.drawImage(buf, 0, 0, tela.width, tela.height); } dctx.imageSmoothingEnabled = true; dctx.drawImage(tbuf, 0, 0, tela.width, tela.height);
+    if (kp) { upx.clearRect(0, 0, UP.width, UP.height); upx.drawImage(PAUSA, 0, 0, W * kp, H * kp); if (pisca) upx.drawImage(PAUSA.dica, 0, 0, W * kp, H * kp); dctx.drawImage(UP, 0, 0, tela.width, tela.height); } else { dctx.imageSmoothingEnabled = false; dctx.drawImage(PAUSA, 0, 0, tela.width, tela.height); if (pisca) dctx.drawImage(PAUSA.dica, 0, 0, tela.width, tela.height); } return; }
+  hdIni();
   let dt = Math.min(.05, (agora - ult) / 1000); const dr = dt; ult = agora;
   if (FX.cong > 0) { FX.cong -= dr; dt = 0; } else if (FX.lento > 0) { FX.lento -= dr; dt *= .35; }
   FX.treme = Math.max(0, FX.treme - dr); FX.zoom = Math.max(0, FX.zoom - dr * .35); if (FX.treme <= 0) FX.forca = 0;
@@ -1719,9 +1750,9 @@ function quadro2(agora) {
   musica(); if (G.tela === 'jogo' && G.vs > 0) telaVS(); else desenha(); }
   if ((G.tela === 'jogo' || G.tela === 'mini') && hype() === 2) { const k = (1 - (batida() % 1)) ** 3; g.globalAlpha = k * .55; R(g, 0, 9, W, 3, C.red); R(g, 0, H - 3, W, 3, C.red); R(g, 0, 9, 3, H - 9, C.red); R(g, W - 3, 9, 3, H - 9, C.red); g.globalAlpha = k * .25; R(g, 3, 12, W - 6, 2, C.red); R(g, 3, H - 5, W - 6, 2, C.red); R(g, 3, 12, 2, H - 17, C.red); R(g, W - 5, 12, 2, H - 17, C.red); g.globalAlpha = 1; }
   const kn = nitido(), ks = kn || 1; let src = buf; if (kn) { upx.drawImage(buf, 0, 0, W * kn, H * kn); src = UP; } dctx.imageSmoothingEnabled = !!kn;
-  if (G.nugAnim > .02) { const sc = tela.height / H, sx = tela.width / W; dctx.fillStyle = C.ink; dctx.fillRect(0, 0, tela.width, tela.height); for (let y = 0; y < H; y += 2) dctx.drawImage(src, 0, y * ks, W * ks, 2 * ks, Math.round(Math.sin(y * .08 + T_ * 5) * 1.6 * G.nugAnim * sx), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); }
-  else if (FX.treme > 0 || FX.zoom > 0) { const k = tela.width / W, a = FX.forca * Math.min(1, FX.treme * 6) * k, z = 1 + FX.zoom + a * 2 / tela.width, tw = tela.width * z, th = tela.height * z; dctx.drawImage(src, Math.round((tela.width - tw) / 2 + (Math.random() - .5) * 2 * a), Math.round((tela.height - th) / 2 + (Math.random() - .5) * 2 * a), Math.round(tw), Math.round(th)); }
-  else dctx.drawImage(src, 0, 0, tela.width, tela.height);
+  if (G.nugAnim > .02) { const sc = tela.height / H, sx = tela.width / W, ox = y => Math.round(Math.sin(y * .08 + T_ * 5) * 1.6 * G.nugAnim * sx); dctx.fillStyle = C.ink; dctx.fillRect(0, 0, tela.width, tela.height); for (let y = 0; y < H; y += 2) dctx.drawImage(src, 0, y * ks, W * ks, 2 * ks, ox(y), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); dctx.imageSmoothingEnabled = true; for (let y = 0; y < H; y += 2) dctx.drawImage(tbuf, 0, y * TS, W * TS, 2 * TS, ox(y), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); }
+  else if (FX.treme > 0 || FX.zoom > 0) { const k = tela.width / W, a = FX.forca * Math.min(1, FX.treme * 6) * k, z = 1 + FX.zoom + a * 2 / tela.width, tw = tela.width * z, th = tela.height * z, rx = Math.round((tela.width - tw) / 2 + (Math.random() - .5) * 2 * a), ry = Math.round((tela.height - th) / 2 + (Math.random() - .5) * 2 * a); dctx.drawImage(src, rx, ry, Math.round(tw), Math.round(th)); dctx.imageSmoothingEnabled = true; dctx.drawImage(tbuf, rx, ry, Math.round(tw), Math.round(th)); }
+  else { dctx.drawImage(src, 0, 0, tela.width, tela.height); dctx.imageSmoothingEnabled = true; dctx.drawImage(tbuf, 0, 0, tela.width, tela.height); }
 }
 requestAnimationFrame(quadro);
 Promise.race([Promise.all([document.fonts.load('20px Anton'), document.fonts.load('8px "Press Start 2P"'), document.fonts.load('800 20px "Grenze Gotisch"', 'Jägermeister')]), new Promise(r => setTimeout(r, 3500))]).then(() => { fontesOk = true; CACHE.clear(); pintaL2(); });

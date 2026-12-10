@@ -122,6 +122,9 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   Press Start 2P não tem ★; acentos maiúsculos (Ã Ó Ê Ç...) a fonte achata, então `rot()` desenha a letra base + acento em pixel (`ACFP`), e `poe()` sobe o acento sem mexer na linha da letra.
   **Menu** ("ruim de ler cada minigame"): nome do jogo em Anton 20 sem espremer (`MENU_TXT`: ALTINHA, AREIA QUENTE...), subtítulo curto e recorde em Press Start 2P 8.
   **Ampliação nítida** (`nitido()`): em escala quebrada (ex.: 1,8x no painel do PC) amplia primeiro em inteiro e depois suaviza, pra todo pixel ter o mesmo tamanho.
+  **Textos em HD (o dono ainda achava ilegível depois disso)**: todo texto de `rot()` desenhado com `poe()`/`poeR()` no `g` vai pra uma **camada HD** (`tbuf`, resolução real da tela, `TS` = 2 a 5x)
+  por cima da arte em pixel; a arte continua pixel. `achata()` joga os textos já desenhados pra camada de pixel quando algo cobre a tela (preenchimento de tela cheia em `R()`, fundo xadrez `escurece()`), pra manter a ordem das camadas.
+  Texto novo: sempre `poe(rot(...))` ou `poeR(cv, x, y, w, h)` (escalado); nunca `g.drawImage` direto de um `rot`. Carimbo = moldura em pixel + texto HD girado. O card de story usa a mesma camada em 5x (texto nítido no PNG).
 - **Card de story** (botão azul "POSTA NO STORY" nas telas de fim, ou tecla S): gera PNG 1080×1920 em pixel art (raios vermelhos, selo ATO, "ATO TOUR DE VERÃO",
   cartão de papel com jogo, placar/pontos, estrelas e carimbo, "BATE ESSA SE FOR CAPAZ!", "MARCA A @ATOCREATIVE", galera em silhueta). Prévia com
   COMPARTILHAR (share do celular), SALVAR IMAGEM (capacidade `downloads` do artifact) e FECHAR.
