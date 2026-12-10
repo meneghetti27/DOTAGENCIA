@@ -516,6 +516,7 @@ function musica() {
 }
 const batida = () => A ? (A.currentTime - iniMus) * BPM / 60 : T_ * BPM / 60;
 function som(n) {
+  if (G.tela !== 'sim' && !mudo) { const vb = { perde: 60, derrota: [80, 60, 120], cortada: 25, agua: 50, vitoria: [30, 40, 30, 40, 60] }[n]; if (vb) try { navigator.vibrate && navigator.vibrate(vb); } catch (e) { } }
   if (!A || G.tela === 'sim') return; const t = A.currentTime;
   if (n === 'bate') osc(520, t, .09, 'pulso', .25, master, 1040);
   else if (n === 'cortada') { osc(880, t, .14, 'pulso', .25, master, 1760); ruido(t, .1, .3, 'highpass', 3000); osc(90, t, .15, 'sine', .4); }
@@ -849,12 +850,13 @@ function iconeJogo(id, cx, cy, i) {
 function botaoSair() { R(g, 1, 0, 36, 12, C.ink); R(g, 2, 1, 34, 10, C.red); R(g, 2, 9, 34, 2, C.red2); for (let j = 0; j < 5; j++) R(g, 5 + Math.abs(j - 2), 3 + j, 1, 1, C.osso); R(g, 6, 5, 3, 1, C.osso); txt3(g, 'MENU', 23, 3, C.osso, 'c'); }
 function saiMenu() { limpaBonus(); G.nugAnim = 0; G.msgs = []; G.parts = []; G.bola = null; ptr = false; M.fim = true; G.tela = 'menu'; som('bate'); }
 function menu() {
-  fundoInicio(T_); const oy = Math.round((H - 384) / 2);
+  fundoInicio(T_); const oy = Math.round((H - 384) / 2); if (oy > 10) galeraSil(H - 22, T_);
   R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · TOUR DE VERÃO', 4, 2, C.red);
   if (!fontesOk) return;
   titulo('ESCOLHE O ROLÊ', CX - 3, oy + 16, 30);
   JOGOS.forEach(([nome, id, sub], i) => { const y = oy + 62 + i * 58, pr = Math.floor(T_ * 2 + i) % 2 && i === 0; papel(14, y, 188, 50, 20 + i); R(g, 14, y, 5, 48, C.red); poe(rot(nome, FA, nome.length > 16 ? 15 : 18, { cor: C.ink }), 26, y + 8, 'e'); iconeJogo(id, 184, y + 20, i); txt3(g, sub, 26, y + 37, C.red); const r = RECS[id]; if (id !== 'volei') txt3(g, r ? 'RECORDE ' + r : 'NOVO!', 197, y + 37, r ? C.g1 : C.red, 'd'); });
   papel(0, H - 22, W, 22, 9); txt3(g, 'TOCA NUM JOGO PRA COMEÇAR', CX, H - 14, C.ink, 'c');
+  R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (!mudo) { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); } else { P1(g, W - 6, 3, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 5, 4, C.red); }
 }
 // cenário de praia de lado (altinha e surf usam)
 function praiaLado(gy) {
@@ -1253,6 +1255,14 @@ function isoFundo() {
   chaleIso(x, 100, 150, 30, 24, 18, 12); chaleIso(x, 170, 112, 30, 24, 18, 12);
   // coqueiro
   { const [bx, by] = isoP(30, 120, 0); palmeira(x, bx, by, bx + 10, by - 64, .9); }
+  // parte de baixo (telas altas): pegadas, cangas, castelo, isopor
+  for (let k = 0; k < 16; k++) { const wx = 150 - k * 7 + Math.sin(k) * 3, wy = 250 - k * 9, [px, py] = isoP(wx + (k % 2 ? 2 : -2), wy); R(x, px, py, 2, 1, IC.arM2); }
+  tomaSol(x, 100, 200, '#9a6440', C.red); tomaSol(x, 114, 206, '#f0c8a0', C.ink); solIso(x, 124, 194, 11, 30);
+  chaoIso(x, 150, 186, 12, 24, '#e8823c'); for (let j = 3; j < 24; j += 6) chaoIso(x, 150, 186 + j, 12, 2, C.osso, C.osso);
+  caixaIso(x, 172, 222, 0, 14, 14, 5, '#e8cfa0', '#d3b98a', '#bfa274'); for (const [dx, dy, h] of [[0, 0, 12], [10, 0, 9], [0, 10, 9], [10, 10, 7]]) caixaIso(x, 172 + dx, 222 + dy, 5, 4, 4, h, '#e8cfa0', '#d3b98a', '#bfa274');
+  { const [fx, fy] = isoP(174, 224, 17); R(x, fx, fy - 9, 1, 9, IC.ol); R(x, fx + 1, fy - 9, 7, 5, C.red); }
+  caixaIso(x, 214, 178, 0, 9, 7, 7, C.red, C.osso, '#cfccc4'); { const [lx, ly] = isoP(214, 185, 3); txt3(x, 'ATO', lx + 5, ly - 2, C.ink, 'c'); }
+  for (const [cx2, cy2] of [[200, 196], [206, 200]]) { const [px, py] = isoP(cx2, cy2); for (const dx of [-1, 1]) { elip(x, px + dx * 2, py, 1, 2, IC.ol); P1(x, px + dx * 2, py, dx < 0 ? C.red : C.az); } }
   ISOBG = c; return c;
 }
 const TRUQ = ['DE CALCANHAR!', 'OMBRINHO!', 'DE CABEÇA!', 'DE COXA!', 'CHAPÉU!'];
@@ -1280,6 +1290,7 @@ MINI.altinha = {
     { const a = t * .5, fx = -60 + Math.cos(a) * 50, fy = -150 + Math.sin(a) * 25, [sx, sy] = isoP(fx, fy); for (let j = 0; j < 7; j++) R(g, sx - j / 2, sy - 7 + j, j / 2 + 1, 1, j < 1 ? C.osso : '#5a7f96'); R(g, sx - 5, sy, 11, 1, '#e8fbf6'); }
     for (let i = 0; i < 3; i++) { const x = ((t * 12 + i * 90) % (W + 40)) - 20, y = 40 + i * 22 + Math.sin(t * 2 + i) * 3, a = Math.floor(t * 6 + i) % 2; P1(g, x, y, C.osso); P1(g, x - 1, y - a, C.osso); P1(g, x + 1, y - a, C.osso); P1(g, x - 2, y - 1 + a, IC.ol); P1(g, x + 2, y - 1 + a, IC.ol); }
     const b = this.bola, gal = galPraia(), beat = Math.floor(T_ * 140 / 60), itens = [];
+    for (const [wx, wy, k, fl] of [[236, 150, 0, 0], [246, 166, 2, 1], [228, 168, 3, 0]]) { const [sx, sy] = isoP(wx, wy); if (sy > H + 4) continue; elip(g, sx, sy, 5, 2, IC.arM2); g.save(); if (fl) { g.translate(sx * 2, 0); g.scale(-1, 1); } poeMini(gal[k][(beat + k) % 4 === 0 ? 2 : 0], sx, sy + 1, 1); g.restore(); }
     this.amigos.forEach((a, i) => itens.push({ k: a.x + a.y, f: () => { const [sx, sy] = isoP(a.x, a.y); elip(g, sx, sy, 6, 2, IC.arM2); poeMini(gal[i][a.f > 0 ? 1 : (beat + i) % 4 === 0 ? 2 : 0], sx, sy + 1, 1); } }));
     itens.push({ k: this.p.x + this.p.y, f: () => { const [sx, sy] = isoP(this.p.x, this.p.y); elip(g, sx, sy, 7, 2, IC.arM2); poeMini(SPR_EU_P[this.kick > 0 ? 1 : this.anda ? (Math.floor(T_ * 8) % 2 ? 2 : 0) : 0], sx, sy + 1, 1); } });
     if (b) { const u = Math.min(1, b.t / b.T), bx = b.cai ? b.x1 : b.x0 + (b.x1 - b.x0) * u, by = b.cai ? b.y1 : b.y0 + (b.y1 - b.y0) * u, bh = b.cai ? b.h : b.h0 + (b.h1 - b.h0) * u + 4 * b.A * u * (1 - u);
