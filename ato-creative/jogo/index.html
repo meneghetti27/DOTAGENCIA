@@ -907,8 +907,8 @@ const TV = { g1: '#97ba5e', g2: '#7ca64a', g3: '#638c3b', g4: '#4b712f', g5: '#3
 let ARV = null;
 function sprArvores() {
   if (ARV) return ARV;
-  ARV = [0, 1, 2, 3, 4, 5].map(k => {
-    const w = [36, 26, 64, 22, 18, 30][k], h = [50, 36, 76, 14, 12, 44][k], c = mk(w, h), x = c.getContext('2d'), cx = w >> 1;
+  ARV = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => {
+    const w = [36, 26, 64, 22, 18, 30, 20, 32, 22, 13, 20][k], h = [50, 36, 76, 14, 12, 44, 15, 24, 16, 10, 16][k], c = mk(w, h), x = c.getContext('2d'), cx = w >> 1;
     if (k === 0 || k === 1 || k === 5) {
       const th = k === 1 ? 9 : 15; R(x, cx - 2, h - th - 1, 5, th + 1, IC.ol); R(x, cx - 1, h - th - 1, 3, th, IC.mad2); R(x, cx + 1, h - th - 1, 1, th, IC.mad3);
       const bl = k === 1 ? [[cx, 12, 8], [cx - 6, 17, 5], [cx + 6, 16, 5]] : k === 5 ? [[cx, 11, 8], [cx - 6, 19, 7], [cx + 6, 21, 6], [cx, 26, 6]] : [[cx, 18, 11], [cx - 9, 24, 7], [cx + 9, 23, 7], [cx - 2, 9, 8], [cx + 5, 12, 6]];
@@ -923,7 +923,10 @@ function sprArvores() {
       if (k === 1) for (let i = 0; i < 8; i++) { const fx = cx + Math.round((hash(i, 2) - .5) * 16), fy = 7 + Math.round(hash(i, 3) * 13); R(x, fx, fy, 2, 2, C.red); P1(x, fx, fy, '#f0626f'); }
     } else if (k === 2) palmeira(x, cx - 4, h - 1, cx + 4, 22, .72);
     else if (k === 3) { elip(x, 11, 8, 10, 5, IC.ol); elip(x, 11, 8, 9, 4, TV.g4); elip(x, 9, 7, 6, 3, TV.g3); elip(x, 8, 6, 3, 1, TV.g2); if (hash(k, 9) < 2) { R(x, 13, 6, 2, 2, C.red); R(x, 6, 9, 2, 1, C.red); } }
-    else { for (let i = 0; i < 9; i++) { const an = Math.PI * (1 + i / 8), l = 7 + (i % 2) * 2; linha(x, 9, 11, 9 + Math.cos(an) * l, 11 + Math.sin(an) * l * .7, i % 2 ? TV.g2 : TV.g4); } }
+    else if (k === 4) { for (let i = 0; i < 9; i++) { const an = Math.PI * (1 + i / 8), l = 7 + (i % 2) * 2; linha(x, 9, 11, 9 + Math.cos(an) * l, 11 + Math.sin(an) * l * .7, i % 2 ? TV.g2 : TV.g4); } }
+    else if (k === 6 || k === 10) { for (const pass of [0, 1]) for (let i = 0; i < 11; i++) { const an = Math.PI * (1.04 + i * .092), l = 6 + (i % 3) * 2 + (i === 5 ? 3 : 0), ex = 10 + Math.cos(an) * l, ey = 14 + Math.sin(an) * l; if (!pass) linha(x, 10, 14, ex, ey + 1, '#3d5a26'); else { linha(x, 10, 13, ex, ey, i % 2 ? '#7da444' : '#5f8a35'); P1(x, ex, ey, '#c4cf72'); } } if (k === 10) { R(x, 9, 5, 3, 5, C.ink); R(x, 10, 6, 1, 3, C.red); P1(x, 10, 5, '#f0626f'); } }
+    else if (k === 7 || k === 8) { const sc = k === 7 ? 1 : .66, cx2 = Math.round(15 * sc), cy2 = Math.round(14 * sc); elip(x, cx2, cy2, 14 * sc + 1, 9 * sc + 1, IC.ol); if (k === 7) { elip(x, 24, 16, 7, 6, IC.ol); elip(x, 24, 16, 6, 5, '#8f7e72'); } elip(x, cx2, cy2, 14 * sc, 9 * sc, '#a69486'); elip(x, cx2 - 2, cy2 - 3, 11 * sc, 6 * sc, '#bcab9e'); elip(x, cx2 - 4, cy2 - 5, 5 * sc, 2.5 * sc, '#d6c8bb'); elip(x, cx2 + 4, cy2 + 4, 8 * sc, 3 * sc, '#86766b'); linha(x, cx2 + 2, cy2 - 6 * sc, cx2 + 5, cy2 + 2, '#6d5e55'); linha(x, cx2 - 7 * sc, cy2, cx2 - 2, cy2 + 3, '#6d5e55'); for (let i = 0; i < 6; i++) P1(x, cx2 - 8 * sc + hash(i, k) * 16 * sc, cy2 - 4 + hash(i, k + 1) * 8 * sc, i % 2 ? '#c9c08a' : '#e0d8c0'); }
+    else if (k === 9) { for (let i = 0; i < 8; i++) linha(x, 6, 9, 6 + (i - 3.5) * 1.5, 1 + hash(i, 3) * 3, i % 2 ? '#b8c66a' : '#8aa84a'); }
     return c;
   });
   return ARV;
@@ -954,10 +957,8 @@ function tralha(k) {
 const TIPOS_TR = Object.keys(NOMES);
 function placaTxt(sx, sy, l1, l2, cor = C.osso) {
   const w = Math.max(l1.length, l2.length) * 4 + 8, x0 = Math.round(sx - w / 2);
-  R(g, x0 + 3, sy - 20, 2, 20, IC.ol); R(g, x0 + w - 5, sy - 20, 2, 20, IC.ol);
-  R(g, x0, sy - 33, w, 16, IC.ol); R(g, x0 + 1, sy - 32, w - 2, 14, IC.mad); R(g, x0 + 1, sy - 25, w - 2, 1, IC.mad2); R(g, x0 + 1, sy - 19, w - 2, 1, IC.mad3);
-  txt3(g, l1, sx, sy - 30, cor, 'c'); txt3(g, l2, sx, sy - 24, C.red, 'c');
-  disco(g, x0 + w - 1, sy - 33, 4, C.ink); disco(g, x0 + w - 1, sy - 33, 3, C.red);
+  R(g, x0 + 4, sy - 22, 3, 22, '#5d554c'); R(g, x0 + 5, sy - 22, 1, 22, '#a39a8c'); R(g, x0 + w - 7, sy - 22, 3, 22, '#5d554c'); R(g, x0 + w - 6, sy - 22, 1, 22, '#a39a8c');
+  for (const [yy, tx] of [[sy - 36, l1], [sy - 27, l2]]) { R(g, x0 - 1, yy, w + 2, 9, '#5d554c'); R(g, x0, yy + 1, w, 7, '#a89f92'); R(g, x0, yy + 1, w, 1, '#c4bcae'); for (let i = 0; i < w; i += 5) P1(g, x0 + i + (yy & 3), yy + 4, '#8c8376'); R(g, x0 - 2, yy + 3, 2, 3, '#5d554c'); txt3(g, tx, sx, yy + 2, C.red, 'c'); }
 }
 function lambe(sx, sy, v) {
   sx = Math.round(sx); sy = Math.round(sy);
@@ -973,7 +974,7 @@ MINI.trilha = {
   ini() {
     this.PY = Math.round(H * .3); this.camY = -this.PY; this.pilha = ['toalha', 'cadeira', 'boia', 'som', 'sacola', 'prancha']; this.th = 0; this.tv = 0; this.caindo = []; this.avisa = 0; this.inv = 0; this.to = 1.4; this.mato = 0; this.obj = []; this.marco = 1; this.fora = false;
     const seg = []; let s = -2 * (this.PY + 90), x = s / 2, y = s / 2, sx = 0, d = 0;
-    while (s < this.FIM + 2 * H + 300) { const mx = d ? sx + 58 : 58 - sx, L = Math.round(Math.max(34, Math.min(mx, 34 + Math.random() * 74))); seg.push({ x0: x, y0: y, d, L, s0: s, sx0: sx }); if (d) { y += L; sx -= L; } else { x += L; sx += L; } s += L; d ^= 1; }
+    while (s < this.FIM + 2 * H + 300) { const mx = d ? sx + 40 : 40 - sx, L = Math.round(Math.max(30, Math.min(mx, 30 + Math.random() * 60))); seg.push({ x0: x, y0: y, d, L, s0: s, sx0: sx }); if (d) { y += L; sx -= L; } else { x += L; sx += L; } s += L; d ^= 1; }
     this.seg = seg; this.Y0 = Math.floor(seg[0].s0 / 2) - 30; this.SYF = this.FIM / 2;
     this.monta(); M.x = M.alvo = CX + this.cxAt(this.camY + this.PY);
   },
@@ -984,6 +985,7 @@ MINI.trilha = {
   w2(wsx, wsy) { return [wsy + wsx / 2, wsy - wsx / 2]; },
   cam() { ISOO = { x: CX, y: -this.camY }; },
   praia(wsx) { return this.SYF + 6 * Math.sin(wsx * .04) + 3 * Math.sin(wsx * .13 + 1); },
+  borda(wsy) { return -86 + 6 * Math.sin(wsy * .031) + 4 * Math.sin(wsy * .077 + 1) - Math.max(0, wsy - (this.SYF - 90)) * 1.3; },
   monta() {
     const HW = this.HW, Y0 = this.Y0, HH = Math.ceil(this.SYF + 100 + H - Y0), c = mk(W, HH), x = c.getContext('2d'), id = x.createImageData(W, HH), D = id.data, cache = {}, hx = k => cache[k] || (cache[k] = hex(k));
     for (let r = 0; r < HH; r++) { const wsy = Y0 + r; for (let px = 0; px < W; px++) {
@@ -991,18 +993,19 @@ MINI.trilha = {
       if (pr > 72) { const dd = pr - 72; k = dd < 4 ? IC.m0 : dd < 16 ? (b < (dd - 4) / 12 ? IC.m1 : IC.m0) : dd < 50 ? (b < (dd - 16) / 34 ? IC.m2 : IC.m1) : dd < 140 ? (b < (dd - 50) / 90 ? IC.m3 : IC.m2) : IC.m3; if (hash(px >> 2, r) < .03 && dd > 10) k = IC.m0; }
       else if (pr > 62) k = n < .15 ? IC.arM2 : IC.arM;
       else if (pr > 0) { k = n < .08 ? IC.ar2 : n < .11 ? IC.ar3 : IC.ar; if (Math.sin(wx * .45 + wy * .15) > .96) k = IC.ar2; }
-      else { const dt = this.dist(wx, wy);
-        if (dt < HW - 1.3) { k = hash(px >> 1, r >> 1) < .22 ? TV.t2 : TV.t1; if (n < .025) k = TV.t0; else if (n > .985) k = TV.t3; if (dt < 2.5 && hash(px, r >> 1) < .3) k = TV.t2; if (pr > -16 && b < (pr + 16) / 16) k = IC.ar; }
-        else if (dt < HW) k = TV.t3;
-        else { const v = (hash(px >> 3, r >> 3) + hash((px + 4) >> 3, (r + 4) >> 3)) / 2; k = v + (b - .5) * .35 > .5 ? TV.g2 : TV.g3; if (hash(px, r >> 1) < .06) k = TV.g1; else if (hash(px * 3, r) < .035) k = TV.g4; if (dt < HW + 2.5 && n < .55) k = TV.g4; const fl = hash(px * 7, r * 3); if (fl < .004) k = fl < .002 ? C.red : C.osso; if (pr > -16 && b < (pr + 16) / 16) k = n < .1 ? IC.ar2 : IC.ar; }
+      else { const dt = this.dist(wx, wy), e = this.borda(wsy);
+        if (wsx < e && dt > HW + 4) { if (wsx > e - 12) { const nn = hash(px >> 1, r >> 2); k = wsx > e - 1.5 ? '#6c8c3c' : nn < .12 ? '#6d5e55' : nn < .4 ? '#8f7e72' : nn < .8 ? '#a69486' : '#c2b2a5'; if (hash(px, r) < .05) k = '#e0d8c0'; } else { const d = e - 12 - wsx; k = d < 2 ? '#e8fbf6' : d < 6 ? (b < (d - 2) / 4 ? '#4fb4c0' : '#7fd3d0') : d < 22 ? (b < (d - 6) / 16 ? '#2f8fae' : '#4fb4c0') : '#256f98'; if (d > 8 && hash(px >> 2, r) < .04) k = '#7fd3d0'; } }
+        else if (dt < HW - 1.3) { k = hash(px >> 1, r >> 1) < .24 ? '#b48e64' : '#c8a57a'; if (n < .03) k = '#e0c9a3'; else if (n > .985) k = '#8f7052'; if (dt < 1.8 && hash(px, r) < .5) k = '#88a84b'; else if (dt < 4 && hash(px, r >> 1) < .12) k = '#9fbe5c'; if (pr > -16 && b < (pr + 16) / 16) k = IC.ar; }
+        else if (dt < HW) k = hash(px, r) < .5 ? '#8f7052' : '#6c8c3c';
+        else { const v = (hash(px >> 3, r >> 3) + hash((px + 4) >> 3, (r + 4) >> 3)) / 2; k = v + (b - .5) * .35 > .52 ? '#9fbe5c' : '#88a84b'; if (hash(px >> 4, r >> 4) < .14 && n < .35) k = '#c2c07a'; if (hash(px, r >> 1) < .09) k = '#bcd273'; else if (hash(px * 3, r >> 1) < .05) k = '#6c8c3c'; if (dt < HW + 2 && n < .5) k = '#88a84b'; const fl = hash(px * 7, r * 3); if (fl < .005) k = fl < .002 ? '#b58ad6' : fl < .0035 ? C.osso : '#f2c94c'; if (pr > -16 && b < (pr + 16) / 16) k = n < .1 ? IC.ar2 : IC.ar; }
       }
       const v = hx(k), q = (r * W + px) * 4; D[q] = v[0]; D[q + 1] = v[1]; D[q + 2] = v[2]; D[q + 3] = 255;
     } }
     x.putImageData(id, 0, 0);
     ISOO = { x: CX, y: -Y0 };
-    for (const sg of this.seg) for (let t = 5; t < sg.L - 3; t += 10) { const s = sg.s0 + t; if (s > this.FIM - 24) continue; if (sg.d) caixaIso(x, sg.x0 - HW + 2, sg.y0 + t, 0, 2 * HW - 4, 2, 2, IC.mad, IC.mad2, IC.mad3); else caixaIso(x, sg.x0 + t, sg.y0 - HW + 2, 0, 2, 2 * HW - 4, 2, IC.mad, IC.mad2, IC.mad3); }
+    for (const sg of this.seg) for (let t = 8; t < sg.L - 6; t += 23) { const s = sg.s0 + t; if (s > this.FIM - 24 || hash(s, 5) < .35) continue; const o = (hash(s, 6) - .5) * 8, w = 6 + hash(s, 7) * 6; if (sg.d) caixaIso(x, sg.x0 + o - w / 2, sg.y0 + t, 0, w, 4, 1, '#bcab9e', '#a69486', '#86766b'); else caixaIso(x, sg.x0 + t, sg.y0 + o - w / 2, 0, 4, w, 1, '#bcab9e', '#a69486', '#86766b'); }
     sd = 77; const A = sprArvores();
-    for (let wsy = Y0; wsy < this.SYF - 14; wsy += 3) { const wsx = (srnd() - .5) * (W + 20), [wx, wy] = this.w2(wsx, wsy); if (this.dist(wx, wy) > HW + 4) { const sp = A[srnd() < .5 ? 3 : 4]; x.drawImage(sp, Math.round(CX + wsx - sp.width / 2), Math.round(wsy - Y0 - sp.height + 2)); } }
+    for (let wsy = Y0; wsy < this.SYF - 18; wsy += 2.2) { const wsx = (srnd() - .5) * (W + 20), [wx, wy] = this.w2(wsx, wsy), r = srnd(); if (wsx > this.borda(wsy) + 3 && this.dist(wx, wy) > HW + 4) { const sp = A[r < .38 ? 6 : r < .46 ? 10 : r < .85 ? 9 : 3]; x.drawImage(sp, Math.round(CX + wsx - sp.width / 2), Math.round(wsy - Y0 - sp.height + 2)); } }
     for (const [s0, l] of [[260, 1], [1050, -1], [1880, 1], [2560, -1]]) { const [wx, wy] = this.pos(s0, l * (HW + 13)), [sx, sy] = isoP(wx, wy); pedraIso(x, wx, wy, 12, 10); disco(x, sx - 1, sy - 6, 5, C.ink); disco(x, sx - 1, sy - 6, 4, C.red); txt3(x, 'ATO', sx - 1, sy - 8, C.ink, 'c'); }
     const P = (a, b) => this.w2(a, this.SYF + b);
     { const [a, b] = P(-72, 26); chaoIso(x, a, b, 12, 24, C.red); for (let j = 3; j < 24; j += 6) chaoIso(x, a, b + j, 12, 2, C.osso, C.osso); }
@@ -1014,10 +1017,12 @@ MINI.trilha = {
     { const [a, b] = P(-92, 50); caixaIso(x, a, b, 0, 10, 7, 8, C.az, C.osso, '#cfccc4'); }
     this.TB = c;
     this.arv = []; sd = 91;
-    for (let wsy = Y0 + 4; wsy < this.SYF + 8; wsy += 4) { const wsx = (srnd() - .5) * (W + 34), ok = [0, 20, 38].every(dy => { const [wx, wy] = this.w2(wsx, wsy - dy); return this.dist(wx, wy) > HW + (dy ? 11 : 8); }); const r = srnd(); if (!ok) continue; this.arv.push({ wsx, wsy, k: wsy > this.SYF - 40 ? 2 : r < .1 ? 2 : r < .32 ? 1 : r < .58 ? 5 : 0 }); }
+    for (let wsy = Y0 + 4; wsy < this.SYF + 8; wsy += 5) { const wsx = (srnd() - .5) * (W + 34), r = srnd(), praia = wsy > this.SYF - 40, k = praia ? (r < .6 ? 2 : 6) : r < .42 ? 7 : r < .7 ? 8 : r < .78 ? 1 : r < .84 ? 5 : r < .9 ? 0 : 3; if (wsx < this.borda(wsy) + (k === 7 ? 10 : 4)) continue; const alto = k === 0 || k === 1 || k === 5 || k === 2, ok = (alto ? [0, 20, 38] : [0]).every(dy => { const [wx, wy] = this.w2(wsx, wsy - dy); return this.dist(wx, wy) > HW + (dy ? 11 : k === 7 ? 10 : 6); }); if (ok) this.arv.push({ wsx, wsy, k }); }
     this.deco = [];
     const pd = (tipo, s0, l, ex = {}) => { const [wx, wy] = this.pos(s0, l); this.deco.push(Object.assign({ tipo, wx, wy, wsy: (wx + wy) / 2 }, ex)); };
-    pd('placa', 40, HW + 9, { l1: 'TRILHA', l2: 'DO ROSA' }); pd('lambe', 520, -(HW + 11), { v: 1 }); pd('lambe', 1700, HW + 11, { v: 0 }); pd('caixa', 1260, -(HW + 13)); pd('placa', 2750, -(HW + 9), { l1: 'FALTA', l2: 'POUCO!' }); pd('lambe', 2300, -(HW + 11), { v: 1 });
+    pd('placa', 40, HW + 9, { l1: 'TRILHA DO', l2: 'PRAIA DO ROSA' }); pd('placa', 1500, HW + 9, { l1: 'PRAIA', l2: 'VERMELHA →' }); pd('lambe', 520, -(HW + 11), { v: 1 }); pd('lambe', 1700, HW + 11, { v: 0 }); pd('caixa', 1260, -(HW + 13)); pd('placa', 2750, -(HW + 9), { l1: 'FALTA', l2: 'POUCO!' }); pd('lambe', 2300, -(HW + 11), { v: 1 });
+    { let ant = null; for (let wsy = this.Y0; wsy < this.SYF - 30; wsy += 11) { const wsx = this.cxAt(wsy) - 2 * HW - 8; if (wsx < this.borda(wsy) + 4) { ant = null; continue; } const [wx, wy] = this.w2(wsx, wsy), d = { tipo: 'mourao', wx, wy, wsy, ant }; this.deco.push(d); ant = d; } }
+    for (let s0 = 300; s0 < this.FIM - 100; s0 += 420) pd('marco', s0, (s0 / 420 % 2 ? 1 : -1) * (HW + 4));
     for (const s0 of [820, 2050, this.FIM - 30]) { const a = this.pos(s0, -(HW + 3)), b = this.pos(s0, HW + 3), arco = s0 > this.FIM - 50; for (const q of [a, b]) this.deco.push({ tipo: 'poste', wx: q[0], wy: q[1], wsy: (q[0] + q[1]) / 2, h: arco ? 40 : 30 }); this.deco.push({ tipo: arco ? 'arco' : 'band', a, b, wsy: 1e9 }); }
   },
   wpos(o) { return this.pos(o.s, o.l); },
@@ -1052,12 +1057,15 @@ MINI.trilha = {
   },
   pinta(t) {
     this.cam(); const camY = this.camY, A = sprArvores(), gal = galPraia(); g.drawImage(this.TB, 0, Math.round(this.Y0 - camY));
+    for (let y = 9; y < H; y++) { const wsy = camY + y; if (wsy > this.SYF - 10) break; const e = this.borda(wsy), x = Math.round(CX + e - 12), a = Math.sin(t * 2.2 + wsy * .09); if (x < -4) continue; const w = Math.round(2 + Math.max(0, a) * 5); R(g, x - w, y, w, 1, a > .6 ? '#ffffff' : '#e8fbf6'); if (a > .85 && hash(y, Math.floor(t * 6)) < .4) P1(g, x - w - 2, y - 1, '#ffffff'); }
     const sw = 2 + 2 * Math.sin(t * 1.2);
     for (let px = 0; px < W; px++) { const wsx = px - CX + .5, y = Math.round(this.praia(wsx) + 72 - sw - camY); if (y < 0 || y > H) continue; P1(g, px, y, '#ffffff'); P1(g, px, y + 1, IC.m0); if (hash(px >> 2, 3) < .6) P1(g, px, y + 7 + Math.round(Math.sin(t * 1.2 + 1) * 2), '#e8fbf6'); }
     const it = [];
     for (const a of this.arv) { const sy = a.wsy - camY; if (sy < -4 || sy > H + 56) continue; it.push({ k: a.wsy, f: () => { const sp = A[a.k], sx = Math.round(CX + a.wsx); elip(g, sx + 4, Math.round(sy), Math.round(sp.width * .3), 3, a.wsy > this.SYF - 16 ? IC.arM2 : TV.g5); g.drawImage(sp, Math.round(sx - sp.width / 2), Math.round(sy - sp.height + 2)); } }); }
     for (const d of this.deco) { if (d.wsy > 1e8) continue; const [sx, sy] = isoP(d.wx, d.wy); if (sy < -4 || sy > H + 50) continue;
       it.push({ k: d.wsy, f: () => { if (d.tipo === 'placa') placaTxt(sx, sy, d.l1, d.l2); else if (d.tipo === 'lambe') lambe(sx, sy, d.v); else if (d.tipo === 'poste') caixaIso(g, d.wx - 1, d.wy - 1, 0, 2, 2, d.h, IC.mad, IC.mad2, IC.mad3);
+        else if (d.tipo === 'mourao') { caixaIso(g, d.wx - 1, d.wy - 1, 0, 2, 2, 13, '#c4beb2', '#a39d92', '#827c73'); if (d.ant) for (const z of [6, 11]) { const a = isoP(d.ant.wx, d.ant.wy, z), b = isoP(d.wx, d.wy, z); linha(g, a[0], a[1] + 1, b[0], b[1] + 1, '#5d5a55'); } }
+        else if (d.tipo === 'marco') { caixaIso(g, d.wx - 1, d.wy - 1, 0, 2, 2, 10, '#c4beb2', '#a39d92', '#827c73'); const [mx, my] = isoP(d.wx, d.wy, 8); R(g, mx - 2, my - 1, 4, 3, C.red); P1(g, mx + 2, my, C.red); }
         else if (d.tipo === 'caixa') { caixaIso(g, d.wx - 6, d.wy - 6, 0, 12, 12, 11, C.red, C.red2, C.red3); const [lx, ly] = isoP(d.wx - 6, d.wy + 6, 6); txt3(g, 'ATO', lx + 6, ly - 4, C.ink, 'c'); const [tx, ty] = isoP(d.wx, d.wy, 11), bob = Math.round(Math.sin(t * 4) * 2); for (let j = 0; j < 12 + bob; j++) P1(g, tx + (j % 4 < 2 ? -2 : 2), ty - j, j % 2 ? C.g3 : C.ink); g.drawImage(PALH, tx - 10, ty - 34 - bob); } } }); }
     for (const o of this.obj) { if (o.usado && o.tipo === 'coisa') continue; const [wx, wy] = this.wpos(o), [sx, sy] = isoP(wx, wy); if (sy < -10 || sy > H + 30) continue;
       it.push({ k: (wx + wy) / 2, f: () => {
