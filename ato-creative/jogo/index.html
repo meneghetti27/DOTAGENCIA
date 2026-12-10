@@ -2,7 +2,7 @@
 <meta name="claude:search" content="Jogo de vôlei na piscina em pixel art feito para a ATO Creative, edição Tour de Verão na Praia do Rosa. Você vê seu jogador de costas dentro da água e toca ou arrasta para os lados para ficar embaixo da bola: a ponta dos braços manda a bola na diagonal e o meio vira cortada. Pousada de madeira com chalés nos morros, sol vermelho, mar azul petróleo, DJ e galera dançando no deck. Visual de cartaz de rua em vermelho, preto e cinza-papel, como um arcade retrô.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Grenze+Gotisch:wght@800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 /* VOICE ocasião: festa de rap/trap, arcade em pixel art
    IDEA a edição Tour de Verão da ATO numa pousada da Praia do Rosa, impressa como cartaz de rua
@@ -29,7 +29,11 @@ let sd = 7; const srnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const C = { ink: '#0d0d0d', ink2: '#2a2724', g1: '#4a4741', g2: '#77736b', g3: '#a6a29a', papel: '#d9d6cf', osso: '#f2efe8', red: '#e0283c', red2: '#c8102e', red3: '#86091f', az: '#2c5c8a', az2: '#1f4569', az3: '#14304c', azL: '#4f86b5', azW: '#c6def0', mad: '#9c8672', mad2: '#82705e', mad3: '#5c4d40', madL: '#bba68f', v1: '#7d8a80', v2: '#5c6a61', v3: '#46534a', v4: '#323c36' };
 const PELES = [['#f0c8a0', '#d09a72'], ['#e2a87e', '#bd8058'], ['#c68863', '#97603f'], ['#9a6440', '#6c4128'], ['#7a4a2e', '#52301c']];
-const FA = 'Anton, Impact, sans-serif', FP = '"Press Start 2P", monospace';
+const FA = 'Anton, Impact, sans-serif', FP = '"Press Start 2P", monospace', FG = '"Grenze Gotisch", serif';
+const JG = { g0: '#06140c', g1: '#0f3a24', g2: '#1f6a3d', g3: '#4f9a5e', or: '#ff6a13', or2: '#d9540d', or3: '#8a3305', cr: '#f6ebcc', cr2: '#d6c38f' };
+const LN = .55, T_NUG = 15, T_JAG = 12, AGENDA = [[2, 'nug'], [4, 'jag'], [7, null], [10, null]];
+const CERVO = ['1.1.......1.1', '1.1.1...1.1.1', '.111.....111.', '..11.....11..', '...11...11...', '....11111....', '...1111111...', '...1.111.1...', '....11111....', '.....111.....', '.....111.....', '......1......'];
+const cervo = (c, x, y, cor, e = 1) => CERVO.forEach((l, j) => { for (let i = 0; i < l.length; i++) if (l[i] === '1') R(c, x + i * e, y + j * e, e, e, cor); });
 
 // ---------- projeção ----------
 let H = 384, yN = 0, K = 0, yh = 0, yF = 0, ySea = 0;
@@ -38,7 +42,7 @@ const P = (X, z, h = 0) => { const s = sz(z); return { x: CX + X * U * s, y: yh 
 function layout() { yN = H - 22; K = 176 / (1 - sz(2)); yh = yN - K; yF = Math.round(yh + K * sz(2)); ySea = yF - 62; }
 
 const tela = document.getElementById('tela'), caixa = document.getElementById('caixa'), dctx = tela.getContext('2d');
-const buf = mk(W, 384), g = buf.getContext('2d');
+const buf = mk(W, 384), g = buf.getContext('2d', { willReadFrequently: true });
 const L1 = mk(W, 384), L2 = mk(W, 384), L3 = mk(W, 384), REDE = mk(W, 384);
 
 // ---------- primitivas pixel ----------
@@ -59,17 +63,17 @@ function contorno(s, c) { const o = s.d.slice(); for (let y = 0; y < s.h; y++) f
 function tocanvas(s, desde = 1e9) { const c = mk(s.w, s.h), x = c.getContext('2d'), id = x.createImageData(s.w, s.h), tz = hex(C.az); for (let i = 0; i < s.d.length; i++) { const v = s.d[i]; if (!v) continue; let a = hex(v); if (Math.floor(i / s.w) >= desde) a = mixc(a, tz, .5); id.data[i * 4] = a[0]; id.data[i * 4 + 1] = a[1]; id.data[i * 4 + 2] = a[2]; id.data[i * 4 + 3] = 255; } x.putImageData(id, 0, 0); return c; }
 
 // ---------- fonte 3x5 ----------
-const F3 = { A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '111101101101111', P: '110101110100100', Q: '010101101110011', R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111', 0: '111101101101111', 1: '010110010010111', 2: '110001010100111', 3: '110001010001110', 4: '101101111001001', 5: '111100110001110', 6: '011100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001110', '.': '000000000000010', '!': '010010010000010', '·': '000000010000000', '-': '000000111000000' };
-const ACC = { 'Ã': ['A', 't'], 'Õ': ['O', 't'], 'É': ['E', 'a'], 'Ê': ['E', 'c'], 'Ó': ['O', 'a'], 'Á': ['A', 'a'], 'Ç': ['C', 'd'] };
-const MARCA = { a: [[2, -2], [1, -1]], c: [[0, -1], [1, -2], [2, -1]], t: [[0, -2], [1, -2], [2, -2]], d: [[1, 5]] };
+const F3 = { A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', J: '001001001101010', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '111101101101111', P: '110101110100100', Q: '010101101110011', R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111', 0: '111101101101111', 1: '010110010010111', 2: '110001010100111', 3: '110001010001110', 4: '101101111001001', 5: '111100110001110', 6: '011100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001110', '.': '000000000000010', '!': '010010010000010', '·': '000000010000000', '-': '000000111000000', '+': '000010111010000', '×': '000101010101000' };
+const ACC = { 'Ã': ['A', 't'], 'Õ': ['O', 't'], 'É': ['E', 'a'], 'Ê': ['E', 'c'], 'Ó': ['O', 'a'], 'Á': ['A', 'a'], 'Ç': ['C', 'd'], 'Ä': ['A', 'e'], 'Ô': ['O', 'c'] };
+const MARCA = { a: [[2, -2], [1, -1]], c: [[0, -1], [1, -2], [2, -1]], t: [[0, -2], [1, -2], [2, -2]], d: [[1, 5]], e: [[0, -2], [2, -2]] };
 const larg3 = s => { let w = 0; for (const ch of s) w += ch === ' ' ? 3 : 4; return w - 1; };
 function txt3(c, s, x, y, cor, al = 'e') { s = s.toUpperCase(); let px = Math.round(al === 'c' ? x - larg3(s) / 2 : al === 'd' ? x - larg3(s) : x); c.fillStyle = cor; for (const ch of s) { if (ch === ' ') { px += 3; continue; } let b = ch, m = null; if (ACC[ch]) [b, m] = ACC[ch]; const gph = F3[b]; if (gph) for (let k = 0; k < 15; k++) if (gph[k] === '1') c.fillRect(px + k % 3, y + Math.floor(k / 3), 1, 1); if (m) for (const [a, bb] of MARCA[m]) c.fillRect(px + a, y + bb, 1, 1); px += 4; } }
 
 // ---------- texto recortado em pixel (Anton / Press Start) ----------
 const CACHE = new Map(); let fontesOk = false;
 function rot(str, fonte, tam, o = {}) {
-  const k = [str, fonte, tam, o.cor, o.borda, o.sombra].join('|'); let cv = CACHE.get(k); if (cv) return cv;
-  const m = mk(8, 8).getContext('2d'); m.font = `${tam}px ${fonte}`;
+  const k = [str, fonte, tam, o.cor, o.borda, o.sombra, o.peso].join('|'); let cv = CACHE.get(k); if (cv) return cv;
+  const m = mk(8, 8).getContext('2d'); m.font = `${o.peso ? o.peso + ' ' : ''}${tam}px ${fonte}`;
   const w = Math.ceil(m.measureText(str).width) + 8, h = Math.ceil(tam * 2.1) + 8, t = mk(w, h), x = t.getContext('2d');
   x.font = m.font; x.textBaseline = 'top'; x.fillStyle = '#fff'; x.fillText(str, 4, 4 + Math.ceil(tam * .4));
   const sdat = x.getImageData(0, 0, w, h).data, M = new Uint8Array(w * h); let x0 = w, x1 = -1, y0 = h, y1 = -1;
@@ -229,6 +233,12 @@ function spriteBobo() {
   ge(s, cx - 16.5, 11.5, 2, 2, OU); ge(s, cx + 1.5, 5.5, 2, 2, OU); ge(s, cx + 17.5, 12.5, 2, 2, OU);
   contorno(s, C.ink); return tocanvas(s);
 }
+function spriteGarrafa() {
+  const s = grade(10, 22); gr(s, 1, 8, 8, 14, JG.g1); gr(s, 2, 9, 2, 12, JG.g2); gr(s, 3, 3, 4, 5, JG.g1); gr(s, 3, 0, 4, 3, C.ink2);
+  gr(s, 1, 11, 8, 7, JG.or); gr(s, 2, 12, 6, 5, JG.cr); gp(s, 3, 13, C.ink); gp(s, 6, 13, C.ink); gr(s, 4, 14, 2, 2, C.ink); gp(s, 4, 12, C.ink); gp(s, 5, 12, C.ink);
+  contorno(s, C.ink); return tocanvas(s);
+}
+const GARRAFA = spriteGarrafa(), NUG = spriteMini({ pele: PELES[3], corCab: C.ink, cabelo: 'balde', corBone: C.red, baixo: C.ink, oculos: C.ink, camisa: C.az }, 0);
 const INFL = spriteInflavel(), PALH = spritePalhacoMad(), CART = spriteCartas(), BOBO = spriteBobo();
 const SPR_EU = { parado: [spriteJogador('parado')], anda: [spriteJogador('anda', 0), spriteJogador('anda', 1)], bate: [spriteJogador('bate')] };
 const CFG_RIV = [{ pe: '#7a4a2e', pe2: '#52301c', cab: C.ink, estilo: 'longo', top: C.az, baixo: C.az, oculos: C.red }, { pe: '#e2a87e', pe2: '#bd8058', cab: C.ink, estilo: 'bone', bone: C.ink, oculos: C.ink, corrente: C.osso, baixo: C.osso }];
@@ -360,7 +370,7 @@ function pintaRede() {
 function pintaTudo() { layout(); pintaL1(); pintaL2(); pintaL3(); pintaRede(); montaGalera(); }
 
 // ---------- estado do jogo ----------
-const G = { tela: 'inicio', eu: 0, eles: 0, rally: 0, maiorRally: 0, cortadas: 0, seq: 0, fase: 'pausa', tFase: 1.2, bola: null, msgs: [], parts: [], bot: 'casual', tFim: 0, sacador: 0, rot: 0, festa: 0, fimJogo: false };
+const G = { tela: 'inicio', eu: 0, eles: 0, rally: 0, maiorRally: 0, cortadas: 0, seq: 0, fase: 'pausa', tFase: 1.2, bola: null, msgs: [], parts: [], bot: 'casual', tFim: 0, sacador: 0, rot: 0, festa: 0, fimJogo: false, nug: 0, jag: 0, nugAnim: 0, npc: null, garrafa: null, pend: null, jagEm: 0, bIdx: 0, flash: 0, flashCor: '#fff' };
 const J = { x: 0, alvo: 0, tecla: 0, pose: 'parado', tPose: 0, vx: 0 };
 const RIV = [{ x: -.5, base: -.5, alvo: -.5, pose: 'parado', tPose: 0, reage: 0, dirM: 0 }, { x: .5, base: .5, alvo: .5, pose: 'parado', tPose: 0, reage: 0, dirM: 0 }];
 let T_ = 0;
@@ -371,18 +381,48 @@ const bpos = (b, t = b.t) => { const u = t / b.T; return { x: b.x0 + (b.x1 - b.x
 function grito(txt, cor) { if (G.tela === 'sim') return; G.msgs = G.msgs.filter(m => m.tipo !== 'g'); G.msgs.push({ tipo: 'g', txt, cor, t: 0 }); }
 function fala(txt, cor = C.osso) { if (G.tela === 'sim') return; G.msgs.push({ tipo: 'p', txt, cor, t: 0, x: J.x }); }
 function respingo(X, z, f = 1) { if (G.tela === 'sim') return; const p = P(X, z); for (let i = 0; i < 18 * f; i++) G.parts.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 70 * p.s, vy: -(40 + Math.random() * 70) * p.s * f, cor: Math.random() < .5 ? C.osso : C.azW, v: .9, g: 220 }); G.parts.push({ anel: 1, x: p.x, y: p.y, s: p.s, v: .7, t: 0 }); }
-function confete() { if (G.tela === 'sim') return; for (let i = 0; i < 46; i++) G.parts.push({ x: Math.random() * W, y: -Math.random() * 40, vx: (Math.random() - .5) * 20, vy: 30 + Math.random() * 40, cor: [C.red, C.osso, C.ink, C.az][i % 4], v: 2.2, g: 10, conf: 1 }); }
+function confete(jag) { if (G.tela === 'sim') return; const cs = jag ? [JG.or, JG.cr, JG.g2, C.ink] : [C.red, C.osso, C.ink, C.az]; for (let i = 0; i < 46; i++) G.parts.push({ x: Math.random() * W, y: -Math.random() * 40, vx: (Math.random() - .5) * 20, vy: 30 + Math.random() * 40, cor: cs[i % 4], v: 2.2, g: 10, conf: 1 }); }
+function fumaca(x, y, n = 1) { if (G.tela === 'sim') return; for (let i = 0; i < n; i++) G.parts.push({ fum: 1, x: x + (Math.random() - .5) * 3, y, vx: (Math.random() - .5) * 8, vy: -8 - Math.random() * 8, cor: C.osso, v: 1.6, g: -6 }); }
+// ---------- bônus ----------
+function limpaBonus() { G.nug = 0; G.jag = 0; G.npc = null; G.garrafa = null; G.pend = null; G.jagEm = 0; filtroMus(18000); }
+function agendaBonus() { if (G.tela !== 'jogo' || G.fimJogo) return; const a = AGENDA[G.bIdx]; if (!a || G.eu + G.eles < a[0] || G.nug > 0 || G.jag > 0 || G.npc || G.garrafa || G.pend || G.jagEm) return; G.bIdx++; G.pend = a[1] || (Math.random() < .5 ? 'nug' : 'jag'); }
+function spawnNug() { G.npc = { lado: Math.random() < .5 ? -1 : 1, est: 'chega', k: 0, t: 0 }; som('psiu'); }
+function spawnJag() { G.garrafa = { x: clamp(J.x + (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .35), -.75, .75), z: ZP + .08, h: 3.2, vh: 0, t: 0 }; som('cai'); }
+function ativaNug() { G.nug = T_NUG; G.flash = .25; G.flashCor = C.osso; grito('ICE NUG!', '#d6f0ff'); G.msgs.push({ tipo: 's', txt: 'SUA QUADRA DIMINUIU!', cor: '#d6f0ff', t: 0 }); fala('COF COF!'); const p = P(J.x, ZP); fumaca(p.x, p.y - 40, 8); som('trago'); filtroMus(900); }
+function fimNug() { G.msgs.push({ tipo: 's', txt: 'QUADRA NORMAL', cor: C.osso, t: 0 }); filtroMus(18000); som('fimNug'); }
+function ativaJag() { G.jag = T_JAG; G.flash = .3; G.flashCor = JG.or; G.msgs = G.msgs.filter(m => m.tipo !== 'g'); G.msgs.push({ tipo: 'j', t: 0 }); som('fanfarra'); confete(true); }
+function atualizaBonus(dt) {
+  if (G.flash > 0) G.flash -= dt;
+  if (G.nug > 0) { G.nug -= dt; if (G.nug <= 0) { G.nug = 0; fimNug(); } }
+  if (G.jag > 0) { G.jag -= dt; if (G.jag <= 0) { G.jag = 0; G.msgs.push({ tipo: 's', txt: 'ACABOU O JÄGER', cor: C.osso, t: 0 }); som('fimJag'); } }
+  G.nugAnim += ((G.nug > 0 ? 1 : 0) - G.nugAnim) * Math.min(1, dt * 3);
+  if (G.jagEm > 0 && G.fase === 'jogo') { G.jagEm -= dt; if (G.jagEm <= 0) { G.jagEm = 0; spawnJag(); } }
+  const n = G.npc;
+  if (n) {
+    n.t += dt;
+    if (n.est === 'chega') { n.k = Math.min(1, n.k + dt * 1.2); if (n.k >= 1) { n.est = 'espera'; n.t = 0; } }
+    else if (n.est === 'espera') { if (n.lado * J.x > .6) { n.est = 'vai'; ativaNug(); } else if (n.t > 9) n.est = 'vai'; if (Math.random() < dt * 3) { const q = posNug(); fumaca(q.ex, q.ey); } }
+    else { n.k -= dt * 1.2; if (n.k <= 0) G.npc = null; }
+  }
+  const gf = G.garrafa;
+  if (gf) {
+    gf.t += dt;
+    if (gf.h > 0) { gf.vh -= 9 * dt; gf.h = Math.max(0, gf.h + gf.vh * dt); if (gf.h === 0) { respingo(gf.x, gf.z, .6); som('agua'); } }
+    if (Math.abs(J.x - gf.x) < .2 && gf.h < .5) { G.garrafa = null; ativaJag(); } else if (gf.t > 9) G.garrafa = null;
+  }
+}
+function posNug() { const n = G.npc, p = P(n.lado * (1.1 + (1 - n.k) * .5), .25), x = Math.round(p.x), y = Math.round(p.y); return { x, y, ex: x - n.lado * 10, ey: y - 19 }; }
 function faisca(X, z, h) { if (G.tela === 'sim') return; const p = P(X, z, h); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; G.parts.push({ x: p.x, y: p.y, vx: Math.cos(a) * 50, vy: Math.sin(a) * 50, cor: i % 2 ? C.osso : C.red, v: .25, g: 0 }); } }
 
 function euBato(peixe) {
-  const b = G.bola, bx = b.x1, off = clamp((bx - J.x) / R_EU, -1, 1), perf = !peixe && Math.abs(off) < .28;
-  const x1 = clamp(bx + off * (peixe ? .5 : 1.15), -.92, .92);
+  const b = G.bola, bx = b.x1, off = clamp((bx - J.x) / R_EU, -1, 1), perf = !peixe && (Math.abs(off) < .28 || G.jag > 0);
+  const x1 = clamp(bx + off * (peixe ? .5 : 1.15), -.92, .92), jb = G.jag > 0 && !peixe;
   const T = perf ? Math.max(.62, .88 - G.rally * .012) : peixe ? 1.5 : Math.max(.85, 1.25 - G.rally * .025), A = perf ? .3 : peixe ? .95 : .72;
   G.rally++; if (perf) G.cortadas++; J.pose = 'bate'; J.tPose = .3;
   const rec = Math.abs(RIV[0].x - x1) <= Math.abs(RIV[1].x - x1) ? 0 : 1;
   RIV.forEach((r, i) => { r.alvo = i === rec ? clamp(x1, -.95, .95) : r.base; r.reage = .2; });
   lanca(bx, ZP, HP, x1, ZR, HR, A, T, 'eles', { rec, cortada: perf });
-  fala(perf ? 'CORTADA!' : peixe ? 'PEIXINHO!' : ['BOA!', 'ISSO!', 'MANDOU!'][Math.floor(Math.random() * 3)], perf ? C.red : C.osso);
+  fala(jb ? 'JÄGERBOMB!' : perf ? 'CORTADA!' : peixe ? 'PEIXINHO!' : ['BOA!', 'ISSO!', 'MANDOU!'][Math.floor(Math.random() * 3)], jb ? JG.or : perf ? C.red : C.osso);
   som(perf ? 'cortada' : 'bate'); faisca(bx, ZP, HP);
 }
 function rivalBate(i, peixe) {
@@ -391,23 +431,26 @@ function rivalBate(i, peixe) {
   let T = Math.max(.95, 1.5 - .35 * d - G.rally * .02), A = .75, corta = false;
   if (peixe) { T = 1.6; A = 1; x1 = clamp(b.x1 * .3 + (Math.random() - .5) * .6, -.8, .8); }
   else if (b.A > .5 && d > .25 && Math.random() < .12 + .18 * d) { T = .82; A = .32; corta = true; }
+  if (G.nug > 0) { x1 = clamp(x1, -LN + .06, LN - .06); T *= 1.15; }
   G.rally++; r.pose = 'bate'; r.tPose = .3; RIV.forEach(o => { o.alvo = o.base; o.reage = .15; });
   lanca(b.x1, ZR, HR, x1, ZP, HP, A, T, 'eu', { cortada: corta }); som(corta ? 'cortadaR' : 'rival'); if (peixe) grito('SALVOU!', C.osso);
 }
-function saque() { G.sacador ^= 1; G.fase = 'saque'; G.tFase = .8; G.bola = null; }
+function saque() { G.sacador ^= 1; G.fase = 'saque'; G.tFase = .8; G.bola = null; if (G.pend === 'nug') spawnNug(); else if (G.pend === 'jag') G.jagEm = 1 + Math.random() * 1.2; G.pend = null; }
 function ponto(eu) {
   G.maiorRally = Math.max(G.maiorRally, G.rally); const corta = G.bola.cortada;
   if (eu) { G.eu++; G.seq++; grito(corta ? 'CORTADA!' : G.seq >= 3 ? 'ON FIRE!' : 'PONTO!', C.red); som('ponto'); confete(); G.festa = 1.2; }
   else { G.eles++; G.seq = 0; grito('PONTO DELES', C.osso); som('perde'); }
   G.rally = 0; G.bola.boia = true; G.fase = 'pausa'; G.tFase = 1.7;
   if (G.eu >= 7 || G.eles >= 7) { G.fimJogo = true; G.tFase = 2; }
+  agendaBonus();
 }
 function acaba() {
+  limpaBonus();
   if (G.tela === 'jogo') { G.tela = 'fim'; G.tFim = 0; som(G.eu > G.eles ? 'vitoria' : 'derrota'); if (G.eu > G.eles) confete(); }
   else if (G.tela === 'sim') G.acabou = true;
   else { reset(); G.fase = 'pausa'; G.tFase = 1; }
 }
-function reset() { Object.assign(G, { eu: 0, eles: 0, rally: 0, maiorRally: 0, cortadas: 0, seq: 0, fimJogo: false, bola: null, acabou: false }); J.x = J.alvo = 0; RIV.forEach(r => { r.x = r.alvo = r.base; r.pose = 'parado'; }); }
+function reset() { Object.assign(G, { eu: 0, eles: 0, rally: 0, maiorRally: 0, cortadas: 0, seq: 0, fimJogo: false, bola: null, acabou: false, bIdx: 0 }); limpaBonus(); J.x = J.alvo = 0; RIV.forEach(r => { r.x = r.alvo = r.base; r.pose = 'parado'; }); }
 function novoJogo() { reset(); G.tela = 'jogo'; G.bot = null; G.fase = 'pausa'; G.tFase = 1.5; G.msgs = []; grito('BORA!', C.red); som('apito'); }
 function melhorOff(b) { let best = 0, bs = -9; for (let off = -.95; off <= .95; off += .05) { const perf = Math.abs(off) < .28, x1 = clamp(b.x1 + off * 1.15, -.92, .92), T = perf ? .88 : 1.25; const rec = RIV.reduce((a, r) => Math.abs(r.x - x1) < Math.abs(a.x - x1) ? r : a); const sc = Math.abs(rec.x - x1) - (R_RIV + .09 + vRiv() * (T - .2)) + (Math.random() * .04); if (sc > bs) { bs = sc; best = off; } } return best; }
 function botControla() {
@@ -422,7 +465,7 @@ function atualiza(dt) {
   J.tPose -= dt; if (J.tPose <= 0) J.pose = Math.abs(J.vx) > .1 ? 'anda' : 'parado';
   RIV.forEach(r => { if (r.reage > 0) r.reage -= dt; else { const e = r.alvo - r.x; r.x += Math.sign(e) * Math.min(Math.abs(e), vRiv() * dt); } r.tPose -= dt; if (r.tPose <= 0) r.pose = Math.abs(r.alvo - r.x) > .02 ? 'anda' : 'parado'; });
   if (G.fase === 'pausa') { G.tFase -= dt; if (G.tFase <= 0) { if (G.fimJogo) return acaba(); saque(); } }
-  else if (G.fase === 'saque') { G.tFase -= dt; if (G.tFase <= 0) { const r = RIV[G.sacador]; r.pose = 'bate'; r.tPose = .3; lanca(r.x, ZR, HR + .1, (Math.random() * 2 - 1) * .8, ZP, HP, .8, 1.45, 'eu'); G.fase = 'jogo'; som('rival'); } }
+  else if (G.fase === 'saque') { G.tFase -= dt; if (G.tFase <= 0) { const r = RIV[G.sacador]; r.pose = 'bate'; r.tPose = .3; lanca(r.x, ZR, HR + .1, (Math.random() * 2 - 1) * (G.nug > 0 ? LN - .08 : .8), ZP, HP, .8, G.nug > 0 ? 1.65 : 1.45, 'eu'); G.fase = 'jogo'; som('rival'); } }
   else if (G.fase === 'jogo') {
     const b = G.bola; b.t += dt; G.rot += dt * 9;
     if (!b.ok && b.t >= b.T) {
@@ -432,24 +475,26 @@ function atualiza(dt) {
     }
     if (b.erro) { const p = bpos(b); if (p.h <= 0) { b.bx = p.x; b.bz = p.z; respingo(p.x, p.z); som('agua'); ponto(b.para === 'eles'); } }
   }
-  for (const m of G.msgs) m.t += dt; G.msgs = G.msgs.filter(m => m.t < (m.tipo === 'g' ? 1.5 : .9));
+  atualizaBonus(dt);
+  for (const m of G.msgs) m.t += dt; G.msgs = G.msgs.filter(m => m.t < ({ g: 1.5, j: 2.6, s: 1.8 }[m.tipo] || .9));
   for (const q of G.parts) { q.v -= dt; if (q.anel) q.t += dt; else { q.vy += q.g * dt; q.x += (q.vx + (q.conf ? Math.sin(T_ * 6 + q.y) * 15 : 0)) * dt; q.y += q.vy * dt; } }
   G.parts = G.parts.filter(q => q.v > 0 && q.y < H + 4);
 }
 
 // ---------- áudio: chiptune trap ao vivo ----------
-let A = null, master = null, mudo = false, pulso = null, prox = 0, n16 = 0, iniMus = 0, eco = null;
+let A = null, filt = null, master = null, mudo = false, pulso = null, prox = 0, n16 = 0, iniMus = 0, eco = null;
 try { mudo = localStorage.getItem('atoMudo') === '1'; } catch (e) { }
 const BPM = 140, PASSO = 60 / BPM / 4, hz = m => 440 * 2 ** ((m - 69) / 12);
 function audioLiga() {
   if (A) { if (A.state === 'suspended') A.resume(); return; }
   try {
-    A = new (window.AudioContext || window.webkitAudioContext)(); master = A.createGain(); master.gain.value = mudo ? 0 : .5; const comp = A.createDynamicsCompressor(); master.connect(comp); comp.connect(A.destination);
+    A = new (window.AudioContext || window.webkitAudioContext)(); master = A.createGain(); master.gain.value = mudo ? 0 : .5; const comp = A.createDynamicsCompressor(); filt = A.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = G.nug > 0 ? 900 : 18000; master.connect(filt); filt.connect(comp); comp.connect(A.destination);
     const re = new Float32Array(32), im = new Float32Array(32); for (let n = 1; n < 32; n++) re[n] = Math.sin(n * Math.PI * .25) / n; pulso = A.createPeriodicWave(re, im);
     eco = A.createDelay(1); eco.delayTime.value = PASSO * 3; const fb = A.createGain(); fb.gain.value = .3; const ev = A.createGain(); ev.gain.value = .35; eco.connect(fb); fb.connect(eco); eco.connect(ev); ev.connect(master);
     prox = A.currentTime + .08; iniMus = prox; n16 = 0;
   } catch (e) { A = null; }
 }
+function filtroMus(f) { if (filt) filt.frequency.setTargetAtTime(f, A.currentTime, .3); }
 function osc(f, t, d, tipo, v, dest = master, f2 = null) { const o = A.createOscillator(), gn = A.createGain(); if (tipo === 'pulso') o.setPeriodicWave(pulso); else o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * .8); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(v, t + .005); gn.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(gn); gn.connect(dest); o.start(t); o.stop(t + d + .05); return gn; }
 let ruB = null; function ruido(t, d, v, tipo = 'highpass', f = 7000) { if (!ruB) { ruB = A.createBuffer(1, A.sampleRate, A.sampleRate); const c = ruB.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; } const s = A.createBufferSource(); s.buffer = ruB; const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; const gn = A.createGain(); gn.gain.setValueAtTime(v, t); gn.gain.exponentialRampToValueAtTime(.0005, t + d); s.connect(fl); fl.connect(gn); gn.connect(master); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
 const B808 = [36, 32, 34, 31], MEL = [[72, 0, 0, 67, 0, 0, 75, 0, 74, 0, 72, 0, 67, 0, 70, 0], [72, 0, 0, 68, 0, 0, 75, 0, 74, 0, 72, 0, 68, 0, 67, 0], [74, 0, 0, 70, 0, 0, 77, 0, 75, 0, 74, 0, 70, 0, 72, 0], [74, 0, 0, 71, 0, 0, 74, 0, 75, 0, 74, 0, 71, 0, 67, 0]];
@@ -461,7 +506,8 @@ function musica() {
     if (s === 8) { ruido(t, .16, .45, 'bandpass', 1800); osc(220, t, .06, 'triangle', .25); }
     if (s % 2 === 0 || (bar === 3 && s >= 12)) ruido(t, .03, s % 4 === 2 ? .12 : .07, 'highpass', 8000);
     if (bar === 3 && s >= 12) ruido(t + PASSO / 2, .02, .06, 'highpass', 8000);
-    if (fr % 2 === 1 && MEL[bar][s]) { osc(hz(MEL[bar][s]), t, .2, 'pulso', .07); osc(hz(MEL[bar][s]), t, .2, 'pulso', .04, eco); }
+    if (G.jag > 0) { if (s === 4 || s === 12) ruido(t, .12, .3, 'bandpass', 1500); if (MEL[bar][s]) osc(hz(MEL[bar][s] - 12), t, .22, 'sawtooth', .05); }
+    if ((fr % 2 === 1 || G.nug > 0 || G.jag > 0) && MEL[bar][s]) { osc(hz(MEL[bar][s]), t, .2, 'pulso', .07); osc(hz(MEL[bar][s]), t, .2, 'pulso', .04, eco); }
     prox += PASSO; n16++;
   }
 }
@@ -477,6 +523,12 @@ function som(n) {
   else if (n === 'perde') [79, 75, 72].forEach((m, i) => osc(hz(m), t + i * .1, .16, 'triangle', .25));
   else if (n === 'apito') for (let i = 0; i < 6; i++) osc(i % 2 ? 2700 : 3100, t + i * .04, .05, 'square', .06);
   else if (n === 'vitoria') [72, 76, 79, 84, 79, 84].forEach((m, i) => osc(hz(m), t + i * .1, .2, 'pulso', .18));
+  else if (n === 'psiu') { osc(2300, t, .08, 'sine', .15, master, 2700); osc(2500, t + .14, .14, 'sine', .15, master, 1800); }
+  else if (n === 'trago') { ruido(t, .6, .25, 'bandpass', 900); for (let i = 0; i < 3; i++) { ruido(t + .75 + i * .22, .12, .5, 'lowpass', 700); osc(150, t + .75 + i * .22, .1, 'triangle', .3, master, 90); } }
+  else if (n === 'fimNug') [72, 67, 64].forEach((m, i) => osc(hz(m), t + i * .1, .16, 'triangle', .2));
+  else if (n === 'cai') osc(1700, t, .8, 'sine', .12, master, 300);
+  else if (n === 'fanfarra') { [67, 72, 76, 79, 84].forEach((m, i) => osc(hz(m), t + i * .08, .3, 'sawtooth', .09)); osc(hz(43), t, .7, 'sawtooth', .12); }
+  else if (n === 'fimJag') [79, 74, 70].forEach((m, i) => osc(hz(m), t + i * .1, .16, 'triangle', .2));
   else if (n === 'derrota') [67, 66, 65, 64].forEach((m, i) => osc(hz(m), t + i * .22, .3, 'triangle', .25));
 }
 function alternaMudo() { mudo = !mudo; try { localStorage.setItem('atoMudo', mudo ? '1' : '0'); } catch (e) { } if (master) master.gain.value = mudo ? 0 : .5; }
@@ -491,12 +543,12 @@ function bolaVisivel() {
 function desenha() {
   const t = T_, bt = batida(), beat = Math.floor(bt);
   g.drawImage(L1, 0, 0);
-  NUV.forEach((n, i) => { const x = ((t * (2 + i) + i * 120) % (W + 80)) - 50; g.drawImage(n, Math.round(x), ySea - 84 + i * 20); });
+  if (!G.jag) NUV.forEach((n, i) => { const x = ((t * (2 + i) + i * 120) % (W + 80)) - 50; g.drawImage(n, Math.round(x), ySea - 84 + i * 20); });
   const sx = CX + 16; for (let y = ySea + 1, k = 0; y < yF - 32; y += 2, k++) { const w = Math.round((3 + 4 * Math.abs(Math.sin(k * 1.7 + t * 2.3))) * (1 - k / 14)); if (w > 0) R(g, sx - w / 2 + Math.sin(k + t * 3), y, w, 1, k % 2 ? C.osso : C.red); }
   const fx = ((t * 9) % (W + 300)) - 40; if (fx < W + 10) { const fy = ySea + 7; R(g, fx - 3, fy, 9, 1, C.osso); for (let j = 0; j < 4; j++) R(g, fx + j, fy - 4 + j, 4 - j, 1, C.az3); }
   g.drawImage(L2, 0, 0);
   { const bal = Math.sin(t * 1.3) * 1.2; g.save(); g.translate(Math.round(W - 22), yF - 8); g.rotate(bal * .02); g.drawImage(INFL, -15, -60 + Math.round(Math.abs(Math.sin(t * .9)))); g.restore(); }
-  galera.forEach((p, i) => { const fr = G.festa > 0 ? 1 : (beat + p.fase) % 4 === 0 ? 1 : (beat + p.fase) % 4 === 2 ? 2 : 0; const spr = p.f[fr], bob = (bt + p.fase) % 1 < .5 ? 0 : 1; g.drawImage(spr, Math.round(p.x - spr.width / 2), Math.round(yF + p.dy - spr.height + 1 + bob)); });
+  galera.forEach((p, i) => { const fr = G.festa > 0 || (G.jag > 0 && beat % 2 === 0) ? 1 : (beat + p.fase) % 4 === 0 ? 1 : (beat + p.fase) % 4 === 2 ? 2 : 0; const spr = p.f[fr], bob = (bt + p.fase) % 1 < .5 ? 0 : 1; g.drawImage(spr, Math.round(p.x - spr.width / 2), Math.round(yF + p.dy - spr.height + 1 + bob)); });
   const dj = SPR_DJ[beat % 2 && bt % 1 < .5 ? 1 : 0]; g.drawImage(dj, CX - 9, yF - 30 + (bt % 1 < .5 ? 0 : 1));
   R(g, CX - 23, yF - 18, 46, 15, C.ink); R(g, CX - 22, yF - 17, 44, 2, C.ink2); disco(g, CX - 13, yF - 17, 3, C.g1); disco(g, CX + 13, yF - 17, 3, C.g1); P1(g, CX - 13 + Math.round(Math.cos(t * 9) * 2), yF - 17, C.osso); P1(g, CX + 13 + Math.round(Math.cos(t * 9 + 2) * 2), yF - 17, C.osso);
   selo(g, CX, yF - 10, 6);
@@ -512,15 +564,87 @@ function desenha() {
   // cáusticas
   for (let i = 0; i < 70; i++) { const X = hash(i, 1) * 2 - 1 + Math.sin(t * .7 + i) * .03, z = hash(i, 2) * 2.1 - .2 + Math.cos(t * .6 + i * 1.7) * .03; if (Math.sin(t * 2.1 + i * 2.3) < -.2 || Math.abs(X) > .96) continue; const p = P(X, z); if (p.y < yF + 3 || p.y > H) continue; const L = Math.max(1, Math.round(3 * p.s)); R(g, p.x - L / 2, p.y, L, 1, C.azW); }
   const tb = P(.82, 1.93); g.drawImage(TUB, Math.round(tb.x - 14), Math.round(tb.y - 12 + Math.sin(t * 2) * 1));
+  if (G.nugAnim > .02) quadraMenor(t);
+  if (G.npc) npc(t);
   // sombra + ordem de profundidade
   const bp = bolaVisivel();
   if (bp && !bp.boia) { const q = P(bp.x, bp.z), s = q.s, n = s > .86 ? 13 : s > .74 ? 11 : s > .64 ? 9 : 7, k = 1 - Math.min(bp.h, 1.4) / 3; elip(g, q.x, q.y, Math.max(1, n * .42 * k), Math.max(1, n * .14 * k), C.az3); }
   const itens = [{ z: ZR + .01, f: () => rival(0, t) }, { z: ZR, f: () => rival(1, t) }, { z: 1, f: () => g.drawImage(REDE, 0, 0) }, { z: ZP, f: () => jogador(t) }];
   if (bp) itens.push({ z: bp.z - .001, f: () => bola(bp) });
+  if (G.garrafa) itens.push({ z: G.garrafa.z, f: () => garrafa(t) });
   itens.sort((a, b) => b.z - a.z).forEach(i => i.f());
   const bo = P(-1.02, -.12); g.drawImage(BOIA, Math.round(bo.x - 15), Math.round(bo.y - 7 + Math.sin(t * 1.7) * 1));
-  for (const q of G.parts) { if (q.anel) { const k = q.t / .7; anel(g, q.x, q.y, (4 + k * 14) * q.s * 1.4, (1 + k * 3) * q.s, C.osso, 2); } else R(g, q.x, q.y, q.conf ? 2 : 1, q.conf ? 1 + (Math.floor(T_ * 8 + q.x) % 2) : 1, q.cor); }
+  for (const q of G.parts) { if (q.anel) { const k = q.t / .7; anel(g, q.x, q.y, (4 + k * 14) * q.s * 1.4, (1 + k * 3) * q.s, C.osso, 2); } else if (q.fum) disco(g, q.x, q.y, .6 + (1.6 - q.v) * 2.2, q.v > 1 ? C.osso : q.v > .5 ? C.papel : C.g3); else R(g, q.x, q.y, q.conf ? 2 : 1, q.conf ? 1 + (Math.floor(T_ * 8 + q.x) % 2) : 1, q.cor); }
+  if (G.nugAnim > .02) { g.globalAlpha = .16 * G.nugAnim; for (let i = 0; i < 7; i++) elip(g, ((i * 47 + t * 7) % (W + 70)) - 35, yF + 14 + (i * 53) % (H - yF - 20), 34, 9, '#e8f4ff'); g.globalAlpha = 1; for (let i = 0; i < 14; i++) if (Math.sin(t * 5 + i * 3) > .6) P1(g, hash(i, Math.floor(t * 2)) * W, yF + hash(i, 7) * (H - yF), '#d6f0ff'); }
+  if (G.jag > 0) jagerTela();
+  if (G.flash > 0) { g.globalAlpha = clamp(G.flash * 2.5, 0, .8); R(g, 0, 0, W, H, G.flashCor); g.globalAlpha = 1; }
   hud(); telas();
+}
+function quadraMenor(t) {
+  const X = 1 - (1 - LN) * G.nugAnim, yR = Math.round(P(0, 1).y);
+  for (const l of [-1, 1]) {
+    for (let y = Math.max(yR, yF + 3); y < H; y++) { const sc = (y + .5 - yh) / K, xe = Math.round(CX + l * X * U * sc), xp = Math.round(CX + l * U * sc); for (let x = Math.min(xe, xp); x <= Math.max(xe, xp); x++) if ((x + y) & 1) P1(g, x, y, C.az3); }
+    for (let z = -.28; z <= .97; z += .07) { const q = P(l * X, z), r = Math.max(1, 1.7 * q.s); disco(g, q.x, q.y, r + 1, C.ink); disco(g, q.x, q.y, r, Math.round(z / .07) % 2 ? C.red : C.osso); }
+  }
+}
+function npc(t) {
+  const n = G.npc, q = posNug();
+  g.drawImage(NUG, q.x - 7, q.y - 27 + (n.est === 'chega' || n.est === 'vai' ? Math.floor(t * 8) % 2 : 0));
+  linha(g, q.x - n.lado * 3, q.y - 16, q.ex, q.ey + 1, C.ink); linha(g, q.x - n.lado * 3, q.y - 17, q.ex, q.ey, PELES[3][0]);
+  P1(g, q.ex, q.ey - 1, Math.floor(t * 6) % 2 ? JG.or : C.red);
+  if (n.est === 'espera') {
+    const tt = rot('UM TRAGO?', FP, 8, { cor: C.ink }), bx = clamp(q.x - tt.width / 2, 2, W - tt.width - 6), by = q.y - 46;
+    R(g, bx - 1, by - 1, tt.width + 6, tt.height + 6, C.ink); R(g, bx, by, tt.width + 4, tt.height + 4, C.osso); g.drawImage(tt, bx + 2, by + 2); R(g, clamp(q.x - 1, bx + 2, bx + tt.width), by + tt.height + 4, 3, 3, C.ink);
+    if (Math.floor(t * 3) % 2 && fontesOk) poe(rot(n.lado > 0 ? 'VAI PRA DIREITA >>' : '<< VAI PRA ESQUERDA', FP, 8, { cor: '#d6f0ff', borda: C.ink }), CX, H - 16);
+  }
+}
+function garrafa(t) {
+  const gf = G.garrafa, q = P(gf.x, gf.z, gf.h), x = Math.round(q.x - 5);
+  if (gf.h > 0) { g.drawImage(GARRAFA, x, Math.round(q.y - 22)); }
+  else { const yb = Math.round(q.y - 17 + Math.sin(t * 3)); g.drawImage(GARRAFA, 0, 0, 10, 17, x, yb, 10, 17); anel(g, q.x, yb + 17, 7, 1.5, C.osso, 2); }
+  if (Math.floor(t * 5) % 2) txt3(g, 'JÄGER!', q.x, Math.round(q.y - 32 - gf.h * 30 * q.s), JG.or, 'c');
+  for (let i = 0; i < 4; i++) { const a = t * 3 + i * 1.57; P1(g, q.x + Math.cos(a) * 9, q.y - 12 - gf.h * U * q.s + Math.sin(a) * 9, JG.cr); }
+}
+const RJ = Object.fromEntries(Object.entries({
+  or: [[0, '#3a1402'], [.14, '#8a3305'], [.22, '#d9540d'], [.32, '#ff6a13'], [.5, '#ffa25a'], [.8, '#ffd9b0'], [1, '#fff1e0']],
+  agua: [[0, '#03140c'], [.17, '#08281a'], [.3, '#0f3e26'], [.45, '#1d6a3c'], [.6, '#3f8c52'], [.75, '#7cb878'], [.88, '#cfe6b4'], [1, '#f0f8e4']],
+  verde: [[0, '#020805'], [.3, '#06180e'], [.45, '#0b2a19'], [.55, '#113a23'], [.65, '#1d5232'], [.8, '#3f7d4b'], [1, '#a8d08a']],
+  ceu: [[0, '#061a10'], [.35, '#0c2c1c'], [.65, '#174a2e'], [.85, '#2f6b40'], [.95, '#8a8a4a'], [1, '#d8b45c']],
+  creme: [[0, '#0a1a10'], [.3, '#1d3b2b'], [.5, '#4a5d40'], [.7, '#a89a6a'], [.85, '#e0cf9c'], [1, '#f6ebcc']] }).map(([k, v]) => [k, v.map(([a, c]) => [a, hex(c)])]));
+function rampa(r, t) { t = clamp(t, 0, 1); for (let i = 1; i < r.length; i++) if (t <= r[i][0]) { const a = r[i - 1], b = r[i]; return mixc(a[1], b[1], (t - a[0]) / (b[0] - a[0])); } return r[r.length - 1][1]; }
+const JMAP = new Map();
+function corJag(r, gg, b, ceu) {
+  const k = ((r << 16) | (gg << 8) | b) * 2 + ceu; let v = JMAP.get(k); if (v) return v;
+  const L = (.3 * r + .59 * gg + .11 * b) / 255;
+  if (Math.max(r, gg, b) < 48) v = [r, gg, b];
+  else if (r > gg + 60 && r > b + 40) v = rampa(RJ.or, L * .85);
+  else if (b > r + 30) v = rampa(RJ.agua, L);
+  else if (r > b + 24 && r >= gg) v = [r, gg, b];
+  else if (gg > r + 6) v = rampa(RJ.verde, L);
+  else if (ceu) v = rampa(RJ.ceu, (L - .66) / .3);
+  else v = rampa(RJ.creme, L);
+  JMAP.set(k, v); return v;
+}
+function jagerTela() {
+  const id = g.getImageData(0, 0, W, H), d = id.data;
+  for (let y = 0; y < H; y++) { const ceu = y < ySea ? 1 : 0; for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, v = corJag(d[i], d[i + 1], d[i + 2], ceu); d[i] = v[0]; d[i + 1] = v[1]; d[i + 2] = v[2]; } }
+  g.putImageData(id, 0, 0);
+  cervo(g, CX + 16 - 6, ySea - 15, '#2a0f02');
+  if (fontesOk) poe(rot('Jägermeister', FG, 30, { cor: JG.or, borda: C.ink, sombra: '#2a0f02', peso: 800 }), CX, Math.max(48, ySea - 100));
+  R(g, CX - 39, yF - 47, 78, 10, C.ink); R(g, CX - 38, yF - 46, 76, 8, JG.or); txt3(g, 'ATO × JÄGERMEISTER', CX, yF - 44, C.ink, 'c');
+  for (let i = 0; i < 10; i++) { const k = (T_ * .5 + hash(i, 3)) % 1; P1(g, hash(i, 9) * W, yF + 10 - k * 120, k < .7 ? JG.or : JG.cr); }
+  R(g, 0, H - 9, W, 9, JG.g0); txt3(g, 'BEBA COM MODERAÇÃO · +18', CX, H - 7, JG.cr, 'c');
+}
+function barra(x, lab, cor, f) { R(g, x, 12, 48, 15, C.ink); txt3(g, lab, x + 24, 14, cor, 'c'); R(g, x + 3, 21, 42, 3, C.g1); R(g, x + 3, 21, Math.round(42 * clamp(f, 0, 1)), 3, cor); }
+function tituloJag(t) {
+  if (t > 2.2 && Math.floor(t * 12) % 2) return;
+  const top = Math.max(54, ySea - 150) + (t < .2 ? Math.round((1 - t / .2) * -30) : 0);
+  R(g, 16, top + 2, 186, 104, C.ink); R(g, 14, top, 186, 104, C.ink); R(g, 15, top + 1, 184, 102, JG.or); R(g, 17, top + 3, 180, 98, JG.g1);
+  for (let j = top + 5; j < top + 99; j += 3) for (let i = 19; i < 195; i += 3) if (hash(i, j) < .2) P1(g, i, j, JG.g2);
+  disco(g, CX, top + 16, 13, C.ink); disco(g, CX, top + 16, 12, JG.or); cervo(g, CX - 6, top + 10, C.ink);
+  poe(rot('BÔNUS', FP, 8, { cor: JG.cr }), CX, top + 32);
+  poe(rot('Jägermeister', FG, 34, { cor: JG.or, borda: C.ink, sombra: '#2a0f02', peso: 800 }), CX, top + 42);
+  poe(rot('TUDO VIRA CORTADA!', FP, 8, { cor: JG.cr }), CX, top + 88);
 }
 function rival(i, t) {
   const r = RIV[i], p = P(r.x, ZR), spr = SPR_RIV[i][r.pose === 'mergulho' ? 'bate' : r.pose] || SPR_RIV[i].parado, bob = Math.round(Math.sin(t * 2.4 + i) * .6);
@@ -546,16 +670,19 @@ function papel(x, y, w, h, s0) {
 }
 function botao(txt, y) { const t = rot(txt, FA, 14, { cor: C.osso }), w = t.width + 24, x = Math.round(CX - w / 2), pr = Math.floor(T_ * 2) % 2; R(g, x + 2, y + 2, w, 22, C.ink); R(g, x + pr, y + pr, w, 22, C.ink); R(g, x + 1 + pr, y + 1 + pr, w - 2, 20, C.red); R(g, x + 1 + pr, y + 18 + pr, w - 2, 3, C.red2); poe(t, CX + pr, y + 5 + pr); }
 function hud() {
-  R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · TOUR DE VERÃO', 4, 2, C.red); txt3(g, 'PRAIA DO ROSA', W - 16, 2, C.red, 'd');
+  R(g, 0, 0, W, 9, C.ink); txt3(g, G.jag > 0 ? 'ATO × JÄGERMEISTER' : 'ATO · TOUR DE VERÃO', 4, 2, G.jag > 0 ? JG.or : C.red); txt3(g, 'PRAIA DO ROSA', W - 16, 2, C.red, 'd');
   R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (mudo) { P1(g, W - 6, 3, C.red); P1(g, W - 5, 4, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 4, 3, C.red); P1(g, W - 6, 5, C.red); } else { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); P1(g, W - 5, 2, C.osso); P1(g, W - 5, 6, C.osso); }
   if (!fontesOk) return;
   if (G.tela === 'jogo') {
     papel(CX - 50, 12, 100, 31, 3); txt3(g, 'VOCÊ', CX - 27, 16, C.ink, 'c'); txt3(g, 'RIVAIS', CX + 27, 16, C.ink, 'c');
     poe(rot(String(G.eu), FA, 20, { cor: C.red, borda: C.ink }), CX - 27, 22); poe(rot(String(G.eles), FA, 20, { cor: C.ink }), CX + 27, 23); selo(g, CX, 27, 7);
+    if (G.nug > 0) barra(4, 'ICE NUG', '#d6f0ff', G.nug / T_NUG); if (G.jag > 0) barra(W - 52, 'JÄGER', JG.or, G.jag / T_JAG);
     if (G.rally >= 3) poe(rot('RALLY ' + G.rally, FP, 8, { cor: C.osso, borda: C.ink }), CX, 47);
     if (G.fase !== 'jogo' && G.eu + G.eles === 0 && G.tFase > .3) poe(rot('ARRASTA PRO LADO', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
   }
   for (const m of G.msgs) {
+    if (m.tipo === 'j') { tituloJag(m.t); continue; }
+    if (m.tipo === 's') { poe(rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }), CX, yF + 46); continue; }
     if (m.tipo === 'g') { if (m.t > 1.2 && Math.floor(m.t * 12) % 2) continue; const tt = rot(m.txt, FA, 30, { cor: m.cor, borda: C.ink, sombra: C.ink }), dy = m.t < .15 ? Math.round((1 - m.t / .15) * -10) : 0; poe(tt, CX, yF + 12 + dy); }
     else { const p = P(m.x, ZP), tt = rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }); poe(tt, clamp(p.x, tt.width / 2 + 2, W - tt.width / 2 - 2), p.y - 52 - m.t * 14); }
   }
@@ -572,7 +699,7 @@ function telas() {
     g.drawImage(BOBO, 146, oy + 87 - (Math.floor(T_ * 2) % 2));
     R(g, 16, oy + 178, 184, 11, C.ink); txt3(g, 'TOUR DE VERÃO · PRAIA DO ROSA', CX, oy + 181, C.red, 'c');
     ['ARRASTA PRO LADO', 'FICA EMBAIXO DA BOLA', 'PONTA DO BRAÇO:', 'BOLA NA DIAGONAL', 'BEM NO MEIO: CORTADA'].forEach((s, i) => poe(rot(s, FP, 8, { cor: i === 2 || i === 4 ? C.red : C.ink }), CX, oy + 198 + i * 13));
-    botao('TOQUE PRA JOGAR', oy + 268); txt3(g, 'QUEM FIZER 7 PONTOS GANHA', CX, oy + 300, C.g1, 'c');
+    botao('TOQUE PRA JOGAR', oy + 268); txt3(g, 'QUEM FIZER 7 PONTOS GANHA', CX, oy + 298, C.g1, 'c'); txt3(g, 'BÔNUS: ICE NUG E JÄGER', CX, oy + 307, C.red, 'c');
     const bq = BOLA[13][Math.floor(T_ * 8) & 7]; g.drawImage(bq, 172, Math.round(oy + 52 - Math.abs(Math.sin(T_ * 3)) * 14));
   } else {
     const ven = G.eu > G.eles; papel(16, oy + 36, 184, 270, 11);
@@ -618,10 +745,12 @@ let ult = performance.now();
 function quadro(agora) {
   const dt = Math.min(.05, (agora - ult) / 1000); ult = agora;
   if (G.tela === 'fim') { G.tFim += dt; T_ += dt; for (const q of G.parts) { q.v -= dt; q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; } G.parts = G.parts.filter(q => q.v > 0); } else atualiza(dt);
-  musica(); desenha(); dctx.imageSmoothingEnabled = false; dctx.drawImage(buf, 0, 0, tela.width, tela.height); requestAnimationFrame(quadro);
+  musica(); desenha(); dctx.imageSmoothingEnabled = false;
+  if (G.nugAnim > .02) { const sc = tela.height / H, sx = tela.width / W; dctx.fillStyle = C.ink; dctx.fillRect(0, 0, tela.width, tela.height); for (let y = 0; y < H; y += 2) dctx.drawImage(buf, 0, y, W, 2, Math.round(Math.sin(y * .08 + T_ * 5) * 1.6 * G.nugAnim * sx), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); }
+  else dctx.drawImage(buf, 0, 0, tela.width, tela.height); requestAnimationFrame(quadro);
 }
 requestAnimationFrame(quadro);
-Promise.race([Promise.all([document.fonts.load('20px Anton'), document.fonts.load('8px "Press Start 2P"')]), new Promise(r => setTimeout(r, 3500))]).then(() => { fontesOk = true; CACHE.clear(); pintaL2(); });
-window.__ato = { G, J, RIV, atualiza, novoJogo, simula(perfil, n) { const res = { vit: 0, placares: [] }; for (let k = 0; k < n; k++) { reset(); G.tela = 'sim'; G.bot = perfil; G.fase = 'pausa'; G.tFase = .5; let i = 0; while (!G.acabou && i++ < 60 * 60 * 15) atualiza(1 / 60); res.placares.push(G.eu + 'x' + G.eles); if (G.eu > G.eles) res.vit++; } reset(); G.tela = 'inicio'; G.bot = 'casual'; return res; } };
+Promise.race([Promise.all([document.fonts.load('20px Anton'), document.fonts.load('8px "Press Start 2P"'), document.fonts.load('800 20px "Grenze Gotisch"', 'Jägermeister')]), new Promise(r => setTimeout(r, 3500))]).then(() => { fontesOk = true; CACHE.clear(); pintaL2(); });
+window.__ato = { G, J, RIV, atualiza, novoJogo, bonus(t) { G.pend = t; }, ativa(t) { t === 'nug' ? ativaNug() : ativaJag(); }, spawn(t) { t === 'nug' ? spawnNug() : spawnJag(); }, simula(perfil, n) { const res = { vit: 0, placares: [] }; for (let k = 0; k < n; k++) { reset(); G.tela = 'sim'; G.bot = perfil; G.fase = 'pausa'; G.tFase = .5; let i = 0; while (!G.acabou && i++ < 60 * 60 * 15) atualiza(1 / 60); res.placares.push(G.eu + 'x' + G.eles); if (G.eu > G.eles) res.vit++; } reset(); G.tela = 'inicio'; G.bot = 'casual'; return res; } };
 }
 </script>
