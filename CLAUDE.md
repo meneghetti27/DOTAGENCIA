@@ -158,13 +158,14 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
 - **Tela VS** sem nomes (pedido: "não precisa ter nomes, só versus"): saíram VOCÊ, ATO CREATIVE e JU E DUDA; fica o seu boneco × as 2 rivais e o VS gigante.
 - **ALTINHA é com pé, joelho, ombro e cabeça (nunca mão)**: cada toque sorteia a parte (`PARTE`), a bola chega na altura dela e o boneco faz a pose (`spriteMini` frames 3 pé, 4 joelho, 5 ombro, 6 cabeça);
   as amigas também. Falas (as antigas foram reprovadas: "as falas dele estão ruins"): DE PÉ! / DE JOELHO! / DE OMBRO! / DE CABEÇA!, no toque perfeito DE LETRA! / JOELHINHO! / OMBRINHO! / CABECINHA!,
-  a galera comenta em dourado (BRABO! / É NÓIS! / TÁ ON! / CHAVE!...) e quem passa fala TOMA! / VAI! / É TUA!. Só 1 fala na tela por vez.
+  a galera comenta em dourado (É O BAILE! / SENTA AQUI! / NEM VIU, NÉ? / TÁ, TE ENTENDI!) e quem passa fala TOMA, PAI! / É TUA! / SEGURA ESSA!. Só 1 fala na tela por vez.
   **Mais natural** ("a bola só ia reta"): bola faz curva, as amigas andam pra receber e se mexem paradas, trocam passe entre elas e fazem embaixadinha (até 2 toques antes de voltar pra você).
   **Tubarão no mar** escrevendo "ATO CREATIVE" com sangue (`tubaraoSangue`): barbatana passa letra por letra deixando rastro vermelho em degrau, fica uns segundos e some; repete a cada 17 s.
 - Falas das rivais quando ELAS fazem ponto (pedido do dono, com mais chance de sair): **"VAI TU TI FUDE!", "TÁ, TE ENTENDI!", "TOMA, PAI!"**.
 - **Rivais com personalidade** (pedido: "girias gauchas"): **JU** (morena, biquíni azul) e **DUDA** (loira, biquíni vermelho), balão de fala com o nome
-  (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) com gíria de **festa de rap/trap** (O BAILE É NOSSO!, NO GRAVE!, SEM CHANCE!, QUE PEDRADA!, TÁ ON FIRE!...). As gírias gaúchas forçadas (BAH, TCHÊ, TRILEGAL, BAGUAL, GURI...)
-  foram **reprovadas** ("as falas no app todo tão me incomodando"); gaúcho só nas 3 frases do dono (VAI TU TI FUDE! / TÁ, TE ENTENDI! / TOMA, PAI!); pulam de alegria no ponto delas e bufam (rabisco vermelho) no seu. Suas falas: BRABO!, NO GRAVE!, É NÓIS!, TÁ ON!, MANDOU!
+  (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) usando **só as gírias escolhidas pelo dono** (de listas numeradas): VAI TU TI FUDE! · TÁ, TE ENTENDI! · TOMA, PAI! · É O BAILE! · NEM VIU, NÉ? · CHORA NÃO! · SENTA AQUI! ·
+  FOI CAGADA! · QUE CHINELAGEM! · DEU, NÉ?. Reprovadas: gaúcho forçado (BAH, TCHÊ, TRILEGAL, BAGUAL, GURI...) e as genéricas de rap (BRABO!, NO GRAVE!, É NÓIS!, CHAVE!...).
+  Gíria nova só com o dono escolhendo; pulam de alegria no ponto delas e bufam (rabisco vermelho) no seu. Suas falas: É O BAILE!, SENTA AQUI!, NEM VIU, NÉ?, TOMA, PAI!
 - **Comemoração do fim do vôlei**: ganhou = "CAMPEÃO!" + "O ROSA É TEU!", fogos do DJ, galera pulando de bomba na piscina, rivais afundando de vergonha, música no DROP;
   perdeu = rivais pulando felizes e jogando água em você ("TCHIBUM!"). Toque pula depois de 1,6 s.
 - **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = MUITA fumaça (baforadas grandes e anéis), tela tremendo e quadra encolhe 15 s com boias) e

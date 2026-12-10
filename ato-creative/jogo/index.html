@@ -414,15 +414,15 @@ function fala(txt, cor = C.osso) { if (G.tela === 'sim') return; G.msgs.push({ t
 // ---------- rivais com personalidade: JU e DUDA, gírias gaúchas ----------
 const NOMES_RIV = ['JU', 'DUDA'];
 const FALA_RIV = {
-  provoca: ['VEM PRO JOGO!', 'TÁ COM MEDO?', 'SEGURA ESSA!', 'HOJE NÃO TEM PRA TI!', 'SOBE O SOM!', 'O BAILE É NOSSO!', 'MOSTRA O FLOW!', 'TU NÃO PEGA ESSA!'],
-  ponto: ['VAI TU TI FUDE!', 'TÁ, TE ENTENDI!', 'TOMA, PAI!', 'VAI TU TI FUDE!', 'TÁ, TE ENTENDI!', 'TOMA, PAI!', 'NO GRAVE!', 'QUE ISSO!', 'É A BRABA!', 'SEM CHANCE!', 'CHAVE!', 'NEM VIU, NÉ?'],
-  sofre: ['QUE ISSO?!', 'ME PEGOU!', 'FOI SORTE...', 'AFF!', 'TÁ ON, HEIN?', 'SEGUE O BAILE...', 'NÃO ACREDITO!'],
-  cortada: ['QUE PEDRADA!', 'TÁ PESADO!', 'ISSO FOI SUJO!', 'BRABO DEMAIS!'],
-  fogo: ['TÁ PEGANDO FOGO!', 'ALGUÉM SEGURA!', 'TÁ ON FIRE!'],
-  matchEles: ['É AGORA!', 'MAIS UM E ACABOU!', 'PREPARA O CHORO!'],
-  matchEu: ['CALMA...', 'E AGORA?', 'NÃO VAI DAR!'],
-  ganha: ['O ROLÊ É NOSSO!', 'FÁCIL DEMAIS!', 'VOLTA AMANHÃ!'],
-  perde: ['TU É BRABO!', 'RESPEITO!', 'REVANCHE!']
+  provoca: ['É O BAILE!', 'CHORA NÃO!', 'SENTA AQUI!'],
+  ponto: ['VAI TU TI FUDE!', 'TÁ, TE ENTENDI!', 'TOMA, PAI!', 'VAI TU TI FUDE!', 'TÁ, TE ENTENDI!', 'TOMA, PAI!', 'NEM VIU, NÉ?', 'CHORA NÃO!', 'SENTA AQUI!'],
+  sofre: ['FOI CAGADA!', 'QUE CHINELAGEM!', 'TÁ, TE ENTENDI!'],
+  cortada: ['FOI CAGADA!', 'QUE CHINELAGEM!'],
+  fogo: ['DEU, NÉ?', 'QUE CHINELAGEM!'],
+  matchEles: ['CHORA NÃO!', 'DEU, NÉ?', 'É O BAILE!'],
+  matchEu: ['FOI CAGADA!', 'TÁ, TE ENTENDI!'],
+  ganha: ['DEU, NÉ?', 'CHORA NÃO!', 'TOMA, PAI!'],
+  perde: ['FOI CAGADA!', 'TÁ, TE ENTENDI!', 'QUE CHINELAGEM!']
 };
 function rivFala(tipo, i = Math.floor(Math.random() * 2), humor = null) {
   if (G.tela === 'sim') return; const l = FALA_RIV[tipo]; let txt = l[Math.floor(Math.random() * l.length)]; if (G.balao && G.balao.txt === txt) txt = l[(l.indexOf(txt) + 1) % l.length];
@@ -506,7 +506,7 @@ function euBato(peixe) {
   const rec = Math.abs(RIV[0].x - x1) <= Math.abs(RIV[1].x - x1) ? 0 : 1;
   RIV.forEach((r, i) => { r.alvo = i === rec ? clamp(x1, -.95, .95) : r.base; r.reage = .2; });
   lanca(bx, ZP, HP, x1, ZR, HR, A, T, 'eles', { rec, cortada: perf });
-  fala(jb ? 'JÄGERBOMB!' : perf ? 'CORTADA!' : peixe ? 'PEIXINHO!' : ['BRABO!', 'NO GRAVE!', 'É NÓIS!', 'TÁ ON!', 'MANDOU!'][Math.floor(Math.random() * 5)], jb ? JG.or : perf ? C.red : C.osso);
+  fala(jb ? 'JÄGERBOMB!' : perf ? 'CORTADA!' : peixe ? 'PEIXINHO!' : ['É O BAILE!', 'SENTA AQUI!', 'NEM VIU, NÉ?', 'TOMA, PAI!'][Math.floor(Math.random() * 4)], jb ? JG.or : perf ? C.red : C.osso);
   som(perf ? 'cortada' : 'bate'); faisca(bx, ZP, HP);
   if (perf) { impacto(.22, 2.5, .07, .045); G.flash = Math.max(G.flash || 0, .08); G.flashCor = G.flashCor === JG.or && G.jag > 0 ? JG.or : C.osso; } else impacto(.08, 1);
 }
@@ -1746,7 +1746,7 @@ function tubaraoSangue(tm) {
 }
 const PARTE = [{ n: 'DE PÉ!', top: 'DE LETRA!', h: 6, f: 3 }, { n: 'DE JOELHO!', top: 'JOELHINHO!', h: 11, f: 4 }, { n: 'DE OMBRO!', top: 'OMBRINHO!', h: 18, f: 5 }, { n: 'DE CABEÇA!', top: 'CABECINHA!', h: 24, f: 6 }];
 const parteAl = () => PARTE[Math.floor(Math.random() * PARTE.length)];
-const GALERA_AL = ['BRABO!', 'QUE ISSO!', 'É NÓIS!', 'TÁ ON!', 'CHAVE!', 'MANDOU!', 'SEGUE O BAILE!'], PASSA_AL = ['TOMA!', 'VAI!', 'SEGURA ESSA!', 'É TUA!', 'OLHA ELA!'];
+const GALERA_AL = ['É O BAILE!', 'SENTA AQUI!', 'NEM VIU, NÉ?', 'TÁ, TE ENTENDI!'], PASSA_AL = ['TOMA, PAI!', 'É TUA!', 'SEGURA ESSA!'];
 MINI.altinha = {
   rot: 'TOQUES',
   ini() { isoFundo(); ISOO = { x: CX, y: Math.round(H * .5) }; this.p = { x: 28, y: 28 }; this.amigos = [[-32, -30], [-34, 26], [26, -34]].map(([x, y]) => ({ x, y, hx: x, hy: y, tx: x, ty: y, idle: Math.random() * 2, f: 0, anda: 0 })); this.cad = 0; this.tub = { t0: T_ - 2 }; this.kick = 0; this.vida = 1; this.bola = null; this.prt = PARTE[0]; this.passe(0, .6); const s0 = isoP(this.p.x, this.p.y); M.alvo = s0[0]; M.alvoY = s0[1]; },
