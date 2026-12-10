@@ -108,7 +108,14 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   Cores: vermelho `#E0283C` (sombra `#C8102E`), preto `#0D0D0D`, cinza-papel `#D9D6CF`, osso `#F2EFE8`, azul petróleo `#2C5C8A` (edição Tour de Verão).
   Logo = "ATO" preto condensado num círculo vermelho com contorno grosso (selo). Mascote = palhaço saindo da caixa. Títulos Anton; textos Press Start 2P.
   Edições = mundos (Tour de Verão = praia/tubarão/azul petróleo, com Praia do Rosa no line-up). Logo e mascote são da ATO: usar com autorização.
-- Música = chiptune trap 140 BPM gerado no Web Audio; `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
+- **Música = "Salseiro" (Dj Alexia, Mc DDSV, Dj Salim, DJ SZIGO)**, mandada pelo dono (gravação de tela do Spotify), 130 BPM, fase da batida .244 s.
+  Fica embutida no HTML em base64 (`window.ATO_TRILHA`, mp3 96 kbps, cópia em `ato-creative/jogo/musica/salseiro-trilha.mp3`) e toca no Web Audio (`TR`, `trilhaToca`):
+  intro calma 0–4,40 s (batida 9 = grave entra = `TR.D`), depois loop de 8 compassos do grave até a volta (`TR.L1` = batida 41). `batida()` segue a música, então bobo, galera, DJ e borda do DROP pulam no tempo dela.
+  Reage ao jogo: volume sobe no rally/DROP e no DROP entra um grave extra em cada batida. O chiptune antigo só toca se a música não decodificar. Pra trocar a música: mesma receita (librosa pra BPM/fase/drop, loop de compassos inteiros).
+- **Abertura de fliperama** (pedido "faz a 9 afuuu"): o jogo abre na **porta** ("TOCA PRA ENTRAR NA FESTA", fios dourados balançando no escuro; o toque libera o som).
+  Depois, sincronizado com a intro da música: holofote acende piscando → o bobo marionete desce pelos fios e quica → "HA! HA! HA!" → ele puxa os fios e "TOUR DE" / "VERÃO" descem pendurados →
+  tela treme com vermelho piscando nas 2 últimas batidas → **no grave**: flash branco, tremida, confete, capa inteira aparece e o bobo voa pro canto dele. Toque pula (a música vai direto pro grave).
+- `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
 - **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, **título "ATO TOUR DE VERÃO"** (selo ATO grande + TOUR / DE / VERÃO em Anton; o dono pediu, antes era POOL PARTY) em Anton
   osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", **bobo da corte MARIONETE** em pixel (referência do dono: chapéu de 3 pontas roxo/vermelho com guizos, cara branca de sorriso malandro, gola e saia de pontas, losangos de arlequim, luvas brancas, membros de madeira articulados, sapatos de bico; `marionete()`, sprites em 1,5x por `spriteCabeca/spriteTronco`) pendurado por fios dourados numa cruzeta, dançando na batida (braços e joelhos sobem alternados) sobre um disco azul-marinho com holofote, instruções curtas e botão JOGAR.
   Reprovados na capa: bobo mural antigo ("joker feio") e o logo oficial ATO em pixel no lugar dele ("não curti nem um pouco"; arquivo do logo fica em `ato-creative/identidade/logo-ato-oficial.png`).
