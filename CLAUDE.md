@@ -109,16 +109,18 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   Logo = "ATO" preto condensado num círculo vermelho com contorno grosso (selo). Mascote = palhaço saindo da caixa. Títulos Anton; textos Press Start 2P.
   Edições = mundos (Tour de Verão = praia/tubarão/azul petróleo, com Praia do Rosa no line-up). Logo e mascote são da ATO: usar com autorização.
 - Música = chiptune trap 140 BPM gerado no Web Audio; `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
-- **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, POOL PARTY gigante em Anton
-  osso com extrusão preta, faixa preta "TOUR DE VERÃO · PRAIA DO ROSA", bobo da corte (mural: taça, garrafa, pé na caixa ATO) 2x sob holofote, instruções curtas e botão JOGAR.
+- **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, **título "ATO TOUR DE VERÃO"** (selo ATO grande + TOUR / DE / VERÃO em Anton; o dono pediu, antes era POOL PARTY) em Anton
+  osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", bobo da corte (mural: taça, garrafa, pé na caixa ATO) 2x sob holofote, instruções curtas e botão JOGAR.
   O cartão de papel antigo foi reprovado ("feio, quero mais pika").
 - **Enfeites reais das festas** em pixel: boneco inflável de arlequim no canto direito; recortes de madeira (palhaço triste e mão com cartas A-T-O-♥) dos lados do DJ.
-- **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = fumaça, tela tremendo e quadra encolhe 15 s com boias) e
+- **Botão MENU** (aba vermelha no canto de cima, ou Esc) em todos os jogos volta pro menu.
+- **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = MUITA fumaça (baforadas grandes e anéis), tela tremendo e quadra encolhe 15 s com boias) e
+  (durante o ICE NUG, bola deles que cai FORA das boias = **ponto seu**, "FORA DAS BOIAS"; o dono achou injusto quando era ponto deles)
   JÄGER (garrafa cai na piscina do nada; pegar = tela inteira verde/laranja Jägermeister 12 s, toda batida vira cortada "JÄGERBOMB!"). Marca Jäger precisa de aprovação do patrocinador.
 - Equilíbrio: o dono achou difícil pontuar → quadra deles maior (KZ .34) e rivais um pouco mais lentos; alvo = bot casual ganhando ~50% com placar apertado.
 - **Minigames** (botão JOGAR da capa abre o menu "ESCOLHE O ROLÊ", cada um com recorde salvo): ALTINHA COM A GALERA, AREIA QUENTE (pisar em canga/sombra
   até o mar, medidor de pé queimando), DESCE A TRILHA (isopor com latinhas, fica na trilha, desvia de pedra/raiz/galera), SURF NO ROSA (2D de lado: arrasta o surfista na parede da onda, foge da espuma, tubo vale x3, desvia de surfista/boia/bodyboard, pega selos ATO).
-  Surf e areia quente ficam em **2D** (pedido do dono). **Altinha e DESCE A TRILHA em isométrico** (a trilha 2D de cima foi reprovada: "tá mt ruim"):
+  Surf e areia quente ficam em **2D** (pedido do dono). **Surf**: céu claro, morros verdes do Rosa, face da onda em degradê turquesa com linhas, **tubo = lábio jogando por cima com cortina translúcida caindo (listras d'água) e sombra embaixo do lábio**; a elipse azul-escura de "buraco" foi reprovada ("tubo mt feio"). **Trilha**: o personagem leva uma pilha de tralha de praia na cabeça que balança (curva rápida derruba); visual copiado das fotos de trilha do Rosa do dono: capim aberto, gravatás, pedras de granito, cerca de mourão cinza com arame, placa de madeira com letras vermelhas ("PRAIA VERMELHA"), mar e costão do lado. **Altinha e DESCE A TRILHA em isométrico** (a trilha 2D de cima foi reprovada: "tá mt ruim"):
   trilha desce o morro em zigue-zague com degraus de madeira, mata atlântica, pedras com adesivo ATO, lambe-lambes, bandeirolas, caixa do palhaço (mascote),
   vira-lata caramelo atravessando, galera subindo, latinhas; no fim o arco "PRAIA DO ROSA · ATO TOUR DE VERÃO" e o mar.
   Areia quente turbinada: textura, conchas, pegadas, restinga com cerquinha, guarda-sóis com selo ATO, cooler/bandeira ATO, garotas tomando sol, mateiro ("OLHA O MATE!"), água de coco, bordas da tela esquentando.

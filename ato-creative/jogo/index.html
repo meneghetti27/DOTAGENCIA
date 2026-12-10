@@ -708,9 +708,11 @@ function (oy, pulo) {
   fundoInicio(T_);
     for (let i = 0; i < 26; i++) { const x = hash(i, 1) * W + Math.sin(T_ * 1.5 + i) * 6, y = 9 + (T_ * 18 * (.6 + hash(i, 2)) + hash(i, 3) * H) % (H - 9); R(g, x, y, 2, 1 + (Math.floor(T_ * 6 + i) % 2), [C.osso, C.ink, C.papel][i % 3]); }
     for (const [x, y] of [[22, 24], [194, 30], [30, 150], [190, 156]]) { const f = Math.floor(T_ * 3 + x) % 2; R(g, x - 2 - f, oy + y, 5 + 2 * f, 1, C.osso); R(g, x, oy + y - 2 - f, 1, 5 + 2 * f, C.osso); }
-    selo(g, CX, oy + 28 - pulo, 15);
-    titulo('POOL', CX - 7, oy + 47 - pulo, 62); titulo('PARTY', CX + 6, oy + 101 - pulo, 62);
-    R(g, 0, oy + 162, W, 12, C.ink); txt3(g, 'TOUR DE VERÃO · PRAIA DO ROSA', CX, oy + 166, C.osso, 'c');
+    selo(g, CX - 64, oy + 40 - pulo, 27);
+    titulo('TOUR', CX + 30, oy + 10 - pulo, 50);
+    titulo('DE', CX + 30, oy + 52 - pulo, 34, g);
+    titulo('VERÃO', CX + 3, oy + 92 - pulo, 66);
+    R(g, 0, oy + 162, W, 12, C.ink); txt3(g, 'POOL PARTY · PRAIA DO ROSA', CX, oy + 166, C.osso, 'c');
     disco(g, 62, oy + 272, 49, C.ink); disco(g, 62, oy + 272, 48, C.osso);
     for (let y = oy + 214; y < oy + 334; y += 3) for (let x = 4; x < 122; x += 3) { const d = Math.hypot(x - 62, y - oy - 272); if (d > 50 && d < 60 && hash(x, y) < (60 - d) / 10) P1(g, x, y, C.osso); }
     g.drawImage(BOBO, 6, oy + 176 - pulo * 2, 112, 184);
@@ -1256,11 +1258,21 @@ MINI.surf = {
     this.rastro.forEach(([x, y], i) => { if (i % 2) return; P1(g, x - 8 - i, y + 1, i < 6 ? '#ffffff' : '#c8f4ec'); P1(g, x - 9 - i, y + 2, '#a8ece2'); });
     // tubo + espuma
     if (cx > -70) {
-      const lc = this.ly(cx), ex = cx + 9, ey = lc + 24;
-      for (let j = -22; j <= 22; j++) { const w = Math.round(15 * Math.sqrt(1 - (j / 22) ** 2)); for (let i = -w; i <= w; i++) { const r = Math.hypot(i / 15, j / 22); P1(g, ex + i, ey + j, r > .85 ? '#1c6a90' : r > .55 ? '#145573' : r > .3 ? '#0f4560' : '#0b3650'); } }
-      for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * .3, x = ex + Math.cos(a) * 11, y = ey + Math.sin(a) * 17; if (Math.sin(t * 6 + i) > 0) P1(g, x, y, '#5fc0cc'); }
-      for (let a = -Math.PI / 2; a > -Math.PI * 1.32; a -= .03) { const x = ex + Math.cos(a) * 17, y = ey + Math.sin(a) * 25, th = a < -Math.PI * 1.1 ? 3 : 4; R(g, x - 2, y - 1, th, 3, '#bfeff0'); R(g, x - 1, y - 1, th - 1, 2, '#ffffff'); }
-      for (let i = 0; i < 6; i++) { const ph = (t * 1.6 + i / 6) % 1, x = ex - 12 + i * 3, y = ey + 14 + ph * 14; P1(g, x, y, '#ffffff'); }
+      const lc = this.ly(cx), ox = cx - 4, RX = 50, RY = 48, CORT = this.CORT = (x, y) => Math.hypot((x - ox) / RX, (y - lc) / RY);
+      // lábio jogando por cima: cortina translúcida caindo + sombra embaixo do lábio
+      for (let x = Math.max(0, ox); x < Math.min(W, ox + RX * 1.25); x++) { const y0 = this.ly(x), st = hash(x, 0) < .38, so = hash(x, 1) * 60;
+        for (let y = y0 + 2; y < lc + RY * 1.25; y++) { const r = CORT(x, y);
+          if (r < 1) { const e = (1 - r) * 48, v = (y - lc) / RY; let c;
+            if (e < 1.6) c = '#ffffff'; else if (e < 3.2) c = '#dff7f2';
+            else if (st && (y + t * 46 + so) % 15 < 7) c = e < 9 || v < .25 ? '#ffffff' : '#c8f4ec';
+            else { c = 'rgb(' + grad(['#b6efe6', '#8fe0d6', '#6fd3cc', '#57c3c2', '#4ab7bd'], v * 1.1, x, y).join(',') + ')'; if (r > .3 && r < .82 && bay(x, y) < .22 * (1 - Math.abs(r - .56) * 3)) c = '#3fa7b6'; }
+            P1(g, x, y, c);
+          } else if (r < 1.24) { const k = (1.24 - r) / .24, w = .35 + .65 * Math.atan2(y - lc, x - ox) / (Math.PI / 2), d = k * w;
+            if (bay(x, y) < d) P1(g, x, y, d > .62 && r < 1.08 ? '#145573' : '#1c6a90'); }
+        } }
+      for (let x = Math.max(0, ox); x < ox + RX; x++) { const y0 = this.ly(x), b = Math.round(3 * Math.sin(Math.PI * (x - ox) / RX)); R(g, x, y0 - 1 - b, 1, 3 + b, '#ffffff'); if (hash(x, Math.floor(t * 9)) < .25) P1(g, x, y0 - 2 - b - Math.floor(hash(x, 5) * 3), '#e8fbf6'); }
+      for (let i = 0; i < 16; i++) { const a = (i + .5) / 16 * Math.PI / 2, ph = (t * 1.8 + hash(i, 9)) % 1, rr = 1.02 + ph * .16, x = ox + Math.cos(a) * RX * rr, y = lc + Math.sin(a) * RY * rr; if (ph < .8) P1(g, x, y, ph < .4 ? '#ffffff' : '#bfeff0'); }
+      for (let i = 0; i < 5; i++) { const ph = (t * 2.2 + i / 5) % 1, x = ox + 4 + i * 4 + Math.sin(t * 5 + i) * 2, y = lc + RY - 4 - ph * 6, r = 3.5 + (i % 2) * 1.5 + ph * 2; disco(g, x, y, r + 1, '#7fc4d6'); disco(g, x, y, r, '#eaf8fa'); disco(g, x - 1, y - 1, r * .5, '#ffffff'); }
       const borda = y => cx - 3 - Math.round(Math.max(0, y - lc - 30) * .12) + Math.round(Math.sin(y * .3 + t * 9) * 2.5);
       for (let y = lc - 10; y < fb + 8; y++) { const e = borda(y) - 10; if (e > 0) { R(g, 0, y, e, 1, '#e6f6f8'); for (let q = 0; q < 6; q++) { const x = Math.floor(hash(q, y + Math.floor(t * 20)) * e); P1(g, x, y, '#c6e8ee'); } } }
       for (let y = lc - 8, i = 0; y < fb + 10; y += 6, i++) for (let d = 0; d < 3; d++) { const x = borda(y) - 4 - d * 8 + Math.round(Math.sin(t * 6 + i * 1.7 + d) * 1.5), r = 5 + ((i + d) % 3); if (x < -8) continue; disco(g, x, y, r + 1, '#7fc4d6'); disco(g, x, y, r, '#eaf8fa'); disco(g, x - 1, y - 1, r * .55, '#ffffff'); }
@@ -1280,6 +1292,7 @@ MINI.surf = {
       else if (o.tipo === 'selo' && Math.floor(t * 6 + x) % 4) selo(g, x, y, 6);
     }
     const spr = SURF_EU[Math.floor(t * 3) % 2]; g.drawImage(spr, Math.round(this.p.x - 12), Math.round(this.p.y - 20));
+    if (this.tubo && this.CORT) for (let x = Math.round(this.p.x - 13); x < this.p.x + 13; x++) { if (hash(x, 0) >= .38) continue; const so = hash(x, 1) * 60; for (let y = Math.round(this.p.y - 21); y < this.p.y + 6; y++) if (this.CORT(x, y) < 1 && (y + t * 46 + so) % 15 < 7) P1(g, x, y, '#d8f6f0'); }
     if (this.tubo && Math.floor(t * 8) % 2) txt3(g, 'TUBO X3', this.p.x, this.p.y + 8, C.osso, 'c');
     txt3(g, 'ONDA ' + this.onda, 6, 14, C.ink); 
     if (M.t < 3 && fontesOk) poe(rot('ARRASTA O SURFISTA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
