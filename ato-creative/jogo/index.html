@@ -829,7 +829,7 @@ function laçoMini(dt) {
     for (let y = 9; y < H; y++) for (let x = (y & 1); x < W; x += 2) { g.fillStyle = C.ink; g.fillRect(x, y, 1, 1); }
     const oy = Math.round((H - 384) / 2); cartaoFim(oy, 260);
     const mt = rot(M.motivo, FA, 26, { cor: C.ink, sombra: C.red }); g.drawImage(mt, Math.round(CX - Math.min(176, mt.width) / 2), oy + 56, Math.min(176, mt.width), mt.height);
-    txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, oy + 100, C.g1, 'c'); poe(rot(String(M.pts), FA, 50, { cor: C.red, borda: C.ink, sombra: C.ink }), CX, oy + 110);
+    txt3(g, M.tipo === 'trilha' || M.motivo === 'CHEGOU NO MAR!' ? 'PONTOS' : (MINI[M.tipo].rot || 'PONTOS'), CX, oy + 100, C.g1, 'c'); poe(rot(String(M.pts), FA, 50, { cor: C.red, borda: C.ink, sombra: C.ink }), CX, oy + 110);
     { const ne = nEst(M.tipo, M.pts), mt2 = META[M.tipo]; for (let k = 0; k < 3; k++) { const ap = G.tFim > .4 + k * .25, pop = ap && G.tFim < .55 + k * .25 ? 2 : 0; estrela(CX - 22 + k * 22, oy + 166, 7 + pop, ap && k < ne); } if (mt2) txt3(g, ne < 3 ? 'PRÓXIMA ESTRELA: ' + mt2[ne] : 'TRÊS ESTRELAS!', CX, oy + 178, ne < 3 ? C.g1 : C.red, 'c'); }
     if (M.rec) { const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 200); g.scale(sc, sc); carimbo("NOVO RECORDE!", 0, 0, -.08); g.restore(); }
     else poe(rot('RECORDE: ' + M.recAnt, FP, 8, { cor: C.ink }), CX, oy + 196);
@@ -1360,6 +1360,10 @@ MINI.surf = {
     for (let k = 0; k < 11; k++) { const o = ((k * 17 + t * 9) % 187), dy = Math.round(4 + o * (fb - ft - 8) / 187), col = dy < 40 ? '#b8f0e6' : dy < 90 ? '#5fc0cc' : '#3a86ae'; for (let x = 0; x < W; x += 1) { if (hash((x + k * 31) >> 3, k + Math.floor(t * .7)) < .35) continue; const y = this.ly(x) + dy + Math.round(Math.sin(x * .07 + k + t * 1.5) * 1.5); if (y < fb - 2) P1(g, x, y, col); } }
     for (let i = 0; i < 18; i++) { if (Math.sin(t * 4 + i * 2.3) < .75) continue; const x = hash(i, 4) * W, y = this.ly(x) + 4 + hash(i, 5) * 50; P1(g, x, y, '#ffffff'); P1(g, x + 1, y, '#e8fbf6'); }
     for (let x = 0; x < W; x++) { const y0 = this.ly(x); R(g, x, y0 - 1, 1, 2, '#ffffff'); P1(g, x, y0 + 1, '#dff7f2'); if (x > cx && hash(x, Math.floor(t * 10)) < .3) P1(g, x, y0 - 2 - Math.floor(hash(x, 3) * 4), '#e8fbf6'); }
+    // tartaruga nadando por baixo d'água e brilho do sol na parte de baixo da onda
+    { const per = 26, u = (t % per) / per, tx = Math.round(W + 30 - u * (W + 60)), ty = Math.round(fb - 34 - Math.sin(t * .8) * 6), bt = Math.floor(t * 3) % 2;
+      if (tx > -20 && tx < W + 20) { const c1 = '#1f6f8a', c2 = '#2a8aa0'; elip(g, tx, ty, 7, 4, c1); for (let i = -5; i <= 5; i += 2) for (let j = -2; j <= 2; j += 2) if (Math.hypot(i / 6, j / 3) < 1) P1(g, tx + i, ty + j, c2); disco(g, tx - 9, ty, 2.5, c1); R(g, tx - 4, ty - 6 - bt, 3, 3, c1); R(g, tx - 4, ty + 4 + bt, 3, 3, c1); R(g, tx + 4, ty - 5 + bt, 2, 2, c1); R(g, tx + 4, ty + 4 - bt, 2, 2, c1); } }
+    for (let i = 0; i < 26; i++) { const x = (hash(i, 21) * W + t * 6 * (1 + hash(i, 22))) % W, y = ft + 90 + hash(i, 23) * (fb - ft - 100); if (Math.sin(t * 5 + i * 1.9) > .82 && y > this.ly(x) + 60) { P1(g, x, y, '#ffffff'); P1(g, x - 1, y, '#bfeff0'); P1(g, x + 1, y, '#bfeff0'); } }
     // rastro da prancha
     this.rastro.forEach(([x, y], i) => { if (i % 2) return; P1(g, x - 8 - i, y + 1, i < 6 ? '#ffffff' : '#c8f4ec'); P1(g, x - 9 - i, y + 2, '#a8ece2'); });
     // tubo + espuma
