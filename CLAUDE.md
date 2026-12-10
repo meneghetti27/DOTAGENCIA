@@ -124,6 +124,7 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   bola pega fogo na cortada e no ON FIRE (3 pontos seguidos); "MATCH POINT!"; câmera lenta no ponto final;
   **tela VS estilo jogo de luta** antes do vôlei (VOCÊ em vermelho × ATO CREATIVE em azul petróleo, "VS" caindo com tremida, toque pula);
   **TOP 5 de fliperama** por jogo (3 iniciais num tecladinho em pixel, salvo no aparelho: serve pra tablet/totem na festa).
+  **Música reage ao jogo** (`hype()`): rally longo/meta 2 = mais grave e chimbal; ON FIRE, match point, tubo ou meta 3 = DROP (bumbo em todo tempo, caixa, melodia uma oitava acima) com a borda da tela pulsando vermelha no grave.
   Ranking compartilhado entre aparelhos NÃO dá no link do Claude (só dono/colaboradores gravam): precisaria Vercel + banco.
 - **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = MUITA fumaça (baforadas grandes e anéis), tela tremendo e quadra encolhe 15 s com boias) e
   (durante o ICE NUG, bola deles que cai FORA das boias = **ponto seu**, "FORA DAS BOIAS"; o dono achou injusto quando era ponto deles)

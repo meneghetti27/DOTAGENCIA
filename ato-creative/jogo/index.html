@@ -512,6 +512,8 @@ function filtroMus(f) { if (filt) filt.frequency.setTargetAtTime(f, A.currentTim
 function osc(f, t, d, tipo, v, dest = master, f2 = null) { const o = A.createOscillator(), gn = A.createGain(); if (tipo === 'pulso') o.setPeriodicWave(pulso); else o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * .8); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(v, t + .005); gn.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(gn); gn.connect(dest); o.start(t); o.stop(t + d + .05); return gn; }
 let ruB = null; function ruido(t, d, v, tipo = 'highpass', f = 7000) { if (!ruB) { ruB = A.createBuffer(1, A.sampleRate, A.sampleRate); const c = ruB.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; } const s = A.createBufferSource(); s.buffer = ruB; const fl = A.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; const gn = A.createGain(); gn.gain.setValueAtTime(v, t); gn.gain.exponentialRampToValueAtTime(.0005, t + d); s.connect(fl); fl.connect(gn); gn.connect(master); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
 const B808 = [36, 32, 34, 31], MEL = [[72, 0, 0, 67, 0, 0, 75, 0, 74, 0, 72, 0, 67, 0, 70, 0], [72, 0, 0, 68, 0, 0, 75, 0, 74, 0, 72, 0, 68, 0, 67, 0], [74, 0, 0, 70, 0, 0, 77, 0, 75, 0, 74, 0, 70, 0, 72, 0], [74, 0, 0, 71, 0, 0, 74, 0, 75, 0, 74, 0, 71, 0, 67, 0]];
+// o DJ sobe a energia com o jogo: 1 = rally longo / meta 2, 2 = DROP (ON FIRE, match point, tubo, meta 3)
+function hype() { if (G.tela === 'jogo') return G.vs > 0 ? 0 : (G.seq >= 3 || G.eu === 6 || G.eles === 6) ? 2 : G.rally >= 6 ? 1 : 0; if (G.tela === 'mini') { const mt = META[M.tipo] || [1e9, 1e9, 1e9]; return (M.tipo === 'surf' && MINI.surf.tubo) || M.pts >= mt[2] ? 2 : M.pts >= mt[1] ? 1 : 0; } return 0; }
 function musica() {
   if (!A) return; if (prox < A.currentTime - .2) prox = A.currentTime + .05;
   while (prox < A.currentTime + .15) {
@@ -520,6 +522,9 @@ function musica() {
     if (s === 8) { ruido(t, .16, .45, 'bandpass', 1800); osc(220, t, .06, 'triangle', .25); }
     if (s % 2 === 0 || (bar === 3 && s >= 12)) ruido(t, .03, s % 4 === 2 ? .12 : .07, 'highpass', 8000);
     if (bar === 3 && s >= 12) ruido(t + PASSO / 2, .02, .06, 'highpass', 8000);
+    const hy = hype();
+    if (hy >= 1) { if (s === 3 || s === 14) osc(hz(B808[bar]), t, .25, 'sine', .4); if (s % 4 === 2) ruido(t, .08, .09, 'highpass', 6000); }
+    if (hy >= 2) { if (s % 4 === 0) osc(160, t, .14, 'sine', .55, master, 42); if (s === 4 || s === 12) ruido(t, .1, .28, 'bandpass', 2200); if (bar === 3 && s >= 8 && s % 2 === 0) ruido(t, .05, .18, 'bandpass', 2000); if (MEL[bar][s]) osc(hz(MEL[bar][s] + 12), t, .12, 'pulso', .035, eco); }
     if (G.jag > 0) { if (s === 4 || s === 12) ruido(t, .12, .3, 'bandpass', 1500); if (MEL[bar][s]) osc(hz(MEL[bar][s] - 12), t, .22, 'sawtooth', .05); }
     if ((fr % 2 === 1 || G.nug > 0 || G.jag > 0) && MEL[bar][s]) { osc(hz(MEL[bar][s]), t, .2, 'pulso', .07); osc(hz(MEL[bar][s]), t, .2, 'pulso', .04, eco); }
     prox += PASSO; n16++;
@@ -1548,7 +1553,9 @@ function quadro2(agora) {
   FX.treme = Math.max(0, FX.treme - dr); FX.zoom = Math.max(0, FX.zoom - dr * .35); if (FX.treme <= 0) FX.forca = 0;
   if (G.tela === 'menu' || G.tela === 'mini' || G.tela === 'fimMini') { T_ += dt; laçoMini(dt); }
   else { if (G.tela === 'fim') { G.tFim += dt; T_ += dt; for (const q of G.parts) { q.v -= dt; q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; } G.parts = G.parts.filter(q => q.v > 0); } else if (G.vs > 0) { G.vs -= dt; T_ += dt; if (G.vs <= 0) { G.vs = 0; G.flash = 0; grito('BORA!', C.red); som('apito'); } } else atualiza(dt);
-  musica(); if (G.tela === 'jogo' && G.vs > 0) telaVS(); else desenha(); } dctx.imageSmoothingEnabled = false;
+  musica(); if (G.tela === 'jogo' && G.vs > 0) telaVS(); else desenha(); }
+  if ((G.tela === 'jogo' || G.tela === 'mini') && hype() === 2) { const k = (1 - (batida() % 1)) ** 3; g.globalAlpha = k * .55; R(g, 0, 9, W, 3, C.red); R(g, 0, H - 3, W, 3, C.red); R(g, 0, 9, 3, H - 9, C.red); R(g, W - 3, 9, 3, H - 9, C.red); g.globalAlpha = k * .25; R(g, 3, 12, W - 6, 2, C.red); R(g, 3, H - 5, W - 6, 2, C.red); R(g, 3, 12, 2, H - 17, C.red); R(g, W - 5, 12, 2, H - 17, C.red); g.globalAlpha = 1; }
+  dctx.imageSmoothingEnabled = false;
   if (G.nugAnim > .02) { const sc = tela.height / H, sx = tela.width / W; dctx.fillStyle = C.ink; dctx.fillRect(0, 0, tela.width, tela.height); for (let y = 0; y < H; y += 2) dctx.drawImage(buf, 0, y, W, 2, Math.round(Math.sin(y * .08 + T_ * 5) * 1.6 * G.nugAnim * sx), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); }
   else if (FX.treme > 0 || FX.zoom > 0) { const k = tela.width / W, a = FX.forca * Math.min(1, FX.treme * 6) * k, z = 1 + FX.zoom + a * 2 / tela.width, tw = tela.width * z, th = tela.height * z; dctx.drawImage(buf, Math.round((tela.width - tw) / 2 + (Math.random() - .5) * 2 * a), Math.round((tela.height - th) / 2 + (Math.random() - .5) * 2 * a), Math.round(tw), Math.round(th)); }
   else dctx.drawImage(buf, 0, 0, tela.width, tela.height);
