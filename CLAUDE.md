@@ -118,7 +118,7 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
 - **Telas de fim**: cartão com fita e selo ATO, rank como carimbo vermelho torto, estrelas de meta (1 a 3 por jogo, mostradas também no menu) e
   botões **DE NOVO** (joga o mesmo jogo de novo) e **MENU**. Vibração no celular em ponto perdido, cortada e vitória.
 - **Enfeites reais das festas** em pixel: boneco inflável de arlequim no canto direito; recortes de madeira (palhaço triste e mão com cartas A-T-O-♥) dos lados do DJ.
-- **Botão MENU** (aba vermelha no canto de cima, ou Esc) em todos os jogos volta pro menu.
+- **Botão MENU** (aba vermelha no canto de cima, ou Esc) em todos os jogos volta pro menu. **Pausa automática** quando sai do app/aba (notificação, troca de app) ou tecla P: tela "PAUSADO" e um toque volta.
 - **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = MUITA fumaça (baforadas grandes e anéis), tela tremendo e quadra encolhe 15 s com boias) e
   (durante o ICE NUG, bola deles que cai FORA das boias = **ponto seu**, "FORA DAS BOIAS"; o dono achou injusto quando era ponto deles)
   JÄGER (garrafa cai na piscina do nada; pegar = tela inteira verde/laranja Jägermeister 12 s, toda batida vira cortada "JÄGERBOMB!"). Marca Jäger precisa de aprovação do patrocinador.
