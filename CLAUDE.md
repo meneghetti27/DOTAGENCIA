@@ -116,7 +116,10 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
 - **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = fumaça, tela tremendo e quadra encolhe 15 s com boias) e
   JÄGER (garrafa cai na piscina do nada; pegar = tela inteira verde/laranja Jägermeister 12 s, toda batida vira cortada "JÄGERBOMB!"). Marca Jäger precisa de aprovação do patrocinador.
 - Equilíbrio: o dono achou difícil pontuar → quadra deles maior (KZ .34) e rivais um pouco mais lentos; alvo = bot casual ganhando ~50% com placar apertado.
-- Minigames: sugestões genéricas foram recusadas ("tem que ter a ver com praia e verão"). Propostas atuais: SURFE NO ROSA, ALTINHA NA BEIRA, VENTO SUL (e baleia franca).
+- **Minigames** (botão JOGAR da capa abre o menu "ESCOLHE O ROLÊ", cada um com recorde salvo): ALTINHA COM A GALERA, AREIA QUENTE (pisar em canga/sombra
+  até o mar, medidor de pé queimando), DESCE A TRILHA (isopor com latinhas, fica na trilha, desvia de pedra/raiz/galera), SURF NO ROSA (a fazer).
+  Têm que ser de praia e verão (ideias genéricas foram recusadas). **ALTINHA em isométrico "3D"** no estilo pixel art aconchegante da referência do dono
+  (mar turquesa com espuma, costão, barco, quiosque de madeira, chalés de telhado vermelho, cangas, guarda-sol, coqueiros); arrasta pra qualquer ponto da areia.
 
 ## Jogo Block Office (Block Hunt)
 Agora é um **arcade quebra-tijolo da collab BLOCK OFFICE × HARD JEANS SANTO**: ideia em `block-office/ARCADE-IDEIA.md` (o Block Hunt 3D foi substituído; histórico em `block-office/COMO-FAZER.md`).
