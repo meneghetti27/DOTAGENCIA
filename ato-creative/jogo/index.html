@@ -1174,7 +1174,7 @@ function telaAbertura() {
     if (!fontesOk) return;
     HDoff = true; titulo2('TOCA PRA', CX, oy + 176, 30, C.osso, C.ink, 4); titulo2('ENTRAR NA FESTA', CX, oy + 206, 30, '#f2c94c', C.ink, 4); HDoff = false;
     if (Math.floor(T_ * 2.2) % 2) { const l = rot('LIGA O SOM', FP, 8, { cor: '#f2c94c', borda: C.ink }); poe(l, CX + 6, oy + 252); const nx = CX - l.width / 2 - 6, ny = oy + 251; R(g, nx + 3, ny, 1, 7, '#f2c94c'); R(g, nx + 4, ny, 3, 1, '#f2c94c'); disco(g, nx + 1, ny + 7, 2, '#f2c94c'); }
-    poe(rot('PRAIA DO ROSA', FP, 8, { cor: C.osso, borda: C.ink }), CX, oy + 352); return;
+    { const l = rot('UMA PRODUÇÃO @ATOCREATIVE', FP, 8, { cor: C.osso, borda: C.ink }); poeR(l, Math.round(CX - Math.min(l.width, W - 6) / 2), oy + 352 - (l.acc || 0), Math.min(l.width, W - 6), l.height); } return;
   }
   // o bobo desce pelos fios (b1 → b4) e dá um quique
   const u = (tt - bk(1)) / (bk(4) - bk(1)), topo = Math.round(-170 + (oy + 150 + 170) * back(u)), pose = tt > bk(6) ? 'puxa' : null;

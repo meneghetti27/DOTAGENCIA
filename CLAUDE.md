@@ -113,7 +113,7 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   intro calma 0–4,40 s (batida 9 = grave entra = `TR.D`), depois loop de 8 compassos do grave até a volta (`TR.L1` = batida 41). `batida()` segue a música, então bobo, galera, DJ e borda do DROP pulam no tempo dela.
   Reage ao jogo: volume sobe no rally/DROP e no DROP entra um grave extra em cada batida. O chiptune antigo só toca se a música não decodificar. Pra trocar a música: mesma receita (librosa pra BPM/fase/drop, loop de compassos inteiros).
 - **Abertura de fliperama** (pedido "faz a 9 afuuu"): o jogo abre com **cortinas vermelhas de teatro fechadas** (`cortinas(e, sobe)`: veludo com dobras, sanefa com franja dourada e selo ATO,
-  "TOCA PRA / ENTRAR NA FESTA" em dourado, bobo espiando pela fresta; a porta antiga com fios no escuro foi reprovada: "esse começo n ta legal"). O toque libera o som e as cortinas **abrem** (som de cortina),
+  "TOCA PRA / ENTRAR NA FESTA" em dourado, bobo espiando pela fresta, embaixo "UMA PRODUÇÃO @ATOCREATIVE" (pedido do dono, no lugar de PRAIA DO ROSA); a porta antiga com fios no escuro foi reprovada: "esse começo n ta legal"). O toque libera o som e as cortinas **abrem** (som de cortina),
   presas nas laterais com cordão dourado; quando o bobo puxa os fios, as cortinas sobem e o título desce.
   Depois, sincronizado com a intro da música: holofote acende piscando → o bobo marionete desce pelos fios e quica → "HA! HA! HA!" → ele puxa os fios e "TOUR DE" / "VERÃO" descem pendurados →
   tela treme com vermelho piscando nas 2 últimas batidas → **no grave**: flash branco, tremida, confete, capa inteira aparece e o bobo voa pro canto dele. Toque pula (a música vai direto pro grave).
