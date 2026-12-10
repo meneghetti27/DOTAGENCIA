@@ -126,6 +126,11 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   **TOP 5 de fliperama** por jogo (3 iniciais num tecladinho em pixel, salvo no aparelho: serve pra tablet/totem na festa).
   **Música reage ao jogo** (`hype()`): rally longo/meta 2 = mais grave e chimbal; ON FIRE, match point, tubo ou meta 3 = DROP (bumbo em todo tempo, caixa, melodia uma oitava acima) com a borda da tela pulsando vermelha no grave.
   Ranking compartilhado entre aparelhos NÃO dá no link do Claude (só dono/colaboradores gravam): precisaria Vercel + banco.
+- **Rivais com personalidade** (pedido: "girias gauchas"): **JU** (morena, biquíni azul) e **DUDA** (loira, biquíni vermelho), balão de fala com o nome
+  (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) com gírias gaúchas (BAH, TCHÊ, TRILEGAL, BAGUAL, CAPAZ,
+  TÔ FACEIRA, DEU PRA TI, VAI TE QUEIXAR PRO BISPO...); pulam de alegria no ponto delas e bufam (rabisco vermelho) no seu. Suas falas também: BAH!, TRI!, BAGUAL!
+- **Comemoração do fim do vôlei**: ganhou = "CAMPEÃO!" + "O ROSA É TEU, TCHÊ!", fogos do DJ, galera pulando de bomba na piscina, rivais afundando de vergonha, música no DROP;
+  perdeu = rivais pulando felizes e jogando água em você ("TCHIBUM!"). Toque pula depois de 1,6 s.
 - **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = MUITA fumaça (baforadas grandes e anéis), tela tremendo e quadra encolhe 15 s com boias) e
   (durante o ICE NUG, bola deles que cai FORA das boias = **ponto seu**, "FORA DAS BOIAS"; o dono achou injusto quando era ponto deles)
   JÄGER (garrafa cai na piscina do nada; pegar = tela inteira verde/laranja Jägermeister 12 s, toda batida vira cortada "JÄGERBOMB!"). Marca Jäger precisa de aprovação do patrocinador.
