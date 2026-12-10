@@ -117,7 +117,10 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   JÄGER (garrafa cai na piscina do nada; pegar = tela inteira verde/laranja Jägermeister 12 s, toda batida vira cortada "JÄGERBOMB!"). Marca Jäger precisa de aprovação do patrocinador.
 - Equilíbrio: o dono achou difícil pontuar → quadra deles maior (KZ .34) e rivais um pouco mais lentos; alvo = bot casual ganhando ~50% com placar apertado.
 - **Minigames** (botão JOGAR da capa abre o menu "ESCOLHE O ROLÊ", cada um com recorde salvo): ALTINHA COM A GALERA, AREIA QUENTE (pisar em canga/sombra
-  até o mar, medidor de pé queimando), DESCE A TRILHA (isopor com latinhas, fica na trilha, desvia de pedra/raiz/galera), SURF NO ROSA (a fazer).
+  até o mar, medidor de pé queimando), DESCE A TRILHA (isopor com latinhas, fica na trilha, desvia de pedra/raiz/galera), SURF NO ROSA (2D de lado: arrasta o surfista na parede da onda, foge da espuma, tubo vale x3, desvia de surfista/boia/bodyboard, pega selos ATO).
+  Surf e areia quente ficam em **2D** (pedido do dono); só a altinha é isométrica.
+- **Cara da Praia do Rosa** (fotos do dono): céu azul claro, morros verdes arredondados com casinhas, costão escuro na ponta, areia larga bege, várias linhas de onda branca.
+- **Garotas em tudo** (pedido do dono): galera ~60% garotas de biquíni (`o.mina` no `spriteMini`), as 2 rivais do vôlei são garotas, amigas da altinha, surfista rival e galera na areia do surf.
   Têm que ser de praia e verão (ideias genéricas foram recusadas). **ALTINHA em isométrico "3D"** no estilo pixel art aconchegante da referência do dono
   (mar turquesa com espuma, costão, barco, quiosque de madeira, chalés de telhado vermelho, cangas, guarda-sol, coqueiros); arrasta pra qualquer ponto da areia.
 
