@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATO Tour de Verão · Ranking ao vivo</title>
+<meta name="theme-color" content="#e0283c">
+<link rel="icon" type="image/png" href="/icones/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* Telão do DJ: cartaz de rua da ATO (raios vermelhos, retícula, papel rasgado, contorno preto) com o TOP 10 de cada jogo, atualizando sozinho. */
+:root{--red:#e0283c;--red2:#c8102e;--red3:#86091f;--ink:#0d0d0d;--ink2:#2a2724;--papel:#d9d6cf;--osso:#f2efe8;--az:#2c5c8a;--ouro:#f2c94c;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#86091f}
+body{font-family:'Press Start 2P',monospace;color:var(--ink);
+  background:radial-gradient(ellipse at 30% 40%,rgba(13,13,13,0) 30%,rgba(13,13,13,.75) 100%),radial-gradient(circle,rgba(13,13,13,.35) 1.4px,transparent 1.9px) 0 0/8px 8px,repeating-conic-gradient(from 0deg at 22% 30%,#c8102e 0 7.5deg,#a00c25 7.5deg 15deg),#86091f}
+#raios{position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(224,40,60,.35) 0 6deg,transparent 6deg 12deg);animation:gira 90s linear infinite;pointer-events:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+main{position:relative;height:100%;display:grid;grid-template-columns:30% 1fr;gap:calc(var(--u)*2.2);padding:calc(var(--u)*2.4) calc(var(--u)*2.6) calc(var(--u)*7.2)}
+/* lado esquerdo: marca + QR */
+.lado{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:0}
+.selo{width:calc(var(--u)*8);aspect-ratio:1;border-radius:50%;background:var(--red);border:calc(var(--u)*.9) solid var(--ink);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--ink),0 0 0 calc(var(--u)*.5) var(--osso) inset;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:calc(var(--u)*3.9);line-height:1;color:var(--ink);letter-spacing:-.02em;animation:pulsa .43s ease-in-out infinite alternate}
+@keyframes pulsa{to{transform:scale(1.045)}}
+h1{margin:calc(var(--u)*1.2) 0 0;font-family:Anton,sans-serif;font-weight:400;font-size:calc(var(--u)*5.4);line-height:1.06;color:var(--osso);letter-spacing:.01em;
+  text-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink),7px 7px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+.faixa{margin-top:calc(var(--u)*1.2);background:var(--ink);color:var(--osso);font-size:calc(var(--u)*1.1);padding:calc(var(--u)*.8) calc(var(--u)*1.2);display:flex;align-items:center;gap:calc(var(--u)*.8);line-height:1.4}
+.faixa i{width:calc(var(--u)*.9);height:calc(var(--u)*.9);border-radius:50%;background:var(--red);animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.qr{background:var(--osso);border:calc(var(--u)*.45) solid var(--ink);box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--ink);padding:calc(var(--u)*1.1);transform:rotate(-2deg);width:calc(var(--u)*15.5)}
+.qr p{margin:0;font-size:calc(var(--u)*.95);line-height:1.6}
+.qr .t{white-space:nowrap;font-family:Anton,sans-serif;font-size:calc(var(--u)*2.05);color:var(--red);line-height:1;margin-bottom:calc(var(--u)*.6)}
+#qr{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;margin:calc(var(--u)*.6) 0}
+#qr svg,#qr img{width:100%;height:100%;display:block}
+#url{word-break:break-all;color:var(--ink2);font-size:calc(var(--u)*.72)!important;line-height:1.5}
+/* cartões dos jogos */
+.grade{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--u)*2.2);min-height:0}
+.card{position:relative;background:var(--papel);border:calc(var(--u)*.35) solid var(--ink);box-shadow:calc(var(--u)*.8) calc(var(--u)*.8) 0 var(--ink);display:flex;flex-direction:column;min-height:0;
+  background-image:radial-gradient(circle,rgba(13,13,13,.07) 1px,transparent 1.5px);background-size:5px 5px}
+.card:nth-child(1){transform:rotate(-.8deg)}.card:nth-child(2){transform:rotate(.6deg)}.card:nth-child(3){transform:rotate(.5deg)}.card:nth-child(4){transform:rotate(-.7deg)}
+.card h2{margin:0;background:var(--red);color:var(--osso);font-family:Anton,sans-serif;font-weight:400;font-size:calc(var(--u)*2.5);line-height:1;padding:calc(var(--u)*.7) calc(var(--u)*1.2) calc(var(--u)*.6);border-bottom:calc(var(--u)*.35) solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.01em;text-shadow:2px 2px 0 var(--ink)}
+.card h2 small{font-family:'Press Start 2P',monospace;font-size:calc(var(--u)*.8);text-shadow:none;opacity:.9}
+ol{list-style:none;margin:0;padding:calc(var(--u)*.4) calc(var(--u)*1.2);flex:1;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));min-height:0;overflow:hidden}
+li{display:grid;grid-template-columns:calc(var(--u)*3.2) 1fr auto;align-items:center;min-height:0;font-size:calc(var(--u)*1.05);border-bottom:2px dotted rgba(13,13,13,.25);padding:0 calc(var(--u)*.4)}
+li:last-child{border-bottom:0}
+li b{font-weight:400;color:var(--red2)}
+li .p{font-family:Anton,sans-serif;font-size:calc(var(--u)*1.55);line-height:1}
+li.v{color:rgba(13,13,13,.3)}
+li.r1{background:var(--ink);color:var(--ouro)}
+li.r1 b{color:var(--ouro)}
+li.r1 .p{color:var(--osso)}
+li.novo{animation:novo .5s steps(1) 12}
+@keyframes novo{50%{background:var(--red);color:var(--osso)}}
+.carimbo{position:absolute;right:calc(var(--u)*1.2);bottom:calc(var(--u)*1.2);border:calc(var(--u)*.3) double var(--red);color:var(--red);font-size:calc(var(--u)*1.1);padding:calc(var(--u)*.7) calc(var(--u)*.9);transform:rotate(-9deg);background:rgba(242,239,232,.85);opacity:0;pointer-events:none}
+.carimbo.on{animation:carimba 6s ease-out forwards}
+@keyframes carimba{0%{opacity:0;transform:rotate(-9deg) scale(3)}8%{opacity:1;transform:rotate(-9deg) scale(1)}85%{opacity:1}100%{opacity:0}}
+/* letreiro de baixo */
+.letreiro{position:fixed;left:0;right:0;bottom:0;height:calc(var(--u)*5);background:var(--ink);border-top:calc(var(--u)*.4) solid var(--osso);overflow:hidden;display:flex;align-items:center}
+.letreiro div{white-space:nowrap;font-family:Anton,sans-serif;font-size:calc(var(--u)*2.6);color:var(--osso);animation:rola 28s linear infinite;padding-left:100%}
+.letreiro span{color:var(--red);margin:0 calc(var(--u)*1.6)}
+@keyframes rola{to{transform:translateX(-100%)}}
+#status{position:fixed;top:calc(var(--u)*1);right:calc(var(--u)*1.2);font-size:calc(var(--u)*.8);color:var(--osso);background:var(--ink);padding:calc(var(--u)*.5) calc(var(--u)*.7);display:none}
+#status.on{display:block}
+@media (orientation:portrait){
+  :root{--u:min(1.6vw,1vh)}
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .lado{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*2)}
+  .lado .marca{flex:1 1 50%}
+  .qr{width:calc(var(--u)*24)}
+  .selo{width:calc(var(--u)*13)}.selo{font-size:calc(var(--u)*6.2)}h1{font-size:calc(var(--u)*7.6)}
+  li{font-size:calc(var(--u)*1.25)}li .p{font-size:calc(var(--u)*2.1)}.card h2{font-size:calc(var(--u)*3)}
+}
+@media (prefers-reduced-motion:reduce){#raios,.selo,.letreiro div{animation:none}}
+</style>
+</head>
+<body>
+<div id="raios"></div>
+<main>
+  <section class="lado">
+    <div class="marca">
+      <div class="selo" style="margin:0 auto">ATO</div>
+      <h1>TOUR DE<br>VERÃO</h1>
+      <div class="faixa" style="justify-content:center"><i></i>RANKING AO VIVO</div>
+    </div>
+    <div class="qr">
+      <p class="t">ESCANEIA E JOGA</p>
+      <div id="qr" aria-label="QR code do jogo"></div>
+      <p id="url"></p>
+    </div>
+  </section>
+  <section class="grade" id="grade"></section>
+</main>
+<div class="letreiro" aria-hidden="true"><div>BATE ESSA SE FOR CAPAZ!<span>●</span>MARCA A @ATOCREATIVE<span>●</span>ATO TOUR DE VERÃO<span>●</span>POOL PARTY · PRAIA DO ROSA<span>●</span>ESCANEIA O QR E ENTRA NO RANKING<span>●</span></div></div>
+<div id="status">SEM SINAL · TENTANDO DE NOVO</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const JOGOS = [['altinha', 'ALTINHA', 'TOQUES'], ['areia', 'AREIA QUENTE', 'PONTOS'], ['trilha', 'DESCE A TRILHA', 'PONTOS'], ['surf', 'SURF NO ROSA', 'PONTOS']];
+const DEMO = new URLSearchParams(location.search).has('demo');
+const grade = document.getElementById('grade'), st = document.getElementById('status');
+let antes = null;
+grade.innerHTML = JOGOS.map(([id, nome, un]) => `<article class="card" id="c-${id}"><h2>${nome}<small>${un}</small></h2><ol></ol><div class="carimbo">NOVO REI!</div></article>`).join('');
+// QR code apontando pro jogo (mesmo endereço, sem /telao)
+const alvo = location.origin + '/';
+document.getElementById('url').textContent = alvo.replace(/^https?:\/\//, '').replace(/\/$/, '');
+try { const q = qrcode(0, 'M'); q.addData(alvo); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) { document.getElementById('qr').textContent = alvo; }
+const esc = s => String(s).replace(/[^A-Z0-9]/g, '');
+function pinta(d) {
+  for (const [id] of JOGOS) {
+    const l = d[id] || [], ol = document.querySelector(`#c-${id} ol`), old = antes && antes[id] || [];
+    const chave = e => e.n + ':' + e.p, velhos = new Set(old.map(chave));
+    let html = '';
+    for (let i = 0; i < 10; i++) {
+      const e = l[i];
+      if (!e) { html += `<li class="v"><b>${i + 1}.</b><span>---</span><span class="p">-</span></li>`; continue; }
+      const nv = antes && !velhos.has(chave(e));
+      html += `<li class="${i === 0 ? 'r1' : ''}${nv ? ' novo' : ''}"><b>${i + 1}.</b><span>${esc(e.n)}</span><span class="p">${Number(e.p) | 0}</span></li>`;
+    }
+    ol.innerHTML = html;
+    if (antes && l[0] && (!old[0] || chave(old[0]) !== chave(l[0]))) { const c = document.querySelector(`#c-${id} .carimbo`); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
+  }
+  antes = d;
+}
+// modo demonstração (?demo): dados de mentira que mudam sozinhos, pra ver o telão sem banco
+const NOMES = ['ANA', 'ZEC', 'BIA', 'GUI', 'LU', 'TCH', 'MAR', 'JU', 'DUD', 'PED', 'CAU', 'BAH', 'NIC', 'RAF'];
+let fake = null;
+function demo() {
+  if (!fake) { fake = {}; for (const [id] of JOGOS) { const k = id === 'altinha' ? 60 : id === 'surf' ? 900 : 700; fake[id] = Array.from({ length: 7 + (id.length % 3) }, (_, i) => ({ n: NOMES[(i * 5 + id.length) % NOMES.length], p: Math.round(k * (1 - i * .09)) })); } }
+  else { const [id] = JOGOS[Math.floor(Math.random() * JOGOS.length)], l = fake[id], p = Math.round((l[0] ? l[0].p : 50) * (.5 + Math.random() * .7)); fake[id] = l.concat([{ n: NOMES[Math.floor(Math.random() * NOMES.length)], p }]).sort((a, b) => b.p - a.p).slice(0, 10); }
+  return JSON.parse(JSON.stringify(fake));
+}
+async function atualiza() {
+  try {
+    const d = DEMO ? demo() : await fetch('/api/ranking?todos=1', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); });
+    pinta(d); st.classList.remove('on');
+  } catch (e) { st.classList.add('on'); if (!antes) pinta({}); }
+}
+atualiza(); setInterval(atualiza, DEMO ? 5000 : 8000);
+</script>
+</body>
+</html>

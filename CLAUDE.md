@@ -133,7 +133,13 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   **tela VS estilo jogo de luta** antes do vôlei (VOCÊ em vermelho × ATO CREATIVE em azul petróleo, "VS" caindo com tremida, toque pula);
   **TOP 5 de fliperama** por jogo (3 iniciais num tecladinho em pixel, salvo no aparelho: serve pra tablet/totem na festa).
   **Música reage ao jogo** (`hype()`): rally longo/meta 2 = mais grave e chimbal; ON FIRE, match point, tubo ou meta 3 = DROP (bumbo em todo tempo, caixa, melodia uma oitava acima) com a borda da tela pulsando vermelha no grave.
-  Ranking compartilhado entre aparelhos NÃO dá no link do Claude (só dono/colaboradores gravam): precisaria Vercel + banco.
+  Ranking compartilhado entre aparelhos NÃO dá no link do Claude (só dono/colaboradores gravam): por isso existe a versão Vercel abaixo.
+- **Versão site/app na Vercel** (pedido: ranking online + virar app): pasta **`ato-creative/app/`**, passo a passo em `ato-creative/app/LEIA-VERCEL.md`.
+  `build.py` gera `index.html` + `sw.js` a partir de `jogo/index.html` (**rodar depois de toda mudança no jogo e commitar**). Liga `window.ATO_ONLINE`:
+  TOP 5 GERAL (faixa azul) vindo de `api/ranking.js` (Upstash Redis, TOP 10 por jogo, validação + limite por IP), botão **BAIXA APP** na capa
+  (Android = aviso de instalar; iPhone = instrução), tela cheia no 1º toque no celular, offline pelo service worker, ícones = selo ATO em pixel (`__ato.icone`).
+  **Telão** `/telao` (`telao.html`): cartaz de raios vermelhos com os 4 TOP 10, QR code pro jogo, letreiro "MARCA A @ATOCREATIVE", atualiza a cada 8 s,
+  pisca quem entrou e carimba "NOVO REI!"; `?demo` mostra dados de mentira. Testado localmente com Redis falso (`vlocal.js` no scratchpad).
 - **Rivais com personalidade** (pedido: "girias gauchas"): **JU** (morena, biquíni azul) e **DUDA** (loira, biquíni vermelho), balão de fala com o nome
   (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) com gírias gaúchas (BAH, TCHÊ, TRILEGAL, BAGUAL, CAPAZ,
   TÔ FACEIRA, DEU PRA TI, VAI TE QUEIXAR PRO BISPO...); pulam de alegria no ponto delas e bufam (rabisco vermelho) no seu. Suas falas também: BAH!, TRI!, BAGUAL!
