@@ -131,7 +131,8 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   **Legibilidade (o dono reclamou: "ilegível, o menu e de novo não dá pra ler")**: texto pequeno sempre em **Press Start 2P 8 px** (com sombra preta);
   Anton abaixo de ~18 px no canvas de 216 px vira borrão (letras fecham). Carimbos não giram com reamostragem (quebrava as letras): degrau de 1 px a cada 2 letras.
   Press Start 2P não tem ★; acentos maiúsculos (Ã Ó Ê Ç...) a fonte achata, então `rot()` desenha a letra base + acento em pixel (`ACFP`), e `poe()` sobe o acento sem mexer na linha da letra.
-  **Menu** ("ruim de ler cada minigame"): nome do jogo em Anton 20 sem espremer (`MENU_TXT`: ALTINHA, AREIA QUENTE...), subtítulo curto e recorde em Press Start 2P 8.
+  **Menu** ("ruim de ler cada minigame" e depois "posição dos textos ta ruim"): nome do jogo em Anton 18 alinhado pela linha de base (`ref.ay - tn.ay`: acento não empurra o nome pra baixo),
+  subtítulo curto (máx. ~16 letras, não encostar no ícone) e estrelas + recorde em Press Start 2P 8; cartões de 53 px a cada 60 px, nada encostando na borda rasgada.
   **Ampliação nítida** (`nitido()`): em escala quebrada (ex.: 1,8x no painel do PC) amplia primeiro em inteiro e depois suaviza, pra todo pixel ter o mesmo tamanho.
   **Textos em HD (o dono ainda achava ilegível depois disso)**: todo texto de `rot()` desenhado com `poe()`/`poeR()` no `g` vai pra uma **camada HD** (`tbuf`, resolução real da tela, `TS` = 2 a 5x)
   por cima da arte em pixel; a arte continua pixel. `achata()` joga os textos já desenhados pra camada de pixel quando algo cobre a tela (preenchimento de tela cheia em `R()`, fundo xadrez `escurece()`), pra manter a ordem das camadas.
@@ -154,6 +155,10 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   (Android = aviso de instalar; iPhone = instrução), tela cheia no 1º toque no celular, offline pelo service worker, ícones = selo ATO em pixel (`__ato.icone`).
   **Telão** `/telao` (`telao.html`): cartaz de raios vermelhos com os 4 TOP 10, QR code pro jogo, letreiro "MARCA A @ATOCREATIVE", atualiza a cada 8 s,
   pisca quem entrou e carimba "NOVO REI!"; `?demo` mostra dados de mentira. Testado localmente com Redis falso (`vlocal.js` no scratchpad).
+- **Tela VS** sem nomes (pedido: "não precisa ter nomes, só versus"): saíram VOCÊ, ATO CREATIVE e JU E DUDA; fica o seu boneco × as 2 rivais e o VS gigante.
+- **ALTINHA é com pé, joelho, ombro e cabeça (nunca mão)**: cada toque sorteia a parte (`PARTE`), a bola chega na altura dela e o boneco faz a pose (`spriteMini` frames 3 pé, 4 joelho, 5 ombro, 6 cabeça);
+  as amigas também. Falas (as antigas foram reprovadas: "as falas dele estão ruins"): DE PÉ! / DE JOELHO! / DE OMBRO! / DE CABEÇA!, no toque perfeito DE LETRA! / JOELHINHO! / OMBRINHO! / CABECINHA!,
+  a galera comenta em dourado (BAH, TRI! / BAGUAL! / ISSO, GURI!...) e quem passa fala TOMA! / VAI, GURI! / É TUA!. Só 1 fala na tela por vez.
 - Falas das rivais quando ELAS fazem ponto (pedido do dono, com mais chance de sair): **"VAI TU TI FUDE!", "TÁ, TE ENTENDI!", "TOMA, PAI!"**.
 - **Rivais com personalidade** (pedido: "girias gauchas"): **JU** (morena, biquíni azul) e **DUDA** (loira, biquíni vermelho), balão de fala com o nome
   (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) com gírias gaúchas (BAH, TCHÊ, TRILEGAL, BAGUAL, CAPAZ,
