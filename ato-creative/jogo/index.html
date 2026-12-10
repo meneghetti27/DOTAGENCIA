@@ -449,7 +449,7 @@ function ponto(eu, fora) {
 }
 function acaba() {
   limpaBonus();
-  if (G.tela === 'jogo') { G.tela = 'fim'; G.tFim = 0; som(G.eu > G.eles ? 'vitoria' : 'derrota'); if (G.eu > G.eles) confete(); }
+  if (G.tela === 'jogo') { G.tela = 'fim'; G.tFim = 0; som(G.eu > G.eles ? 'vitoria' : 'derrota'); if (G.eu > G.eles) { confete(); RECS.volei = (RECS.volei || 0) + 1; try { localStorage.setItem('atoRecs', JSON.stringify(RECS)); } catch (e) { } } }
   else if (G.tela === 'sim') G.acabou = true;
   else { reset(); G.fase = 'pausa'; G.tFase = 1; }
 }
@@ -798,7 +798,7 @@ function telas() {
     const rk = ven ? (G.eles <= 2 ? 'REI DA PISCINA' : G.eles <= 4 ? 'DONO DA FESTA' : 'NA RAÇA') : (G.eu >= 5 ? 'QUASE LÁ' : G.eu >= 3 ? 'MOLHADO' : 'AFOGADO');
     const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 166); g.scale(sc, sc); carimbo(rk, 0, 0, -.08, ven ? C.red : C.ink); g.restore();
     poe(rot('CORTADAS: ' + G.cortadas, FP, 8, { cor: C.ink }), CX, oy + 190); poe(rot('MAIOR RALLY: ' + G.maiorRally, FP, 8, { cor: C.ink }), CX, oy + 204);
-    poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 222);
+    poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 224);
     if (G.tFim > 1) botoesFim(oy + 248);
   }
 }
@@ -806,7 +806,11 @@ function telas() {
 // ---------- minigames ----------
 const M = { tipo: null, t: 0, pts: 0, x: CX, alvo: CX, tecla: 0, fim: false, motivo: '' };
 const RECS = (() => { try { return JSON.parse(localStorage.getItem('atoRecs') || '{}') || {}; } catch (e) { return {}; } })();
-const JOGOS = [['VÔLEI NA PISCINA', 'volei', 'O JOGO PRINCIPAL · QUEM FIZER 7 GANHA'], ['ALTINHA COM A GALERA', 'altinha', 'NÃO DEIXA A BOLA CAIR NA AREIA'], ['AREIA QUENTE', 'areia', 'CHEGA NO MAR SEM TORRAR O PÉ'], ['DESCE A TRILHA', 'trilha', 'LEVA A TRALHA SEM DERRUBAR'], ['SURF NO ROSA', 'surf', 'FOGE DA ESPUMA E PEGA O TUBO']];
+const META = { altinha: [10, 25, 50], areia: [80, 200, 350], trilha: [150, 400, 700], surf: [150, 400, 800], volei: [1, 3, 10] };
+const nEst = (id, v) => META[id] ? META[id].filter(m => v >= m).length : 0;
+function estrela(x, y, r, cheia) { const pts = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } const p2 = pts.map(([a, b]) => [a + 1, b + 1]); poli(g, p2, C.ink); const p3 = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = (k % 2 ? r * .45 : r) + .9; p3.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } poli(g, p3, C.ink); poli(g, pts, cheia ? '#f2c94c' : C.g3); if (cheia) P1(g, x - 1, y - 1, '#fff3c4'); }
+function estrelaP(x, y, cheia) { const c = cheia ? '#f2c94c' : C.g3; P1(g, x + 2, y, c); R(g, x + 1, y + 1, 3, 1, c); R(g, x, y + 2, 5, 1, c); R(g, x + 1, y + 3, 3, 1, c); P1(g, x + 1, y + 4, c); P1(g, x + 3, y + 4, c); }
+const JOGOS = [['VÔLEI NA PISCINA', 'volei', 'QUEM FIZER 7 GANHA'], ['ALTINHA COM A GALERA', 'altinha', 'NÃO DEIXA A BOLA CAIR'], ['AREIA QUENTE', 'areia', 'CORRE PRO MAR SEM TORRAR'], ['DESCE A TRILHA', 'trilha', 'LEVA A TRALHA SEM DERRUBAR'], ['SURF NO ROSA', 'surf', 'FOGE DA ESPUMA E ENTUBA']];
 const MINI = {};
 function abreJogo(id) { audioLiga(); if (id === 'volei') return novoJogo(); if (!MINI[id]) return; Object.assign(M, { tipo: id, t: 0, pts: 0, x: CX, alvo: CX, fim: false, motivo: '' }); G.msgs = []; G.parts = []; limpaBonus(); MINI[id].ini(); G.tela = 'mini'; som('apito'); }
 function acabaMini(motivo) { if (M.fim) return; M.fim = true; M.motivo = motivo; G.tela = 'fimMini'; G.tFim = 0; ptr = false; const r = RECS[M.tipo] || 0; M.rec = M.pts > r; M.recAnt = r; if (M.rec) { RECS[M.tipo] = M.pts; try { localStorage.setItem('atoRecs', JSON.stringify(RECS)); } catch (e) { } } som(M.rec ? 'vitoria' : 'derrota'); if (M.rec) confete(); }
@@ -826,9 +830,10 @@ function laçoMini(dt) {
     const oy = Math.round((H - 384) / 2); cartaoFim(oy, 260);
     const mt = rot(M.motivo, FA, 26, { cor: C.ink, sombra: C.red }); g.drawImage(mt, Math.round(CX - Math.min(176, mt.width) / 2), oy + 56, Math.min(176, mt.width), mt.height);
     txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, oy + 100, C.g1, 'c'); poe(rot(String(M.pts), FA, 50, { cor: C.red, borda: C.ink, sombra: C.ink }), CX, oy + 110);
-    if (M.rec) { const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 190); g.scale(sc, sc); carimbo("NOVO RECORDE!", 0, 0, -.08); g.restore(); }
-    else poe(rot('RECORDE: ' + M.recAnt, FP, 8, { cor: C.ink }), CX, oy + 186);
-    poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 222);
+    { const ne = nEst(M.tipo, M.pts), mt2 = META[M.tipo]; for (let k = 0; k < 3; k++) { const ap = G.tFim > .4 + k * .25, pop = ap && G.tFim < .55 + k * .25 ? 2 : 0; estrela(CX - 22 + k * 22, oy + 166, 7 + pop, ap && k < ne); } if (mt2) txt3(g, ne < 3 ? 'PRÓXIMA ESTRELA: ' + mt2[ne] : 'TRÊS ESTRELAS!', CX, oy + 178, ne < 3 ? C.g1 : C.red, 'c'); }
+    if (M.rec) { const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 200); g.scale(sc, sc); carimbo("NOVO RECORDE!", 0, 0, -.08); g.restore(); }
+    else poe(rot('RECORDE: ' + M.recAnt, FP, 8, { cor: C.ink }), CX, oy + 196);
+    poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 224);
     if (G.tFim > 1) botoesFim(oy + 248);
   }
 }
@@ -854,7 +859,7 @@ function menu() {
   R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · TOUR DE VERÃO', 4, 2, C.red);
   if (!fontesOk) return;
   titulo('ESCOLHE O ROLÊ', CX - 3, oy + 16, 30);
-  JOGOS.forEach(([nome, id, sub], i) => { const y = oy + 62 + i * 58, pr = Math.floor(T_ * 2 + i) % 2 && i === 0; papel(14, y, 188, 50, 20 + i); R(g, 14, y, 5, 48, C.red); poe(rot(nome, FA, nome.length > 16 ? 15 : 18, { cor: C.ink }), 26, y + 8, 'e'); iconeJogo(id, 184, y + 20, i); txt3(g, sub, 26, y + 37, C.red); const r = RECS[id]; if (id !== 'volei') txt3(g, r ? 'RECORDE ' + r : 'NOVO!', 197, y + 37, r ? C.g1 : C.red, 'd'); });
+  JOGOS.forEach(([nome, id, sub], i) => { const y = oy + 62 + i * 58, pr = Math.floor(T_ * 2 + i) % 2 && i === 0; papel(14, y, 188, 50, 20 + i); R(g, 14, y, 5, 48, C.red); poe(rot(nome, FA, nome.length > 16 ? 15 : 18, { cor: C.ink }), 26, y + 8, 'e'); iconeJogo(id, 184, y + 20, i); txt3(g, sub, 26, y + 37, C.red); const r = RECS[id]; if (r) { const tx = (id === 'volei' ? (r === 1 ? '1 VITÓRIA' : r + ' VITÓRIAS') : 'RECORDE ' + r), w = larg3(tx); txt3(g, tx, 197, y + 37, C.g1, 'd'); const ne = nEst(id, r); for (let k = 0; k < 3; k++) estrelaP(197 - w - 22 + k * 6, y + 37, k < ne); } else txt3(g, 'NOVO!', 197, y + 37, C.red, 'd'); });
   papel(0, H - 22, W, 22, 9); txt3(g, 'TOCA NUM JOGO PRA COMEÇAR', CX, H - 14, C.ink, 'c');
   R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (!mudo) { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); } else { P1(g, W - 6, 3, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 5, 4, C.red); }
 }
