@@ -685,6 +685,21 @@ function papel(x, y, w, h, s0) {
   for (let i = 0; i < w; i++) R(g, x + i, y + top[i], 1, h - top[i] - bot[i], C.papel);
   for (let j = y + 2; j < y + h - 2; j += 3) for (let i = x + 2; i < x + w - 2; i += 3) if (hash(i, j) < .25) P1(g, i, j, C.g3);
 }
+const CARIMBO = new Map();
+function carimbo(txt, cx, cy, ang, cor = C.red) {
+  let cv = CARIMBO.get(txt + cor); if (!cv && fontesOk) { const t = rot(txt, FP, 8, { cor }), w = t.width + 16, h = 22; cv = mk(w, h); const x = cv.getContext('2d'); R(x, 0, 0, w, h, cor); R(x, 1, 1, w - 2, h - 2, C.papel); R(x, 3, 3, w - 6, h - 6, cor); R(x, 4, 4, w - 8, h - 8, C.papel); x.drawImage(t, 8, 7); const id = x.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) if (id.data[i * 4 + 3] && hash(i % w, Math.floor(i / w) + 7) < .06) id.data[i * 4 + 3] = 0; x.putImageData(id, 0, 0); CARIMBO.set(txt + cor, cv); }
+  if (!cv) return; g.save(); g.imageSmoothingEnabled = false; g.translate(Math.round(cx), Math.round(cy)); g.rotate(ang); g.drawImage(cv, -Math.round(cv.width / 2), -Math.round(cv.height / 2)); g.restore();
+}
+function cartaoFim(oy, h) {
+  papel(16, oy + 36, 184, h, 11);
+  for (const [x, d] of [[22, 1], [172, -1]]) for (let j = 0; j < 9; j++) R(g, x + j * d * .4, oy + 30 + j, 22, 1, j % 3 ? '#e9e4d6' : '#d8d1bf');
+  selo(g, CX, oy + 36, 12);
+}
+function botoesFim(y) {
+  const pr = Math.floor(T_ * 2) % 2;
+  for (const [txt, x0, cor, cor2] of [['DE NOVO', CX - 88, C.red, C.red2], ['MENU', CX + 6, C.ink, C.ink2]]) { const t = rot(txt, FA, 14, { cor: C.osso }), w = 82, p2 = txt === 'DE NOVO' ? pr : 0; R(g, x0 + 2, y + 2, w, 22, C.ink); R(g, x0 + p2, y + p2, w, 22, C.ink); R(g, x0 + 1 + p2, y + 1 + p2, w - 2, 20, cor); R(g, x0 + 1 + p2, y + 18 + p2, w - 2, 3, cor2); poe(t, x0 + w / 2 + p2, y + 5 + p2); }
+}
+function fimToque(lx, ly) { const oy = Math.round((H - 384) / 2); if (ly > oy + 236 && ly < oy + 290 && lx < CX) { if (G.tela === 'fim') novoJogo(); else abreJogo(M.tipo); } else { G.tela = 'menu'; som('bate'); } }
 function botao(txt, y) { const t = rot(txt, FA, 14, { cor: C.osso }), w = t.width + 24, x = Math.round(CX - w / 2), pr = Math.floor(T_ * 2) % 2; R(g, x + 2, y + 2, w, 22, C.ink); R(g, x + pr, y + pr, w, 22, C.ink); R(g, x + 1 + pr, y + 1 + pr, w - 2, 20, C.red); R(g, x + 1 + pr, y + 18 + pr, w - 2, 3, C.red2); poe(t, CX + pr, y + 5 + pr); }
 function hud() {
   R(g, 0, 0, W, 9, C.ink); txt3(g, G.jag > 0 ? 'ATO × JÄGERMEISTER' : 'ATO · TOUR DE VERÃO', 42, 2, G.jag > 0 ? JG.or : C.red); if (G.tela === 'jogo') botaoSair(); txt3(g, 'PRAIA DO ROSA', W - 16, 2, C.red, 'd');
@@ -776,14 +791,14 @@ function telas() {
   if (G.tela === 'inicio') {
     CAPAS[0](oy, (T_ * 140 / 60) % 1 < .15 ? 1 : 0); papel(0, H - 22, W, 22, 9); txt3(g, 'VÔLEI · ALTINHA · AREIA · TRILHA · SURF', CX, H - 17, C.ink, 'c'); txt3(g, 'BATE O RECORDE E MARCA A @ATOCREATIVE', CX, H - 10, C.red, 'c');
   } else {
-    const ven = G.eu > G.eles; papel(16, oy + 36, 184, 270, 11);
-    poe(rot(ven ? 'VOCÊ VENCEU!' : 'PERDEU!', FA, 32, { cor: ven ? C.red : C.ink, borda: ven ? C.ink : null, sombra: ven ? null : C.red }), CX, oy + 50);
-    poe(rot(`${G.eu} × ${G.eles}`, FA, 46, { cor: C.ink, sombra: C.red }), CX, oy + 92);
+    const ven = G.eu > G.eles; cartaoFim(oy, 260);
+    poe(rot(ven ? 'VOCÊ VENCEU!' : 'PERDEU!', FA, 32, { cor: ven ? C.red : C.ink, borda: ven ? C.ink : null, sombra: ven ? C.ink : C.red }), CX, oy + 54);
+    poe(rot(`${G.eu} × ${G.eles}`, FA, 46, { cor: C.ink, sombra: C.red }), CX, oy + 96);
     const rk = ven ? (G.eles <= 2 ? 'REI DA PISCINA' : G.eles <= 4 ? 'DONO DA FESTA' : 'NA RAÇA') : (G.eu >= 5 ? 'QUASE LÁ' : G.eu >= 3 ? 'MOLHADO' : 'AFOGADO');
-    const tr = rot(rk, FP, 8, { cor: C.red }), w = tr.width + 14; R(g, CX - w / 2, oy + 154, w, 16, C.red); R(g, CX - w / 2 + 1, oy + 155, w - 2, 14, C.papel); R(g, CX - w / 2 + 2, oy + 156, w - 4, 12, C.red); R(g, CX - w / 2 + 3, oy + 157, w - 6, 10, C.papel); poe(tr, CX, oy + 158);
-    poe(rot('CORTADAS: ' + G.cortadas, FP, 8, { cor: C.ink }), CX, oy + 182); poe(rot('MAIOR RALLY: ' + G.maiorRally, FP, 8, { cor: C.ink }), CX, oy + 196);
-    poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 216);
-    if (G.tFim > 1) botao('CONTINUAR', oy + 244);
+    const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 166); g.scale(sc, sc); carimbo(rk, 0, 0, -.08, ven ? C.red : C.ink); g.restore();
+    poe(rot('CORTADAS: ' + G.cortadas, FP, 8, { cor: C.ink }), CX, oy + 190); poe(rot('MAIOR RALLY: ' + G.maiorRally, FP, 8, { cor: C.ink }), CX, oy + 204);
+    poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 222);
+    if (G.tFim > 1) botoesFim(oy + 248);
   }
 }
 
@@ -807,13 +822,13 @@ function laçoMini(dt) {
   for (const m of G.msgs) { if (m.tipo === 'g') { if (m.t > 1.2 && Math.floor(m.t * 12) % 2) continue; poe(rot(m.txt, FA, 26, { cor: m.cor, borda: C.ink, sombra: C.ink }), CX, 64 - (m.t < .15 ? Math.round((1 - m.t / .15) * 10) : 0)); } else poe(rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }), clamp(m.x, 40, W - 40), m.y - m.t * 18); }
   if (G.tela === 'fimMini') {
     for (let y = 9; y < H; y++) for (let x = (y & 1); x < W; x += 2) { g.fillStyle = C.ink; g.fillRect(x, y, 1, 1); }
-    const oy = Math.round((H - 384) / 2); papel(16, oy + 60, 184, 236, 13);
-    poe(rot(M.motivo, FA, 26, { cor: C.ink, sombra: C.red }), CX, oy + 74);
-    txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, oy + 118, C.g1, 'c'); poe(rot(String(M.pts), FA, 50, { cor: C.red, borda: C.ink, sombra: C.ink }), CX, oy + 128);
-    if (M.rec) { const tr = rot('NOVO RECORDE!', FP, 8, { cor: C.red }), w = tr.width + 14; R(g, CX - w / 2, oy + 196, w, 16, C.red); R(g, CX - w / 2 + 1, oy + 197, w - 2, 14, C.papel); poe(tr, CX, oy + 200); }
-    else poe(rot('RECORDE: ' + M.recAnt, FP, 8, { cor: C.ink }), CX, oy + 200);
+    const oy = Math.round((H - 384) / 2); cartaoFim(oy, 260);
+    const mt = rot(M.motivo, FA, 26, { cor: C.ink, sombra: C.red }); g.drawImage(mt, Math.round(CX - Math.min(176, mt.width) / 2), oy + 56, Math.min(176, mt.width), mt.height);
+    txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, oy + 100, C.g1, 'c'); poe(rot(String(M.pts), FA, 50, { cor: C.red, borda: C.ink, sombra: C.ink }), CX, oy + 110);
+    if (M.rec) { const sc = G.tFim < .35 ? 1 + (1 - G.tFim / .35) * 2 : 1; g.save(); g.translate(CX, oy + 190); g.scale(sc, sc); carimbo("NOVO RECORDE!", 0, 0, -.08); g.restore(); }
+    else poe(rot('RECORDE: ' + M.recAnt, FP, 8, { cor: C.ink }), CX, oy + 186);
     poe(rot('MARCA A @ATOCREATIVE', FP, 8, { cor: C.red }), CX, oy + 222);
-    if (G.tFim > 1) botao('CONTINUAR', oy + 250);
+    if (G.tFim > 1) botoesFim(oy + 248);
   }
 }
 function aviaoFaixa(t, y) {
@@ -1381,7 +1396,7 @@ tela.addEventListener('pointerdown', e => {
   if (lx > W - 24 && ly < 18) { alternaMudo(); return; }
   if ((G.tela === 'jogo' || G.tela === 'mini') && lx < 42 && ly < 17) { saiMenu(); return; }
   if (G.tela === 'inicio') { G.tela = 'menu'; som('bate'); return; }
-  if (G.tela === 'fim' || G.tela === 'fimMini') { if (G.tFim > 1) { G.tela = 'menu'; som('bate'); } return; }
+  if (G.tela === 'fim' || G.tela === 'fimMini') { if (G.tFim > 1) fimToque(lx, ly); return; }
   if (G.tela === 'menu') { const oy = Math.round((H - 384) / 2), k = ly - oy - 62, i = Math.floor(k / 58); if (i >= 0 && i < JOGOS.length && k % 58 < 50) abreJogo(JOGOS[i][1]); return; }
   if (G.tela === 'mini') { ptr = true; try { tela.setPointerCapture(e.pointerId); } catch (_) { } M.tecla = 0; M.alvo = clamp(lx, 6, W - 6); M.alvoY = ly; return; }
   ptr = true; try { tela.setPointerCapture(e.pointerId); } catch (_) { } J.tecla = 0; J.alvo = xCorte(e.clientX);
@@ -1389,11 +1404,11 @@ tela.addEventListener('pointerdown', e => {
 tela.addEventListener('pointermove', e => { if (!ptr) return; if (G.tela === 'jogo') J.alvo = xCorte(e.clientX); else if (G.tela === 'mini') { const r = tela.getBoundingClientRect(); M.alvo = clamp((e.clientX - r.left) / r.width * W, 6, W - 6); M.alvoY = (e.clientY - r.top) / r.height * H; } });
 const solta = () => { ptr = false; }; tela.addEventListener('pointerup', solta); tela.addEventListener('pointercancel', solta);
 addEventListener('keydown', e => {
-  if (e.code === 'Escape' && (G.tela === 'jogo' || G.tela === 'mini')) { saiMenu(); return; }
+  if (e.code === 'Escape' && (G.tela === 'jogo' || G.tela === 'mini' || G.tela === 'fim' || G.tela === 'fimMini')) { saiMenu(); return; }
   if (G.tela === 'menu' && /^Digit[1-5]$/.test(e.code)) { abreJogo(JOGOS[+e.code[5] - 1][1]); return; }
   if (['ArrowUp', 'KeyW'].includes(e.code)) { M.teclaY = -1; e.preventDefault(); } else if (['ArrowDown', 'KeyS'].includes(e.code)) { M.teclaY = 1; e.preventDefault(); }
   if (['ArrowLeft', 'KeyA'].includes(e.code)) { J.tecla = M.tecla = -1; e.preventDefault(); } else if (['ArrowRight', 'KeyD'].includes(e.code)) { J.tecla = M.tecla = 1; e.preventDefault(); }
-  else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); audioLiga(); if (G.tela === 'inicio' || ((G.tela === 'fim' || G.tela === 'fimMini') && G.tFim > 1)) G.tela = 'menu'; else if (G.tela === 'menu') abreJogo('volei'); }
+  else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); audioLiga(); if (G.tela === 'inicio') G.tela = 'menu'; else if ((G.tela === 'fim' || G.tela === 'fimMini') && G.tFim > 1) { if (G.tela === 'fim') novoJogo(); else abreJogo(M.tipo); } else if (G.tela === 'menu') abreJogo('volei'); }
   else if (e.code === 'KeyM') alternaMudo();
 });
 addEventListener('keyup', e => { if (['ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD'].includes(e.code)) M.tecla = 0; if (['ArrowUp', 'KeyW', 'ArrowDown', 'KeyS'].includes(e.code)) M.teclaY = 0; if ((['ArrowLeft', 'KeyA'].includes(e.code) && J.tecla < 0) || (['ArrowRight', 'KeyD'].includes(e.code) && J.tecla > 0)) { J.tecla = 0; J.alvo = J.x; } });
