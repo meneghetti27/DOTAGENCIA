@@ -117,6 +117,12 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   No PC o fundo da página é o mesmo cartaz (raios vermelhos com retícula) em volta do jogo.
 - **Telas de fim**: cartão com fita e selo ATO, rank como carimbo vermelho torto, estrelas de meta (1 a 3 por jogo, mostradas também no menu) e
   botões **DE NOVO** (joga o mesmo jogo de novo) e **MENU**. Vibração no celular em ponto perdido, cortada e vitória.
+  **Legibilidade (o dono reclamou: "ilegível, o menu e de novo não dá pra ler")**: texto pequeno sempre em **Press Start 2P 8 px** (com sombra preta);
+  Anton abaixo de ~18 px no canvas de 216 px vira borrão (letras fecham). Carimbos não giram com reamostragem (quebrava as letras): degrau de 1 px a cada 2 letras.
+  Press Start 2P não tem ★ e acentos maiúsculos ficam estranhos: evitar ("MAIS 1 ESTRELA: 520").
+- **Card de story** (botão azul "POSTA NO STORY" nas telas de fim, ou tecla S): gera PNG 1080×1920 em pixel art (raios vermelhos, selo ATO, "ATO TOUR DE VERÃO",
+  cartão de papel com jogo, placar/pontos, estrelas e carimbo, "BATE ESSA SE FOR CAPAZ!", "MARCA A @ATOCREATIVE", galera em silhueta). Prévia com
+  COMPARTILHAR (share do celular), SALVAR IMAGEM (capacidade `downloads` do artifact) e FECHAR.
 - **Enfeites reais das festas** em pixel: boneco inflável de arlequim no canto direito; recortes de madeira (palhaço triste e mão com cartas A-T-O-♥) dos lados do DJ.
 - **Botão MENU** (aba vermelha no canto de cima, ou Esc) em todos os jogos volta pro menu. **Pausa automática** quando sai do app/aba (notificação, troca de app) ou tecla P: tela "PAUSADO" e um toque volta.
   Nos primeiros segundos de cada jogo, a dica de baixo vem com uma **mãozinha em pixel** mostrando o gesto de arrastar.
