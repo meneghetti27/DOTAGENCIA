@@ -383,13 +383,14 @@ function grito(txt, cor) { if (G.tela === 'sim') return; G.msgs = G.msgs.filter(
 function fala(txt, cor = C.osso) { if (G.tela === 'sim') return; G.msgs.push({ tipo: 'p', txt, cor, t: 0, x: J.x }); }
 function respingo(X, z, f = 1) { if (G.tela === 'sim') return; const p = P(X, z); for (let i = 0; i < 18 * f; i++) G.parts.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 70 * p.s, vy: -(40 + Math.random() * 70) * p.s * f, cor: Math.random() < .5 ? C.osso : C.azW, v: .9, g: 220 }); G.parts.push({ anel: 1, x: p.x, y: p.y, s: p.s, v: .7, t: 0 }); }
 function confete(jag) { if (G.tela === 'sim') return; const cs = jag ? [JG.or, JG.cr, JG.g2, C.ink] : [C.red, C.osso, C.ink, C.az]; for (let i = 0; i < 46; i++) G.parts.push({ x: Math.random() * W, y: -Math.random() * 40, vx: (Math.random() - .5) * 20, vy: 30 + Math.random() * 40, cor: cs[i % 4], v: 2.2, g: 10, conf: 1 }); }
+function baforada(x, y, n) { if (G.tela === 'sim') return; for (let i = 0; i < n; i++) G.parts.push({ fum: 1, x: x + (Math.random() - .5) * 16, y: y + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 70, vy: -12 - Math.random() * 34, cor: C.osso, v: 1.1 + Math.random() * .5, g: -5, s: 1.6 + Math.random() * 1.8 }); }
 function fumaca(x, y, n = 1) { if (G.tela === 'sim') return; for (let i = 0; i < n; i++) G.parts.push({ fum: 1, x: x + (Math.random() - .5) * 3, y, vx: (Math.random() - .5) * 8, vy: -8 - Math.random() * 8, cor: C.osso, v: 1.6, g: -6 }); }
 // ---------- bônus ----------
 function limpaBonus() { G.nug = 0; G.jag = 0; G.npc = null; G.garrafa = null; G.pend = null; G.jagEm = 0; filtroMus(18000); }
 function agendaBonus() { if (G.tela !== 'jogo' || G.fimJogo) return; const a = AGENDA[G.bIdx]; if (!a || G.eu + G.eles < a[0] || G.nug > 0 || G.jag > 0 || G.npc || G.garrafa || G.pend || G.jagEm) return; G.bIdx++; G.pend = a[1] || (Math.random() < .5 ? 'nug' : 'jag'); }
 function spawnNug() { G.npc = { lado: Math.random() < .5 ? -1 : 1, est: 'chega', k: 0, t: 0 }; som('psiu'); }
 function spawnJag() { G.garrafa = { x: clamp(J.x + (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .35), -.75, .75), z: ZP + .08, h: 3.2, vh: 0, t: 0 }; som('cai'); }
-function ativaNug() { G.nug = T_NUG; G.flash = .25; G.flashCor = C.osso; grito('ICE NUG!', '#d6f0ff'); G.msgs.push({ tipo: 's', txt: 'SUA QUADRA DIMINUIU!', cor: '#d6f0ff', t: 0 }); fala('COF COF!'); const p = P(J.x, ZP); fumaca(p.x, p.y - 40, 8); som('trago'); filtroMus(900); }
+function ativaNug() { G.nug = T_NUG; G.flash = .25; G.flashCor = C.osso; grito('ICE NUG!', '#d6f0ff'); G.msgs.push({ tipo: 's', txt: 'SUA QUADRA DIMINUIU!', cor: '#d6f0ff', t: 0 }); fala('COF COF!'); const p = P(J.x, ZP); baforada(p.x, p.y - 40, 46); baforada(p.x, p.y - 70, 20); G.parts.push({ anel: 1, x: p.x, y: p.y - 52, t: 0, s: 1.6, v: .7, vx: 0, vy: 0, g: 0 }); som('trago'); filtroMus(900); }
 function fimNug() { G.msgs.push({ tipo: 's', txt: 'QUADRA NORMAL', cor: C.osso, t: 0 }); filtroMus(18000); som('fimNug'); }
 function ativaJag() { G.jag = T_JAG; G.flash = .3; G.flashCor = JG.or; G.msgs = G.msgs.filter(m => m.tipo !== 'g'); G.msgs.push({ tipo: 'j', t: 0 }); som('fanfarra'); confete(true); }
 function atualizaBonus(dt) {
@@ -397,6 +398,7 @@ function atualizaBonus(dt) {
   if (G.nug > 0) { G.nug -= dt; if (G.nug <= 0) { G.nug = 0; fimNug(); } }
   if (G.jag > 0) { G.jag -= dt; if (G.jag <= 0) { G.jag = 0; G.msgs.push({ tipo: 's', txt: 'ACABOU O JÄGER', cor: C.osso, t: 0 }); som('fimJag'); } }
   G.nugAnim += ((G.nug > 0 ? 1 : 0) - G.nugAnim) * Math.min(1, dt * 3);
+  if (G.nug > 0 && G.tela === 'jogo') { const p = P(J.x, ZP); if (Math.random() < dt * 9) baforada(p.x + 4, p.y - 44, 1); G.tAnel = (G.tAnel || 0) - dt; if (G.tAnel <= 0) { G.tAnel = 2.2; G.parts.push({ anel: 1, x: p.x + 6, y: p.y - 50, t: 0, s: 1.2, v: .7, vx: 0, vy: 0, g: 0 }); } if (Math.random() < dt * 4) baforada(Math.random() * W, H - 10, 1); }
   if (G.jagEm > 0 && G.fase === 'jogo') { G.jagEm -= dt; if (G.jagEm <= 0) { G.jagEm = 0; spawnJag(); } }
   const n = G.npc;
   if (n) {
@@ -432,14 +434,14 @@ function rivalBate(i, peixe) {
   let T = Math.max(.95, 1.5 - .35 * d - G.rally * .02), A = .75, corta = false;
   if (peixe) { T = 1.6; A = 1; x1 = clamp(b.x1 * .3 + (Math.random() - .5) * .6, -.8, .8); }
   else if (b.A > .5 && d > .25 && Math.random() < .12 + .18 * d) { T = .82; A = .32; corta = true; }
-  if (G.nug > 0) { x1 = clamp(x1, -LN + .06, LN - .06); T *= 1.15; }
+  if (G.nug > 0) { x1 = Math.random() < .3 && !peixe ? (x1 < 0 ? -1 : 1) * (LN + .12 + Math.random() * .22) : clamp(x1, -LN + .06, LN - .06); T *= 1.15; }
   G.rally++; r.pose = 'bate'; r.tPose = .3; RIV.forEach(o => { o.alvo = o.base; o.reage = .15; });
   lanca(b.x1, ZR, HR, x1, ZP, HP, A, T, 'eu', { cortada: corta }); som(corta ? 'cortadaR' : 'rival'); if (peixe) grito('SALVOU!', C.osso);
 }
 function saque() { G.sacador ^= 1; G.fase = 'saque'; G.tFase = .8; G.bola = null; if (G.pend === 'nug') spawnNug(); else if (G.pend === 'jag') G.jagEm = 1 + Math.random() * 1.2; G.pend = null; }
-function ponto(eu) {
+function ponto(eu, fora) {
   G.maiorRally = Math.max(G.maiorRally, G.rally); const corta = G.bola.cortada;
-  if (eu) { G.eu++; G.seq++; grito(corta ? 'CORTADA!' : G.seq >= 3 ? 'ON FIRE!' : 'PONTO!', C.red); som('ponto'); confete(); G.festa = 1.2; }
+  if (eu) { G.eu++; G.seq++; grito(fora ? 'BOLA FORA!' : corta ? 'CORTADA!' : G.seq >= 3 ? 'ON FIRE!' : 'PONTO!', C.red); if (fora) G.msgs.push({ tipo: 's', txt: 'FORA DAS BOIAS = PONTO SEU', cor: '#d6f0ff', t: 0 }); som('ponto'); confete(); G.festa = 1.2; }
   else { G.eles++; G.seq = 0; grito('PONTO DELES', C.osso); som('perde'); }
   G.rally = 0; G.bola.boia = true; G.fase = 'pausa'; G.tFase = 1.7;
   if (G.eu >= 7 || G.eles >= 7) { G.fimJogo = true; G.tFase = 2; }
@@ -474,7 +476,7 @@ function atualiza(dt) {
       if (b.para === 'eles') { const r = RIV[b.rec], dist = Math.abs(b.x1 - r.x); if (dist <= R_RIV) rivalBate(b.rec, false); else if (dist <= R_RIV + .09) { r.pose = 'mergulho'; r.dirM = Math.sign(b.x1 - r.x); r.tPose = .5; rivalBate(b.rec, true); } else { b.erro = true; r.pose = 'mergulho'; r.dirM = Math.sign(b.x1 - r.x) || 1; r.tPose = .7; } }
       else { const dist = Math.abs(b.x1 - J.x); if (dist <= R_EU) euBato(false); else if (dist <= R_EU + .07) euBato(true); else b.erro = true; }
     }
-    if (b.erro) { const p = bpos(b); if (p.h <= 0) { b.bx = p.x; b.bz = p.z; respingo(p.x, p.z); som('agua'); ponto(b.para === 'eles'); } }
+    if (b.erro) { const p = bpos(b); if (p.h <= 0) { b.bx = p.x; b.bz = p.z; respingo(p.x, p.z); som('agua'); const fora = b.para === 'eu' && G.nug > 0 && Math.abs(p.x) > LN; ponto(b.para === 'eles' || fora, fora); } }
   }
   atualizaBonus(dt);
   for (const m of G.msgs) m.t += dt; G.msgs = G.msgs.filter(m => m.t < ({ g: 1.5, j: 2.6, s: 1.8 }[m.tipo] || .9));
@@ -576,8 +578,8 @@ function desenha() {
   if (G.garrafa) itens.push({ z: G.garrafa.z, f: () => garrafa(t) });
   itens.sort((a, b) => b.z - a.z).forEach(i => i.f());
   const bo = P(-1.02, -.12); g.drawImage(BOIA, Math.round(bo.x - 15), Math.round(bo.y - 7 + Math.sin(t * 1.7) * 1));
-  for (const q of G.parts) { if (q.anel) { const k = q.t / .7; anel(g, q.x, q.y, (4 + k * 14) * q.s * 1.4, (1 + k * 3) * q.s, C.osso, 2); } else if (q.fum) disco(g, q.x, q.y, .6 + (1.6 - q.v) * 2.2, q.v > 1 ? C.osso : q.v > .5 ? C.papel : C.g3); else R(g, q.x, q.y, q.conf ? 2 : 1, q.conf ? 1 + (Math.floor(T_ * 8 + q.x) % 2) : 1, q.cor); }
-  if (G.nugAnim > .02) { g.globalAlpha = .16 * G.nugAnim; for (let i = 0; i < 7; i++) elip(g, ((i * 47 + t * 7) % (W + 70)) - 35, yF + 14 + (i * 53) % (H - yF - 20), 34, 9, '#e8f4ff'); g.globalAlpha = 1; for (let i = 0; i < 14; i++) if (Math.sin(t * 5 + i * 3) > .6) P1(g, hash(i, Math.floor(t * 2)) * W, yF + hash(i, 7) * (H - yF), '#d6f0ff'); }
+  for (const q of G.parts) { if (q.anel) { const k = q.t / .7; anel(g, q.x, q.y, (4 + k * 14) * q.s * 1.4, (1 + k * 3) * q.s, C.osso, 2); } else if (q.fum) disco(g, q.x, q.y, (.6 + (1.6 - q.v) * 2.2) * (q.s || 1), q.v > 1 ? C.osso : q.v > .5 ? C.papel : C.g3); else R(g, q.x, q.y, q.conf ? 2 : 1, q.conf ? 1 + (Math.floor(T_ * 8 + q.x) % 2) : 1, q.cor); }
+  if (G.nugAnim > .02) { g.globalAlpha = .27 * G.nugAnim; for (let i = 0; i < 12; i++) elip(g, ((i * 47 + t * (6 + i % 3 * 3)) % (W + 90)) - 45, yF - 30 + (i * 53) % (H - yF + 20), 42 + i % 3 * 8, 10 + i % 2 * 4, i % 2 ? '#e8f4ff' : '#f6fbff'); g.globalAlpha = 1; for (let i = 0; i < 14; i++) if (Math.sin(t * 5 + i * 3) > .6) P1(g, hash(i, Math.floor(t * 2)) * W, yF + hash(i, 7) * (H - yF), '#d6f0ff'); }
   if (G.jag > 0) jagerTela();
   if (G.flash > 0) { g.globalAlpha = clamp(G.flash * 2.5, 0, .8); R(g, 0, 0, W, H, G.flashCor); g.globalAlpha = 1; }
   hud(); telas();
@@ -672,7 +674,7 @@ function papel(x, y, w, h, s0) {
 }
 function botao(txt, y) { const t = rot(txt, FA, 14, { cor: C.osso }), w = t.width + 24, x = Math.round(CX - w / 2), pr = Math.floor(T_ * 2) % 2; R(g, x + 2, y + 2, w, 22, C.ink); R(g, x + pr, y + pr, w, 22, C.ink); R(g, x + 1 + pr, y + 1 + pr, w - 2, 20, C.red); R(g, x + 1 + pr, y + 18 + pr, w - 2, 3, C.red2); poe(t, CX + pr, y + 5 + pr); }
 function hud() {
-  R(g, 0, 0, W, 9, C.ink); txt3(g, G.jag > 0 ? 'ATO × JÄGERMEISTER' : 'ATO · TOUR DE VERÃO', 4, 2, G.jag > 0 ? JG.or : C.red); txt3(g, 'PRAIA DO ROSA', W - 16, 2, C.red, 'd');
+  R(g, 0, 0, W, 9, C.ink); txt3(g, G.jag > 0 ? 'ATO × JÄGERMEISTER' : 'ATO · TOUR DE VERÃO', 42, 2, G.jag > 0 ? JG.or : C.red); if (G.tela === 'jogo') botaoSair(); txt3(g, 'PRAIA DO ROSA', W - 16, 2, C.red, 'd');
   R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (mudo) { P1(g, W - 6, 3, C.red); P1(g, W - 5, 4, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 4, 3, C.red); P1(g, W - 6, 5, C.red); } else { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); P1(g, W - 5, 2, C.osso); P1(g, W - 5, 6, C.osso); }
   if (!fontesOk) return;
   if (G.tela === 'jogo') {
@@ -753,8 +755,8 @@ function laçoMini(dt) {
   partes(dt); musica(); g.imageSmoothingEnabled = false;
   if (G.tela === 'menu') { menu(); return; }
   MINI[M.tipo].pinta(T_);
-  for (const q of G.parts) { if (q.anel) { const k = q.t / .7; anel(g, q.x, q.y, (4 + k * 14) * q.s, (1 + k * 3) * q.s, C.osso, 2); } else if (q.fum) disco(g, q.x, q.y, .6 + (1.6 - q.v) * 2.2, q.v > 1 ? C.osso : C.papel); else R(g, q.x, q.y, q.conf ? 2 : 1, q.conf ? 1 + (Math.floor(T_ * 8 + q.x) % 2) : 1, q.cor); }
-  R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · ' + JOGOS.find(j => j[1] === M.tipo)[0], 4, 2, C.red); R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (!mudo) { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); } else { P1(g, W - 6, 3, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 5, 4, C.red); }
+  for (const q of G.parts) { if (q.anel) { const k = q.t / .7; anel(g, q.x, q.y, (4 + k * 14) * q.s, (1 + k * 3) * q.s, C.osso, 2); } else if (q.fum) disco(g, q.x, q.y, (.6 + (1.6 - q.v) * 2.2) * (q.s || 1), q.v > 1 ? C.osso : C.papel); else R(g, q.x, q.y, q.conf ? 2 : 1, q.conf ? 1 + (Math.floor(T_ * 8 + q.x) % 2) : 1, q.cor); }
+  R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · ' + JOGOS.find(j => j[1] === M.tipo)[0], G.tela === 'mini' ? 42 : 4, 2, C.red); if (G.tela === 'mini') botaoSair(); R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (!mudo) { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); } else { P1(g, W - 6, 3, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 5, 4, C.red); }
   if (!fontesOk) return;
   if (G.tela === 'mini') { papel(CX - 34, 12, 68, 28, 4); txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, 15, C.ink, 'c'); poe(rot(String(M.pts), FA, 16, { cor: C.red, borda: C.ink }), CX, 21); }
   for (const m of G.msgs) { if (m.tipo === 'g') { if (m.t > 1.2 && Math.floor(m.t * 12) % 2) continue; poe(rot(m.txt, FA, 26, { cor: m.cor, borda: C.ink, sombra: C.ink }), CX, 64 - (m.t < .15 ? Math.round((1 - m.t / .15) * 10) : 0)); } else poe(rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }), clamp(m.x, 40, W - 40), m.y - m.t * 18); }
@@ -784,6 +786,8 @@ function iconeJogo(id, cx, cy, i) {
   else if (id === 'trilha') { R(g, cx - 3, cy - 12, 3, 6, C.ink); R(g, cx - 2, cy - 11, 1, 5, C.red); R(g, cx + 1, cy - 11, 3, 5, C.ink); R(g, cx + 2, cy - 10, 1, 4, C.red); R(g, cx - 10, cy - 6, 20, 14, C.ink); R(g, cx - 9, cy - 5, 18, 12, C.osso); R(g, cx - 9, cy - 5, 18, 3, C.azL); txt3(g, 'ATO', cx, cy + 1, C.red, 'c'); }
   else if (id === 'surf') g.drawImage(SURF_EU[Math.floor(T_ * 3) % 2], cx - 12, cy - 15);
 }
+function botaoSair() { R(g, 1, 0, 36, 12, C.ink); R(g, 2, 1, 34, 10, C.red); R(g, 2, 9, 34, 2, C.red2); for (let j = 0; j < 5; j++) R(g, 5 + Math.abs(j - 2), 3 + j, 1, 1, C.osso); R(g, 6, 5, 3, 1, C.osso); txt3(g, 'MENU', 23, 3, C.osso, 'c'); }
+function saiMenu() { limpaBonus(); G.nugAnim = 0; G.msgs = []; G.parts = []; G.bola = null; ptr = false; M.fim = true; G.tela = 'menu'; som('bate'); }
 function menu() {
   fundoInicio(T_); const oy = Math.round((H - 384) / 2);
   R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · TOUR DE VERÃO', 4, 2, C.red);
@@ -1231,6 +1235,7 @@ const xCorte = cx => { const r = tela.getBoundingClientRect(), lx = (cx - r.left
 tela.addEventListener('pointerdown', e => {
   e.preventDefault(); audioLiga(); const r = tela.getBoundingClientRect(), lx = (e.clientX - r.left) / r.width * W, ly = (e.clientY - r.top) / r.height * H;
   if (lx > W - 24 && ly < 18) { alternaMudo(); return; }
+  if ((G.tela === 'jogo' || G.tela === 'mini') && lx < 42 && ly < 17) { saiMenu(); return; }
   if (G.tela === 'inicio') { G.tela = 'menu'; som('bate'); return; }
   if (G.tela === 'fim' || G.tela === 'fimMini') { if (G.tFim > 1) { G.tela = 'menu'; som('bate'); } return; }
   if (G.tela === 'menu') { const oy = Math.round((H - 384) / 2), k = ly - oy - 62, i = Math.floor(k / 58); if (i >= 0 && i < JOGOS.length && k % 58 < 50) abreJogo(JOGOS[i][1]); return; }
@@ -1240,6 +1245,7 @@ tela.addEventListener('pointerdown', e => {
 tela.addEventListener('pointermove', e => { if (!ptr) return; if (G.tela === 'jogo') J.alvo = xCorte(e.clientX); else if (G.tela === 'mini') { const r = tela.getBoundingClientRect(); M.alvo = clamp((e.clientX - r.left) / r.width * W, 6, W - 6); M.alvoY = (e.clientY - r.top) / r.height * H; } });
 const solta = () => { ptr = false; }; tela.addEventListener('pointerup', solta); tela.addEventListener('pointercancel', solta);
 addEventListener('keydown', e => {
+  if (e.code === 'Escape' && (G.tela === 'jogo' || G.tela === 'mini')) { saiMenu(); return; }
   if (G.tela === 'menu' && /^Digit[1-5]$/.test(e.code)) { abreJogo(JOGOS[+e.code[5] - 1][1]); return; }
   if (['ArrowUp', 'KeyW'].includes(e.code)) { M.teclaY = -1; e.preventDefault(); } else if (['ArrowDown', 'KeyS'].includes(e.code)) { M.teclaY = 1; e.preventDefault(); }
   if (['ArrowLeft', 'KeyA'].includes(e.code)) { J.tecla = M.tecla = -1; e.preventDefault(); } else if (['ArrowRight', 'KeyD'].includes(e.code)) { J.tecla = M.tecla = 1; e.preventDefault(); }
