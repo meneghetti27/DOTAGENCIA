@@ -516,7 +516,7 @@ function musica() {
 }
 const batida = () => A ? (A.currentTime - iniMus) * BPM / 60 : T_ * BPM / 60;
 function som(n) {
-  if (G.tela !== 'sim' && !mudo) { const vb = { perde: 60, derrota: [80, 60, 120], cortada: 25, agua: 50, vitoria: [30, 40, 30, 40, 60] }[n]; if (vb) try { navigator.vibrate && navigator.vibrate(vb); } catch (e) { } }
+  if (G.tela !== 'sim' && !mudo) { const vb = { perde: 60, derrota: [80, 60, 120], cortada: 25, agua: 50, vitoria: [30, 40, 30, 40, 60] }[n]; if (vb && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate && navigator.vibrate(vb); } catch (e) { } }
   if (!A || G.tela === 'sim') return; const t = A.currentTime;
   if (n === 'bate') osc(520, t, .09, 'pulso', .25, master, 1040);
   else if (n === 'cortada') { osc(880, t, .14, 'pulso', .25, master, 1760); ruido(t, .1, .3, 'highpass', 3000); osc(90, t, .15, 'sine', .4); }
@@ -806,7 +806,7 @@ function telas() {
 // ---------- minigames ----------
 const M = { tipo: null, t: 0, pts: 0, x: CX, alvo: CX, tecla: 0, fim: false, motivo: '' };
 const RECS = (() => { try { return JSON.parse(localStorage.getItem('atoRecs') || '{}') || {}; } catch (e) { return {}; } })();
-const META = { altinha: [10, 25, 50], areia: [80, 200, 350], trilha: [150, 400, 700], surf: [150, 400, 800], volei: [1, 3, 10] };
+const META = { altinha: [8, 25, 60], areia: [80, 200, 350], trilha: [200, 520, 820], surf: [150, 400, 800], volei: [1, 3, 10] };
 const nEst = (id, v) => META[id] ? META[id].filter(m => v >= m).length : 0;
 function estrela(x, y, r, cheia) { const pts = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } const p2 = pts.map(([a, b]) => [a + 1, b + 1]); poli(g, p2, C.ink); const p3 = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = (k % 2 ? r * .45 : r) + .9; p3.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } poli(g, p3, C.ink); poli(g, pts, cheia ? '#f2c94c' : C.g3); if (cheia) P1(g, x - 1, y - 1, '#fff3c4'); }
 function estrelaP(x, y, cheia) { const c = cheia ? '#f2c94c' : C.g3; P1(g, x + 2, y, c); R(g, x + 1, y + 1, 3, 1, c); R(g, x, y + 2, 5, 1, c); R(g, x + 1, y + 3, 3, 1, c); P1(g, x + 1, y + 4, c); P1(g, x + 3, y + 4, c); }
@@ -824,7 +824,7 @@ function laçoMini(dt) {
   R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · ' + JOGOS.find(j => j[1] === M.tipo)[0], G.tela === 'mini' ? 42 : 4, 2, C.red); if (G.tela === 'mini') botaoSair(); R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (!mudo) { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); } else { P1(g, W - 6, 3, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 5, 4, C.red); }
   if (!fontesOk) return;
   if (G.tela === 'mini') { papel(CX - 34, 12, 68, 28, 4); txt3(g, MINI[M.tipo].rot || 'PONTOS', CX, 15, C.ink, 'c'); poe(rot(String(M.pts), FA, 16, { cor: C.red, borda: C.ink }), CX, 21); }
-  for (const m of G.msgs) { if (m.tipo === 'g') { if (m.t > 1.2 && Math.floor(m.t * 12) % 2) continue; poe(rot(m.txt, FA, 26, { cor: m.cor, borda: C.ink, sombra: C.ink }), CX, 64 - (m.t < .15 ? Math.round((1 - m.t / .15) * 10) : 0)); } else poe(rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }), clamp(m.x, 40, W - 40), m.y - m.t * 18); }
+  for (const m of G.msgs) { if (m.tipo === 'g') { if (m.t > 1.2 && Math.floor(m.t * 12) % 2) continue; poe(rot(m.txt, FA, 26, { cor: m.cor, borda: C.ink, sombra: C.ink }), CX, 64 - (m.t < .15 ? Math.round((1 - m.t / .15) * 10) : 0)); } else { const im = rot(m.txt, FP, 8, { cor: m.cor, borda: C.ink }), mx = Math.round(clamp(m.x, im.width / 2 + 3, W - im.width / 2 - 3)), my = Math.round(m.y - m.t * 18); R(g, mx - im.width / 2 - 2, my - 1, im.width + 4, im.height + 2, 'rgba(13,13,13,.62)'); poe(im, mx, my); } }
   if (G.tela === 'fimMini') {
     for (let y = 9; y < H; y++) for (let x = (y & 1); x < W; x += 2) { g.fillStyle = C.ink; g.fillRect(x, y, 1, 1); }
     const oy = Math.round((H - 384) / 2); cartaoFim(oy, 260);
@@ -990,7 +990,7 @@ MINI.areia = {
     if (this.cal > .35) { const k = (this.cal - .35) / .65, ew = Math.round(10 + 30 * k); for (let y = 9; y < H; y += 1) for (let x = 0; x < ew; x++) { const f = 1 - x / ew; if (bay(x, y) < f * f * .8 * k) { P1(g, x, y, f > .6 && k > .6 ? C.red : '#e8823c'); P1(g, W - 1 - x, y, f > .6 && k > .6 ? C.red : '#e8823c'); } } }
     R(g, 5, 48, 12, 124, C.ink); R(g, 6, 49, 10, 122, C.osso); const hb = Math.round(118 * this.cal); for (let j = 0; j < hb; j++) R(g, 7, 169 - j, 8, 1, j / 118 > .7 ? C.red : j / 118 > .4 ? '#e8823c' : '#f0c060'); for (let j = 20; j < 118; j += 20) R(g, 13, 169 - j, 3, 1, C.ink); disco(g, 11, 176, 8, C.ink); disco(g, 11, 176, 7, this.cal > .7 ? C.red : '#e8823c'); txt3(g, 'PÉ', 11, 174, C.osso, 'c'); if (this.cal > .55) for (let i = 0; i < 3; i++) { const fx = 7 + i * 4, fh = 3 + Math.round(Math.abs(Math.sin(t * 9 + i * 2)) * 4); R(g, fx, 47 - fh, 2, fh, i === 1 ? '#f0c060' : C.red); } else txt3(g, 'PÉ', 11, 41, C.ink, 'c');
     { const bx = W - 13, k = clamp(this.dist / 250, 0, 1); R(g, bx, 48, 9, 124, C.ink); R(g, bx + 1, 49, 7, 122, '#e8cfa0'); const hb = Math.round(120 * k); R(g, bx + 1, 170 - hb, 7, hb + 1, IC.m2); for (let j = 0; j < hb; j += 3) P1(g, bx + 2 + (j % 5), 169 - j, IC.m0); euTopoMini(bx + 4, 168 - hb); for (let x = bx - 1; x < bx + 10; x++) P1(g, x, 44 + Math.round(Math.sin(x * .9 + t * 4)), IC.m2); txt3(g, 'MAR', bx + 4, 38, C.ink, 'c'); }
-    if (M.t < 3 && fontesOk) poe(rot('PISA NA TOALHA E NA SOMBRA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (M.t < 3 && fontesOk) poe(rot('PISA NA CANGA E SOMBRA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
   }
 };
 function euTopoMini(x, y) { disco(g, x, y, 3, C.ink); disco(g, x, y, 2, C.red); }
@@ -1273,8 +1273,9 @@ function isoFundo() {
 const TRUQ = ['DE CALCANHAR!', 'OMBRINHO!', 'DE CABEÇA!', 'DE COXA!', 'CHAPÉU!'];
 MINI.altinha = {
   rot: 'TOQUES',
-  ini() { isoFundo(); ISOO = { x: CX, y: Math.round(H * .5) }; this.p = { x: 28, y: 28 }; this.amigos = [{ x: -32, y: -30, f: 0 }, { x: -34, y: 26, f: 0 }, { x: 26, y: -34, f: 0 }]; this.kick = 0; this.bola = null; this.passe(0, .6); const s0 = isoP(this.p.x, this.p.y); M.alvo = s0[0]; M.alvoY = s0[1]; },
-  passe(de, extra = 0) { const a = this.amigos[de], R0 = Math.min(14 + M.pts * 1.6, 34), an = Math.random() * 6.28, tx = clamp(this.p.x + Math.cos(an) * R0 * Math.random(), -40, 40), ty = clamp(this.p.y + Math.sin(an) * R0 * Math.random(), -40, 40); this.bola = { x0: a.x, y0: a.y, h0: 22, x1: tx, y1: ty, h1: 22, T: Math.max(.75, 1.4 - M.pts * .022) + extra, t: 0, A: 42 + Math.random() * 24, para: 'eu' }; a.f = .3; if (M.pts > 2 && Math.random() < .35) { const [sx, sy] = isoP(a.x, a.y, 40); G.msgs.push({ tipo: 'p', txt: TRUQ[Math.floor(Math.random() * TRUQ.length)], cor: C.osso, t: 0, x: sx, y: sy }); } som('rival'); },
+  ini() { isoFundo(); ISOO = { x: CX, y: Math.round(H * .5) }; this.p = { x: 28, y: 28 }; this.amigos = [{ x: -32, y: -30, f: 0 }, { x: -34, y: 26, f: 0 }, { x: 26, y: -34, f: 0 }]; this.kick = 0; this.vida = 1; this.bola = null; this.passe(0, .6); const s0 = isoP(this.p.x, this.p.y); M.alvo = s0[0]; M.alvoY = s0[1]; },
+  passe(de, extra = 0) { const a = this.amigos[de], R0 = Math.min(9 + M.pts * 1.1, 32), an = Math.random() * 6.28, tx = clamp(this.p.x + Math.cos(an) * R0 * Math.random(), -40, 40), ty = clamp(this.p.y + Math.sin(an) * R0 * Math.random(), -40, 40); this.bola = { x0: a.x, y0: a.y, h0: 22, x1: tx, y1: ty, h1: 22, T: Math.max(.8, 1.65 - M.pts * .018) + extra, t: 0, A: 42 + Math.random() * 24, para: 'eu' }; a.f = .3; if (M.pts > 2 && Math.random() < .35) { const [sx, sy] = isoP(a.x, a.y, 40); G.msgs.push({ tipo: 'p', txt: TRUQ[Math.floor(Math.random() * TRUQ.length)], cor: C.osso, t: 0, x: sx, y: sy }); } som('rival'); },
+  raio() { return Math.max(10, 13.5 - M.pts * .1); },
   bot() { ISOO = { x: CX, y: Math.round(H * .5) }; const b = this.bola; if (b && b.para === 'eu') { const [sx, sy] = isoP(b.x1 + 1, b.y1); M.alvo = sx; M.alvoY = sy; } },
   passo(dt) {
     ISOO = { x: CX, y: Math.round(H * .5) }; const [ax, ay] = isoInv(M.alvo, M.alvoY ?? H / 2); let tx = ax, ty = ay; const r = Math.hypot(tx, ty); if (r > 46) { tx *= 46 / r; ty *= 46 / r; }
@@ -1282,7 +1283,7 @@ MINI.altinha = {
     const sp = isoP(this.p.x, this.p.y); M.x = sp[0]; M.y = sp[1]; this.kick -= dt; this.amigos.forEach(a => a.f -= dt);
     const b = this.bola; if (!b) return; b.t += dt;
     if (!b.cai && b.t >= b.T) {
-      if (b.para === 'eu') { const off = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y); if (off <= 10) { M.pts++; this.kick = .3; const de = Math.floor(Math.random() * 3), a = this.amigos[de]; this.bola = { x0: b.x1, y0: b.y1, h0: 22, x1: a.x, y1: a.y, h1: 22, T: Math.max(.6, 1 - M.pts * .01), t: 0, A: 50, para: de }; som(off < 4 ? 'cortada' : 'bate'); if (off < 4) G.msgs.push({ tipo: 'p', txt: 'NA MEDIDA!', cor: C.red, t: 0, x: M.x, y: M.y - 44 }); if (M.pts % 10 === 0) { grito(M.pts + ' TOQUES!', C.red); confete(); } } else { b.cai = true; b.hv = 0; b.h = b.h1; } }
+      if (b.para === 'eu') { const off = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y); if (off <= this.raio()) { M.pts++; this.kick = .3; const de = Math.floor(Math.random() * 3), a = this.amigos[de]; this.bola = { x0: b.x1, y0: b.y1, h0: 22, x1: a.x, y1: a.y, h1: 22, T: Math.max(.6, 1 - M.pts * .01), t: 0, A: 50, para: de }; som(off < 4 ? 'cortada' : 'bate'); if (off < 4) G.msgs.push({ tipo: 'p', txt: 'NA MEDIDA!', cor: C.red, t: 0, x: M.x, y: M.y - 44 }); if (M.pts % 10 === 0) { grito(M.pts + ' TOQUES!', C.red); confete(); } } else if (this.vida > 0 && M.pts > 0) { this.vida = 0; const de = Math.floor(Math.random() * 3), a = this.amigos[de]; a.f = .5; this.bola = { x0: b.x1, y0: b.y1, h0: 6, x1: a.x, y1: a.y, h1: 22, T: .9, t: 0, A: 40, para: de }; grito('UFA! SALVARAM!', C.red); som('bate'); } else { b.cai = true; b.hv = 0; b.h = b.h1; } }
       else this.passe(b.para);
     }
     if (b.cai) { b.hv += 300 * dt; b.h -= b.hv * dt; if (b.h <= 0) { b.h = 0; const [sx, sy] = isoP(b.x1, b.y1); for (let i = 0; i < 12; i++) G.parts.push({ x: sx, y: sy, vx: (Math.random() - .5) * 60, vy: -30 - Math.random() * 40, cor: IC.arM2, v: .6, g: 200 }); som('agua'); acabaMini('CAIU NA AREIA!'); } }
@@ -1300,10 +1301,10 @@ MINI.altinha = {
     itens.push({ k: this.p.x + this.p.y, f: () => { const [sx, sy] = isoP(this.p.x, this.p.y); elip(g, sx, sy, 7, 2, IC.arM2); poeMini(SPR_EU_P[this.kick > 0 ? 1 : this.anda ? (Math.floor(T_ * 8) % 2 ? 2 : 0) : 0], sx, sy + 1, 1); } });
     if (b) { const u = Math.min(1, b.t / b.T), bx = b.cai ? b.x1 : b.x0 + (b.x1 - b.x0) * u, by = b.cai ? b.y1 : b.y0 + (b.y1 - b.y0) * u, bh = b.cai ? b.h : b.h0 + (b.h1 - b.h0) * u + 4 * b.A * u * (1 - u);
       const [gx, gy] = isoP(bx, by); elip(g, gx, gy, Math.max(1, 4 - bh / 30), Math.max(1, 2 - bh / 60), IC.arM2);
-      if (b.para === 'eu' && !b.cai) { const [rx, ry] = isoP(b.x1, b.y1), ok = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y) <= 10; anel(g, rx, ry, 14, 7, ok ? C.osso : C.red, 2); }
+      if (b.para === 'eu' && !b.cai) { const [rx, ry] = isoP(b.x1, b.y1), ok = Math.hypot(b.x1 - this.p.x, b.y1 - this.p.y) <= this.raio(); anel(g, rx, ry, 14, 7, ok ? C.osso : C.red, 2); }
       itens.push({ k: bx + by + .5, f: () => { const [sx, sy] = isoP(bx, by, bh); g.drawImage(BOLA[9][Math.floor(T_ * 10) & 7], Math.round(sx - 4), Math.round(sy - 4)); } }); }
     itens.sort((p, q) => p.k - q.k).forEach(i => i.f());
-    if (M.t < 3 && fontesOk) poe(rot('ARRASTA PRA ONDE A BOLA CAI', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
+    if (M.t < 3 && fontesOk) poe(rot('VAI ONDE A BOLA CAI', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
   }
 };
 // ---------- surf ----------
