@@ -16,7 +16,7 @@ body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-hig
 #tela{display:block;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;cursor:pointer;box-shadow:0 0 0 4px #0d0d0d,0 24px 70px rgba(0,0,0,.7)}
 #story{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(13,13,13,.94);font-family:'Press Start 2P',monospace;color:#f2efe8;text-align:center}
 #story.on{display:flex}
-#story img{max-height:68vh;max-width:88vw;image-rendering:pixelated;border:3px solid #0d0d0d;box-shadow:0 0 0 3px #f2efe8,8px 8px 0 3px #e0283c;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#story img{max-height:68vh;max-width:88vw;image-rendering:auto;border:3px solid #0d0d0d;box-shadow:0 0 0 3px #f2efe8,8px 8px 0 3px #e0283c;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 #story .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #story button{font-family:Anton,sans-serif;font-size:20px;letter-spacing:.02em;color:#f2efe8;background:#e0283c;border:3px solid #0d0d0d;box-shadow:4px 4px 0 #f2efe8;padding:8px 16px;cursor:pointer}
 #story button.esc{background:#0d0d0d;border-color:#f2efe8;box-shadow:none}
@@ -80,11 +80,14 @@ function txt3(c, s, x, y, cor, al = 'e') { s = s.toUpperCase(); let px = Math.ro
 
 // ---------- texto recortado em pixel (Anton / Press Start) ----------
 const CACHE = new Map(); let fontesOk = false;
+const ACFP = { 'Á': 'Aa', 'À': 'Ag', 'Â': 'Ac', 'Ã': 'At', 'É': 'Ea', 'Ê': 'Ec', 'Í': 'Ia', 'Ó': 'Oa', 'Ô': 'Oc', 'Õ': 'Ot', 'Ú': 'Ua', 'Ç': 'Cd' }, ACPX = { a: [[4, -3], [3, -2]], g: [[2, -3], [3, -2]], c: [[3, -3], [2, -2], [4, -2]], t: [[1, -2], [2, -3], [3, -3], [4, -2], [5, -2], [6, -3]], d: [[3, 7], [4, 8], [2, 9], [3, 9]] };
 function rot(str, fonte, tam, o = {}) {
   const k = [str, fonte, tam, o.cor, o.borda, o.sombra, o.peso].join('|'); let cv = CACHE.get(k); if (cv) return cv;
+  const acs = []; if (fonte === FP) str = [...str].map((ch, i) => { const a = ACFP[ch]; if (a) { acs.push([i, a[1]]); return a[0]; } return ch; }).join('');
   const m = mk(8, 8).getContext('2d'); m.font = `${o.peso ? o.peso + ' ' : ''}${tam}px ${fonte}`;
   const w = Math.ceil(m.measureText(str).width) + 8, h = Math.ceil(tam * 2.1) + 8, t = mk(w, h), x = t.getContext('2d');
   x.font = m.font; x.textBaseline = 'top'; x.fillStyle = '#fff'; x.fillText(str, 4, 4 + Math.ceil(tam * .4));
+  let yt = -1; if (acs.length) { const d0 = x.getImageData(0, 0, w, h).data; yt = h; for (let i = 3; i < d0.length; i += 4) if (d0[i] > 110) { yt = Math.floor((i >> 2) / w); break; } const u = tam / 8; for (const [i, a] of acs) for (const [ax, ay] of ACPX[a]) x.fillRect(4 + i * tam + ax * u, yt + ay * u, u, u); }
   const sdat = x.getImageData(0, 0, w, h).data, M = new Uint8Array(w * h); let x0 = w, x1 = -1, y0 = h, y1 = -1;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (sdat[(j * w + i) * 4 + 3] > 110) { M[j * w + i] = 1; x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j); }
   if (x1 < 0) return mk(1, 1);
@@ -94,7 +97,7 @@ function rot(str, fonte, tam, o = {}) {
   const dil = (i, j) => { for (let a = -b; a <= b; a++) for (let c = -b; c <= b; c++) if (at(i + a, j + c)) return 1; return 0; };
   const cf = hex(o.cor || C.ink), cb = hex(o.borda || C.ink), cs = hex(o.sombra || C.ink);
   for (let j = 0; j < oh; j++) for (let i = 0; i < ow; i++) { const si = i - b + x0, sj = j - b + y0; let col = null; if (sh && dil(si - sh, sj - sh)) col = cs; if (b && dil(si, sj)) col = cb; if (at(si, sj)) col = cf; if (col) { const q = (j * ow + i) * 4; D[q] = col[0]; D[q + 1] = col[1]; D[q + 2] = col[2]; D[q + 3] = 255; } }
-  c2.putImageData(id, 0, 0); if (fontesOk) CACHE.set(k, cv); return cv;
+  c2.putImageData(id, 0, 0); if (yt >= 0) cv.acc = Math.max(0, yt - y0); if (fontesOk) CACHE.set(k, cv); return cv;
 }
 // mãozinha de tutorial (mostra o gesto de arrastar nos primeiros segundos)
 const MAO = ['...XX......', '..XOOX.....', '..XOOX.....', '..XOOXXX...', '..XOOXOOXX.', 'XXXOOXOOXOX', 'XOOOOOOOXOX', 'XOOOOOOOOOX', '.XOOOOOOOOX', '.XOOOOOOOX.', '..XOOOOOOX.', '..XOOOOOX..', '...XXXXXX..'];
@@ -105,7 +108,7 @@ function maozinha(t, dois) {
   for (let k = 1; k <= 3; k++) { const b = a - k * .18; R(g, Math.round(CX + Math.sin(b) * 34) - 1, Math.round(H - 54 + (dois ? Math.sin(b * 2) * 6 : 0)) - 1, 2, 2, k === 1 ? C.osso : C.papel); }
   anel(g, hx, hy, 7, 3, C.red, 1); g.drawImage(MAOc, hx - 8, hy - 2, 22, 26);
 }
-const poe = (cv, x, y, al = 'c', c = g) => c.drawImage(cv, Math.round(al === 'c' ? x - cv.width / 2 : al === 'd' ? x - cv.width : x), Math.round(y));
+const poe = (cv, x, y, al = 'c', c = g) => c.drawImage(cv, Math.round(al === 'c' ? x - cv.width / 2 : al === 'd' ? x - cv.width : x), Math.round(y - (cv.acc || 0)));
 
 // ---------- bola em pixel (referência do dono) ----------
 const PB = [['#3b6fd1', '#2a52a8'], ['#ececec', '#b9b9c2'], ['#f6d23a', '#cfa520'], ['#ececec', '#b9b9c2']];
@@ -778,7 +781,7 @@ function papel(x, y, w, h, s0) {
 }
 const CARIMBO = new Map();
 function carimbo(txt, cx, cy, ang, cor = C.red) {
-  let cv = CARIMBO.get(txt + cor); if (!cv && fontesOk) { const t = rot(txt, FP, 8, { cor }), w = t.width + 16, h = 22; cv = mk(w, h); const x = cv.getContext('2d'); R(x, 0, 0, w, h, cor); R(x, 1, 1, w - 2, h - 2, C.papel); R(x, 3, 3, w - 6, h - 6, cor); R(x, 4, 4, w - 8, h - 8, C.papel); x.drawImage(t, 8, 7); const id = x.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const px = i % w, py = Math.floor(i / w), noTxt = px >= 7 && px < 9 + t.width && py >= 6 && py < 8 + t.height; if (!noTxt && id.data[i * 4 + 3] && hash(px, py + 7) < .07) id.data[i * 4 + 3] = 0; } x.putImageData(id, 0, 0); CARIMBO.set(txt + cor, cv); }
+  let cv = CARIMBO.get(txt + cor); if (!cv && fontesOk) { const t = rot(txt, FP, 8, { cor }), w = t.width + 16, h = 22; cv = mk(w, h); const x = cv.getContext('2d'); R(x, 0, 0, w, h, cor); R(x, 1, 1, w - 2, h - 2, C.papel); R(x, 3, 3, w - 6, h - 6, cor); R(x, 4, 4, w - 8, h - 8, C.papel); x.drawImage(t, 8, 7 - (t.acc || 0)); const id = x.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) { const px = i % w, py = Math.floor(i / w), noTxt = px >= 7 && px < 9 + t.width && py >= 6 && py < 8 + t.height; if (!noTxt && id.data[i * 4 + 3] && hash(px, py + 7) < .07) id.data[i * 4 + 3] = 0; } x.putImageData(id, 0, 0); CARIMBO.set(txt + cor, cv); }
   if (!cv) return; const n = Math.ceil(cv.width / 16), x0 = Math.round(cx - cv.width / 2), y0 = Math.round(cy - cv.height / 2), dir = ang < 0 ? -1 : 1, dg = Math.abs(ang) > .02 ? 1 : 0;
   for (let k = 0; k < n; k++) { const sw = Math.min(16, cv.width - k * 16), dy = Math.round((k - (n - 1) / 2) * dir * dg); g.drawImage(cv, k * 16, 0, sw, cv.height, x0 + k * 16, y0 + dy, sw, cv.height); }
 }
@@ -1003,6 +1006,7 @@ const META = { altinha: [8, 25, 60], areia: [80, 200, 350], trilha: [200, 520, 8
 const nEst = (id, v) => META[id] ? META[id].filter(m => v >= m).length : 0;
 function estrela(x, y, r, cheia) { const pts = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } const p2 = pts.map(([a, b]) => [a + 1, b + 1]); poli(g, p2, C.ink); const p3 = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = (k % 2 ? r * .45 : r) + .9; p3.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } poli(g, p3, C.ink); poli(g, pts, cheia ? '#f2c94c' : C.g3); if (cheia) P1(g, x - 1, y - 1, '#fff3c4'); }
 function estrelaP(x, y, cheia) { const c = cheia ? '#f2c94c' : C.g3; P1(g, x + 2, y, c); R(g, x + 1, y + 1, 3, 1, c); R(g, x, y + 2, 5, 1, c); R(g, x + 1, y + 3, 3, 1, c); P1(g, x + 1, y + 4, c); P1(g, x + 3, y + 4, c); }
+const MENU_TXT = { volei: ['VÔLEI NA PISCINA', 'QUEM FAZ 7 GANHA'], altinha: ['ALTINHA', 'BOLA NÃO PODE CAIR'], areia: ['AREIA QUENTE', 'CORRE PRO MAR!'], trilha: ['DESCE A TRILHA', 'NÃO DERRUBA NADA'], surf: ['SURF NO ROSA', 'FOGE DA ESPUMA'] };
 const JOGOS = [['VÔLEI NA PISCINA', 'volei', 'QUEM FIZER 7 GANHA'], ['ALTINHA COM A GALERA', 'altinha', 'NÃO DEIXA A BOLA CAIR'], ['AREIA QUENTE', 'areia', 'CORRE PRO MAR SEM TORRAR'], ['DESCE A TRILHA', 'trilha', 'LEVA A TRALHA SEM DERRUBAR'], ['SURF NO ROSA', 'surf', 'FOGE DA ESPUMA E ENTUBA']];
 const MINI = {};
 function abreJogo(id) { PAUSA = null; audioLiga(); if (id === 'volei') return novoJogo(); if (!MINI[id]) return; Object.assign(M, { tipo: id, t: 0, pts: 0, x: CX, alvo: CX, fim: false, motivo: '', ent: null }); G.msgs = []; G.parts = []; limpaBonus(); MINI[id].ini(); G.tela = 'mini'; som('apito'); }
@@ -1053,8 +1057,8 @@ function menu() {
   R(g, 0, 0, W, 9, C.ink); txt3(g, 'ATO · TOUR DE VERÃO', 4, 2, C.red);
   if (!fontesOk) return;
   titulo('ESCOLHE O ROLÊ', CX - 3, oy + 16, 30);
-  JOGOS.forEach(([nome, id, sub], i) => { const y = oy + 62 + i * 58, pr = Math.floor(T_ * 2 + i) % 2 && i === 0; papel(14, y, 188, 50, 20 + i); R(g, 14, y, 5, 48, C.red); poe(rot(nome, FA, nome.length > 16 ? 15 : 18, { cor: C.ink }), 26, y + 8, 'e'); iconeJogo(id, 184, y + 20, i); txt3(g, sub, 26, y + 37, C.red); const r = RECS[id]; if (r) { const tx = (id === 'volei' ? (r === 1 ? '1 VITÓRIA' : r + ' VITÓRIAS') : 'RECORDE ' + r), w = larg3(tx); txt3(g, tx, 197, y + 37, C.g1, 'd'); const ne = nEst(id, r); for (let k = 0; k < 3; k++) estrelaP(197 - w - 22 + k * 6, y + 37, k < ne); } else txt3(g, 'NOVO!', 197, y + 37, C.red, 'd'); });
-  papel(0, H - 22, W, 22, 9); txt3(g, 'TOCA NUM JOGO PRA COMEÇAR', CX, H - 14, C.ink, 'c');
+  JOGOS.forEach(([nome, id], i) => { const y = oy + 62 + i * 58, [nm, sub] = MENU_TXT[id]; papel(14, y, 188, 50, 20 + i); R(g, 14, y, 5, 48, C.red); poe(rot(nm, FA, 20, { cor: C.ink }), 26, y + 4, 'e'); iconeJogo(id, 184, y + 20, i); poe(rot(sub, FP, 8, { cor: C.red }), 26, y + 27, 'e'); const r = RECS[id]; if (r) { const tx = (id === 'volei' ? (r === 1 ? '1 VITÓRIA' : r + ' VITÓRIAS') : 'RECORDE ' + r); poe(rot(tx, FP, 8, { cor: C.ink2 }), 197, y + 38, 'd'); const ne = nEst(id, r); for (let k = 0; k < 3; k++) estrela(31 + k * 11, y + 41, 4, k < ne); } else poe(rot('NOVO!', FP, 8, { cor: C.red }), 197, y + 38, 'd'); });
+  papel(0, H - 22, W, 22, 9); poe(rot('TOCA NUM JOGO PRA COMEÇAR', FP, 8, { cor: C.ink }), CX, H - 16);
   R(g, W - 11, 3, 2, 3, C.osso); R(g, W - 9, 2, 1, 5, C.osso); if (!mudo) { P1(g, W - 7, 3, C.osso); P1(g, W - 7, 5, C.osso); P1(g, W - 6, 4, C.osso); } else { P1(g, W - 6, 3, C.red); P1(g, W - 4, 5, C.red); P1(g, W - 5, 4, C.red); }
 }
 // cenário de praia de lado (altinha e surf usam)
@@ -1649,6 +1653,8 @@ function ajusta() {
 }
 addEventListener('resize', ajusta); ajusta();
 let ult = performance.now(), PAUSA = null;
+const UP = mk(1, 1), upx = UP.getContext('2d');
+function nitido() { const s = tela.width / W; if (s >= 4 || Math.abs(s - Math.round(s)) < .03) return 0; const k = Math.ceil(s); if (UP.width !== W * k || UP.height !== H * k) { UP.width = W * k; UP.height = H * k; } upx.imageSmoothingEnabled = false; return k; }
 // impacto: tremida (s), congela (hit-stop), lento (câmera lenta), zoom (soco de câmera)
 const FX = { treme: 0, forca: 0, cong: 0, lento: 0, zoom: 0 };
 function impacto(treme, forca, cong = 0, zoom = 0) { if (G.tela === 'sim') return; FX.treme = Math.max(FX.treme, treme); FX.forca = Math.max(FX.treme > 0 ? FX.forca : 0, forca); FX.cong = Math.max(FX.cong, cong); FX.zoom = Math.max(FX.zoom, zoom); }
@@ -1666,7 +1672,7 @@ function quadro(agora) {
   requestAnimationFrame(quadro); try { quadro2(agora); } catch (e) { if (!quadro.n) console.error(e); quadro.n = (quadro.n || 0) + 1; if (G.tela === 'mini' || G.tela === 'fimMini') G.tela = 'menu'; }
 }
 function quadro2(agora) {
-  if (PAUSA) { ult = agora; dctx.imageSmoothingEnabled = false; dctx.drawImage(buf, 0, 0, tela.width, tela.height); dctx.drawImage(PAUSA, 0, 0, tela.width, tela.height); if (Math.floor(agora / 500) % 2) dctx.drawImage(PAUSA.dica, 0, 0, tela.width, tela.height); return; }
+  if (PAUSA) { ult = agora; const kp = nitido(), d = kp ? upx : dctx, dw = kp ? W * kp : tela.width, dh = kp ? H * kp : tela.height; d.imageSmoothingEnabled = false; d.drawImage(buf, 0, 0, dw, dh); d.drawImage(PAUSA, 0, 0, dw, dh); if (Math.floor(agora / 500) % 2) d.drawImage(PAUSA.dica, 0, 0, dw, dh); if (kp) { dctx.imageSmoothingEnabled = true; dctx.drawImage(UP, 0, 0, tela.width, tela.height); } return; }
   let dt = Math.min(.05, (agora - ult) / 1000); const dr = dt; ult = agora;
   if (FX.cong > 0) { FX.cong -= dr; dt = 0; } else if (FX.lento > 0) { FX.lento -= dr; dt *= .35; }
   FX.treme = Math.max(0, FX.treme - dr); FX.zoom = Math.max(0, FX.zoom - dr * .35); if (FX.treme <= 0) FX.forca = 0;
@@ -1674,10 +1680,10 @@ function quadro2(agora) {
   else { if (G.tela === 'fim') { G.tFim += dt; T_ += dt; for (const q of G.parts) { q.v -= dt; q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; } G.parts = G.parts.filter(q => q.v > 0); } else if (G.vs > 0) { G.vs -= dt; T_ += dt; if (G.vs <= 0) { G.vs = 0; G.flash = 0; grito('BORA!', C.red); som('apito'); } } else atualiza(dt);
   musica(); if (G.tela === 'jogo' && G.vs > 0) telaVS(); else desenha(); }
   if ((G.tela === 'jogo' || G.tela === 'mini') && hype() === 2) { const k = (1 - (batida() % 1)) ** 3; g.globalAlpha = k * .55; R(g, 0, 9, W, 3, C.red); R(g, 0, H - 3, W, 3, C.red); R(g, 0, 9, 3, H - 9, C.red); R(g, W - 3, 9, 3, H - 9, C.red); g.globalAlpha = k * .25; R(g, 3, 12, W - 6, 2, C.red); R(g, 3, H - 5, W - 6, 2, C.red); R(g, 3, 12, 2, H - 17, C.red); R(g, W - 5, 12, 2, H - 17, C.red); g.globalAlpha = 1; }
-  dctx.imageSmoothingEnabled = false;
-  if (G.nugAnim > .02) { const sc = tela.height / H, sx = tela.width / W; dctx.fillStyle = C.ink; dctx.fillRect(0, 0, tela.width, tela.height); for (let y = 0; y < H; y += 2) dctx.drawImage(buf, 0, y, W, 2, Math.round(Math.sin(y * .08 + T_ * 5) * 1.6 * G.nugAnim * sx), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); }
-  else if (FX.treme > 0 || FX.zoom > 0) { const k = tela.width / W, a = FX.forca * Math.min(1, FX.treme * 6) * k, z = 1 + FX.zoom + a * 2 / tela.width, tw = tela.width * z, th = tela.height * z; dctx.drawImage(buf, Math.round((tela.width - tw) / 2 + (Math.random() - .5) * 2 * a), Math.round((tela.height - th) / 2 + (Math.random() - .5) * 2 * a), Math.round(tw), Math.round(th)); }
-  else dctx.drawImage(buf, 0, 0, tela.width, tela.height);
+  const kn = nitido(), ks = kn || 1; let src = buf; if (kn) { upx.drawImage(buf, 0, 0, W * kn, H * kn); src = UP; } dctx.imageSmoothingEnabled = !!kn;
+  if (G.nugAnim > .02) { const sc = tela.height / H, sx = tela.width / W; dctx.fillStyle = C.ink; dctx.fillRect(0, 0, tela.width, tela.height); for (let y = 0; y < H; y += 2) dctx.drawImage(src, 0, y * ks, W * ks, 2 * ks, Math.round(Math.sin(y * .08 + T_ * 5) * 1.6 * G.nugAnim * sx), Math.round(y * sc), tela.width, Math.ceil(2 * sc)); }
+  else if (FX.treme > 0 || FX.zoom > 0) { const k = tela.width / W, a = FX.forca * Math.min(1, FX.treme * 6) * k, z = 1 + FX.zoom + a * 2 / tela.width, tw = tela.width * z, th = tela.height * z; dctx.drawImage(src, Math.round((tela.width - tw) / 2 + (Math.random() - .5) * 2 * a), Math.round((tela.height - th) / 2 + (Math.random() - .5) * 2 * a), Math.round(tw), Math.round(th)); }
+  else dctx.drawImage(src, 0, 0, tela.width, tela.height);
 }
 requestAnimationFrame(quadro);
 Promise.race([Promise.all([document.fonts.load('20px Anton'), document.fonts.load('8px "Press Start 2P"'), document.fonts.load('800 20px "Grenze Gotisch"', 'Jägermeister')]), new Promise(r => setTimeout(r, 3500))]).then(() => { fontesOk = true; CACHE.clear(); pintaL2(); });

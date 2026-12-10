@@ -119,7 +119,9 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   botões **DE NOVO** (joga o mesmo jogo de novo) e **MENU**. Vibração no celular em ponto perdido, cortada e vitória.
   **Legibilidade (o dono reclamou: "ilegível, o menu e de novo não dá pra ler")**: texto pequeno sempre em **Press Start 2P 8 px** (com sombra preta);
   Anton abaixo de ~18 px no canvas de 216 px vira borrão (letras fecham). Carimbos não giram com reamostragem (quebrava as letras): degrau de 1 px a cada 2 letras.
-  Press Start 2P não tem ★ e acentos maiúsculos ficam estranhos: evitar ("MAIS 1 ESTRELA: 520").
+  Press Start 2P não tem ★; acentos maiúsculos (Ã Ó Ê Ç...) a fonte achata, então `rot()` desenha a letra base + acento em pixel (`ACFP`), e `poe()` sobe o acento sem mexer na linha da letra.
+  **Menu** ("ruim de ler cada minigame"): nome do jogo em Anton 20 sem espremer (`MENU_TXT`: ALTINHA, AREIA QUENTE...), subtítulo curto e recorde em Press Start 2P 8.
+  **Ampliação nítida** (`nitido()`): em escala quebrada (ex.: 1,8x no painel do PC) amplia primeiro em inteiro e depois suaviza, pra todo pixel ter o mesmo tamanho.
 - **Card de story** (botão azul "POSTA NO STORY" nas telas de fim, ou tecla S): gera PNG 1080×1920 em pixel art (raios vermelhos, selo ATO, "ATO TOUR DE VERÃO",
   cartão de papel com jogo, placar/pontos, estrelas e carimbo, "BATE ESSA SE FOR CAPAZ!", "MARCA A @ATOCREATIVE", galera em silhueta). Prévia com
   COMPARTILHAR (share do celular), SALVAR IMAGEM (capacidade `downloads` do artifact) e FECHAR.
