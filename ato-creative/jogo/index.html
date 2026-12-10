@@ -745,7 +745,7 @@ function telas() {
 // ---------- minigames ----------
 const M = { tipo: null, t: 0, pts: 0, x: CX, alvo: CX, tecla: 0, fim: false, motivo: '' };
 const RECS = (() => { try { return JSON.parse(localStorage.getItem('atoRecs') || '{}') || {}; } catch (e) { return {}; } })();
-const JOGOS = [['VÔLEI NA PISCINA', 'volei', 'O JOGO PRINCIPAL · QUEM FIZER 7 GANHA'], ['ALTINHA COM A GALERA', 'altinha', 'NÃO DEIXA A BOLA CAIR NA AREIA'], ['AREIA QUENTE', 'areia', 'CHEGA NO MAR SEM TORRAR O PÉ'], ['DESCE A TRILHA', 'trilha', 'LEVA AS LATINHAS ATÉ A PRAIA'], ['SURF NO ROSA', 'surf', 'FOGE DA ESPUMA E PEGA O TUBO']];
+const JOGOS = [['VÔLEI NA PISCINA', 'volei', 'O JOGO PRINCIPAL · QUEM FIZER 7 GANHA'], ['ALTINHA COM A GALERA', 'altinha', 'NÃO DEIXA A BOLA CAIR NA AREIA'], ['AREIA QUENTE', 'areia', 'CHEGA NO MAR SEM TORRAR O PÉ'], ['DESCE A TRILHA', 'trilha', 'LEVA A TRALHA SEM DERRUBAR'], ['SURF NO ROSA', 'surf', 'FOGE DA ESPUMA E PEGA O TUBO']];
 const MINI = {};
 function abreJogo(id) { audioLiga(); if (id === 'volei') return novoJogo(); if (!MINI[id]) return; Object.assign(M, { tipo: id, t: 0, pts: 0, x: CX, alvo: CX, fim: false, motivo: '' }); G.msgs = []; G.parts = []; limpaBonus(); MINI[id].ini(); G.tela = 'mini'; som('apito'); }
 function acabaMini(motivo) { if (M.fim) return; M.fim = true; M.motivo = motivo; G.tela = 'fimMini'; G.tFim = 0; ptr = false; const r = RECS[M.tipo] || 0; M.rec = M.pts > r; M.recAnt = r; if (M.rec) { RECS[M.tipo] = M.pts; try { localStorage.setItem('atoRecs', JSON.stringify(RECS)); } catch (e) { } } som(M.rec ? 'vitoria' : 'derrota'); if (M.rec) confete(); }
@@ -937,6 +937,21 @@ function spriteCao(f) {
   contorno(s, C.ink); return tocanvas(s);
 }
 const CAO = [spriteCao(0), spriteCao(1)];
+const TRALHA = {}, NOMES = { boia: 'A BOIA', cadeira: 'A CADEIRA', som: 'A CAIXINHA', sacola: 'A BOLSA', prancha: 'A PRANCHA', melancia: 'A MELANCIA', guardasol: 'O GUARDA-SOL', toalha: 'A TOALHA' };
+function tralha(k) {
+  if (TRALHA[k]) return TRALHA[k];
+  const w = { boia: 16, cadeira: 15, som: 12, sacola: 13, prancha: 24, melancia: 12, guardasol: 22, toalha: 13 }[k], h = { boia: 8, cadeira: 8, som: 11, sacola: 11, prancha: 5, melancia: 8, guardasol: 5, toalha: 6 }[k], c = mk(w, h), x = c.getContext('2d'), o = IC.ol;
+  if (k === 'boia') { elip(x, 8, 4, 8, 4, o); for (let i = 1; i < 15; i++) R(x, i, 1, 1, 6, Math.floor(i / 3) % 2 ? C.red : C.osso); elip(x, 8, 4, 3, 1, o); R(x, 3, 1, 10, 1, '#ffffff'); }
+  else if (k === 'cadeira') { R(x, 0, 0, 15, 8, o); for (let i = 1; i < 14; i++) R(x, i, 1, 1, 6, Math.floor(i / 2) % 2 ? C.az : C.osso); R(x, 1, 1, 13, 1, IC.mad); R(x, 1, 6, 13, 1, IC.mad); }
+  else if (k === 'som') { R(x, 0, 0, 12, 11, o); R(x, 1, 1, 10, 9, C.ink2); disco(x, 6, 4, 2.5, C.g1); disco(x, 6, 4, 1, C.g3); R(x, 2, 8, 8, 1, C.red); P1(x, 9, 1, C.red); }
+  else if (k === 'sacola') { R(x, 3, 0, 1, 4, o); R(x, 9, 0, 1, 4, o); R(x, 4, 0, 5, 1, o); R(x, 0, 3, 13, 8, o); R(x, 1, 4, 11, 6, IC.pal); for (let i = 1; i < 12; i += 2) R(x, i, 4, 1, 6, IC.pal2); R(x, 1, 6, 11, 1, C.red); }
+  else if (k === 'prancha') { elip(x, 12, 2, 12, 2.5, o); elip(x, 12, 2, 11, 1.5, C.osso); R(x, 6, 1, 2, 3, C.red); R(x, 16, 1, 2, 3, C.red); R(x, 2, 2, 20, 1, '#cfccc4'); }
+  else if (k === 'melancia') { elip(x, 6, 4, 6, 4, o); elip(x, 6, 4, 5, 3, '#3f7a2e'); for (let i = 2; i < 11; i += 3) R(x, i, 2, 1, 5, '#7fb04a'); P1(x, 4, 2, '#a8d070'); }
+  else if (k === 'guardasol') { R(x, 0, 2, 22, 1, IC.mad3); elip(x, 12, 2, 8, 2.5, o); for (let i = 5; i < 20; i++) R(x, i, 1, 1, 3, Math.floor(i / 2) % 2 ? C.red : C.osso); }
+  else { R(x, 0, 0, 13, 6, o); for (let j = 1; j < 5; j++) R(x, 1, j, 11, 1, j % 2 ? C.red : C.osso); }
+  return TRALHA[k] = c;
+}
+const TIPOS_TR = Object.keys(NOMES);
 function placaTxt(sx, sy, l1, l2, cor = C.osso) {
   const w = Math.max(l1.length, l2.length) * 4 + 8, x0 = Math.round(sx - w / 2);
   R(g, x0 + 3, sy - 20, 2, 20, IC.ol); R(g, x0 + w - 5, sy - 20, 2, 20, IC.ol);
@@ -956,7 +971,7 @@ function lambe(sx, sy, v) {
 MINI.trilha = {
   rot: 'METROS', HW: 14, FIM: 3200,
   ini() {
-    this.PY = Math.round(H * .3); this.camY = -this.PY; this.lat = 6; this.inv = 0; this.to = 1.4; this.mato = 0; this.obj = []; this.marco = 1; this.fora = false;
+    this.PY = Math.round(H * .3); this.camY = -this.PY; this.pilha = ['toalha', 'cadeira', 'boia', 'som', 'sacola', 'prancha']; this.th = 0; this.tv = 0; this.caindo = []; this.avisa = 0; this.inv = 0; this.to = 1.4; this.mato = 0; this.obj = []; this.marco = 1; this.fora = false;
     const seg = []; let s = -2 * (this.PY + 90), x = s / 2, y = s / 2, sx = 0, d = 0;
     while (s < this.FIM + 2 * H + 300) { const mx = d ? sx + 58 : 58 - sx, L = Math.round(Math.max(34, Math.min(mx, 34 + Math.random() * 74))); seg.push({ x0: x, y0: y, d, L, s0: s, sx0: sx }); if (d) { y += L; sx -= L; } else { x += L; sx += L; } s += L; d ^= 1; }
     this.seg = seg; this.Y0 = Math.floor(seg[0].s0 / 2) - 30; this.SYF = this.FIM / 2;
@@ -1007,30 +1022,33 @@ MINI.trilha = {
   },
   wpos(o) { return this.pos(o.s, o.l); },
   bot() { this.cam(); const c0 = CX + this.cxAt(this.camY + this.PY + 5); let a = c0; const v = this.obj.filter(o => !o.usado).map(o => { const [wx, wy] = this.wpos(o), [sx, sy] = isoP(wx, wy); return { o, sx, sy }; });
-    const l = v.find(q => q.o.tipo === 'lata' && q.sy > this.PY && q.sy < this.PY + 40 && Math.abs(q.sx - a) < 18); if (l) a = l.sx;
-    const o = v.find(q => q.o.tipo !== 'lata' && q.sy > this.PY - 6 && q.sy < this.PY + 44 && Math.abs(q.sx - a) < (q.o.tipo === 'tronco' ? 18 : 13)); if (o) a = o.sx + (o.sx < a ? 17 : -17); M.alvo = clamp(a, c0 - 20, c0 + 20); },
-  perde(txt) { this.lat--; this.inv = 1; fala2(txt, C.red, this.PY + 30); som('perde'); G.parts.push({ x: M.x, y: this.PY - 16, vx: (Math.random() < .5 ? -1 : 1) * 50, vy: -70, cor: C.red, v: .9, g: 220, conf: 1 }); },
+    const l = v.find(q => q.o.tipo === 'coisa' && q.sy > this.PY && q.sy < this.PY + 40 && Math.abs(q.sx - a) < 18); if (l) a = l.sx;
+    const o = v.find(q => q.o.tipo !== 'coisa' && q.sy > this.PY - 6 && q.sy < this.PY + 44 && Math.abs(q.sx - a) < (q.o.tipo === 'tronco' ? 18 : 13)); if (o) a = o.sx + (o.sx < a ? 17 : -17); M.alvo = clamp(a, c0 - 20, c0 + 20); },
+  perde(txt) { const k = this.pilha.pop(); if (!k) return; this.inv = 1; fala2(txt, C.red, this.PY + 30); G.msgs.push({ tipo: 'p', txt: 'CAIU ' + NOMES[k] + '!', cor: C.osso, t: 0, x: M.x, y: this.PY - 60 }); som('perde'); const hy = this.PY - 30 - this.pilha.length * 7; this.caindo.push({ k, x: M.x + Math.sin(this.th) * 40, y: hy, vx: (this.th > 0 ? 1 : this.th < 0 ? -1 : Math.random() < .5 ? -1 : 1) * (50 + Math.random() * 40), vy: -90, r: 0, vr: (Math.random() - .5) * 14, t: 0 }); this.th *= .4; },
   passo(dt) {
-    this.cam(); const HW = this.HW, d = M.alvo - M.x; M.x = clamp(M.x + Math.sign(d) * Math.min(Math.abs(d), 150 * dt), 8, W - 8); M.y = this.PY;
+    this.cam(); const HW = this.HW, d = M.alvo - M.x, xa = M.x; M.x = clamp(M.x + Math.sign(d) * Math.min(Math.abs(d), 150 * dt), 8, W - 8); M.y = this.PY;
+    const vx = (M.x - xa) / Math.max(dt, 1e-4), n = this.pilha.length, alvo = -vx * (.0021 + n * .00012) + Math.sin(M.t * 7) * .03; this.tv += ((alvo - this.th) * 26 - this.tv * 3.4) * dt; this.th += this.tv * dt; this.avisa = Math.abs(this.th) > .42 ? .6 : Math.max(0, this.avisa - dt);
+    if (Math.abs(this.th) > .78 && this.inv <= 0) this.perde('SEGURA!');
+    for (const q of this.caindo) { q.t += dt; q.vy += 300 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.r += q.vr * dt; } this.caindo = this.caindo.filter(q => q.t < 1.4);
     const pw = this.w2(M.x - CX, this.camY + this.PY), fora = this.dist(pw[0], pw[1]) > HW + 2; this.fora = fora;
     const v = Math.min(50, 26 + M.t * .55) * (fora ? .55 : 1); this.camY += v * dt; const sP = 2 * (this.camY + this.PY); M.pts = Math.max(0, Math.floor(sP / 8)); this.inv -= dt;
     const mk100 = Math.floor(M.pts / 100); if (mk100 >= this.marco && mk100 < 4) { this.marco = mk100 + 1; grito(mk100 * 100 + ' METROS!', C.az); som('ponto'); }
     if (!fora && Math.random() < dt * 6) G.parts.push({ x: M.x + (Math.random() - .5) * 8, y: this.PY, vx: (Math.random() - .5) * 20, vy: -8 - Math.random() * 8, cor: TV.t0, v: .4, g: 20 });
     this.to -= dt; const sS = 2 * (this.camY + H + 40);
     if (this.to <= 0 && sS < this.FIM - 60) { this.to = Math.max(.5, 1.15 - M.t * .012) * (.6 + Math.random() * .7); const k = Math.random(), l = (Math.random() * 2 - 1) * (HW - 4), dir = Math.random() < .5 ? -1 : 1;
-      this.obj.push(k < .3 ? { tipo: 'pedra', s: sS, l } : k < .54 ? { tipo: 'galera', s: sS, l, k: Math.floor(Math.random() * 4) } : k < .68 ? { tipo: 'tronco', s: sS, l: dir * 5 } : k < .76 ? { tipo: 'cao', s: sS, l: -dir * (HW + 12), dir } : { tipo: 'lata', s: sS, l }); }
+      this.obj.push(k < .3 ? { tipo: 'pedra', s: sS, l } : k < .54 ? { tipo: 'galera', s: sS, l, k: Math.floor(Math.random() * 4) } : k < .68 ? { tipo: 'tronco', s: sS, l: dir * 5 } : k < .76 ? { tipo: 'cao', s: sS, l: -dir * (HW + 12), dir } : { tipo: 'coisa', s: sS, l, k: TIPOS_TR[Math.floor(Math.random() * TIPOS_TR.length)] }); }
     for (const o of this.obj) { if (o.tipo === 'galera') o.s -= 18 * dt; if (o.tipo === 'cao') o.l += o.dir * 24 * dt; }
     this.obj = this.obj.filter(o => { const [wx, wy] = this.wpos(o); return (wx + wy) / 2 > this.camY - 30 && !(o.tipo === 'cao' && Math.abs(o.l) > HW + 16); });
     for (const o of this.obj) { if (o.usado) continue; const [wx, wy] = this.wpos(o); let dd;
       if (o.tipo === 'tronco') { const sg = this.seg[this.si(o.s)]; if (sg.d) { const t = clamp(pw[0] - wx, -6, 6); dd = Math.hypot(pw[0] - wx - t, pw[1] - wy); } else { const t = clamp(pw[1] - wy, -6, 6); dd = Math.hypot(pw[0] - wx, pw[1] - wy - t); } }
       else dd = Math.hypot(pw[0] - wx, pw[1] - wy);
-      if (dd > (o.tipo === 'lata' ? 7 : o.tipo === 'tronco' ? 3.5 : o.tipo === 'pedra' ? 6.5 : 5.5)) continue;
-      if (o.tipo === 'lata') { o.usado = 1; this.lat = Math.min(9, this.lat + 1); fala2('+1 LATINHA', C.az, this.PY + 30); som('ponto'); }
+      if (dd > (o.tipo === 'coisa' ? 7 : o.tipo === 'tronco' ? 3.5 : o.tipo === 'pedra' ? 6.5 : 5.5)) continue;
+      if (o.tipo === 'coisa') { o.usado = 1; if (this.pilha.length < 9) { this.pilha.push(o.k); fala2('PEGOU ' + NOMES[o.k] + '!', C.az, this.PY + 30); } else { M.bonus = (M.bonus || 0) + 20; fala2('+20', C.az, this.PY + 30); } som('ponto'); this.tv += (Math.random() - .5) * 2; }
       else if (this.inv <= 0) { o.usado = 1; this.perde(o.tipo === 'galera' ? 'ESBARROU!' : o.tipo === 'pedra' ? 'NA PEDRA!' : o.tipo === 'cao' ? 'O CARAMELO!' : 'TROPEÇOU!'); }
     }
     if (fora) { this.mato += dt; if (this.mato > 1.6 && this.inv <= 0) { this.mato = 0; this.perde('NO MATO!'); } } else this.mato = 0;
-    if (this.lat <= 0) acabaMini('PERDEU AS LATINHAS!');
-    else if (sP >= this.FIM) { M.pts = 400 + this.lat * 50; acabaMini('CHEGOU NA PRAIA!'); }
+    if (!this.pilha.length) acabaMini('DERRUBOU TUDO!');
+    else if (sP >= this.FIM) { M.pts = 400 + this.pilha.length * 60 + (M.bonus || 0); acabaMini('CHEGOU COM ' + this.pilha.length + ' COISAS!'); }
   },
   pinta(t) {
     this.cam(); const camY = this.camY, A = sprArvores(), gal = galPraia(); g.drawImage(this.TB, 0, Math.round(this.Y0 - camY));
@@ -1041,23 +1059,27 @@ MINI.trilha = {
     for (const d of this.deco) { if (d.wsy > 1e8) continue; const [sx, sy] = isoP(d.wx, d.wy); if (sy < -4 || sy > H + 50) continue;
       it.push({ k: d.wsy, f: () => { if (d.tipo === 'placa') placaTxt(sx, sy, d.l1, d.l2); else if (d.tipo === 'lambe') lambe(sx, sy, d.v); else if (d.tipo === 'poste') caixaIso(g, d.wx - 1, d.wy - 1, 0, 2, 2, d.h, IC.mad, IC.mad2, IC.mad3);
         else if (d.tipo === 'caixa') { caixaIso(g, d.wx - 6, d.wy - 6, 0, 12, 12, 11, C.red, C.red2, C.red3); const [lx, ly] = isoP(d.wx - 6, d.wy + 6, 6); txt3(g, 'ATO', lx + 6, ly - 4, C.ink, 'c'); const [tx, ty] = isoP(d.wx, d.wy, 11), bob = Math.round(Math.sin(t * 4) * 2); for (let j = 0; j < 12 + bob; j++) P1(g, tx + (j % 4 < 2 ? -2 : 2), ty - j, j % 2 ? C.g3 : C.ink); g.drawImage(PALH, tx - 10, ty - 34 - bob); } } }); }
-    for (const o of this.obj) { if (o.usado && o.tipo === 'lata') continue; const [wx, wy] = this.wpos(o), [sx, sy] = isoP(wx, wy); if (sy < -10 || sy > H + 30) continue;
+    for (const o of this.obj) { if (o.usado && o.tipo === 'coisa') continue; const [wx, wy] = this.wpos(o), [sx, sy] = isoP(wx, wy); if (sy < -10 || sy > H + 30) continue;
       it.push({ k: (wx + wy) / 2, f: () => {
         if (o.tipo === 'pedra') pedraIso(g, wx, wy, 8, 7);
         else if (o.tipo === 'tronco') { const sg = this.seg[this.si(o.s)]; if (sg.d) caixaIso(g, wx - 6, wy - 1.5, 0, 12, 3, 3, IC.mad, IC.mad2, IC.mad3); else caixaIso(g, wx - 1.5, wy - 6, 0, 3, 12, 3, IC.mad, IC.mad2, IC.mad3); }
         else if (o.tipo === 'galera') { elip(g, sx, sy, 6, 2, TV.t2); poeMini(gal[o.k][Math.floor(t * 4 + o.k) % 2 ? 0 : 2], sx, sy + 1, 1); }
         else if (o.tipo === 'cao') { const [w2x, w2y] = this.pos(o.s, o.l + o.dir), dir = isoP(w2x, w2y)[0] < sx ? -1 : 1, sp = CAO[Math.floor(t * 8) % 2]; elip(g, sx, sy, 7, 2, TV.t2); g.save(); g.translate(Math.round(sx), 0); g.scale(dir, 1); g.drawImage(sp, -10, Math.round(sy - 13)); g.restore(); }
-        else if (o.tipo === 'lata') { const bob = Math.round(Math.sin(t * 5 + o.s) * 1.5); elip(g, sx, sy, 3, 1, TV.t2); R(g, sx - 3, sy - 12 + bob, 7, 9, IC.ol); R(g, sx - 2, sy - 11 + bob, 5, 7, C.red); R(g, sx - 2, sy - 9 + bob, 5, 2, C.osso); if (Math.floor(t * 4) % 2) P1(g, sx + 4, sy - 13 + bob, '#ffffff'); }
+        else if (o.tipo === 'coisa') { const bob = Math.round(Math.sin(t * 5 + o.s) * 1.5), sp = tralha(o.k); elip(g, sx, sy, 6, 2, TV.t2); g.drawImage(sp, Math.round(sx - sp.width / 2), Math.round(sy - sp.height - 3 + bob)); if (Math.floor(t * 4) % 2) { P1(g, sx + sp.width / 2 + 1, sy - sp.height - 5 + bob, '#ffffff'); P1(g, sx - sp.width / 2 - 2, sy - 3 + bob, '#ffffff'); } }
       } }); }
     const camP = this.camY + this.PY;
-    it.push({ k: camP, f: () => { if (this.inv > 0 && Math.floor(t * 12) % 2) return; const sx = Math.round(M.x), sy = this.PY, st = Math.floor(t * 8) % 2; elip(g, sx, sy, 7, 2, this.fora ? TV.g5 : TV.t2); poeMini(SPR_EU_P[0], sx, sy + 1 - st, 1); const cy = sy - 17 - st; if (this.lat > 0) { R(g, sx - 5, cy - 3, 3, 4, IC.ol); R(g, sx - 4, cy - 2, 1, 3, C.red); } if (this.lat > 3) { R(g, sx + 2, cy - 3, 3, 4, IC.ol); R(g, sx + 3, cy - 2, 1, 3, C.red); } R(g, sx - 7, cy, 14, 9, IC.ol); R(g, sx - 6, cy + 1, 12, 7, C.osso); R(g, sx - 6, cy + 1, 12, 2, C.az); R(g, sx - 6, cy + 6, 12, 1, '#cfccc4'); R(g, sx - 2, cy + 4, 4, 2, C.red); } });
+    it.push({ k: camP, f: () => { if (this.inv > 0 && Math.floor(t * 12) % 2) return; const sx = Math.round(M.x), sy = this.PY, st = Math.floor(t * 8) % 2; elip(g, sx, sy, 7, 2, this.fora ? TV.g5 : TV.t2); poeMini(SPR_EU_P[2], sx, sy + 1 - st, 1);
+      let yy = sy - 25 - st, h0 = 0; for (let i = 0; i < this.pilha.length; i++) { const sp = tralha(this.pilha[i]); h0 += sp.height - 1; const ox = Math.sin(this.th * (1 + i * .08)) * h0; g.drawImage(sp, Math.round(sx + ox - sp.width / 2 + (i === 0 ? 2 : 0)), Math.round(yy - h0)); }
+      const cy = sy - 17 - st; R(g, sx - 7, cy, 14, 9, IC.ol); R(g, sx - 6, cy + 1, 12, 7, C.osso); R(g, sx - 6, cy + 1, 12, 2, C.az); R(g, sx - 6, cy + 6, 12, 1, '#cfccc4'); R(g, sx - 2, cy + 4, 4, 2, C.red);
+      if (this.avisa > 0 && Math.floor(t * 8) % 2) txt3(g, 'SEGURA!', sx, yy - h0 - 10, C.red, 'c'); } });
+    for (const q of this.caindo) it.push({ k: 1e9, f: () => { const sp = tralha(q.k); g.save(); g.translate(Math.round(q.x), Math.round(q.y)); g.rotate(Math.round(q.r * 4) / 4); g.drawImage(sp, -Math.round(sp.width / 2), -Math.round(sp.height / 2)); g.restore(); } });
     it.sort((p, q) => p.k - q.k).forEach(i => i.f());
     for (const d of this.deco) { if (d.tipo !== 'band' && d.tipo !== 'arco') continue; const hh = d.tipo === 'arco' ? 40 : 30, a = isoP(d.a[0], d.a[1], hh), b = isoP(d.b[0], d.b[1], hh); if (Math.max(a[1], b[1]) < -20 || Math.min(a[1], b[1]) > H + 10) continue;
       if (d.tipo === 'band') { const n = 24; for (let i = 0; i <= n; i++) { const u = i / n, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u + Math.sin(Math.PI * u) * 8; P1(g, x, y, IC.ol); if (i % 2 === 0 && i > 0 && i < n) { const c = [C.red, C.ink, C.osso][(i / 2) % 3], sw2 = Math.round(Math.sin(t * 3 + i) * .6); R(g, x - 2 + sw2, y + 1, 5, 1, IC.ol); R(g, x - 1 + sw2, y + 1, 3, 2, c); P1(g, x + sw2, y + 3, c); P1(g, x + sw2, y + 4, IC.ol); } } }
       else { const bw = Math.round(Math.max(76, Math.abs(a[0] - b[0]) + 20)), x0 = clamp(Math.round((a[0] + b[0]) / 2 - bw / 2), 2, W - 2 - bw), x1 = x0 + bw, y0 = Math.round(Math.min(a[1], b[1]) - 6), mx = (x0 + x1) >> 1; R(g, x0, y0, x1 - x0, 19, IC.ol); R(g, x0 + 1, y0 + 1, x1 - x0 - 2, 17, C.red); R(g, x0 + 1, y0 + 15, x1 - x0 - 2, 2, C.red2); txt3(g, 'PRAIA DO ROSA', mx, y0 + 3, C.osso, 'c'); txt3(g, 'ATO TOUR DE VERÃO', mx, y0 + 9, C.ink, 'c'); }
     }
     for (let i = 0; i < 7; i++) { const x = (hash(i, 1) * W + t * (8 + hash(i, 2) * 10)) % (W + 10) - 5, y = 9 + (hash(i, 3) * H + t * (14 + hash(i, 4) * 10)) % (H - 9), a = Math.floor(t * 4 + i) % 2; R(g, x, y, 2, 1, a ? TV.g1 : TV.g3); P1(g, x + (a ? 2 : -1), y + 1, TV.g4); }
-    for (let i = 0; i < 9; i++) { const x = 6 + i * 7; R(g, x, 13, 5, 8, C.ink); R(g, x + 1, 14, 3, 6, i < this.lat ? C.red : C.g1); if (i < this.lat) R(g, x + 1, 16, 3, 1, C.osso); }
+    R(g, 3, 13, 68, 16, C.ink); txt3(g, 'TRALHA ' + this.pilha.length, 6, 15, C.osso); this.pilha.forEach((k, i) => { const sp = tralha(k), w = 7, h = Math.max(2, Math.round(sp.height * w / sp.width)); g.drawImage(sp, 6 + i * 7, 27 - h, w, h); });
     R(g, W - 8, 48, 3, 120, C.ink); R(g, W - 7, 49, 1, 118, C.g3); disco(g, W - 7, 49 + Math.round(118 * clamp(M.pts / 400, 0, 1)), 3, C.red); txt3(g, 'MAR', W - 7, 172, C.az, 'c');
     if (this.fora && Math.floor(t * 6) % 2) txt3(g, 'VOLTA PRA TRILHA!', CX, this.PY + 14, C.red, 'c');
     if (M.t < 3 && fontesOk) poe(rot('FICA NA TRILHA', FP, 8, { cor: C.osso, borda: C.ink }), CX, H - 16);
@@ -1181,42 +1203,68 @@ function spriteSurf(f, bone = C.red, short = C.ink, pele = ['#c68863', '#9a6343'
 const SURF_EU = [spriteSurf(0), spriteSurf(1)], SURF_RIV = [spriteSurf(0, C.osso, C.az, PELES[4]), spriteSurf(1, C.ink, C.red, PELES[1], 1)];
 MINI.surf = {
   rot: 'PONTOS',
-  ini() { this.ft = Math.round(H * .36); this.fb = Math.round(H * .8); this.p = { x: 120, y: this.ft + 70 }; this.cx = -40; this.onda = 1; this.obj = []; this.to = 1.2; this.tubo = 0; this.tm = 0; this.acc = 0; M.alvo = this.p.x; M.alvoY = this.p.y; },
+  ly(x) { return this.ft + Math.round(18 * clamp((x - this.cx - 30) / 150, 0, 1)); },
+  ini() { this.ft = Math.round(H * .36); this.fb = Math.round(H * .8); this.rastro = []; this.p = { x: 120, y: this.ft + 70 }; this.cx = -40; this.onda = 1; this.obj = []; this.to = 1.2; this.tubo = 0; this.tm = 0; this.acc = 0; M.alvo = this.p.x; M.alvoY = this.p.y; },
   bot() { let tx = this.cx + 48, ty = this.ft + 60; const o = this.obj.filter(o => !o.usado && o.tipo !== 'selo' && o.x > this.p.x - 10 && o.x < this.p.x + 60).sort((a, b) => a.x - b.x)[0]; if (o && Math.abs(o.y - ty) < 22) ty = o.y + (o.y > this.ft + 60 ? -30 : 30); M.alvo = tx; M.alvoY = ty; },
   passo(dt) {
-    const ft = this.ft, fb = this.fb, tx = clamp(M.alvo, 8, W - 8), ty = clamp(M.alvoY ?? this.p.y, ft + 6, fb - 10), dx = tx - this.p.x, dy = ty - this.p.y, dd = Math.hypot(dx, dy), st = Math.min(dd, 120 * dt);
+    const ft = this.ft, fb = this.fb, tx = clamp(M.alvo, 8, W - 8), ty = clamp(M.alvoY ?? this.p.y, this.ly(clamp(M.alvo, 8, W - 8)) + 7, fb - 10), dx = tx - this.p.x, dy = ty - this.p.y, dd = Math.hypot(dx, dy), st = Math.min(dd, 120 * dt);
     if (dd > .01) { this.p.x += dx / dd * st; this.p.y += dy / dd * st; } M.x = this.p.x; M.y = this.p.y;
     this.cx += (8 + this.onda * 2.5) * dt; const v = Math.min(130, 55 + M.t * 1.3);
     if (this.cx > W - 46) { this.onda++; M.pts += 50; grito('ONDA ' + this.onda + '!', C.az); som('ponto'); this.cx = -50; }
-    const tubo = this.p.x < this.cx + 34 && this.p.y < ft + 42; if (tubo) { this.tm += dt; if (this.tm > 1.2) { this.tm = 0; fala2('NO TUBO!', C.az, this.p.y - 24); som('bate'); } } else this.tm = 0; this.tubo = tubo;
+    this.rastro.unshift([this.p.x, this.p.y]); if (this.rastro.length > 16) this.rastro.pop();
+    if (Math.random() < dt * 14) { const x = this.cx + 20 + Math.random() * (W - this.cx); G.parts.push({ x, y: this.ly(x) - 1, vx: -18 - Math.random() * 20, vy: -14 - Math.random() * 16, cor: '#e8fbf6', v: .7, g: 30 }); }
+    const tubo = this.p.x < this.cx + 34 && this.p.y < this.ly(this.p.x) + 40; if (tubo) { this.tm += dt; if (this.tm > 1.2) { this.tm = 0; fala2('NO TUBO!', C.az, this.p.y - 24); som('bate'); } } else this.tm = 0; this.tubo = tubo;
     this.acc += dt * (tubo ? 30 : 10); if (this.acc >= 1) { M.pts += Math.floor(this.acc); this.acc %= 1; }
     if (Math.random() < dt * 30) G.parts.push({ x: this.p.x - 10, y: this.p.y + 8, vx: -30 - Math.random() * 30, vy: -20 - Math.random() * 20, cor: Math.random() < .5 ? C.osso : C.azW, v: .5, g: 120 });
-    this.to -= dt; if (this.to <= 0) { this.to = Math.max(.55, 1.4 - M.t * .02) * (.6 + Math.random() * .8); const k = Math.random(), y = ft + 14 + Math.random() * (fb - ft - 30); this.obj.push(k < .35 ? { tipo: 'surf', x: W + 14, y, k: Math.floor(Math.random() * 2) } : k < .55 ? { tipo: 'boia', x: W + 10, y } : k < .7 ? { tipo: 'body', x: W + 12, y } : { tipo: 'selo', x: W + 8, y }); }
+    this.to -= dt; if (this.to <= 0) { this.to = Math.max(.55, 1.4 - M.t * .02) * (.6 + Math.random() * .8); const k = Math.random(), y = ft + 32 + Math.random() * (fb - ft - 48); this.obj.push(k < .35 ? { tipo: 'surf', x: W + 14, y, k: Math.floor(Math.random() * 2) } : k < .55 ? { tipo: 'boia', x: W + 10, y } : k < .7 ? { tipo: 'body', x: W + 12, y } : { tipo: 'selo', x: W + 8, y }); }
     for (const o of this.obj) { o.x -= (o.tipo === 'surf' ? v * 1.25 : v) * dt; }
     this.obj = this.obj.filter(o => o.x > -20);
     for (const o of this.obj) { if (o.usado || Math.abs(o.x - this.p.x) > 10 || Math.abs(o.y - this.p.y) > 9) continue; o.usado = 1; if (o.tipo === 'selo') { M.pts += 25; fala2('+25', C.red, this.p.y - 24); som('ponto'); } else { som('agua'); acabaMini(o.tipo === 'surf' ? 'RABEOU!' : o.tipo === 'boia' ? 'BATEU NA BÓIA!' : 'ATROPELOU!'); return; } }
     if (this.p.x < this.cx + 4) { som('agua'); for (let i = 0; i < 20; i++) G.parts.push({ x: this.p.x, y: this.p.y, vx: (Math.random() - .5) * 90, vy: -40 - Math.random() * 60, cor: C.osso, v: .8, g: 200 }); acabaMini('TOMOU A ONDA!'); }
   },
   pinta(t) {
-    const ft = this.ft, fb = this.fb, hz = ft - 16;
-    fundo('surf' + ft, (x, y) => { const mL = Math.round(hz - 46 * Math.exp(-(((x - 18) / 30) ** 2)) * (x < 18 ? 1 : 1)), mR = Math.round(hz - Math.max(50 * Math.exp(-(((x - 214) / 48) ** 2)), 30 * Math.exp(-(((x - 160) / 40) ** 2)))); if (y < hz && y >= mL) return grad(['#3a4a3a', '#2c3a2d', '#222e23'], (y - mL) / 30, x, y); if (y < hz && y >= mR) return grad(['#8fae62', '#719a4c', '#58823c', '#446b30', '#345626', '#27431d'], (y - mR) / 34, x, y); if (y < hz) return grad(['#7fb0d6', '#95bedd', '#abcbe3', '#c0d8e9', '#d4e4ee', '#e4edf0', '#f0f2ee'], y / hz, x, y); if (y < ft) return grad(['#3a73a6', '#2c5c8a'], (y - hz) / 16, x, y); return grad(['#6fd0cc', '#3fb2bb', '#2c8aa6', '#2c5c8a', '#1f4569', '#14304c'], (y - ft) / (fb - ft), x, y); });
-    for (let y = hz - 22; y < hz; y++) { const w = Math.floor(Math.sqrt(Math.max(0, 22 * 22 - (y - hz) ** 2))); if ((hz - y) !== 4 && (hz - y) !== 9) R(g, 150 - w, y, 2 * w, 1, C.red); }
-    for (const [x, w, tel, dy] of [[150, 7, C.red2, 18], [168, 7, C.osso, 22], [196, 8, C.red2, 16], [182, 7, C.ink2, 24], [206, 6, C.osso, 30]]) chale(g, x, hz - Math.max(50 * Math.exp(-(((x - 214) / 48) ** 2)), 30 * Math.exp(-(((x - 160) / 40) ** 2))) + dy, w, tel);
-    NUV.forEach((n, i) => g.drawImage(n, Math.round(((t * (3 + i) + i * 110) % (W + 80)) - 50), 46 + i * 20));
-    aviaoFaixa(t + 12, ft - 64);
-    for (let i = 0; i < 46; i++) { const y = ft + 4 + hash(i, 2) * (fb - ft - 6), x = ((hash(i, 1) * (W + 40) - t * (60 + hash(i, 3) * 50)) % (W + 40) + W + 40) % (W + 40) - 20; R(g, x, y, 5 + hash(i, 4) * 8, 1, y < ft + 40 ? '#a8e6dc' : '#4f86b5'); }
-    for (let x = 0; x < W; x++) { const y = ft + Math.round(Math.sin(x * .2 + t * 5)); R(g, x, y - 2, 1, 3, C.osso); if (hash(x, Math.floor(t * 8)) < .2) P1(g, x, y - 4 - Math.floor(hash(x, 5) * 3), C.azW); }
-    const ya = fb + 14; R(g, 0, ya, W, H - ya, '#e8dcc0'); for (let i = 0; i < 60; i++) P1(g, hash(i, 7) * W, ya + 3 + hash(i, 8) * (H - ya - 3), '#cdbd9c'); R(g, 0, ya, W, 2, '#bfae8c');
-    for (let x = 0; x < W; x++) { const y = fb + Math.round(Math.sin(x * .15 - t * 4) * 2); R(g, x, y, 1, ya + 1 + Math.round(Math.sin(x * .3 + t * 2)) - y, x % 3 ? C.osso : C.azW); }
-    for (const [ux, c1] of [[70, C.red], [168, C.ink]]) { R(g, ux, ya - 10, 1, 24, C.ink); for (let j = 0; j < 7; j++) { const w = Math.round(Math.sqrt(49 - (j - 7) ** 2) * 2); R(g, ux - w, ya - 16 + j, 2 * w + 1, 1, C.ink); if (j > 0) for (let q = -w + 1; q < w; q++) P1(g, ux + q, ya - 16 + j, Math.floor((q + 20) / 4) % 2 ? c1 : C.osso); } }
-    R(g, 120, ya - 18, 1, 26, C.ink); R(g, 121, ya - 18, 16, 9, C.ink); R(g, 122, ya - 17, 14, 7, C.red); txt3(g, 'ATO', 129, ya - 16, C.ink, 'c');
-    const gal = galPraia(); [[24, 0], [52, 2], [92, 1], [150, 3], [186, 0], [204, 2]].forEach(([x, k], i) => poeMini(gal[k][Math.floor(t * 3 + i) % 3 === 0 ? 1 : 0], x, Math.min(H - 2, ya + 22 + (i % 2) * 6), 1));
-    const cx = Math.round(this.cx);
-    if (cx > -60) {
-      for (let y = ft - 14; y < fb + 4; y++) { const edge = cx + Math.round(Math.sin(y * .3 + t * 9) * 3) - (y < ft + 30 ? 0 : Math.round((y - ft - 30) * .15)); for (let x = Math.max(0, edge - 70); x < Math.min(W, edge); x++) { if (x < 0) continue; const n = hash(x, y + Math.floor(t * 24)); P1(g, x, y, n < .55 ? C.osso : n < .8 ? C.azW : '#a8e6dc'); } }
-      elip(g, cx + 12, ft + 22, 12, 18, '#1f4569'); elip(g, cx + 10, ft + 24, 7, 12, '#14304c');
-      for (let a = -Math.PI / 2; a <= .2; a += .04) { const x = cx + 12 + Math.cos(a) * 16, y = ft + 22 + Math.sin(a) * 26; R(g, x - 1, y - 1, 4, 3, C.osso); P1(g, x + 2, y, C.azW); }
+    const ft = this.ft, fb = this.fb, hz = ft - 18, cx = Math.round(this.cx), ya = fb + 16;
+    const mR = x => Math.round(hz - Math.max(52 * Math.exp(-(((x - 214) / 50) ** 2)), 30 * Math.exp(-(((x - 150) / 42) ** 2)))), mL = x => Math.round(hz - 48 * Math.exp(-(((x - 10) / 26) ** 2)) - 6 * Math.exp(-(((x - 40) / 10) ** 2)));
+    fundo('surf2' + ft, (x, y) => { const l = mL(x), r = mR(x);
+      if (y < hz && y >= l) { const n = hash(x >> 1, y >> 1); return hex(y - l < 1 ? '#5b6b55' : n < .25 ? '#2a3a2c' : n < .6 ? '#334535' : '#3d5240'); }
+      if (y < hz && y >= r) { const d = y - r, n = hash(x >> 1, y >> 1); if (d < 1) return hex('#b4cc78'); let c = grad(['#97ba5e', '#7ca64a', '#638c3b', '#4b712f', '#365423'], d / 36, x, y); if (n < .12) c = hex('#4b712f'); else if (n > .93) c = hex('#a9c46e'); return c; }
+      if (y < hz) return grad(['#6ea7d4', '#86b6dc', '#a0c6e3', '#b9d6ea', '#d0e3ee', '#e3edf0', '#f2f2ec'], y / hz, x, y);
+      if (y < hz + 1) return hex('#cfe6ee');
+      const d = y - hz; let c = grad(['#4f8fbf', '#3a78a8', '#2c6494', '#24557f'], d / 40, x, y); if (hash(x >> 3, y) < .12 && d % 3 === 0) c = hex('#6fa6cf'); return c; });
+    for (let y = hz - 22; y < hz; y++) { const w = Math.floor(Math.sqrt(Math.max(0, 22 * 22 - (y - hz) ** 2))); if ((hz - y) !== 4 && (hz - y) !== 9) for (let x = 132 - w; x < 132 + w; x++) if (y < mR(x)) P1(g, x, y, C.red); }
+    for (const [x, w, tel, dy] of [[140, 7, C.red2, 12], [160, 7, C.osso, 14], [196, 8, C.red2, 16], [180, 7, C.ink2, 20], [206, 6, C.osso, 26], [122, 6, C.red2, 18]]) chale(g, x, mR(x) + dy, w, tel);
+    NUV.forEach((n, i) => g.drawImage(n, Math.round(((t * (3 + i) + i * 110) % (W + 80)) - 50), 40 + i * 22));
+    aviaoFaixa(t + 12, hz - 50);
+    { const bx = Math.round(((t * 3) % (W + 60)) - 30), by = hz + 6; R(g, bx - 6, by, 13, 2, C.osso); R(g, bx - 5, by + 2, 11, 1, C.ink2); R(g, bx, by - 11, 1, 11, C.ink); for (let j = 0; j < 9; j++) R(g, bx + 1, by - 10 + j, Math.round(j * .8) + 1, 1, j > 3 && j < 6 ? C.ink : C.red); }
+    for (let i = 0; i < 7; i++) { const x = 30 + i * 24 + Math.round(Math.sin(t + i) * 2), y = hz + 10 + (i % 3) * 3 + Math.round(Math.sin(t * 2 + i) * .6); R(g, x - 3, y + 2, 7, 1, C.osso); R(g, x, y - 1, 1, 3, i % 2 ? C.ink : '#3a2a20'); P1(g, x, y - 2, PELES[i % 5][1]); }
+    // face da onda (fatias por coluna)
+    if (!this.FACE || this.FACE.height !== fb - ft + 30) { const hh = fb - ft + 30; this.FACE = mk(1, hh); const x = this.FACE.getContext('2d'); for (let y = 0; y < hh; y++) { const c = grad(['#c8f4ec', '#8fe0d6', '#5cc9c4', '#3fb2bb', '#2c97b0', '#237f9f', '#1c6a90', '#1a5c84', '#174d72', '#143f60'], y / (hh - 20), y & 1, y); x.fillStyle = 'rgb(' + c.join(',') + ')'; x.fillRect(0, y, 1, 1); } }
+    const hh = this.FACE.height; for (let x = 0; x < W; x++) { const y0 = this.ly(x); g.drawImage(this.FACE, 0, 0, 1, hh, x, y0, 1, hh); }
+    for (let x = Math.max(0, cx + 6); x < Math.min(W, cx + 80); x++) { const y0 = this.ly(x), k = 1 - (x - cx - 6) / 74; for (let y = y0 + 2; y < y0 + 60 * k; y++) if (bay(x, y) < k * .6 * (1 - (y - y0) / (60 * k))) P1(g, x, y, '#a8ece2'); }
+    for (let k = 0; k < 11; k++) { const o = ((k * 17 + t * 9) % 187), dy = Math.round(4 + o * (fb - ft - 8) / 187), col = dy < 40 ? '#b8f0e6' : dy < 90 ? '#5fc0cc' : '#3a86ae'; for (let x = 0; x < W; x += 1) { if (hash((x + k * 31) >> 3, k + Math.floor(t * .7)) < .35) continue; const y = this.ly(x) + dy + Math.round(Math.sin(x * .07 + k + t * 1.5) * 1.5); if (y < fb - 2) P1(g, x, y, col); } }
+    for (let i = 0; i < 18; i++) { if (Math.sin(t * 4 + i * 2.3) < .75) continue; const x = hash(i, 4) * W, y = this.ly(x) + 4 + hash(i, 5) * 50; P1(g, x, y, '#ffffff'); P1(g, x + 1, y, '#e8fbf6'); }
+    for (let x = 0; x < W; x++) { const y0 = this.ly(x); R(g, x, y0 - 1, 1, 2, '#ffffff'); P1(g, x, y0 + 1, '#dff7f2'); if (x > cx && hash(x, Math.floor(t * 10)) < .3) P1(g, x, y0 - 2 - Math.floor(hash(x, 3) * 4), '#e8fbf6'); }
+    // rastro da prancha
+    this.rastro.forEach(([x, y], i) => { if (i % 2) return; P1(g, x - 8 - i, y + 1, i < 6 ? '#ffffff' : '#c8f4ec'); P1(g, x - 9 - i, y + 2, '#a8ece2'); });
+    // tubo + espuma
+    if (cx > -70) {
+      const lc = this.ly(cx), ex = cx + 9, ey = lc + 24;
+      for (let j = -22; j <= 22; j++) { const w = Math.round(15 * Math.sqrt(1 - (j / 22) ** 2)); for (let i = -w; i <= w; i++) { const r = Math.hypot(i / 15, j / 22); P1(g, ex + i, ey + j, r > .85 ? '#1c6a90' : r > .55 ? '#145573' : r > .3 ? '#0f4560' : '#0b3650'); } }
+      for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * .3, x = ex + Math.cos(a) * 11, y = ey + Math.sin(a) * 17; if (Math.sin(t * 6 + i) > 0) P1(g, x, y, '#5fc0cc'); }
+      for (let a = -Math.PI / 2; a > -Math.PI * 1.32; a -= .03) { const x = ex + Math.cos(a) * 17, y = ey + Math.sin(a) * 25, th = a < -Math.PI * 1.1 ? 3 : 4; R(g, x - 2, y - 1, th, 3, '#bfeff0'); R(g, x - 1, y - 1, th - 1, 2, '#ffffff'); }
+      for (let i = 0; i < 6; i++) { const ph = (t * 1.6 + i / 6) % 1, x = ex - 12 + i * 3, y = ey + 14 + ph * 14; P1(g, x, y, '#ffffff'); }
+      const borda = y => cx - 3 - Math.round(Math.max(0, y - lc - 30) * .12) + Math.round(Math.sin(y * .3 + t * 9) * 2.5);
+      for (let y = lc - 10; y < fb + 8; y++) { const e = borda(y) - 10; if (e > 0) { R(g, 0, y, e, 1, '#e6f6f8'); for (let q = 0; q < 6; q++) { const x = Math.floor(hash(q, y + Math.floor(t * 20)) * e); P1(g, x, y, '#c6e8ee'); } } }
+      for (let y = lc - 8, i = 0; y < fb + 10; y += 6, i++) for (let d = 0; d < 3; d++) { const x = borda(y) - 4 - d * 8 + Math.round(Math.sin(t * 6 + i * 1.7 + d) * 1.5), r = 5 + ((i + d) % 3); if (x < -8) continue; disco(g, x, y, r + 1, '#7fc4d6'); disco(g, x, y, r, '#eaf8fa'); disco(g, x - 1, y - 1, r * .55, '#ffffff'); }
+      for (let i = 0; i < 10; i++) { const ph = (t * 1.3 + i / 10) % 1, x = cx - 8 - i * 9 + ph * 6, y = lc - 6 - ph * 22 + Math.sin(i) * 3; if (x > -4) { disco(g, x, y, 2.5 - ph * 1.5, '#ffffff'); } }
     }
+    // espuma da base, água rasa, areia
+    for (let x = -4, i = 0; x < W + 6; x += 6, i++) { const y = fb + Math.round(Math.sin(x * .15 - t * 4) * 2), r = 3 + (i % 3); disco(g, x, y, r + 1, '#7fc4d6'); disco(g, x, y, r, '#eaf8fa'); P1(g, x - 1, y - 1, '#ffffff'); }
+    for (let y = fb + 5; y < ya; y++) { R(g, 0, y, W, 1, y < fb + 9 ? '#8fe0d6' : '#a8e6dc'); for (let q = 0; q < 8; q++) { const x = Math.floor(hash(q, y * 3 + Math.floor(t * 3)) * W); R(g, x, y, 3, 1, '#e8fbf6'); } }
+    R(g, 0, ya, W, H - ya, '#ecdcb8'); for (let i = 0; i < 70; i++) P1(g, hash(i, 7) * W, ya + 3 + hash(i, 8) * (H - ya - 3), i % 3 ? '#d9c497' : '#f6ead0'); for (let x = 0; x < W; x++) P1(g, x, ya + Math.round(Math.sin(x * .2 + t * 2) * .7), '#ffffff');
+    for (const [ux, c1] of [[70, C.red], [168, C.ink]]) { R(g, ux, ya - 6, 1, 24, C.ink); for (let j = 0; j < 7; j++) { const w = Math.round(Math.sqrt(49 - (j - 7) ** 2) * 2); R(g, ux - w, ya - 12 + j, 2 * w + 1, 1, C.ink); if (j > 0) for (let q = -w + 1; q < w; q++) P1(g, ux + q, ya - 12 + j, Math.floor((q + 20) / 4) % 2 ? c1 : C.osso); } }
+    R(g, 120, ya - 14, 1, 26, C.ink); R(g, 121, ya - 14, 16, 9, C.ink); R(g, 122, ya - 13, 14, 7, C.red); txt3(g, 'ATO', 129, ya - 12, C.ink, 'c');
+    const gal = galPraia(); [[24, 0], [52, 2], [92, 1], [150, 3], [186, 0], [204, 2]].forEach(([x, k], i) => poeMini(gal[k][Math.floor(t * 3 + i) % 3 === 0 ? 1 : 0], x, Math.min(H - 2, ya + 24 + (i % 2) * 6), 1));
     for (const o of this.obj) { if (o.usado) continue; const x = Math.round(o.x), y = Math.round(o.y);
       if (o.tipo === 'surf') { g.save(); g.translate(x, 0); g.scale(-1, 1); g.drawImage(SURF_RIV[o.k][Math.floor(t * 3) % 2] || SURF_RIV[o.k], -12, y - 20); g.restore(); }
       else if (o.tipo === 'boia') { disco(g, x, y, 6, C.ink); disco(g, x, y, 5, C.red); R(g, x - 5, y - 1, 11, 2, C.osso); R(g, x, y - 10, 1, 5, C.ink); P1(g, x, y - 11, C.red); }
