@@ -110,7 +110,9 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   Edições = mundos (Tour de Verão = praia/tubarão/azul petróleo, com Praia do Rosa no line-up). Logo e mascote são da ATO: usar com autorização.
 - Música = chiptune trap 140 BPM gerado no Web Audio; `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
 - **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, **título "ATO TOUR DE VERÃO"** (selo ATO grande + TOUR / DE / VERÃO em Anton; o dono pediu, antes era POOL PARTY) em Anton
-  osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", **logo oficial da ATO em pixel** (letras brancas formando o círculo, arquivo do dono em `ato-creative/identidade/logo-ato-oficial.png`, máscara 108 px em `LOGO_B`, contorno preto, retícula vermelha e brilho passando) no lugar do bobo da corte ("joker feio", reprovado), instruções curtas e botão JOGAR.
+  osso com extrusão preta, faixa preta "POOL PARTY · PRAIA DO ROSA", **bobo da corte MARIONETE** em pixel (referência do dono: chapéu de 3 pontas roxo/vermelho com guizos, cara branca de sorriso malandro, gola e saia de pontas, losangos de arlequim, luvas brancas, membros de madeira articulados, sapatos de bico; `marionete()`, sprites em 1,5x por `spriteCabeca/spriteTronco`) pendurado por fios dourados numa cruzeta, dançando na batida (braços e joelhos sobem alternados) sobre um disco azul-marinho com holofote, instruções curtas e botão JOGAR.
+  Reprovados na capa: bobo mural antigo ("joker feio") e o logo oficial ATO em pixel no lugar dele ("não curti nem um pouco"; arquivo do logo fica em `ato-creative/identidade/logo-ato-oficial.png`).
+  **Topo da capa** (pedido do dono): no horizonte embaixo do título, no lugar do mar, **multidão pulando com DJ** (boné vermelho, fone, braço pra cima na batida), cabine com "ATO", caixas de som pulsando, luzes varrendo o céu e confete; o **mar fica embaixo** (onde antes estava a galera) com barbatana de tubarão e boias. **Título da capa em pixel** (desenhado fora da camada HD com `HDoff`).
   O cartão de papel antigo foi reprovado ("feio, quero mais pika").
   **Capa v2** (pedido "melhora a capa"): raios saem do selo ATO (o selo é o sol, com ondas de som), TOUR DE / VERÃO entrando com animação e tremida,
   palmeiras em silhueta, mar azul petróleo com barbatana de tubarão passando, "5 JOGOS" com os ícones dos jogos, galera em silhueta pulando na batida embaixo.
@@ -143,6 +145,7 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   (Android = aviso de instalar; iPhone = instrução), tela cheia no 1º toque no celular, offline pelo service worker, ícones = selo ATO em pixel (`__ato.icone`).
   **Telão** `/telao` (`telao.html`): cartaz de raios vermelhos com os 4 TOP 10, QR code pro jogo, letreiro "MARCA A @ATOCREATIVE", atualiza a cada 8 s,
   pisca quem entrou e carimba "NOVO REI!"; `?demo` mostra dados de mentira. Testado localmente com Redis falso (`vlocal.js` no scratchpad).
+- Falas das rivais quando ELAS fazem ponto (pedido do dono, com mais chance de sair): **"VAI TU TI FUDE!", "TÁ, TE ENTENDI!", "TOMA, PAI!"**.
 - **Rivais com personalidade** (pedido: "girias gauchas"): **JU** (morena, biquíni azul) e **DUDA** (loira, biquíni vermelho), balão de fala com o nome
   (`FALA_RIV`: provocação no saque, comemoração, raiva, cortada, ON FIRE, match point, fim) com gírias gaúchas (BAH, TCHÊ, TRILEGAL, BAGUAL, CAPAZ,
   TÔ FACEIRA, DEU PRA TI, VAI TE QUEIXAR PRO BISPO...); pulam de alegria no ponto delas e bufam (rabisco vermelho) no seu. Suas falas também: BAH!, TRI!, BAGUAL!
