@@ -163,6 +163,73 @@ function spriteNuvem(w) {
   contorno(s, C.ink); return tocanvas(s);
 }
 
+function spriteInflavel() {
+  const s = grade(30, 60), cx = 15, R2 = C.red, PR = C.ink2;
+  for (let y = 22; y < 56; y++) { const hw = y < 26 ? 6 + (y - 22) : y < 46 ? 10 : 10 - (y - 46) * .3; for (let x = Math.round(cx - hw); x < Math.round(cx + hw); x++) { const d = ((Math.floor((x - cx + 40) / 4) + Math.floor((y - 22) / 6)) % 2); gp(s, x, y, d ? R2 : PR); } }
+  gr(s, cx - 10, 44, 20, 2, C.ink); gr(s, cx - 1, 44, 2, 2, C.g3);
+  for (const y of [29, 35, 40]) { ge(s, cx, y, 1.6, 1.6, C.osso); gp(s, cx, y, C.red); }
+  gr(s, cx - 7, 56, 5, 4, PR); gr(s, cx + 2, 56, 5, 4, R2);
+  for (const l of [-1, 1]) { gl(s, cx + l * 10, 24, cx + l * 13, 44, l < 0 ? R2 : PR, 3); ge(s, cx + l * 13, 45, 2, 2, C.osso); }
+  for (let j = 0; j < 4; j++) { const w = 13 - j * 1.5; gr(s, Math.round(cx - w), 19 + j, Math.round(2 * w), 1, j % 2 ? R2 : C.red2); }
+  ge(s, cx, 13, 6, 6.5, '#3a2f2a'); gr(s, cx - 4, 11, 3, 2, C.osso); gr(s, cx + 2, 11, 3, 2, C.osso); gp(s, cx - 3, 12, C.ink); gp(s, cx + 3, 12, C.ink);
+  for (let x = cx - 4; x <= cx + 4; x++) gp(s, x, 16 + (Math.abs(x - cx) < 3 ? 1 : 0), C.osso); gp(s, cx - 5, 15, C.osso); gp(s, cx + 5, 15, C.osso);
+  gl(s, cx - 6, 8, cx - 13, 1, R2, 3); gl(s, cx, 7, cx, 0, PR, 3); gl(s, cx + 6, 8, cx + 13, 1, R2, 3); gr(s, cx - 7, 6, 14, 3, PR);
+  for (const [x, y] of [[cx - 14, 0], [cx - 1, -1], [cx + 13, 0]]) ge(s, x + .5, y + 1.5, 1.6, 1.6, C.osso);
+  contorno(s, C.ink); return tocanvas(s);
+}
+function spritePalhacoMad() {
+  const s = grade(20, 24), cx = 10, cr = '#d8d2c4', cr2 = '#b8b0a0';
+  ge(s, cx, 8, 8, 4, cr2); for (const x of [3, 8, 13, 17]) gp(s, x, 6, C.red);
+  ge(s, cx, 13, 6, 7, cr); gr(s, cx + 3, 9, 2, 8, '#ebe6da');
+  txt3g(s, cx - 5, 7); 
+  gp(s, cx - 3, 12, C.ink); gp(s, cx + 2, 12, C.ink); gr(s, cx - 3, 13, 1, 3, C.ink); gp(s, cx - 3, 16, C.ink); gr(s, cx + 2, 13, 1, 2, C.ink);
+  gr(s, cx - 2, 17, 4, 1, C.ink); gp(s, cx - 2, 18, C.red); gp(s, cx + 1, 18, C.red);
+  for (let x = 2; x < 18; x++) gp(s, x, 20 + (x % 2), '#f2efe8'); gr(s, 3, 22, 14, 2, '#f2efe8');
+  contorno(s, C.ink); return tocanvas(s);
+}
+function txt3g(s, x, y) { const L = ['111101111101101', '111010010010010', '111101101101111']; L.forEach((gph, k) => { for (let i = 0; i < 15; i++) if (gph[i] === '1') gp(s, x + k * 4 + i % 3, y + Math.floor(i / 3), C.ink); }); }
+function spriteCartas() {
+  const s = grade(24, 24), cr = '#d8d2c4';
+  const cartas = [[3, 3, 'A'], [8, 1, 'T'], [13, 1, 'O'], [17, 4, '♥']];
+  for (const [x, y, l] of cartas) { gr(s, x, y, 6, 9, cr); gr(s, x, y, 6, 1, '#ebe6da'); if (l === '♥') { gp(s, x + 1, y + 3, C.red); gp(s, x + 3, y + 3, C.red); gr(s, x + 1, y + 4, 4, 1, C.red); gr(s, x + 2, y + 5, 2, 1, C.red); gp(s, x + 2, y + 3, C.red); } else { const gph = F3[l]; for (let i = 0; i < 15; i++) if (gph[i] === '1') gp(s, x + 1 + i % 3, y + 2 + Math.floor(i / 3), C.red); } gl(s, x + 5.5, y, x + 5.5, y + 8, C.g2); }
+  ge(s, 12, 16, 7, 4, cr); gr(s, 5, 12, 3, 5, cr); gr(s, 9, 12, 3, 4, cr); gr(s, 13, 12, 3, 4, cr); gr(s, 16, 13, 3, 4, cr); gp(s, 9, 16, C.g2); gp(s, 13, 16, C.g2);
+  gr(s, 9, 19, 7, 5, '#b8b0a0'); gr(s, 9, 20, 7, 1, C.red);
+  contorno(s, C.ink); return tocanvas(s);
+}
+function spriteBobo() {
+  const s = grade(56, 92), V = C.red, V2 = C.red2, V3 = C.red3, PE = '#e8c3a0', PE2 = '#c08f68', OU = '#e0b84a', cx = 26;
+  // caixa ATO
+  gr(s, 30, 66, 24, 22, '#c9a878'); gr(s, 30, 66, 24, 2, '#e0c49a'); gr(s, 51, 68, 3, 20, '#9c7d55');
+  ge(s, 41, 77, 8, 5.5, C.osso); for (let a = 0; a < 6.3; a += .05) gp(s, 41 + Math.cos(a) * 8, 77 + Math.sin(a) * 5.5, C.ink);
+  txt3g(s, 36, 75);
+  // perna de apoio (esq) e perna levantada na caixa
+  gr(s, 18, 62, 6, 22, V2); gr(s, 18, 62, 2, 22, V); gl(s, 26, 60, 34, 62, V, 5); gr(s, 33, 58, 6, 8, V2);
+  // sapatos com ponta e guizos
+  gr(s, 14, 84, 11, 4, V3); gl(s, 14, 85, 9, 81, V3, 2); ge(s, 8.5, 80.5, 1.5, 1.5, OU);
+  gr(s, 32, 63, 12, 3, V3); gl(s, 44, 63, 48, 59, V3, 2); ge(s, 48.5, 58.5, 1.5, 1.5, OU);
+  // túnica com barra serrilhada
+  for (let y = 38; y < 62; y++) { const hw = 9 + (y - 38) * .3; for (let x = Math.round(cx - hw); x < Math.round(cx + hw); x++) gp(s, x, y, x > cx + 3 ? V2 : V); }
+  for (let x = 16; x < 38; x++) if (x % 4 < 2) { gp(s, x, 62, V); gp(s, x, 63, V); }
+  gr(s, 17, 50, 19, 2, C.ink); gr(s, cx - 1, 50, 3, 2, OU);
+  // gola de babado com guizos
+  for (let k = 0; k < 7; k++) { const x = 15 + k * 3.4; ge(s, x, 37, 2.4, 2.2, k % 2 ? C.osso : '#d9d6cf'); }
+  for (const x of [15, 22, 30, 37]) ge(s, x + .5, 40.5, 1.3, 1.3, OU);
+  // braço esq levantando a taça
+  gl(s, 16, 40, 10, 30, V, 4); gl(s, 10, 30, 9, 21, V2, 4); ge(s, 9, 19, 2.2, 2.2, PE);
+  gr(s, 6, 9, 7, 2, OU); gr(s, 7, 11, 5, 3, OU); gr(s, 8, 14, 3, 1, OU); gr(s, 9, 15, 1, 4, OU); gr(s, 7, 18, 5, 1, OU); gr(s, 7, 9, 5, 1, C.red3);
+  // braço dir segurando garrafa
+  gl(s, 36, 41, 42, 48, V2, 4); gl(s, 42, 48, 45, 42, V2, 4); ge(s, 45.5, 41, 2.2, 2.2, PE2);
+  gr(s, 44, 26, 4, 12, '#2f4a2a'); gr(s, 45, 21, 2, 5, '#2f4a2a'); gr(s, 44, 30, 4, 3, C.osso); gp(s, 45, 27, '#5f8a52');
+  // cabeça: rosto de perfil com nariz comprido
+  ge(s, cx, 29, 6, 6.5, PE); gr(s, cx + 3, 25, 3, 9, PE2); gl(s, cx - 5, 29, cx - 11, 31, PE, 2); gp(s, cx - 12, 31, PE2);
+  gp(s, cx - 3, 27, C.ink); gr(s, cx - 4, 32, 5, 1, C.ink); gp(s, cx, 33, C.red3); gr(s, cx - 3, 26, 3, 1, C.ink);
+  // chapéu de 3 pontas com guizos
+  gr(s, cx - 7, 21, 14, 3, V2);
+  gl(s, cx - 6, 21, cx - 15, 12, V, 4); gl(s, cx, 21, cx + 1, 7, V2, 4); gl(s, cx + 6, 21, cx + 16, 13, V, 4);
+  ge(s, cx - 16.5, 11.5, 2, 2, OU); ge(s, cx + 1.5, 5.5, 2, 2, OU); ge(s, cx + 17.5, 12.5, 2, 2, OU);
+  contorno(s, C.ink); return tocanvas(s);
+}
+const INFL = spriteInflavel(), PALH = spritePalhacoMad(), CART = spriteCartas(), BOBO = spriteBobo();
 const SPR_EU = { parado: [spriteJogador('parado')], anda: [spriteJogador('anda', 0), spriteJogador('anda', 1)], bate: [spriteJogador('bate')] };
 const CFG_RIV = [{ pe: '#7a4a2e', pe2: '#52301c', cab: C.ink, estilo: 'longo', top: C.az, baixo: C.az, oculos: C.red }, { pe: '#e2a87e', pe2: '#bd8058', cab: C.ink, estilo: 'bone', bone: C.ink, oculos: C.ink, corrente: C.osso, baixo: C.osso }];
 const SPR_RIV = CFG_RIV.map(o => ({ parado: spriteRival(o, 'parado'), anda: spriteRival(o, 'anda'), bate: spriteRival(o, 'bate') }));
@@ -428,6 +495,7 @@ function desenha() {
   const sx = CX + 16; for (let y = ySea + 1, k = 0; y < yF - 32; y += 2, k++) { const w = Math.round((3 + 4 * Math.abs(Math.sin(k * 1.7 + t * 2.3))) * (1 - k / 14)); if (w > 0) R(g, sx - w / 2 + Math.sin(k + t * 3), y, w, 1, k % 2 ? C.osso : C.red); }
   const fx = ((t * 9) % (W + 300)) - 40; if (fx < W + 10) { const fy = ySea + 7; R(g, fx - 3, fy, 9, 1, C.osso); for (let j = 0; j < 4; j++) R(g, fx + j, fy - 4 + j, 4 - j, 1, C.az3); }
   g.drawImage(L2, 0, 0);
+  { const bal = Math.sin(t * 1.3) * 1.2; g.save(); g.translate(Math.round(W - 22), yF - 8); g.rotate(bal * .02); g.drawImage(INFL, -15, -60 + Math.round(Math.abs(Math.sin(t * .9)))); g.restore(); }
   galera.forEach((p, i) => { const fr = G.festa > 0 ? 1 : (beat + p.fase) % 4 === 0 ? 1 : (beat + p.fase) % 4 === 2 ? 2 : 0; const spr = p.f[fr], bob = (bt + p.fase) % 1 < .5 ? 0 : 1; g.drawImage(spr, Math.round(p.x - spr.width / 2), Math.round(yF + p.dy - spr.height + 1 + bob)); });
   const dj = SPR_DJ[beat % 2 && bt % 1 < .5 ? 1 : 0]; g.drawImage(dj, CX - 9, yF - 30 + (bt % 1 < .5 ? 0 : 1));
   R(g, CX - 23, yF - 18, 46, 15, C.ink); R(g, CX - 22, yF - 17, 44, 2, C.ink2); disco(g, CX - 13, yF - 17, 3, C.g1); disco(g, CX + 13, yF - 17, 3, C.g1); P1(g, CX - 13 + Math.round(Math.cos(t * 9) * 2), yF - 17, C.osso); P1(g, CX + 13 + Math.round(Math.cos(t * 9 + 2) * 2), yF - 17, C.osso);
@@ -435,6 +503,7 @@ function desenha() {
   for (let x = CX - 22; x < CX + 22; x += 2) P1(g, x, yF - 5, (Math.floor(x / 2) + beat) % 3 ? C.ink2 : C.red);
   const pump = bt % 1 < .2 ? 1 : 0;
   for (const sx2 of [CX - 32, CX + 32]) { R(g, sx2 - 7, yF - 33, 14, 29, C.ink); R(g, sx2 - 6, yF - 32, 12, 27, C.ink2); disco(g, sx2, yF - 26, 3 + pump, C.g1); disco(g, sx2, yF - 26, 1, C.g2); disco(g, sx2, yF - 13, 4 + pump, C.g1); disco(g, sx2, yF - 13, 1.5, C.g2); }
+  g.drawImage(PALH, CX - 51 - 10, yF - 30); R(g, CX - 52, yF - 7, 2, 4, C.ink); g.drawImage(CART, CX + 51 - 12, yF - 30); R(g, CX + 50, yF - 7, 2, 4, C.ink);
   for (let i = 0; i < 4; i++) { const x = CX - 30 + i * 20; R(g, x - 1, yF - 51, 4, 3, C.ink); if ((beat + i) % 2 === 0) { P1(g, x, yF - 48, C.red); P1(g, x + 1, yF - 48, C.red); } }
   g.drawImage(L3, 0, 0);
   // varal de lâmpadas
@@ -498,12 +567,13 @@ function telas() {
   const oy = Math.round((H - 384) / 2);
   if (G.tela === 'inicio') {
     papel(16, oy + 22, 184, 300, 7);
-    selo(g, CX, oy + 50, 17);
-    poe(rot('POOL', FA, 52, { cor: C.ink, sombra: C.red }), CX, oy + 74); poe(rot('PARTY', FA, 52, { cor: C.ink, sombra: C.red }), CX, oy + 122);
+    selo(g, 80, oy + 50, 17);
+    poe(rot('POOL', FA, 52, { cor: C.ink, sombra: C.red }), 80, oy + 74); poe(rot('PARTY', FA, 52, { cor: C.ink, sombra: C.red }), 80, oy + 122);
+    g.drawImage(BOBO, 146, oy + 87 - (Math.floor(T_ * 2) % 2));
     R(g, 16, oy + 178, 184, 11, C.ink); txt3(g, 'TOUR DE VERÃO · PRAIA DO ROSA', CX, oy + 181, C.red, 'c');
     ['ARRASTA PRO LADO', 'FICA EMBAIXO DA BOLA', 'PONTA DO BRAÇO:', 'BOLA NA DIAGONAL', 'BEM NO MEIO: CORTADA'].forEach((s, i) => poe(rot(s, FP, 8, { cor: i === 2 || i === 4 ? C.red : C.ink }), CX, oy + 198 + i * 13));
     botao('TOQUE PRA JOGAR', oy + 268); txt3(g, 'QUEM FIZER 7 PONTOS GANHA', CX, oy + 300, C.g1, 'c');
-    const bq = BOLA[13][Math.floor(T_ * 8) & 7]; g.drawImage(bq, 170, Math.round(oy + 62 - Math.abs(Math.sin(T_ * 3)) * 14));
+    const bq = BOLA[13][Math.floor(T_ * 8) & 7]; g.drawImage(bq, 172, Math.round(oy + 52 - Math.abs(Math.sin(T_ * 3)) * 14));
   } else {
     const ven = G.eu > G.eles; papel(16, oy + 36, 184, 270, 11);
     poe(rot(ven ? 'VOCÊ VENCEU!' : 'PERDEU!', FA, 32, { cor: ven ? C.red : C.ink, borda: ven ? C.ink : null, sombra: ven ? null : C.red }), CX, oy + 50);
