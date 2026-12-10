@@ -109,6 +109,14 @@ publicado em https://claude.ai/artifact/NqMc1sLEXvVk6uCrX8S3u8 (republicar no me
   Logo = "ATO" preto condensado num círculo vermelho com contorno grosso (selo). Mascote = palhaço saindo da caixa. Títulos Anton; textos Press Start 2P.
   Edições = mundos (Tour de Verão = praia/tubarão/azul petróleo, com Praia do Rosa no line-up). Logo e mascote são da ATO: usar com autorização.
 - Música = chiptune trap 140 BPM gerado no Web Audio; `window.__ato.simula('esperto'|'casual', n)` testa o equilíbrio sem tela.
+- **Capa inicial aprovada = "RAIOS"** (escolhida entre 10, prancha em `ato-creative/jogo/capas-10.jpg`): raios vermelhos girando com retícula, POOL PARTY gigante em Anton
+  osso com extrusão preta, faixa preta "TOUR DE VERÃO · PRAIA DO ROSA", bobo da corte (mural: taça, garrafa, pé na caixa ATO) 2x sob holofote, instruções curtas e botão JOGAR.
+  O cartão de papel antigo foi reprovado ("feio, quero mais pika").
+- **Enfeites reais das festas** em pixel: boneco inflável de arlequim no canto direito; recortes de madeira (palhaço triste e mão com cartas A-T-O-♥) dos lados do DJ.
+- **Bônus**: ICE NUG (cara na beira da piscina oferece "UM TRAGO?"; ir até o canto dele = fumaça, tela tremendo e quadra encolhe 15 s com boias) e
+  JÄGER (garrafa cai na piscina do nada; pegar = tela inteira verde/laranja Jägermeister 12 s, toda batida vira cortada "JÄGERBOMB!"). Marca Jäger precisa de aprovação do patrocinador.
+- Equilíbrio: o dono achou difícil pontuar → quadra deles maior (KZ .34) e rivais um pouco mais lentos; alvo = bot casual ganhando ~50% com placar apertado.
+- Minigames: sugestões genéricas foram recusadas ("tem que ter a ver com praia e verão"). Propostas atuais: SURFE NO ROSA, ALTINHA NA BEIRA, VENTO SUL (e baleia franca).
 
 ## Jogo Block Office (Block Hunt)
 Agora é um **arcade quebra-tijolo da collab BLOCK OFFICE × HARD JEANS SANTO**: ideia em `block-office/ARCADE-IDEIA.md` (o Block Hunt 3D foi substituído; histórico em `block-office/COMO-FAZER.md`).
