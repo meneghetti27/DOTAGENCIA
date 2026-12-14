@@ -30,26 +30,27 @@ def page(cfg, fundo=True):
            + "".join(f'<g class="sp el" data-i="{i}">{SPARK}</g>' for i in range(6))
            + '<path id="swoosh" class="el2" d="M0 22 Q180 -6 470 4 L150 34 Q330 30 560 24" fill="none" style="stroke-width:9px"/>'
            + ('<text id="ano" text-anchor="middle">202<tspan style="font-size:128%">7</tspan></text>' if cfg["font"] == "masa" else '<text id="ano" text-anchor="middle">2027</text>'))
-    body = f'''<svg id=s xmlns="http://www.w3.org/2000/svg"><defs>{defs}</defs><g id=all>
-<g id=glow filter="url(#glow)" opacity=".28"><g class=tw fill="{LIL}">{tx}</g></g>
-<g id=shadow fill="{ESC}" stroke="{ESC}" stroke-width="{cfg.get("bloco",34)}" stroke-linejoin="round" filter="url(#r4)"><g class=tw>{tx}</g></g>
-<g id=line0 fill="none" stroke="{ROX}" stroke-width="5" filter="url(#r2)"><g class=tw style="stroke-width:{cfg.get("bloco",34)+6}px">{tx}</g></g>
-<g id=fill fill="url(#h)" filter="url(#r3)"><g class=tw>{tx}</g></g>
-<g id=spray fill="{LUZ}" opacity=".18" filter="url(#spray)"><g class=tw>{tx}</g></g>
-<g id=dash fill="none" stroke="{ROX}" stroke-width="2.6" stroke-dasharray="9 7" opacity=".8" filter="url(#r1)"><g class=tw style="transform:translate(-4px,-4px)">{tx}</g></g>
-<g id=out1 fill="none" stroke="{LUZ}" stroke-width="4.5" filter="url(#r2)"><g class=tw>{tx}</g></g>
-<g id=out2 fill="none" stroke="{LUZ}" stroke-width="2.2" opacity=".8" filter="url(#r4)"><g class=tw style="transform:translate(3px,2px)">{tx}</g></g>
-<g id=elsglow filter="url(#glow)" opacity=".25" stroke="{LIL}" stroke-width="10" fill="none"></g>
-<g id=els stroke="{LUZ}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" filter="url(#r2)">{els}</g>
-<g id=els2 stroke="{LIL}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity=".85" filter="url(#r4)"></g>
+    body = f'''<svg id=s xmlns="http://www.w3.org/2000/svg"><defs>{defs}<clipPath id="ct">{tx.replace("<text ", "<text class=ctt ")}</clipPath>
+<filter id="soft"><feGaussianBlur stdDeviation="14"/></filter><filter id="sprayedge"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g id=all>
+<g id=halo fill="{LIL}" opacity=".22" filter="url(#soft)"><g class=tw>{tx}</g></g>
+<g id=base fill="#7E56A3" filter="url(#r3)"><g class=tw>{tx}</g></g>
+<g clip-path="url(#ct)"><g id=scrib fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#r1)"></g></g>
+<g id=dash fill="none" stroke="#3A2050" stroke-width="2.4" stroke-dasharray="10 8" opacity=".7" filter="url(#r1)"><g class=tw style="transform:translate(-5px,-5px)">{tx}</g></g>
+<g id=o1 fill="none" stroke="{LIL}" stroke-width="5" stroke-linejoin="round" filter="url(#r2)"><g class=tw>{tx}</g></g>
+<g id=o2 fill="none" stroke="{LUZ}" stroke-width="2.4" opacity=".9" filter="url(#r4)"><g class=tw style="transform:translate(4px,-3px)">{tx}</g></g>
+<g id=o3 fill="none" stroke="{LIL}" stroke-width="1.8" opacity=".7" filter="url(#r1)"><g class=tw style="transform:translate(-3px,4px)">{tx}</g></g>
+<g id=elsglow></g>
+<g id=els stroke="{LIL}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none" filter="url(#r2)">{els}</g>
+<g id=els2 stroke="{LUZ}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity=".85" filter="url(#r4)"></g>
+<g id=els3 stroke="{LIL}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity=".6" filter="url(#r1)"></g>
 </g></svg>'''
     js = "const CFG=" + json.dumps(cfg) + ";const LIN=" + json.dumps(linhas) + r""";
 document.fonts.ready.then(()=>setTimeout(()=>{
  const tw=[...document.querySelectorAll('.tw')];const px=CFG.px;
- tw.forEach(g=>{g.style.fontFamily=CFG.font;g.style.fontSize=px+'px';});
+ tw.forEach(g=>{g.style.fontFamily=CFG.font;g.style.fontSize=px+'px';});document.querySelectorAll('.ctt').forEach(t=>{t.style.fontFamily=CFG.font;t.style.fontSize=px+'px';});
  // posiciona linhas (sílabas em escada, encostadas)
- tw.forEach(g=>{[...g.querySelectorAll('text')].forEach(t=>{const i=+t.dataset.l;const L=LIN[i];t.setAttribute('x',L[1]*px*2.2);t.setAttribute('y',L[2]*px*CFG.lh);});});
- const bb=document.querySelector('#fill .tw').getBBox();
+ [...tw.flatMap(g=>[...g.querySelectorAll('text')]),...document.querySelectorAll('.ctt')].forEach(t=>{const i=+t.dataset.l;const L=LIN[i];t.setAttribute('x',L[1]*px*2.2);t.setAttribute('y',L[2]*px*CFG.lh);});
+ const bb=document.querySelector('#base .tw').getBBox();
  const W=bb.width,H=bb.height,x0=bb.x,y0=bb.y;
  const put=(id,x,y,s,r)=>{const e=document.getElementById(id);e.setAttribute('transform',`translate(${x},${y}) rotate(${r}) scale(${s})`);};
  const c=CFG.el; // posições relativas ao bloco de texto
@@ -57,13 +58,26 @@ document.fonts.ready.then(()=>setTimeout(()=>{
  put('cap',x0+W*c.cap[0],y0+H*c.cap[1],px/100*c.cap[2],c.cap[3]);
  put('swoosh',x0+W*c.sw[0],y0+H*c.sw[1],W/560*c.sw[2],c.sw[3]);
  const ano=document.getElementById('ano');ano.style.fontFamily=CFG.font;ano.style.fontSize=(px*c.ano[2])+'px';ano.setAttribute('transform',`translate(${x0+W*c.ano[0]},${y0+H*c.ano[1]}) rotate(${c.ano[3]})`);
- ano.setAttribute('fill','url(#h)');ano.setAttribute('stroke','"""+LUZ+r"""');ano.setAttribute('stroke-width','3');
+ 
  document.querySelectorAll('.sp').forEach((e,i)=>{const p=c.sp[i];if(!p){e.remove();return;}e.setAttribute('transform',`translate(${x0+W*p[0]},${y0+H*p[1]}) scale(${px/170*p[2]})`);});
  // segunda passada dos elementos (traço duplo de mão) + brilho
  const els=document.getElementById('els');document.getElementById('els2').innerHTML=els.innerHTML.replace(/id="[^"]*"/g,'');
  document.getElementById('els2').setAttribute('transform','translate(3,3)');
- document.getElementById('elsglow').innerHTML=els.innerHTML.replace(/id="[^"]*"/g,'');
- const s=document.getElementById('s');const a=document.getElementById('all').getBBox();const m=90;
+ 
+ document.getElementById('els3').innerHTML=els.innerHTML.replace(/id="[^"]*"/g,'');document.getElementById('els3').setAttribute('transform','translate(-3,2)');
+ // rabisco: zigue-zagues de caneta em 2 direções, recortados pelas letras
+ let seed=CFG.seed||7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+ const sc=document.getElementById('scrib');const cores=['#C9A8EC','#E2CDF6','#B28BDB','#EFE3FB'];let d='';
+ const zig=(ang,step,amp,cor,w,op)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+   const cx=x0+W/2,cy=y0+H/2;g.setAttribute('transform',`rotate(${ang} ${cx} ${cy})`);const R=Math.hypot(W,H)/2+40;let dd='';
+   for(let y=cy-R;y<cy+R;y+=step*(0.7+rnd()*0.6)){let x=cx-R;dd+=`M${x} ${y}`;let up=1;while(x<cx+R){x+=step*(0.8+rnd()*0.9);dd+=` L${x.toFixed(1)} ${(y+up*amp*(0.6+rnd()*0.8)).toFixed(1)}`;up=-up;}}
+   const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',dd);p.setAttribute('stroke',cor);p.setAttribute('stroke-width',w);p.setAttribute('opacity',op);g.appendChild(p);sc.appendChild(g);};
+ const zig2=(ang,band,step,cor,w,op)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');const cx=x0+W/2,cy=y0+H/2;g.setAttribute('transform',`rotate(${ang} ${cx} ${cy})`);const R=Math.hypot(W,H)/2+60;let dd='';for(let y=cy-R;y<cy+R;y+=band*0.72){let x=cx-R;let up=0;dd+=`M${x} ${y}`;while(x<cx+R){x+=step*(0.6+rnd()*0.9);const yy=y+(up?band:0)+(rnd()-.5)*band*0.25;dd+=` L${x.toFixed(1)} ${yy.toFixed(1)}`;up=1-up;}}const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',dd);p.setAttribute('stroke',cor);p.setAttribute('stroke-width',w);p.setAttribute('opacity',op);g.appendChild(p);sc.appendChild(g);};
+ zig2(-25,px*0.16,px*0.026,'#C9A8EC',px*0.02,1);zig2(-18,px*0.22,px*0.05,'#E2CDF6',px*0.011,.75);zig2(-32,px*0.3,px*0.09,'#F3EAFC',px*0.006,.6);
+ // (zig2 definido acima)
+ // ano: mesmo tratamento de traço
+ ano.setAttribute('fill','#C9A8EC');ano.setAttribute('stroke','#EFE3FB');ano.setAttribute('stroke-width','3');ano.setAttribute('filter','url(#r2)');
+ const s=document.getElementById('s');sc.style.display='none';const a=document.getElementById('all').getBBox();sc.style.display='';const m=90;
  s.setAttribute('viewBox',`${a.x-m} ${a.y-m} ${a.width+2*m} ${a.height+2*m}`);
 },250));"""
     bg = "radial-gradient(ellipse 62% 48% at 50% 46%,#2A1838 0%,#0A0A0C 74%)" if fundo else "transparent"
@@ -71,7 +85,7 @@ document.fonts.ready.then(()=>setTimeout(()=>{
             f"#s{{position:absolute;left:90px;top:160px;width:1320px;height:1480px;overflow:visible}}#ano{{font-weight:400}}</style></head><body>{body}<script>{js}</script></body></html>")
 EJ = dict(crown=(.05, -.50, 1.1, -14), cap=(.84, -.52, 1.2, 14), sw=(.06, 1.04, .92, -2), ano=(.78, 1.62, .62, -5),
           sp=[(-.06, .20, 1), (1.03, .20, .8), (.45, -.32, .7), (1.02, 1.05, .9), (.00, 1.45, .7), None])
-ES = dict(crown=(.06, -.17, .95, -14), cap=(.62, -.13, .82, 14), sw=(.04, 1.0, .98, -4), ano=(.78, 1.12, .55, -6),
+ES = dict(crown=(.06, -.17, .95, -14), cap=(.62, -.13, .82, 14), sw=(.04, .985, .98, -4), ano=(.74, 1.20, .55, -6),
           sp=[(-.08, .42, 1), (1.04, .22, .8), (.92, -.06, .6), (1.04, .66, .8), (-.05, .82, .7), None])
 V = []
 for f in ("masa", "fortune"):
