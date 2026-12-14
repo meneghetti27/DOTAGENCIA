@@ -35,18 +35,18 @@ def faixas_acento(texto: str) -> list[tuple[float, float]]:
     return [tuple(float(v) for v in f.split("-")) for f in texto.split(",")]
 
 
-def mascara_acento(img: Image.Image, faixas: list[tuple[float, float]]) -> Image.Image:
+def mascara_acento(img: Image.Image, faixas: list[tuple[float, float]], sat: float = 0.25) -> Image.Image:
     hsv = np.asarray(img.convert("HSV")).astype(np.float32)
     h, s, v = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
     dentro = np.zeros(h.shape, bool)
     for a, b in faixas:
         dentro |= ((h >= a) & (h <= b)) if a <= b else ((h >= a) | (h <= b))
-    forca = np.clip((s - 0.25) / 0.25, 0, 1) * np.clip((v - 0.12) / 0.15, 0, 1) * dentro
+    forca = np.clip((s - sat) / 0.25, 0, 1) * np.clip((v - 0.12) / 0.15, 0, 1) * dentro
     return Image.fromarray((forca * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
 
 
 def preparar(img: Image.Image, cor: bool, contraste: float, foco: tuple[float, float],
-             inteira: bool = False, fundo: str = "#ffffff", acento: str | None = None) -> Image.Image:
+             inteira: bool = False, fundo: str = "#ffffff", acento: str | None = None, sat: float = 0.25) -> Image.Image:
     img = ImageOps.exif_transpose(img)
     if img.mode in ("RGBA", "LA", "P"):
         base = Image.new("RGB", img.size, (255, 255, 255))
@@ -63,7 +63,7 @@ def preparar(img: Image.Image, cor: bool, contraste: float, foco: tuple[float, f
         img = ImageEnhance.Contrast(img).enhance(contraste)
         img = img.convert("RGB")
         if acento:
-            img = Image.composite(original, img, mascara_acento(original, faixas_acento(acento)))
+            img = Image.composite(original, img, mascara_acento(original, faixas_acento(acento), sat))
 
     if inteira:
         caixa = Image.new("RGB", JANELA_TAM, fundo)
@@ -92,6 +92,7 @@ def main() -> int:
     ap.add_argument("--cor", action="store_true", help="mantem as cores em vez de P&B")
     ap.add_argument("--contraste", type=float, default=1.25, help="contraste extra no P&B (1.0 = nenhum)")
     ap.add_argument("--foco", default="0.5,0.5", help="ponto de corte X,Y de 0 a 1")
+    ap.add_argument("--sat", type=float, default=0.25, help="saturação mínima do acento (suba pra 0.45 se a pele pegar cor)")
     ap.add_argument("--acento", help="P&B com uma cor de destaque: faixa de matiz H1-H2 (ex.: 340-20 = vermelho)")
     ap.add_argument("--inteira", action="store_true", help="nao corta: imagem inteira na janela com fundo")
     ap.add_argument("--fundo", default="#ffffff", help="cor do fundo da janela com --inteira")
@@ -118,7 +119,7 @@ def main() -> int:
     args.saida.mkdir(parents=True, exist_ok=True)
     for arq in arquivos:
         with Image.open(arq) as im:
-            foto = preparar(im, args.cor, args.contraste, (fx, fy), args.inteira, args.fundo, args.acento)
+            foto = preparar(im, args.cor, args.contraste, (fx, fy), args.inteira, args.fundo, args.acento, args.sat)
         destino = args.saida / f"{arq.stem}_plagio.jpg"
         montar(foto).save(destino, "JPEG", quality=args.qualidade, subsampling=0)
         print(f"{arq.name} -> {destino}")
