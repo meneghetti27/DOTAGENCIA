@@ -25,6 +25,17 @@ STAR = f'<path d="M0 -24 Q4 -4 24 0 Q4 4 0 24 Q-4 4 -24 0 Q-4 -4 0 -24 Z" fill="
 DOT = f'<circle r="6" fill="{L}" stroke="{DK}" stroke-width="3"/>'
 SWOOSH = (f'<path d="M0 30 C120 6 320 -2 520 8 C340 10 150 22 14 42 Z" fill="{L}" stroke="{DK}" stroke-width="5" stroke-linejoin="round"/>'
           f'<path d="M120 52 C260 36 400 32 540 34 C410 40 270 50 130 62 Z" fill="{L}" stroke="{DK}" stroke-width="5" stroke-linejoin="round"/>')
+DEFS = (f'<defs><pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">'
+        f'<path d="M0 5 H22 M0 15 H22" stroke="{LL}" stroke-width="3.2" stroke-linecap="round" opacity=".55"/><path d="M0 10 H22" stroke="{MID}" stroke-width="2" opacity=".45"/></pattern>'
+        '<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>'
+        '<filter id="wob2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>'
+        '<filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">'
+        '<feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>'
+        '<feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="21" result="g1"/><feColorMatrix in="g1" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 12.6" result="falha"/>'
+        '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="g2"/><feColorMatrix in="g2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 7.9" result="poro"/>'
+        '<feComposite in="falha" in2="poro" operator="in" result="m"/><feComposite in="d" in2="m" operator="in" result="gasto"/>'
+        '<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="gr"/><feColorMatrix in="gr" type="saturate" values="0" result="gr2"/>'
+        '<feComponentTransfer in="gr2" result="gr3"><feFuncR type="linear" slope=".35" intercept=".72"/><feFuncG type="linear" slope=".35" intercept=".72"/><feFuncB type="linear" slope=".35" intercept=".72"/></feComponentTransfer><feBlend in="gasto" in2="gr3" mode="multiply" result="b"/><feComposite in="b" in2="gasto" operator="in"/></filter></defs>')
 def page(cfg):
     ff = "".join(f"@font-face{{font-family:{k};src:url('file://{A/'fontes'/v}')}}" for k, v in FONTS.items())
     lin = [("TERCEIRÃO", 0, 0)] if cfg["layout"] == "junto" else [("TER", -.16, 0), ("CEI", .02, 1), ("RÃO", .18, 2)]
@@ -33,14 +44,16 @@ def page(cfg):
     def word(extra=""):
         return (f'<g class="sh" transform="translate(9,11)" fill="{SH}" stroke="{SH}" stroke-width="16" stroke-linejoin="round">{tx}</g>'
                 f'<g class="ol" fill="{DK}" stroke="{DK}" stroke-width="16" stroke-linejoin="round">{tx}</g>'
+                f'<g class="ol2" fill="none" stroke="{DK}" stroke-width="5" stroke-linejoin="round" transform="translate(-4,3)" filter="url(#wob2)">{tx}</g>'
                 f'<g class="fi" fill="{L}">{tx}</g>'
-                '')
+                f'<g class="hat" fill="url(#hatch)">{tx}</g>'
+                f'<g class="hl" fill="none" stroke="{LL}" stroke-width="4" stroke-dasharray="60 30 14 30" opacity=".85" transform="translate(-5,-5)" filter="url(#wob2)">{tx}</g>')
     els = "".join(f'<g class="el" id="{n}">{s}</g>' for n, s in [("crown", CROWN), ("cap", CAP), ("swoosh", SWOOSH)]) + \
           "".join(f'<g class="el sp" data-i="{i}">{STAR}</g>' for i in range(5)) + "".join(f'<g class="el dt" data-i="{i}">{DOT}</g>' for i in range(4))
     shadow_els = els.replace(f'fill="{L}"', f'fill="{SH}"').replace(f'fill="{LL}"', f'fill="{SH}"').replace(f'fill="{MID}"', f'fill="{SH}"').replace(f'stroke="{DK}"', f'stroke="{SH}"').replace(f'stroke="{LL}"', f'stroke="{SH}"').replace('id="', 'data-x="')
     anog = (f'<g id="ano"><g transform="translate(7,9)" fill="{SH}" stroke="{SH}" stroke-width="12" stroke-linejoin="round">{ano}</g>'
             f'<g fill="{DK}" stroke="{DK}" stroke-width="12" stroke-linejoin="round">{ano}</g><g fill="{L}">{ano}</g></g>')
-    svg = (f'<svg id=s xmlns="http://www.w3.org/2000/svg"><g id=all><g id=elsh transform="translate(8,10)">{shadow_els}</g>'
+    svg = (f'<svg id=s xmlns="http://www.w3.org/2000/svg">{DEFS}<g id=all filter="' + ('url(#tinta)' if cfg.get('acab') else 'none') + '"><g id=elsh transform="translate(8,10)">{shadow_els}</g>'
            f'<g id=word>{word()}</g>{anog}<g id=els>{els}</g></g></svg>')
     js = "const C=" + json.dumps(cfg) + ";const LIN=" + json.dumps(lin) + r""";
 document.fonts.ready.then(()=>setTimeout(()=>{
@@ -61,9 +74,9 @@ document.fonts.ready.then(()=>setTimeout(()=>{
     return (f"<!doctype html><html><head><meta charset=utf-8><style>{ff}body{{margin:0;width:1500px;height:1800px;background:{bg}}}"
             f"#s{{position:absolute;left:100px;top:200px;width:1300px;height:1400px}}</style></head><body>{svg}<script>{js}</script></body></html>")
 # posições: (x rel, y rel, escala, giro)
-J = [dict(crown=(.06, -.82, 1.0, -16), cap=(.97, -.86, 1.05, 16), sw=(.5, 1.06, .95, -3), ano=(.70, 1.80, .45, -5),
+J = [dict(crown=(.10, -.70, 1.15, -16), cap=(1.0, -.95, 1.1, 16), sw=(.5, 1.06, .95, -3), ano=(.70, 1.80, .45, -5),
           sp=[(-.04, .1, 1), (1.04, .2, .8), (.5, -.35, .7), (1.02, 1.3, .9), (-.02, 1.4, .7)], dt=[(.3, -.25, 1), (.75, -.3, .8), (.15, 1.55, .8), (1.06, .75, .8)]),
-     dict(crown=(.5, -1.0, 1.1, 0), cap=(1.04, -.62, .95, 22), sw=(.5, 1.08, 1.0, -2), ano=(.5, 1.85, .5, -4),
+     dict(crown=(.5, -.92, 1.25, 0), cap=(1.1, -.80, 1.0, 22), sw=(.5, 1.08, 1.0, -2), ano=(.5, 1.85, .5, -4),
           sp=[(.08, -.3, .9), (1.05, .1, .8), (-.05, .6, 1), (1.03, 1.2, .8), (.25, 1.55, .6)], dt=[(.32, -.4, .8), (.7, -.45, .8), (-.03, 1.2, .8), (.85, 1.6, .7)])]
 S = [dict(crown=(.13, -.20, 1.05, -16), cap=(.88, -.16, 1.0, 16), sw=(.52, 1.0, 1.0, -4), ano=(.70, 1.17, .5, -6),
           sp=[(-.08, .40, 1), (1.05, .30, .8), (1.0, .72, .9), (-.06, .86, .7), None], dt=[(.42, -.1, .8), (1.02, .05, .7), (-.04, .62, .7), None]),
@@ -74,7 +87,7 @@ for f in ("slackey", "freckle"):
     for j in J: V.append(dict(font=f, layout="junto", px=230, lh=0, el=j))
     for e in S: V.append(dict(font=f, layout="silabas", px=290, lh=1.02, el=e))
 if __name__ == "__main__":
-    render([(f"F{i+1:02d}", page(c)) for i, c in enumerate(V)], OUT)
+    render([(f"F{i+1:02d}", page(dict(c, acab=True))) for i, c in enumerate(V)], OUT)
     ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26); cols = 4
     cv = Image.new("RGB", (cols * 500, 2 * 600), (10, 10, 12))
     for j, c in enumerate(V):
