@@ -8,7 +8,10 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).parent))
 from opcao2_motor import render
 A = Path(__file__).parent.resolve(); OUT = A / "opcao4"; OUT.mkdir(exist_ok=True)
-FONTS = {"masa": "groovy/masa_groovy.ttf", "street": "dafont/street_shade.ttf", "fortune": "dafont/super_fortune.ttf", "funky": "dafont/funky_star.ttf"}
+FONTS = {"masa": "groovy/masa_groovy.ttf", "street": "dafont/street_shade.ttf", "fortune": "dafont/super_fortune.ttf", "funky": "dafont/funky_star.ttf",
+         "bubble": "dafont/bubble_street.ttf", "beat": "dafont/beat_mark.ttf", "gyouth": "dafont/graffiti_youth.otf", "chubby": "groovy/chubby_and_groovy.ttf",
+         "cherry": "groovy/g_cherry-bomb-one.ttf", "bagel": "bagel-fat-one.ttf", "sedg": "sedgwick-ave-display.ttf", "marker": "permanent-marker.ttf",
+         "heroes": "dafont/urban_heroes.ttf", "hard": "dafont/hard_zone.ttf", "endlove": "dafont/endlove.otf", "modak": "modak.ttf"}
 LIL, LUZ, ROX, ESC = "#C9A8EC", "#EFE3FB", "#8B5FB0", "#241330"
 CROWN = '<path d="M10 82 L4 22 L30 50 L50 6 L70 50 L96 22 L90 82 Z"/><path d="M12 70 L88 70" fill="none"/><circle cx="4" cy="20" r="5"/><circle cx="50" cy="4" r="5"/><circle cx="96" cy="20" r="5"/>'
 CAP = ('<path d="M50 8 L100 30 L50 52 L0 30 Z"/><path d="M22 41 L22 64 Q50 78 78 64 L78 41" fill="none"/>'
@@ -73,7 +76,7 @@ document.fonts.ready.then(()=>setTimeout(()=>{
    for(let y=cy-R;y<cy+R;y+=step*(0.7+rnd()*0.6)){let x=cx-R;dd+=`M${x} ${y}`;let up=1;while(x<cx+R){x+=step*(0.8+rnd()*0.9);dd+=` L${x.toFixed(1)} ${(y+up*amp*(0.6+rnd()*0.8)).toFixed(1)}`;up=-up;}}
    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',dd);p.setAttribute('stroke',cor);p.setAttribute('stroke-width',w);p.setAttribute('opacity',op);g.appendChild(p);sc.appendChild(g);};
  const zig2=(ang,band,step,cor,w,op)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');const cx=x0+W/2,cy=y0+H/2;g.setAttribute('transform',`rotate(${ang} ${cx} ${cy})`);const R=Math.hypot(W,H)/2+60;let dd='';for(let y=cy-R;y<cy+R;y+=band*0.72){let x=cx-R;let up=0;dd+=`M${x} ${y}`;while(x<cx+R){x+=step*(0.6+rnd()*0.9);const yy=y+(up?band:0)+(rnd()-.5)*band*0.25;dd+=` L${x.toFixed(1)} ${yy.toFixed(1)}`;up=1-up;}}const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',dd);p.setAttribute('stroke',cor);p.setAttribute('stroke-width',w);p.setAttribute('opacity',op);g.appendChild(p);sc.appendChild(g);};
- zig2(-25,px*0.16,px*0.026,'#C9A8EC',px*0.02,1);zig2(-18,px*0.22,px*0.05,'#E2CDF6',px*0.011,.75);zig2(-32,px*0.3,px*0.09,'#F3EAFC',px*0.006,.6);
+ if(CFG.estilo!=='spray'){zig2(-25,px*0.16,px*0.026,'#C9A8EC',px*0.02,1);zig2(-18,px*0.22,px*0.05,'#E2CDF6',px*0.011,.75);zig2(-32,px*0.3,px*0.09,'#F3EAFC',px*0.006,.6);}else{document.getElementById('base').setAttribute('fill','#C9A8EC');document.getElementById('base').setAttribute('filter','url(#r3)');}
  // (zig2 definido acima)
  // ano: mesmo tratamento de traço
  ano.setAttribute('fill','#C9A8EC');ano.setAttribute('stroke','#EFE3FB');ano.setAttribute('stroke-width','3');ano.setAttribute('filter','url(#r2)');
@@ -88,17 +91,19 @@ EJ = dict(crown=(.05, -.50, 1.1, -14), cap=(.84, -.52, 1.2, 14), sw=(.06, 1.04, 
 ES = dict(crown=(.06, -.17, .95, -14), cap=(.62, -.13, .82, 14), sw=(.04, .985, .98, -4), ano=(.74, 1.20, .55, -6),
           sp=[(-.08, .42, 1), (1.04, .22, .8), (.92, -.06, .6), (1.04, .66, .8), (-.05, .82, .7), None])
 V = []
-for f in ("masa", "fortune"):
-    V.append(dict(font=f, layout="junto", px=240, lh=0, el=EJ))
-    V.append(dict(font=f, layout="silabas", px=300, lh=.92, el=ES))
+FS = ["masa", "fortune", "funky", "bubble", "beat", "street", "gyouth", "chubby", "cherry", "bagel", "sedg", "marker", "heroes", "hard", "modak"]
+for k, f in enumerate(FS):
+    est = "giz" if k % 2 == 0 else "spray"
+    V.append(dict(font=f, layout="junto", px=240, lh=0, el=EJ, estilo=est, seed=k + 3))
+    V.append(dict(font=f, layout="silabas", px=300, lh=.92, el=ES, estilo=("spray" if est == "giz" else "giz"), seed=k + 40))
 if __name__ == "__main__":
     so = sys.argv[1:]
     lista = [(f"T{i+1:02d}", page(c)) for i, c in enumerate(V) if not so or f"T{i+1:02d}" in so]
     render(lista, OUT)
-    ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28); n = len(V); cols = 2
-    cv = Image.new("RGB", (cols * 500, ((n + cols - 1) // cols) * 600), (10, 10, 12))
+    ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22); n = len(V); cols = 6
+    cv = Image.new("RGB", (cols * 400, ((n + cols - 1) // cols) * 480), (10, 10, 12))
     for j in range(n):
         p = OUT / f"T{j+1:02d}.png"
         if p.exists():
-            im = Image.open(p).convert("RGB").resize((500, 600)); ImageDraw.Draw(im).text((10, 8), f"T{j+1:02d} {V[j]['font']} {V[j]['layout']}", font=ft, fill="#FFD84D"); cv.paste(im, ((j % cols) * 500, (j // cols) * 600))
+            im = Image.open(p).convert("RGB").crop((100, 200, 1400, 1600)).resize((400, 430)); im = im.crop((0, 0, 400, 430)); c2 = Image.new('RGB', (400, 480), (10, 10, 12)); c2.paste(im, (0, 40)); ImageDraw.Draw(c2).text((8, 8), f"{j+1:02d} {V[j]['font']} · {V[j]['layout']}", font=ft, fill="#FFD84D"); cv.paste(c2, ((j % cols) * 400, (j // cols) * 480))
     cv.save(OUT / "folha.jpg", quality=90)
