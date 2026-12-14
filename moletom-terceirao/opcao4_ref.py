@@ -42,16 +42,16 @@ def page(cfg, fundo=True):
         for _ in t:
             v = rr.uniform(-.06, .06) * cfg["px"]; dys.append(f"{v - prev:.1f}"); prev = v
         return f'rotate="{rots}" dy="{" ".join(dys)}" letter-spacing="{cfg.get("ls", .015)}em"'
-    tx = "".join(f'<text data-l="{i}" text-anchor="middle" {jit(t)}>{t}</text>' for i, (t, dx, r) in enumerate(lin))
+    tx = "".join(f'<text data-l="{i}" text-anchor="middle" transform="scale(1 {cfg.get("sy", 1)})" {jit(t)}>{t}</text>' for i, (t, dx, r) in enumerate(lin))
     word = (f'<g fill="none" stroke="{C}" stroke-width="26" stroke-linejoin="round" filter="url(#wob)" opacity=".85">{tx}</g>'
             f'<g fill="{BG}" stroke="{BG}" stroke-width="20" stroke-linejoin="round">{tx}</g>'
-            f'<g id=fi fill="url(#scr)" stroke="#2A1838" stroke-width="4" stroke-linejoin="round" filter="url(#rough)">{tx}</g>'
+            f'<g id=fi fill="url(#scr)" stroke="#241530" stroke-width="6" stroke-linejoin="round" filter="url(#rough)">{tx}</g>'
             f'<g fill="none" stroke="#3C2456" stroke-width="2.6" stroke-dasharray="9 8" opacity=".8" filter="url(#wob)" transform="translate(-3,-2)">{tx}</g>')
     els = (f'<g id="crown">{CROWN}</g><g id="cap">{CAP}</g><g id="swoosh">{SWOOSH}</g>'
            + "".join(f'<g class="sp" data-i="{i}">{SPARK}</g>' for i in range(5))
            + f'<text id="ano" text-anchor="middle" fill="{C}">2027</text>')
     svg = (f'<svg id=s xmlns="http://www.w3.org/2000/svg"><defs>{scribble_tile(cfg.get("seed",1))}{FILTERS}</defs>'
-           f'<g id=all filter="url(#chalk)"><g id=halo fill="{C}" opacity=".16" filter="url(#spray)">{tx.replace("<text ", "<text class=h ")}</g>'
+           f'<g id=all filter="url(#chalk)"><g id=halo fill="{C}" opacity=".32" filter="url(#spray)">{tx.replace("<text ", "<text class=h ")}</g>'
            f'<g id=word>{word}</g><g id=els filter="url(#rough)">{els}</g></g></svg>')
     js = "const C=" + json.dumps(cfg) + ";const LIN=" + json.dumps(lin) + r""";
 document.fonts.ready.then(()=>setTimeout(()=>{
@@ -66,19 +66,19 @@ document.fonts.ready.then(()=>setTimeout(()=>{
     bg = BG if fundo else "transparent"
     return (f"<!doctype html><html><head><meta charset=utf-8><style>{ff}body{{margin:0;width:1500px;height:1800px;background:{bg}}}"
             f"#s{{position:absolute;left:100px;top:200px;width:1300px;height:1400px}}</style></head><body>{svg}<script>{js}</script></body></html>")
-EJ = dict(crown=(.07, -.50, 1.0, -16), cap=(.92, -.72, 1.1, 14), sw=(.47, 1.0, .92, -3), ano=(.86, 1.55, .5, -8),
+EJ = dict(crown=(.08, -.42, .8, -16), cap=(.92, -.52, .85, 14), sw=(.47, 1.0, .92, -3), ano=(.86, 1.55, .5, -8),
           sp=[(-.05, .15, 1), (.42, -.42, .7), (1.05, .25, .8), (.18, 1.6, .9), (.55, 1.8, .7)])
-ES = dict(crown=(.10, -.20, .95, -14), cap=(.90, -.16, 1.0, 14), sw=(.50, .985, 1.0, -4), ano=(.80, 1.17, .45, -8),
+ES = dict(crown=(.12, -.15, .75, -14), cap=(.88, -.11, .78, 14), sw=(.50, .99, 1.0, -4), ano=(.80, 1.15, .42, -8),
           sp=[(-.08, .40, 1), (1.05, .30, .8), (1.02, .70, .9), (-.06, .86, .7), None])
 V = []
-for f in ("slackey", "freckle"):
-    V.append(dict(font=f, layout="junto", px=230, lh=0, el=EJ, seed=3))
-    V.append(dict(font=f, layout="silabas", px=290, lh=1.0, el=ES, seed=5))
+for f, sy in (("slackey", 1.22), ("freckle", 1.12), ("chewy", 1.15), ("masa", 1.2)):
+    V.append(dict(font=f, layout="junto", px=230, lh=0, el=EJ, seed=3, sy=sy))
+    V.append(dict(font=f, layout="silabas", px=290, lh=.98, el=ES, seed=5, sy=sy))
 if __name__ == "__main__":
     render([(f"R{i+1:02d}", page(c)) for i, c in enumerate(V)], OUT)
     ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
-    cv = Image.new("RGB", (4 * 500, 600), (10, 10, 12))
+    cv = Image.new("RGB", (4 * 500, 1200), (10, 10, 12))
     for j, c in enumerate(V):
         im = Image.open(OUT / f"R{j+1:02d}.png").convert("RGB").crop((100, 150, 1400, 1650)).resize((500, 577)); c2 = Image.new("RGB", (500, 600), (10, 10, 12)); c2.paste(im, (0, 23))
-        ImageDraw.Draw(c2).text((8, 4), f"R{j+1:02d} {c['font']} · {c['layout']}", font=ft, fill="#FFD84D"); cv.paste(c2, (j * 500, 0))
+        ImageDraw.Draw(c2).text((8, 4), f"R{j+1:02d} {c['font']} · {c['layout']}", font=ft, fill="#FFD84D"); cv.paste(c2, ((j % 4) * 500, (j // 4) * 600))
     cv.save(OUT / "folha.jpg", quality=90)
