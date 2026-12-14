@@ -73,7 +73,7 @@ ES = dict(crown=(.12, -.15, .75, -14), cap=(.88, -.11, .78, 14), sw=(.50, .99, 1
 V = []
 for f, sy in (("slackey", 1.22), ("freckle", 1.12), ("chewy", 1.15), ("masa", 1.2)):
     V.append(dict(font=f, layout="junto", px=230, lh=0, el=EJ, seed=3, sy=sy))
-    V.append(dict(font=f, layout="silabas", px=290, lh=.98, el=ES, seed=5, sy=sy))
+    V.append(dict(font=f, layout="silabas", px=290, lh=1.08, el=ES, seed=5, sy=sy))
 if __name__ == "__main__":
     render([(f"R{i+1:02d}", page(c)) for i, c in enumerate(V)], OUT)
     ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
