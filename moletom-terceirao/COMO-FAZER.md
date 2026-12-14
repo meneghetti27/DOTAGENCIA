@@ -226,3 +226,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Mais aplicações A/B/C (`final-escolhas/impressos_combos.py`): convites, ingressos com canhoto, feed 3x3. Brand book 39 págs.
 - Versão aprovada 07/12 (`final-escolhas/gerar_final.py`): A = G06 (lilás + borda branca); B = costas com ’27 no acabamento do logo (7 da fonte é menor: scale 1.2 + translateY .07em); C = costas Terceirão/2027 reto Satisfy + capelo, redondo com 2027 e capelo com diploma. Anteriores em `final-escolhas/descartadas/` e numa página do brand book. Prancheta de votação na penúltima página. Brand book 41 págs.
 - Opção 4 (14/12): código não chegou no nível das refs rabiscadas (dono: "nada a ver"). Gerado no Canva (generate-image com a ref como imagem): junto = media MAHdvTCQEXg, sílabas = MAHdvaTWl1g (1184x1280 no Canva; aqui só miniatura em opcao4/canva/).
+- Só a arte, sem moletom (dono: "não quero moletom, quero a arte"): junto MAHdvc4HU3s, sílabas MAHdvYRzWUc.
