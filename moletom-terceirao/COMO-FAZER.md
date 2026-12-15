@@ -235,3 +235,5 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Resultado: `opcao4/eleven2/R01–R04` (palavra inteira) e `R05–R08` (sílabas TER/CEI/RÃO). ~250 créditos por imagem.
 - Rodada 2 (dono: "tira o pontilhado, muda a fonte do 2027, mais cara de rabiscado"): edição da R01 e R07 → `opcao4/eleven3/S01–S08`
   (recheio de rabisco de giz/canetão, contorno duplo tremido, 2027 em bolha rabiscada). Nunca usar costura tracejada.
+- Rodada 3 (dono escolheu S01 e S08; pediu 10 empilhadas com outra letra, mais feito à mão): `opcao4/eleven4/T01–T10`
+  T01–02 caneta Posca · T03–04 bomb de grafite com escorrido · T05–06 caderno (contorno + hachura + sombra 3D) · T07–08 pincel seco · T09–10 giz de quadro.
