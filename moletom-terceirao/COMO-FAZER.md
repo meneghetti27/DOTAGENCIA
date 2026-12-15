@@ -242,3 +242,4 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   ⚠️ Usar 2 referências com a foto do moletom gerou 8 imagens estragadas (brilho roxo estourado): mandar "no glow, no haze".
 - Rodada 5 (dono: "frases gringas com a outra fonte, a de caderno sem frases"): `opcao4/eleven6/` W01–W02 bolha rabiscada inteira + frases,
   W03–W04 empilhada + frases. Conjunto atual: `opcao4/conjunto-final.jpg` (V01, T05, W01, W03).
+  Dono escolheu W02 e W03 SEM as frases: `W02-sem-frases.png` / `W03-sem-frases.png` (frases apagadas em código por componente, resto idêntico).
