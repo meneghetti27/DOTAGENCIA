@@ -174,6 +174,25 @@ pag(bloco("Histórico", "Versões<br><em>descartadas.</em>", "Como cada combina�
     + "".join(f'<div><div class=card style="height:520px;background:#0E0B12;position:relative"><img src="{U(DS/(c+"-costas.png"))}" style="position:absolute;inset:24px;width:calc(100% - 48px);height:calc(100% - 48px);object-fit:contain;opacity:.9"><i style="position:absolute;inset:0;background:linear-gradient(45deg,transparent 49.6%,#FA5F6D 49.6% 50.4%,transparent 50.4%);opacity:.7"></i></div>'
               f'<div class=card style="height:250px;margin-top:14px;background:#0E0B12;position:relative"><img src="{U(DS/(c+"-frente.png"))}" style="position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px);object-fit:contain;opacity:.9"></div>'
               f'<div style="margin-top:10px;font-family:K;font-size:16px;color:rgba(237,231,242,.7)">✕ Combinação {c} · versão anterior</div></div>' for c in "ABC") + "</div>")
+# ===== Opção 4: bolha rabiscada e letra de caderno (frente + costas, mesma modelo e mesmo fundo) =====
+O4 = AQUI / "opcao4"; O4F = O4 / "final"; O4M = O4 / "mockups"
+O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, com coroa, capelo e estrelinhas. Na frente, Terceirão inteiro; nas costas, Ter / cei / rão empilhado.",
+        "TERCEIRAO-inteira", "TERCEIRAO-empilhada"),
+       ("2", "Bolha<br><em>com frases.</em>", "A mesma letra de bolha, agora com “see you next year” e “OR NOT !!!” escritos à mão, na frente e nas costas.",
+        "TERCEIRAO-frases", "TERCEIRAO-empilhada-frases"),
+       ("3", "Letra de<br><em>caderno.</em>", "Contorno, hachura e sombra 3D, como desenho na capa do caderno. Terceirão inteiro na frente e empilhado nas costas.",
+        "CADERNO-inteira", "CADERNO-empilhada")]
+pag(bloco("Opção 4", "Feito<br><em>à mão.</em>", "Letras rabiscadas como desenho de caderno, com coroa, capelo e estrelinhas, em roxo #996BB3. Três combinações de frente + costas.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
+LBL = 'position:absolute;font-family:K;font-size:16px;color:rgba(237,231,242,.6)'
+for n, h2, t, fr, co in O4C:
+    pag(bloco(f"Opção 4 · Combinação {n}", h2, t, w=540, y=280)
+        + foto(U(O4F/f"{fr}-transparente.png"), 700, 130, 640, 820, "contain", 50, "#0E0B12")
+        + foto(U(O4F/f"{co}-transparente.png"), 1370, 130, 440, 820, "contain", 40, "#0E0B12")
+        + f'<div style="{LBL};left:700px;top:965px">FRENTE</div><div style="{LBL};left:1370px;top:965px">COSTAS</div>')
+    pag(bloco(f"Opção 4 · Combinação {n}", "No<br><em>moletom.</em>", "Frente e costas no moletom preto, com a estampa em roxo #996BB3.", w=440, y=300)
+        + foto(U(O4M/f"combo-{n}-frente.jpg"), 600, 150, 595, 793, "cover", 0)
+        + foto(U(O4M/f"combo-{n}-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
+        + f'<div style="{LBL};left:600px;top:962px">FRENTE</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
 pag(f'<img src="{U(FE/"prancheta-votacao.png")}" style="position:absolute;left:50%;top:80px;transform:translateX(-50%);height:900px;width:auto;border-radius:20px">')
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),

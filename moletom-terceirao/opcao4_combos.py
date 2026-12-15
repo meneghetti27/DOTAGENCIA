@@ -1,0 +1,25 @@
+"""Opção 4 — 3 combinações FRENTE + COSTAS (pedido do dono), todas com o MESMO fundo e a mesma modelo:
+  1) frente W02 (inteira, sem frases)       · costas W03 (empilhada, sem frases)
+  2) frente W01 (inteira, com frases)       · costas W04 (empilhada, com frases)
+  3) frente V01 (caderno inteira)           · costas T05 (caderno empilhada)
+Fotos: estudio-2 (costas, seedream) e frente-1 (mesma sessão, editada no gemini-3-pro-image a partir da estudio-2).
+Saída: opcao4/mockups/combo-N-frente.jpg, combo-N-costas.jpg e combo-N.jpg (lado a lado)."""
+from PIL import Image
+from opcao4_mockups import aplica, OUT
+
+FRENTE = ("frente-1-1536.png", 770, 800)    # centro x, topo (abaixo do decote em V), coords 1536x2048
+COSTAS = ("estudio-2.png", 772, 1000)       # centro x, topo (abaixo da ponta do capuz)
+COMBOS = [
+    (1, "TERCEIRAO-inteira-transparente.png", 600, "TERCEIRAO-empilhada-transparente.png", 520),
+    (2, "TERCEIRAO-frases-transparente.png", 580, "TERCEIRAO-empilhada-frases-transparente.png", 540),
+    (3, "CADERNO-inteira-transparente.png", 600, "CADERNO-empilhada-transparente.png", 450),
+]
+if __name__ == "__main__":
+    for n, af, lf, ac, lc in COMBOS:
+        f = aplica(FRENTE[0], af, FRENTE[1], FRENTE[2], lf)
+        c = aplica(COSTAS[0], ac, COSTAS[1], COSTAS[2], lc)
+        f.save(OUT / f"combo-{n}-frente.jpg", quality=93); c.save(OUT / f"combo-{n}-costas.jpg", quality=93)
+        h = 2048; f2 = f.resize((1536, h), Image.LANCZOS); c2 = c.resize((1536, h), Image.LANCZOS)
+        lado = Image.new("RGB", (3072, h)); lado.paste(f2, (0, 0)); lado.paste(c2, (1536, 0))
+        lado.save(OUT / f"combo-{n}.jpg", quality=92)
+        print("combo", n)

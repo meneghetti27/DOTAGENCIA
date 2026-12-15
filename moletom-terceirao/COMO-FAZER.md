@@ -248,3 +248,11 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - **Mockups opção 4** (`python3 opcao4_mockups.py` → `opcao4/mockups/`): foto de moletom preto LISO gerada no ElevenLabs
   (`bytedance-seedream-5-pro`, 3:4, 1536×2048, 818 créditos cada) + estampa aplicada em código (relevo, sombra, textura do tecido
   por cima da tinta). Fotos em `opcao4/mockups/fotos/` (estúdio cinza, rua à noite, pátio de escola).
+- **Combinações da opção 4 (dono, 15/12)**: 1) frente W02 (inteira) + costas W03 (empilhada), sem frases · 2) frente W01 + costas W04, com frases ·
+  3) frente V01 (caderno inteira) + costas T05 (caderno empilhada). **Inteira/extensa sempre na FRENTE, empilhada nas COSTAS.**
+- **Mockups de combinação: MESMO fundo e MESMA modelo em todos** (dono reprovou fundos diferentes). `python3 opcao4_combos.py`:
+  costas = `estudio-2.png`; frente = `frente-1-1536.png` (editada da estudio-2 no `gemini-3-pro-image`, 3:4, ~1830 créditos cada, tom do fundo igualado).
+  Frente: centro 770, topo 800 (abaixo do decote), ~600 px. Costas: centro 772, topo 1000, 450–540 px.
+- Artes novas em #996BB3: `TERCEIRAO-empilhada-frases` (W04), `CADERNO-inteira` (V01), `CADERNO-empilhada` (T05).
+- **Opção 4 no brand book** (`brandbook_v4.py`, agora 48 págs): abertura "Feito à mão." + por combinação 1 pág. de arte (frente/costas)
+  e 1 pág. de moletom (frente e costas em cartões separados: lado a lado colado mostrava a emenda). Fica antes da prancheta e do "Obrigado".
