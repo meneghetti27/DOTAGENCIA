@@ -61,6 +61,7 @@ URL e senha estão no Drive em `PLAGIO POSTS / _config claude (nao apagar).txt` 
   da capa, `--inteira` (fundo branco, some na moldura). Cor de destaque: roxo 260-330, vermelho 340-20, amarelo 42-65.
   Se a **pele** pegar a cor de destaque (vermelho em braço/rosto, manchas), use `--sat 0.55` (saturação mínima) e uma faixa mais larga
   (ex.: `--acento 330-12 --sat 0.55 --contraste 1.1`): pega a roupa inteira sem buracos e deixa a pele em P&B.
+- Foto colorida "mais viva" (pedido do dono em foto de festa): `python3 plagio/viva.py FOTO SAIDA 1.35` e depois `enquadrar.py SAIDA --cor`.
 
 ## Agendar (Claude no Chrome, um PDF só)
 `plagio/gerar_pdf_fila.py` gera um PDF com a fila inteira (instruções + 1 página por post com imagem, link do JPG no Drive e legenda).
