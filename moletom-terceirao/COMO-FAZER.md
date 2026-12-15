@@ -227,3 +227,9 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Versão aprovada 07/12 (`final-escolhas/gerar_final.py`): A = G06 (lilás + borda branca); B = costas com ’27 no acabamento do logo (7 da fonte é menor: scale 1.2 + translateY .07em); C = costas Terceirão/2027 reto Satisfy + capelo, redondo com 2027 e capelo com diploma. Anteriores em `final-escolhas/descartadas/` e numa página do brand book. Prancheta de votação na penúltima página. Brand book 41 págs.
 - Opção 4 (14/12): código não chegou no nível das refs rabiscadas (dono: "nada a ver"). Gerado no Canva (generate-image com a ref como imagem): junto = media MAHdvTCQEXg, sílabas = MAHdvaTWl1g (1184x1280 no Canva; aqui só miniatura em opcao4/canva/).
 - Só a arte, sem moletom (dono: "não quero moletom, quero a arte"): junto MAHdvc4HU3s, sílabas MAHdvYRzWUc.
+
+### Opção 4 — método que chegou "igual à referência" (dez/2026)
+- Subir a referência do dono para o repositório (público) e anexar na ElevenLabs com `creative_attach_reference_file` (URL raw do GitHub).
+- `creative_edit_image` com **gpt-image-2.5-sunburst** ligado à referência: "extrair só a estampa, plana, fundo preto,
+  manter letra e desenhos IGUAIS, tirar textos em inglês e o coração, adicionar 2027 no mesmo traço, lilás #A77BDB".
+- Resultado: `opcao4/eleven2/R01–R04` (palavra inteira) e `R05–R08` (sílabas TER/CEI/RÃO). ~250 créditos por imagem.
