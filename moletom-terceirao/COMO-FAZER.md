@@ -240,3 +240,5 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Rodada 4 (dono escolheu T05 = caderno): `opcao4/eleven5/` V01–V02 palavra inteira, V03–V04 inteira + frases em inglês
   (see you next year / OR NOT !!! / coração), U09–U10 empilhada + frases. Partir da S01 (layout) + T05 (letra).
   ⚠️ Usar 2 referências com a foto do moletom gerou 8 imagens estragadas (brilho roxo estourado): mandar "no glow, no haze".
+- Rodada 5 (dono: "frases gringas com a outra fonte, a de caderno sem frases"): `opcao4/eleven6/` W01–W02 bolha rabiscada inteira + frases,
+  W03–W04 empilhada + frases. Conjunto atual: `opcao4/conjunto-final.jpg` (V01, T05, W01, W03).
