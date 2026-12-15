@@ -182,37 +182,61 @@ O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, 
         "TERCEIRAO-frases", "TERCEIRAO-empilhada-frases"),
        ("3", "Letra de<br><em>caderno.</em>", "Contorno, hachura e sombra 3D, como desenho na capa do caderno. Terceirão inteiro na frente e empilhado nas costas.",
         "CADERNO-inteira", "CADERNO-empilhada")]
-pag(bloco("Opção 4", "Feito<br><em>à mão.</em>", "Letras rabiscadas como desenho de caderno, com coroa, capelo e estrelinhas, em roxo #996BB3. Três combinações de frente + costas.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
-LBL = 'position:absolute;font-family:K;font-size:16px;color:rgba(237,231,242,.6)'
-for n, h2, t, fr, co in O4C:
-    pag(bloco(f"Opção 4 · Combinação {n}", h2, t, w=540, y=280)
-        + foto(U(O4F/f"{fr}-transparente.png"), 700, 130, 640, 820, "contain", 50, "#0E0B12")
-        + foto(U(O4F/f"{co}-transparente.png"), 1370, 130, 440, 820, "contain", 40, "#0E0B12")
-        + f'<div style="{LBL};left:700px;top:965px">FRENTE</div><div style="{LBL};left:1370px;top:965px">COSTAS</div>')
-    pag(bloco(f"Opção 4 · Combinação {n}", "No<br><em>moletom.</em>", ("Brasão pequeno no peito e arte grande nas costas, em roxo #996BB3." if n == "1" else "Frente e costas no moletom preto, com a estampa em roxo #996BB3."), w=440, y=300)
-        + foto(U(O4M/f"combo-{n}-frente.jpg"), 600, 150, 595, 793, "cover", 0)
-        + foto(U(O4M/f"combo-{n}-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
-        + f'<div style="{LBL};left:600px;top:962px">FRENTE</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
-    pag(bloco(f"Opção 4 · Combinação {n}", "De<br><em>perto.</em>", "Zoom na estampa: o traço rabiscado em roxo #996BB3 sobre a trama do moletom preto.", w=440, y=300)
-        + foto(U(O4M/f"combo-{n}-close-frente.jpg"), 600, 150, 595, 793, "cover", 0)
-        + foto(U(O4M/f"combo-{n}-close-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
-        + f'<div style="{LBL};left:600px;top:962px">{"BRASÃO NO PEITO" if n == "1" else "FRENTE"}</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
+def opcao4(abertura=True):
+    if abertura:
+        pag(bloco("Opção 4", "Feito<br><em>à mão.</em>", "Letras rabiscadas como desenho de caderno, com coroa, capelo e estrelinhas, em roxo #996BB3. Três combinações de frente + costas.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
+    LBL = 'position:absolute;font-family:K;font-size:16px;color:rgba(237,231,242,.6)'
+    for n, h2, t, fr, co in O4C:
+        pag(bloco(f"Opção 4 · Combinação {n}", h2, t, w=540, y=280)
+            + foto(U(O4F/f"{fr}-transparente.png"), 700, 130, 640, 820, "contain", 50, "#0E0B12")
+            + foto(U(O4F/f"{co}-transparente.png"), 1370, 130, 440, 820, "contain", 40, "#0E0B12")
+            + f'<div style="{LBL};left:700px;top:965px">FRENTE</div><div style="{LBL};left:1370px;top:965px">COSTAS</div>')
+        pag(bloco(f"Opção 4 · Combinação {n}", "No<br><em>moletom.</em>", ("Brasão pequeno no peito e arte grande nas costas, em roxo #996BB3." if n == "1" else "Frente e costas no moletom preto, com a estampa em roxo #996BB3."), w=440, y=300)
+            + foto(U(O4M/f"combo-{n}-frente.jpg"), 600, 150, 595, 793, "cover", 0)
+            + foto(U(O4M/f"combo-{n}-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
+            + f'<div style="{LBL};left:600px;top:962px">FRENTE</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
+        pag(bloco(f"Opção 4 · Combinação {n}", "De<br><em>perto.</em>", "Zoom na estampa: o traço rabiscado em roxo #996BB3 sobre a trama do moletom preto.", w=440, y=300)
+            + foto(U(O4M/f"combo-{n}-close-frente.jpg"), 600, 150, 595, 793, "cover", 0)
+            + foto(U(O4M/f"combo-{n}-close-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
+            + f'<div style="{LBL};left:600px;top:962px">{"BRASÃO NO PEITO" if n == "1" else "FRENTE"}</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
+
+
+opcao4()
 pag(f'<img src="{U(FE/"prancheta-votacao.png")}" style="position:absolute;left:50%;top:80px;transform:translateX(-50%);height:900px;width:auto;border-radius:20px">')
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),
     flt=f'<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>' + flt(T27, 1080, 200, 700, -6))
 
-html = f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body>{''.join(pags)}</body></html>"
-h = F / "_bb4.html"; h.write_text(html)
-# PDF montado a partir de imagens de cada página: sem os riscos/retângulos que o PDF vetorial gerava com blur e sombra
-OUTP = F / "_paginas"; OUTP.mkdir(exist_ok=True)
-js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
-      "const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1.5});"
-      "await p.goto('file://'+process.argv[1]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1500);"
-      "const els=await p.$$('.p');for(let i=0;i<els.length;i++){await els[i].screenshot({path:process.argv[2]+'/p'+String(i+1).padStart(2,'0')+'.png'});}"
-      "await b.close();})()")
-subprocess.run(["node", "-e", js, str(h.resolve()), str(OUTP)], check=True)
-from PIL import Image as _I
-ims = [_I.open(f).convert("RGB") for f in sorted(OUTP.glob("p*.png"))[:len(pags)]]
-ims[0].save(F / "terceirao-2027-brandbook.pdf", save_all=True, append_images=ims[1:], resolution=144, quality=92)
-print("ok", len(pags), "páginas")
+
+
+def render(paginas, pasta, nome):
+    html = f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body>{''.join(paginas)}</body></html>"
+    h = F / f"_{pasta}.html"; h.write_text(html)
+    # PDF montado a partir de imagens de cada página: sem os riscos/retângulos que o PDF vetorial gerava com blur e sombra
+    OUTP = F / pasta; OUTP.mkdir(exist_ok=True)
+    for old in OUTP.glob("p*.png"): old.unlink()
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
+          "const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1.5});"
+          "await p.goto('file://'+process.argv[1]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1500);"
+          "const els=await p.$$('.p');for(let i=0;i<els.length;i++){await els[i].screenshot({path:process.argv[2]+'/p'+String(i+1).padStart(2,'0')+'.png'});}"
+          "await b.close();})()")
+    subprocess.run(["node", "-e", js, str(h.resolve()), str(OUTP)], check=True)
+    from PIL import Image as _I
+    ims = [_I.open(f).convert("RGB") for f in sorted(OUTP.glob("p*.png"))[:len(paginas)]]
+    ims[0].save(F / nome, save_all=True, append_images=ims[1:], resolution=144, quality=92)
+    print("ok", nome, len(paginas), "páginas")
+
+
+render(pags, "_paginas", "terceirao-2027-brandbook.pdf")
+
+# ===== PDF separado só com a parte nova (opção 4, desenvolvida desde 09/12) =====
+pags = []
+EMP = U(AQUI / "opcao4/final/TERCEIRAO-empilhada-transparente.png")
+pag(bloco("Nova opção · desenvolvida desde 09/12", "Nova<br><em>opção.</em>",
+          "Letras rabiscadas à mão em roxo #996BB3, com coroa, capelo e estrelinhas. Três combinações de frente + costas, cada uma com arte, moletom e zoom da estampa.", y=300, w=820),
+    flt='<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>'
+        + flt(EMP, 1200, 140, 470, -4))
+opcao4(abertura=False)
+pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),
+    flt=f'<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>' + flt(T27, 1080, 200, 700, -6))
+render(pags, "_paginas-nova-opcao", "terceirao-2027-nova-opcao-desde-09-12.pdf")

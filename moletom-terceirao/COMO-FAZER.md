@@ -260,3 +260,6 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - **Closes "de perto"** (pedido do dono: "imagem de zoom aproximado do gráfico no moletom"): `opcao4_combos.py` também gera
   `combo-N-close-frente/costas.jpg` (recorte 3:4 em volta da tinta roxa, achada pela cor; brasão com recorte mínimo de 900 px).
   No brand book: página "De perto." depois de cada mockup. Brand book agora **51 págs** (opção 4 = págs. 40–49).
+- **PDF separado da parte nova** ("nova opção desenvolvida desde 09/12"): `brandbook_v4.py` agora gera os 2 PDFs —
+  `final/terceirao-2027-brandbook.pdf` (completo, 51 págs) e `final/terceirao-2027-nova-opcao-desde-09-12.pdf` (11 págs: capa "Nova opção." +
+  as 9 páginas da opção 4 + "Obrigado", numeração própria). Páginas da opção 4 ficam na função `opcao4()`.
