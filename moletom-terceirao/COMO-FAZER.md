@@ -243,3 +243,8 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Rodada 5 (dono: "frases gringas com a outra fonte, a de caderno sem frases"): `opcao4/eleven6/` W01–W02 bolha rabiscada inteira + frases,
   W03–W04 empilhada + frases. Conjunto atual: `opcao4/conjunto-final.jpg` (V01, T05, W01, W03).
   Dono escolheu W02 e W03 SEM as frases: `W02-sem-frases.png` / `W03-sem-frases.png` (frases apagadas em código por componente, resto idêntico).
+- **Arte final opção 4** (`opcao4/final/`): `TERCEIRAO-inteira` (W02 sem frases), `TERCEIRAO-empilhada` (W03 sem frases),
+  `TERCEIRAO-frases` (W01) — transparente + fundo preto, 1 cor **#996BB3 exato** (mesmo roxo das outras artes), ampliado 3×.
+- **Mockups opção 4** (`python3 opcao4_mockups.py` → `opcao4/mockups/`): foto de moletom preto LISO gerada no ElevenLabs
+  (`bytedance-seedream-5-pro`, 3:4, 1536×2048, 818 créditos cada) + estampa aplicada em código (relevo, sombra, textura do tecido
+  por cima da tinta). Fotos em `opcao4/mockups/fotos/` (estúdio cinza, rua à noite, pátio de escola).
