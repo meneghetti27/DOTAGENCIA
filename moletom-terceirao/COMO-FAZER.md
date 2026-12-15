@@ -257,3 +257,6 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - Artes novas em #996BB3: `TERCEIRAO-empilhada-frases` (W04), `CADERNO-inteira` (V01), `CADERNO-empilhada` (T05).
 - **Opção 4 no brand book** (`brandbook_v4.py`, agora 48 págs): abertura "Feito à mão." + por combinação 1 pág. de arte (frente/costas)
   e 1 pág. de moletom (frente e costas em cartões separados: lado a lado colado mostrava a emenda). Fica antes da prancheta e do "Obrigado".
+- **Closes "de perto"** (pedido do dono: "imagem de zoom aproximado do gráfico no moletom"): `opcao4_combos.py` também gera
+  `combo-N-close-frente/costas.jpg` (recorte 3:4 em volta da tinta roxa, achada pela cor; brasão com recorte mínimo de 900 px).
+  No brand book: página "De perto." depois de cada mockup. Brand book agora **51 págs** (opção 4 = págs. 40–49).

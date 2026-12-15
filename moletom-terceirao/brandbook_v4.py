@@ -193,6 +193,10 @@ for n, h2, t, fr, co in O4C:
         + foto(U(O4M/f"combo-{n}-frente.jpg"), 600, 150, 595, 793, "cover", 0)
         + foto(U(O4M/f"combo-{n}-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
         + f'<div style="{LBL};left:600px;top:962px">FRENTE</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
+    pag(bloco(f"Opção 4 · Combinação {n}", "De<br><em>perto.</em>", "Zoom na estampa: o traço rabiscado em roxo #996BB3 sobre a trama do moletom preto.", w=440, y=300)
+        + foto(U(O4M/f"combo-{n}-close-frente.jpg"), 600, 150, 595, 793, "cover", 0)
+        + foto(U(O4M/f"combo-{n}-close-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
+        + f'<div style="{LBL};left:600px;top:962px">{"BRASÃO NO PEITO" if n == "1" else "FRENTE"}</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')
 pag(f'<img src="{U(FE/"prancheta-votacao.png")}" style="position:absolute;left:50%;top:80px;transform:translateX(-50%);height:900px;width:auto;border-radius:20px">')
 # fim
 pag(bloco("Turma 2027", "Obrigado<br><em>pela atenção.</em>", "Colégio Mãe de Deus · Terceirão 2027. Até o último sinal.", "@terceirao.mdd", y=360, w=860),

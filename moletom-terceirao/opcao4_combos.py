@@ -24,3 +24,27 @@ if __name__ == "__main__":
         lado = Image.new("RGB", (3072, h)); lado.paste(f2, (0, 0)); lado.paste(c2, (1536, 0))
         lado.save(OUT / f"combo-{n}.jpg", quality=92)
         print("combo", n)
+
+
+# ---- closes (zoom na estampa): recorte 3:4 em volta da arte, achada pela cor roxa da tinta ----
+import numpy as np
+from opcao4_mockups import FOT, K
+
+
+def close(mock, foto, minw, folga=0.16):
+    a = np.asarray(mock).astype(int); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    d = (b - g > 30) & (r - g > 15)                                   # tinta roxa
+    ys, xs = np.nonzero(d)
+    x0, x1 = np.percentile(xs, [0.2, 99.8]); y0, y1 = np.percentile(ys, [0.2, 99.8])
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    w = max((x1 - x0) * (1 + 2 * folga), (y1 - y0) * (1 + 2 * folga) * 3 / 4, minw); h = w * 4 / 3
+    cx = min(max(cx, w / 2), mock.width - w / 2); cy = min(max(cy, h / 2), mock.height - h / 2)
+    return mock.crop((int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))).resize((1500, 2000), Image.LANCZOS)
+
+
+if __name__ == "__main__":
+    for n, *_ in COMBOS:
+        f = Image.open(OUT / f"combo-{n}-frente.jpg"); c = Image.open(OUT / f"combo-{n}-costas.jpg")
+        close(f, FRENTE[0], 900 if n == 1 else 0).save(OUT / f"combo-{n}-close-frente.jpg", quality=93)
+        close(c, COSTAS[0], 0).save(OUT / f"combo-{n}-close-costas.jpg", quality=93)
+        print("close", n)
