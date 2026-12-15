@@ -9,15 +9,16 @@ from opcao4_mockups import aplica, OUT
 
 FRENTE = ("frente-1-1536.png", 770, 800)    # centro x, topo (abaixo do decote em V), coords 1536x2048
 COSTAS = ("estudio-2.png", 772, 1000)       # centro x, topo (abaixo da ponta do capuz)
-COMBOS = [
-    (1, "TERCEIRAO-inteira-transparente.png", 600, "TERCEIRAO-empilhada-transparente.png", 520),
-    (2, "TERCEIRAO-frases-transparente.png", 580, "TERCEIRAO-empilhada-frases-transparente.png", 540),
-    (3, "CADERNO-inteira-transparente.png", 600, "CADERNO-empilhada-transparente.png", 450),
+COSTAS_TOPO = 935                           # logo abaixo da ponta do capuz (dono: "mais pra cima")
+COMBOS = [  # n, arte frente, largura, centro x frente, topo frente, arte costas, largura costas
+    (1, "TERCEIRAO-inteira-transparente.png", 210, 975, 880, "TERCEIRAO-empilhada-transparente.png", 500),   # brasão no peito (lado direito de quem olha)
+    (2, "TERCEIRAO-frases-transparente.png", 470, 770, 830, "TERCEIRAO-empilhada-frases-transparente.png", 520),
+    (3, "CADERNO-inteira-transparente.png", 470, 770, 830, "CADERNO-empilhada-transparente.png", 430),
 ]
 if __name__ == "__main__":
-    for n, af, lf, ac, lc in COMBOS:
-        f = aplica(FRENTE[0], af, FRENTE[1], FRENTE[2], lf)
-        c = aplica(COSTAS[0], ac, COSTAS[1], COSTAS[2], lc)
+    for n, af, lf, fx, fy, ac, lc in COMBOS:
+        f = aplica(FRENTE[0], af, fx, fy, lf)
+        c = aplica(COSTAS[0], ac, COSTAS[1], COSTAS_TOPO, lc)
         f.save(OUT / f"combo-{n}-frente.jpg", quality=93); c.save(OUT / f"combo-{n}-costas.jpg", quality=93)
         h = 2048; f2 = f.resize((1536, h), Image.LANCZOS); c2 = c.resize((1536, h), Image.LANCZOS)
         lado = Image.new("RGB", (3072, h)); lado.paste(f2, (0, 0)); lado.paste(c2, (1536, 0))

@@ -176,7 +176,7 @@ pag(bloco("Histórico", "Versões<br><em>descartadas.</em>", "Como cada combina�
               f'<div style="margin-top:10px;font-family:K;font-size:16px;color:rgba(237,231,242,.7)">✕ Combinação {c} · versão anterior</div></div>' for c in "ABC") + "</div>")
 # ===== Opção 4: bolha rabiscada e letra de caderno (frente + costas, mesma modelo e mesmo fundo) =====
 O4 = AQUI / "opcao4"; O4F = O4 / "final"; O4M = O4 / "mockups"
-O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, com coroa, capelo e estrelinhas. Na frente, Terceirão inteiro; nas costas, Ter / cei / rão empilhado.",
+O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, com coroa, capelo e estrelinhas. Na frente, Terceirão pequeno no peito, como brasão de time; nas costas, Ter / cei / rão empilhado.",
         "TERCEIRAO-inteira", "TERCEIRAO-empilhada"),
        ("2", "Bolha<br><em>com frases.</em>", "A mesma letra de bolha, agora com “see you next year” e “OR NOT !!!” escritos à mão, na frente e nas costas.",
         "TERCEIRAO-frases", "TERCEIRAO-empilhada-frases"),
@@ -189,7 +189,7 @@ for n, h2, t, fr, co in O4C:
         + foto(U(O4F/f"{fr}-transparente.png"), 700, 130, 640, 820, "contain", 50, "#0E0B12")
         + foto(U(O4F/f"{co}-transparente.png"), 1370, 130, 440, 820, "contain", 40, "#0E0B12")
         + f'<div style="{LBL};left:700px;top:965px">FRENTE</div><div style="{LBL};left:1370px;top:965px">COSTAS</div>')
-    pag(bloco(f"Opção 4 · Combinação {n}", "No<br><em>moletom.</em>", "Frente e costas no moletom preto, com a estampa em roxo #996BB3.", w=440, y=300)
+    pag(bloco(f"Opção 4 · Combinação {n}", "No<br><em>moletom.</em>", ("Brasão pequeno no peito e arte grande nas costas, em roxo #996BB3." if n == "1" else "Frente e costas no moletom preto, com a estampa em roxo #996BB3."), w=440, y=300)
         + foto(U(O4M/f"combo-{n}-frente.jpg"), 600, 150, 595, 793, "cover", 0)
         + foto(U(O4M/f"combo-{n}-costas.jpg"), 1215, 150, 595, 793, "cover", 0)
         + f'<div style="{LBL};left:600px;top:962px">FRENTE</div><div style="{LBL};left:1215px;top:962px">COSTAS</div>')

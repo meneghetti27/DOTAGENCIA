@@ -252,7 +252,8 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   3) frente V01 (caderno inteira) + costas T05 (caderno empilhada). **Inteira/extensa sempre na FRENTE, empilhada nas COSTAS.**
 - **Mockups de combinação: MESMO fundo e MESMA modelo em todos** (dono reprovou fundos diferentes). `python3 opcao4_combos.py`:
   costas = `estudio-2.png`; frente = `frente-1-1536.png` (editada da estudio-2 no `gemini-3-pro-image`, 3:4, ~1830 créditos cada, tom do fundo igualado).
-  Frente: centro 770, topo 800 (abaixo do decote), ~600 px. Costas: centro 772, topo 1000, 450–540 px.
+  Frente: centro 770, topo 830, ~470 px (dono: "frente menor"). Combo 1 = BRASÃO no peito (lado direito de quem olha): centro 975, topo 880, 210 px.
+  Costas: centro 772, topo 935 (logo abaixo da ponta do capuz, dono: "mais pra cima"), 430–520 px.
 - Artes novas em #996BB3: `TERCEIRAO-empilhada-frases` (W04), `CADERNO-inteira` (V01), `CADERNO-empilhada` (T05).
 - **Opção 4 no brand book** (`brandbook_v4.py`, agora 48 págs): abertura "Feito à mão." + por combinação 1 pág. de arte (frente/costas)
   e 1 pág. de moletom (frente e costas em cartões separados: lado a lado colado mostrava a emenda). Fica antes da prancheta e do "Obrigado".
