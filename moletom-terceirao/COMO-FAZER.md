@@ -237,3 +237,6 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   (recheio de rabisco de giz/canetão, contorno duplo tremido, 2027 em bolha rabiscada). Nunca usar costura tracejada.
 - Rodada 3 (dono escolheu S01 e S08; pediu 10 empilhadas com outra letra, mais feito à mão): `opcao4/eleven4/T01–T10`
   T01–02 caneta Posca · T03–04 bomb de grafite com escorrido · T05–06 caderno (contorno + hachura + sombra 3D) · T07–08 pincel seco · T09–10 giz de quadro.
+- Rodada 4 (dono escolheu T05 = caderno): `opcao4/eleven5/` V01–V02 palavra inteira, V03–V04 inteira + frases em inglês
+  (see you next year / OR NOT !!! / coração), U09–U10 empilhada + frases. Partir da S01 (layout) + T05 (letra).
+  ⚠️ Usar 2 referências com a foto do moletom gerou 8 imagens estragadas (brilho roxo estourado): mandar "no glow, no haze".
