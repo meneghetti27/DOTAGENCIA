@@ -233,3 +233,5 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - `creative_edit_image` com **gpt-image-2.5-sunburst** ligado à referência: "extrair só a estampa, plana, fundo preto,
   manter letra e desenhos IGUAIS, tirar textos em inglês e o coração, adicionar 2027 no mesmo traço, lilás #A77BDB".
 - Resultado: `opcao4/eleven2/R01–R04` (palavra inteira) e `R05–R08` (sílabas TER/CEI/RÃO). ~250 créditos por imagem.
+- Rodada 2 (dono: "tira o pontilhado, muda a fonte do 2027, mais cara de rabiscado"): edição da R01 e R07 → `opcao4/eleven3/S01–S08`
+  (recheio de rabisco de giz/canetão, contorno duplo tremido, 2027 em bolha rabiscada). Nunca usar costura tracejada.
