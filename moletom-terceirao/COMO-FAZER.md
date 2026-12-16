@@ -277,3 +277,6 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - **ESCOLHA FINAL (dono, 16/12)**: 07 (sem a estrelinha) · 17 · 20 · 36 · 43 · 53 (sem a estrelinha). Dict `ESCOLHA` em `opcao4_posicoes.py`
   grava essas versões direto em `opcao4/final/` (transparente + preto). ⚠️ NÃO rodar `opcao4_detalhes.py` depois: ele sobrescreve as finais.
   Ao apagar a estrelinha, apagar também os pedaços soltos dela (traço inteiro dentro da caixa da estrela + 60 px), senão sobra um arquinho.
+- **Prancheta de votação com a opção 4 (16/12)**: `python3 final-escolhas/prancheta_votacao.py` → 6 combinações em 2 linhas
+  (1 Groovy, 2 Bolha retrô, 3 Merch vintage; 4 Bolha rabiscada, 5 Bolha com frases, 6 Letra de caderno, com selo "Opção 4"),
+  cada uma com costas, frente e moletom. Depois `brandbook_v4.py` (pág. 50).
