@@ -176,7 +176,7 @@ pag(bloco("Histórico", "Versões<br><em>descartadas.</em>", "Como cada combina�
               f'<div style="margin-top:10px;font-family:K;font-size:16px;color:rgba(237,231,242,.7)">✕ Combinação {c} · versão anterior</div></div>' for c in "ABC") + "</div>")
 # ===== Opção 4: bolha rabiscada e letra de caderno (frente + costas, mesma modelo e mesmo fundo) =====
 O4 = AQUI / "opcao4"; O4F = O4 / "final"; O4M = O4 / "mockups"
-O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, com coroa, capelo e estrelinhas. Na frente, Terceirão pequeno no peito, como brasão de time; nas costas, Ter / cei / rão empilhado.",
+O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, com coroa, capelo, estrelinha e exclamação. Na frente, Terceirão pequeno no peito, como brasão de time; nas costas, Ter / cei / rão empilhado.",
         "TERCEIRAO-inteira", "TERCEIRAO-empilhada"),
        ("2", "Bolha<br><em>com frases.</em>", "A mesma letra de bolha, agora com “see you next year” e “OR NOT !!!” escritos à mão, na frente e nas costas.",
         "TERCEIRAO-frases", "TERCEIRAO-empilhada-frases"),
@@ -184,7 +184,7 @@ O4C = [("1", "Bolha<br><em>rabiscada.</em>", "Letra de bolha rabiscada à mão, 
         "CADERNO-inteira", "CADERNO-empilhada")]
 def opcao4(abertura=True):
     if abertura:
-        pag(bloco("Opção 4", "Feito<br><em>à mão.</em>", "Letras rabiscadas como desenho de caderno, com coroa, capelo e estrelinhas, em roxo #996BB3. Três combinações de frente + costas.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
+        pag(bloco("Opção 4", "Feito<br><em>à mão.</em>", "Letras rabiscadas como desenho de caderno, com coroa, capelo, estrelinha e exclamação, em roxo #996BB3. Três combinações de frente + costas.", y=260, w=1500).replace('class=h style="', 'class=h style="font-size:170px;line-height:.95;'))
     LBL = 'position:absolute;font-family:K;font-size:16px;color:rgba(237,231,242,.6)'
     for n, h2, t, fr, co in O4C:
         pag(bloco(f"Opção 4 · Combinação {n}", h2, t, w=540, y=280)
@@ -233,7 +233,7 @@ render(pags, "_paginas", "terceirao-2027-brandbook.pdf")
 pags = []
 EMP = U(AQUI / "opcao4/final/TERCEIRAO-empilhada-transparente.png")
 pag(bloco("Nova opção · desenvolvida desde 09/12", "Nova<br><em>opção.</em>",
-          "Letras rabiscadas à mão em roxo #996BB3, com coroa, capelo e estrelinhas. Três combinações de frente + costas, cada uma com arte, moletom e zoom da estampa.", y=300, w=820),
+          "Letras rabiscadas à mão em roxo #996BB3, com coroa, capelo, estrelinha e exclamação. Três combinações de frente + costas, cada uma com arte, moletom e zoom da estampa.", y=300, w=820),
     flt='<div style="position:absolute;right:140px;top:110px;width:780px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(153,107,179,.45),transparent 65%);filter:blur(30px)"></div>'
         + flt(EMP, 1200, 140, 470, -4))
 opcao4(abertura=False)
