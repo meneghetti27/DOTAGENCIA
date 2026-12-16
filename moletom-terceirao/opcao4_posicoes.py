@@ -13,7 +13,9 @@ src = open(spec.origin).read().split("for nome, (estilo, layout) in ARTES.items(
 ns = {"__file__": spec.origin}; exec(src, ns)
 EL, ARTES, estrelas = ns["EL"], ns["ARTES"], ns["estrelas"]
 F = Path(__file__).parent / "opcao4/final"; OUT = Path(__file__).parent / "opcao4/posicoes"; OUT.mkdir(exist_ok=True)
-MARGEM = 38  # folga mínima entre elemento e letra (px na arte ~2400)
+MARGEM = 38
+# escolhas do dono (16/12): número -> tira a estrelinha? Essas viram as artes finais em opcao4/final/
+ESCOLHA = {7: True, 17: False, 20: False, 36: False, 43: False, 53: True}  # folga mínima entre elemento e letra (px na arte ~2400)
 
 def escala(im, k): return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
 
@@ -53,7 +55,17 @@ for nome, (estilo, layout) in ARTES.items():
     cima = min(sts, key=lambda e: e["cy"]); comp = lab == cima["id"]
     s_arr = arr.copy(); s_arr[..., 3][~comp] = 0
     star = Image.fromarray(s_arr, "RGBA"); star = star.crop(star.getbbox())
-    for st in sts: arr[..., 3][lab == st["id"]] = 0
+    for st in sts:  # apaga a estrelinha + o contorno suave em volta (sem tocar nas letras vizinhas)
+        reg = ndi.binary_dilation(lab == st["id"], iterations=10) & ((lab == 0) | (lab == st["id"]))
+        arr[..., 3][reg] = 0
+    # pedaços soltos da estrelinha (traço que não encostava nela): tudo que estiver INTEIRO dentro da caixa dela + 60 px
+    lab0, _ = ndi.label(arr[..., 3] > 8)
+    objs = ndi.find_objects(lab0)
+    for st in sts:
+        ys, xs = np.nonzero(lab == st["id"]); x0, x1, y0, y1 = xs.min() - 60, xs.max() + 60, ys.min() - 60, ys.max() + 60
+        for j, o in enumerate(objs):
+            if o and o[1].start >= x0 and o[1].stop <= x1 and o[0].start >= y0 and o[0].stop <= y1:
+                arr[..., 3][o][lab0[o] == j + 1] = 0
     base = Image.fromarray(arr, "RGBA"); mask = arr[..., 3] > 30
     W, H = base.size
     k = 1.0 if layout == "inteira" else 0.8
@@ -64,6 +76,7 @@ for nome, (estilo, layout) in ARTES.items():
         n += 1; art = base.copy(); ocup = np.zeros(mask.shape, bool)
         for lugar, chave in ((ve, tipo), (vs, "s")):
             el = els[chave]
+            if chave == "s" and ESCOLHA.get(n): continue  # escolhida "sem o brilhinho"
             if chave != "s":
                 lado = 1 if A[lugar][0] > .5 else -1
                 el = el.rotate(8 * lado, resample=Image.BICUBIC, expand=True)
@@ -77,6 +90,8 @@ for nome, (estilo, layout) in ARTES.items():
             ocup[max(y, 0):y + el.height, max(x, 0):x + el.width] = True
         preto = Image.new("RGB", (W + 240, H + 240)); preto.paste(art, (120, 120), art)
         preto.save(OUT / f"{n:02d}.png")
+        if n in ESCOLHA:
+            art.save(F / f"{nome}-transparente.png"); preto.save(F / f"{nome}-preto.png"); print("  final:", n, nome)
         t = preto.copy(); t.thumbnail((620, 620)); c = Image.new("RGB", (660, 720), (0, 0, 0))
         c.paste(t, ((660 - t.width) // 2, 80 + (620 - t.height) // 2))
         ImageDraw.Draw(c).text((20, 10), f"{n:02d}", fill=(255, 214, 80), font=fonte); tiles.append(c)

@@ -274,3 +274,6 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   → `opcao4/posicoes/01–54.png` + `folha-<arte>.jpg` (9 por arte: 01–09 TERCEIRÃO inteira, 10–18 com frases, 19–27 empilhada,
   28–36 empilhada com frases, 37–45 CADERNO inteira, 46–54 CADERNO empilhada). 1 estrelinha + 1 exclamação (! ou !!),
   cada uma no ponto LIVRE mais perto do alvo, com folga de 38 px das letras (nunca encostar). Dono escolhe 1 de cada arte.
+- **ESCOLHA FINAL (dono, 16/12)**: 07 (sem a estrelinha) · 17 · 20 · 36 · 43 · 53 (sem a estrelinha). Dict `ESCOLHA` em `opcao4_posicoes.py`
+  grava essas versões direto em `opcao4/final/` (transparente + preto). ⚠️ NÃO rodar `opcao4_detalhes.py` depois: ele sobrescreve as finais.
+  Ao apagar a estrelinha, apagar também os pedaços soltos dela (traço inteiro dentro da caixa da estrela + 60 px), senão sobra um arquinho.
