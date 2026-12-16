@@ -270,3 +270,7 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   ("não tá legal esses 3 riscos nem o risco debaixo"): nessas posições só apaga a estrelinha. Exclamação inclinada pro outro lado (ROT +8).
   Depois `opcao4_combos.py` e `brandbook_v4.py`.
   Sempre mandar a imagem das artes pro dono ANTES de montar o PDF.
+- **54 posições pra escolher (dono: "não dá pra ficar em cima da letra... faz tipo 50 versões, bota número")**: `python3 opcao4_posicoes.py`
+  → `opcao4/posicoes/01–54.png` + `folha-<arte>.jpg` (9 por arte: 01–09 TERCEIRÃO inteira, 10–18 com frases, 19–27 empilhada,
+  28–36 empilhada com frases, 37–45 CADERNO inteira, 46–54 CADERNO empilhada). 1 estrelinha + 1 exclamação (! ou !!),
+  cada uma no ponto LIVRE mais perto do alvo, com folga de 38 px das letras (nunca encostar). Dono escolhe 1 de cada arte.
