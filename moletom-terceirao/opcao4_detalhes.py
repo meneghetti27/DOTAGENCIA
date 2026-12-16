@@ -42,7 +42,8 @@ ARTES = {
     "CADERNO-inteira": ("caderno", "inteira"), "CADERNO-empilhada": ("caderno", "empilhada"),
 }
 ESC = dict(ex=1.45, um=1.45, mov=1.6, bum=2.0)
-ROT = dict(ex=-8, um=-8, mov=8, bum=0)
+ROT = dict(ex=8, um=8, mov=8, bum=0)  # dono: exclamação estava virada pro lado errado
+SEM = {"mov", "bum"}  # dono: "não tá legal esses 3 riscos nem o risco debaixo" -> só apagar a estrelinha
 
 def papel(st, todas, layout, W):
     cima = min(todas, key=lambda e: e["cy"])
@@ -67,6 +68,7 @@ for nome, (estilo, layout) in ARTES.items():
     for st in sts:
         p = papel(st, sts, layout, base.width)
         if p is None: continue
+        if p in SEM: continue
         el = EL[estilo][p]; k = ESC[p] * (1.0 if estilo == "bolha" else 1.05)
         el = el.resize((round(el.width * k), round(el.height * k)), Image.LANCZOS)
         rot = ROT[p] * (1 if st["cx"] > base.width / 2 else -1) if p != "mov" else (-4 if st["cx"] < base.width / 2 else 4)

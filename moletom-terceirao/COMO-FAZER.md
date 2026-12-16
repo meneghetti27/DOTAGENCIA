@@ -267,5 +267,5 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
   `opcao4/final/antes-estrelas/`, apaga as estrelinhas por componente e deixa só a de cima. No lugar entram elementos recortados das
   folhas `opcao4/eleven7/X1.png` (traço bolha) e `Y1.png` (traço caderno), geradas no ElevenLabs (gpt-image-2.5-sunburst com a arte
   como referência, 433 créditos cada): inteira = movimento à esquerda, estouro embaixo à esquerda, **!!** ao lado do 2027;
-  empilhada = **!** alto ao lado do TER, movimento embaixo à esquerda, estouro embaixo à direita. Depois `opcao4_combos.py` e `brandbook_v4.py`.
+  Depois `opcao4_combos.py` e `brandbook_v4.py`.
   Sempre mandar a imagem das artes pro dono ANTES de montar o PDF.
