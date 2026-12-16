@@ -266,6 +266,7 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - **Estrelinhas → exclamação e movimento (dono, 16/12: "só uma e não 4")**: `python3 opcao4_detalhes.py` lê os originais em
   `opcao4/final/antes-estrelas/`, apaga as estrelinhas por componente e deixa só a de cima. No lugar entram elementos recortados das
   folhas `opcao4/eleven7/X1.png` (traço bolha) e `Y1.png` (traço caderno), geradas no ElevenLabs (gpt-image-2.5-sunburst com a arte
-  como referência, 433 créditos cada): inteira = movimento à esquerda, estouro embaixo à esquerda, **!!** ao lado do 2027;
+  como referência, 433 créditos cada): inteira = **!!** ao lado do 2027; empilhada = **!** alto ao lado do TER. Linhas de movimento e estouro REPROVADOS
+  ("não tá legal esses 3 riscos nem o risco debaixo"): nessas posições só apaga a estrelinha. Exclamação inclinada pro outro lado (ROT +8).
   Depois `opcao4_combos.py` e `brandbook_v4.py`.
   Sempre mandar a imagem das artes pro dono ANTES de montar o PDF.
