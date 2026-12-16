@@ -263,3 +263,9 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - **PDF separado da parte nova** ("nova opção desenvolvida desde 09/12"): `brandbook_v4.py` agora gera os 2 PDFs —
   `final/terceirao-2027-brandbook.pdf` (completo, 51 págs) e `final/terceirao-2027-nova-opcao-desde-09-12.pdf` (11 págs: capa "Nova opção." +
   as 9 páginas da opção 4 + "Obrigado", numeração própria). Páginas da opção 4 ficam na função `opcao4()`.
+- **Estrelinhas → exclamação e movimento (dono, 16/12: "só uma e não 4")**: `python3 opcao4_detalhes.py` lê os originais em
+  `opcao4/final/antes-estrelas/`, apaga as estrelinhas por componente e deixa só a de cima. No lugar entram elementos recortados das
+  folhas `opcao4/eleven7/X1.png` (traço bolha) e `Y1.png` (traço caderno), geradas no ElevenLabs (gpt-image-2.5-sunburst com a arte
+  como referência, 433 créditos cada): inteira = movimento à esquerda, estouro embaixo à esquerda, **!!** ao lado do 2027;
+  empilhada = **!** alto ao lado do TER, movimento embaixo à esquerda, estouro embaixo à direita. Depois `opcao4_combos.py` e `brandbook_v4.py`.
+  Sempre mandar a imagem das artes pro dono ANTES de montar o PDF.
