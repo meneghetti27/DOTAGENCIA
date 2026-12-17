@@ -15,7 +15,7 @@ EL, ARTES, estrelas = ns["EL"], ns["ARTES"], ns["estrelas"]
 F = Path(__file__).parent / "opcao4/final"; OUT = Path(__file__).parent / "opcao4/posicoes"; OUT.mkdir(exist_ok=True)
 MARGEM = 38
 # escolhas do dono (16/12): número -> tira a estrelinha? Essas viram as artes finais em opcao4/final/
-ESCOLHA = {7: True, 17: False, 20: False, 36: False, 43: False, 53: True}  # folga mínima entre elemento e letra (px na arte ~2400)
+ESCOLHA = {7: True, 17: False, 20: False, 36: True, 43: False, 53: True}  # folga mínima entre elemento e letra (px na arte ~2400)
 
 def escala(im, k): return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
 

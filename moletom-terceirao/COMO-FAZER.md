@@ -280,3 +280,5 @@ camiseta/moletom off-white roxo (planeta, smile derretendo, xadrez, globo, estre
 - **Prancheta de votação com a opção 4 (16/12)**: `python3 final-escolhas/prancheta_votacao.py` → 6 combinações em 2 linhas
   (1 Groovy, 2 Bolha retrô, 3 Merch vintage; 4 Bolha rabiscada, 5 Bolha com frases, 6 Letra de caderno, com selo "Opção 4"),
   cada uma com costas, frente e moletom. Depois `brandbook_v4.py` (pág. 50).
+
+- Votação/opção 4: tirado também o brilhinho da costas da combinação 2 (versão 36, `ESCOLHA[36]=True`). PDFs leves (`*-leve.pdf`, ~7,5 MB e 2 MB) pra baixar no app: o completo de 18 MB não baixava.
