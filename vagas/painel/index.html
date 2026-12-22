@@ -186,6 +186,7 @@ button{font:inherit;color:inherit}
       <button data-f="fila" aria-pressed="false">Para inscrever</button>
       <button data-f="aplicada" aria-pressed="false">Aplicadas</button>
       <button data-f="descartada" aria-pressed="false">Descartadas</button>
+      <button data-f="poa" aria-pressed="false">📍 Porto Alegre</button>
       <button data-f="todas" aria-pressed="false">Todas</button>
     </div>
     <input id="q" type="search" placeholder="Buscar cargo, empresa, país…" aria-label="Buscar">
@@ -368,7 +369,9 @@ function render(){
   const boas = vagas.filter(v => (v.status||"nova")==="nova" && (v.nota||0)>=8).length;
   $("#stats").innerHTML = [["Novas",cont.nova],["Nota 8+ esperando",boas],["Para inscrever",cont.fila],["Aplicadas",cont.aplicada]]
     .map(([l,n])=>`<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
-  let L = vagas.filter(v => filtro==="todas" ? v.status!=="encerrada" : (v.status||"nova")===filtro);
+  // aba POA: vagas presenciais/híbridas em Porto Alegre e Grande POA (abertas, sem as descartadas/aplicadas)
+  const ehPoa = v => /porto alegre|grande poa|greater porto alegre|canoas|cachoeirinha|gravata[íi]|s[ãa]o leopoldo|novo hamburgo|esteio|sapucaia|viam[ãa]o|alvorada|gua[íi]ba/i.test([v.local,v.modelo,v.cidade].join(" "));
+  let L = vagas.filter(v => filtro==="todas" ? v.status!=="encerrada" : filtro==="poa" ? ehPoa(v) && ["nova","salva","fila",undefined,""].includes(v.status) : (v.status||"nova")===filtro);
   const nf = cont.fila; $("#fila").hidden = !nf; $("#filan").textContent = nf + (nf===1?" vaga":" vagas");
   const og = $("#orig").value;
   if (og!=="todas") L = L.filter(v => origem(v)===og);
