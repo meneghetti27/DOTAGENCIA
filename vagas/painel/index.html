@@ -372,6 +372,10 @@ function render(){
   // aba POA: vagas presenciais/híbridas em Porto Alegre e Grande POA (abertas, sem as descartadas/aplicadas)
   const ehPoa = v => /porto alegre|grande poa|greater porto alegre|canoas|cachoeirinha|gravata[íi]|s[ãa]o leopoldo|novo hamburgo|esteio|sapucaia|viam[ãa]o|alvorada|gua[íi]ba/i.test([v.local,v.modelo,v.cidade].join(" "));
   let L = vagas.filter(v => filtro==="todas" ? v.status!=="encerrada" : filtro==="poa" ? ehPoa(v) && ["nova","salva","fila",undefined,""].includes(v.status) : (v.status||"nova")===filtro);
+  { // repetidas (mesma empresa + cargo): fica só a de maior nota
+    const m = new Map(); for (const v of L){ const k = chave(v), o = m.get(k); if (!o || (v.nota||0) > (o.nota||0) || v.status==="fila") m.set(k, v); }
+    L = [...m.values()];
+  }
   const nf = cont.fila; $("#fila").hidden = !nf; $("#filan").textContent = nf + (nf===1?" vaga":" vagas");
   const og = $("#orig").value;
   if (og!=="todas") L = L.filter(v => origem(v)===og);

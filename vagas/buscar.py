@@ -21,7 +21,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
       "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"}
 MAX_DIAS = 21          # vaga de ATS: publicada há no máximo 21 dias (e ainda aberta, senão nem aparece na API)
-MAX_DIAS_AGREG = 7     # agregadores (Himalayas, Remotar, Trampos, LinkedIn)
+MAX_DIAS_AGREG = int(os.environ.get("MAX_DIAS_AGREG", "7"))     # agregadores (Himalayas, Remotar, Trampos, LinkedIn)
 PISO_BRL = 3000        # vaga brasileira: teto da faixa publicada tem que passar disso
 
 DESIGN = re.compile(r"design|designer|\bui\b|\bux\b|brand|art director|creative|motion|graphic|visual|illustrat|"
@@ -31,7 +31,7 @@ DESIGN = re.compile(r"design|designer|\bui\b|\bux\b|brand|art director|creative|
 FORA = re.compile(r"engineer|developer|devops|sales|account exec|recruit|accountant|data scien|backend|full.?stack|front.?end|"
                   r"\bqa\b|tester|support|success|counsel|legal|finance|analyst|researcher|regulatory|\bbim\b|silicon|civil|"
                   r"level design|game design|operations|resource manager|marketing manager|intern\b|internship|"
-                  r"desenvolvedor|engenheir|programador|vendedor|vendas|comercial|estagi|trainee|aprendiz|jovem aprendiz|"
+                  r"desenvolvedor|engenheir|programador|vendedor|vendas|comercial|est[aá]gi|trainee|aprendiz|jovem aprendiz|"
                   r"arquitet|t[ée]cnico|mec[âa]nic|el[ée]tric|hardware|interiores|interior design|industrial|moda|fashion|"
                   r"cal[çc]ado|j[óo]ia|joalheri|m[óo]veis|mobili|t[êe]xtil|instrucional|instructional|cad\b|revit|"
                   r"professor|teacher|tutor|cozinh|confeit|cabeleire|costur|translat|tradu|locali[sz]ation|review lead|linguist|verification|asic|fpga|chip", re.I)
@@ -329,7 +329,8 @@ def trampos():
 # ---------------------------------------------------------------- LinkedIn (API pública de visitante; espaçar para não tomar 429)
 LI_BUSCAS = (
     [(k, "Porto Alegre, Rio Grande do Sul, Brasil", "", "br") for k in
-     ["designer", "designer gráfico", "diretor de arte", "motion designer", "social media", "ux designer", "product designer", "web designer"]] +
+     ["designer", "designer gráfico", "diretor de arte", "motion designer", "social media", "ux designer", "product designer",
+      "web designer", "criação", "editor de vídeo", "videomaker", "designer pleno", "analista de criação", "ui designer", "branding"]] +
     [(k, "Brasil", "2", "br") for k in
      ["designer gráfico", "diretor de arte", "motion designer", "designer de marca", "ux designer", "product designer", "web designer", "social media designer"]] +
     [(k, loc, "2", "gringa") for loc in ("Latin America", "Worldwide") for k in
@@ -351,7 +352,7 @@ def li_get(url):
     raise RuntimeError("linkedin 429")
 
 def li_cards(kw, loc, wt):
-    q = {"keywords": kw, "location": loc, "f_TPR": "r604800", "start": "0"}
+    q = {"keywords": kw, "location": loc, "f_TPR": os.environ.get("LI_TPR", "r604800"), "start": "0"}
     if wt: q["f_WT"] = wt
     h = li_get("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?" + urllib.parse.urlencode(q))
     for bloco in h.split("<li")[1:]:
