@@ -21,11 +21,17 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
 - Proporções reais: 4,07 × 1,54 × 1,50 m, entre-eixos 2,40, roda Ø 0,66, para-lamas mais altos que o capô, faróis no topo do para-lama.
 - Lição: loft de fatias (versão antiga) dá ondulação e emenda; peças separadas coladas não parecem chapa.
 
-## Pessoas boas (`gente.js`)
-- Esqueleto de grupos: quadril → tronco (lathe com cintura/peito/ombro), pescoço curto, cabeça (crânio + mandíbula + nariz + orelhas + olhos),
-  cabelo em calota (+ comprido/coque nas mulheres), braços ombro→cotovelo→mão, pernas quadril→joelho→pé com chinelo.
-- Variação por semente (mulberry32; o LCG simples repetia tudo igual): altura, pele, cabelo, camiseta, short/calça/vestido.
-- Caminhada: perna ±0,42 rad, joelho dobra só na fase de trás, braço oposto, quique do quadril; 25% ficam paradas olhando em volta.
+## Pessoas: ESTILO CARTOON APROVADO (`gente.js`, referência `referencia-boneco-aprovado.png`)
+O dono reprovou pessoas "realistas" de manequim ("feias, sem movimento, sem expressão, todas iguais") e mandou como referência
+um boneco cartoon: **cabeção redondo, olhos grandes com pupila, contorno preto, sombra chapada, mãos redondas**. Deixar assim.
+- Material `MeshToonMaterial` com degradê de 3 faixas (NearestFilter). Contorno = cópia do mesh com `BackSide` preto empurrada pela normal
+  (`onBeforeCompile`: `position + normal*0.014`). Em cena noturna HDR: cores × `window.TOON_K=.32`, senão estouram no bloom.
+- Rosto: olhos (branco + pupila + pálpebra que pisca), sobrancelhas que mudam com a expressão, nariz, boca (sorriso em arco ou boca
+  aberta que mexe falando). Expressões: sorri, surpreso, fala, neutro. A cabeça vira pra olhar o Fusca quando ele passa perto.
+- Variedade por semente: corpo (largura/altura), 6 tons de pele, cabelo (curto, topete, black power, comprido, coque, rabo, careca, boné),
+  camiseta, calça/short/bermuda/saia, tênis.
+- Comportamentos: anda (perna, joelho, braço oposto, quique, giro do tronco), conversa em dupla de frente (gesticula, cabeça balança),
+  celular (olha pra baixo, celular na mão), acena pro carro. Braços e pernas grossos como na referência.
 
 ## Técnicas (copiar nas próximas)
 - **Geometria procedural por loft de superelipses** (`loft()`): o objeto é descrito por "fatias" `[z, meia-largura, topo, base]`;

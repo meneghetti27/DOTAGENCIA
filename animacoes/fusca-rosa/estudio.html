@@ -8,7 +8,7 @@ for(let i=0;i<6;i++){const p=new THREE.Mesh(new THREE.PlaneGeometry(14,5),new TH
 S.add(new THREE.HemisphereLight(0xffffff,0x444444,.6));const d=new THREE.DirectionalLight(0xffffff,1.6);d.position.set(4,8,5);d.castShadow=true;S.add(d);
 const chao=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x777777}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;S.add(chao);
 const t0=performance.now();const car=criaFusca();S.add(car);window.tempo=performance.now()-t0;
-if(window.criaPessoa){for(let i=0;i<4;i++){const p=criaPessoa(i+1);p.position.set(1.6,0,-1.8+i*1.2);p.rotation.y=i%2?.6:-.4;S.add(p);p.userData.anda(i*.37+.2)}}
+if(window.criaPessoa){const P=['anda','conversa','celular','acena','anda','conversa'];for(let i=0;i<6;i++){const p=criaPessoa(i+11,P[i]);p.position.set(1.4+(i%2)*.9,0,-2.5+i*1.0);p.rotation.y=i%2?.9:-.3;S.add(p);p.userData.anda(i*.37+.9,new THREE.Vector3(0,1,0))}}
 const cam=new THREE.PerspectiveCamera(35,1200/700,.1,100);
 window.vista=(x,y,z,ty=.75)=>{cam.position.set(x,y,z);cam.lookAt(0,ty,0);r.render(S,cam)};
 </script></body></html>

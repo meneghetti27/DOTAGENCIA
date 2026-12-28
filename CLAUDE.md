@@ -96,6 +96,8 @@ As regras de fundo escuro / League Gothic / Anton deste arquivo valem **só para
 Receita e código: **`animacoes/fusca-rosa/COMO-FAZER.md`** (Fusca no centrinho da Praia do Rosa).
 Tem que ser **3D**, lugar real pesquisado em foto antes, objeto modelado por **geometria procedural** (não baixar modelo),
 luzes emissivas + bloom, reflexo planar e partículas na GPU.
+**Pessoas em animação: estilo cartoon** (cabeção, olhos grandes, contorno preto, toon shading, expressões e comportamentos),
+referência `animacoes/fusca-rosa/referencia-boneco-aprovado.png`. Manequim realista foi reprovado ("horríveis").
 
 ## Radar de vagas (para o Antônio: design no Brasil e lá fora)
 Tudo em `vagas/COMO-FAZER.md`: painel https://claude.ai/artifact/A7oWm5gPpGMQZcaEEU8Sjq, agente 1x/dia (7h40) (`vagas/AGENTE.md`),
