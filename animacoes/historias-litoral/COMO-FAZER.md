@@ -1,0 +1,42 @@
+# Histórias do litoral: animações de 40 s com o Fusca (three.js, cartoon)
+
+Pedido do dono: "com tudo que você aprendeu de como eu gosto, crie uma animação com todos esses atributos exatos do Fusca
+para contar a história, no máximo 40 s" + "procura outras 2 histórias polêmicas, loucas ou de terror e faz".
+
+Animações 3D ao vivo: `index.html` (menu) → `bruxas/`, `ilha/`, `navio/`. Artifact: https://claude.ai/artifact/SWyGVfucJPFwWgewHFgWto
+Vídeos 9:16 (720×1280, 30 fps): `videos/*.mp4`.
+
+| História | Fonte | Tom |
+|---|---|---|
+| A lenda das bruxas (Praia do Rosa) | lenda açoriana registrada no litoral de SC (bruxas roubam a canoa do pescador e vão até a Índia numa noite) | terror cartoon |
+| A ilha fantasma (Praia da Vila, Imbituba, 2012) | Sulinfoco, 07/08/2012: moradora fotografou uma "ilha" que sumiu às 15h; teorias: Itacomi, monoboia da Petrobras, submarino, ET | louca/polêmica |
+| O navio fantasma (Farol de Santa Marta, Laguna, 1879) | NSC Total: brigue sueco Oscar chegou sem ninguém, com pão e bolacha intactos; tripulação salva por navio inglês | terror real |
+
+Pesquisa: não existe "história de terror" documentada só da Praia do Rosa; usar lenda regional ou caso real noticiado e citar.
+Casos de afogamento reais (notícias de 2024/2025) NÃO viram entretenimento.
+
+## Como é montado
+- Base = a cena do Fusca (`animacoes/fusca-rosa/`): mesmo carro SDF, toon + contorno, HDR bloom, motion blur, reflexo, partículas GPU.
+- `fonte/build.py <história> <pasta>` lê `fusca-rosa/index.html` e injeta: céu em domo com degradê (`ceu.js`), praia/mar/adereços
+  (`hist/<h>/praia.js`, ANTES do pass cartoon pra ganharem contorno) e o roteiro (`hist/<h>/roteiro.js`, troca o loop de animação).
+- `Math.random` com semente fixa (mesma cena toda vez). `?cap` na URL = modo gravação: `window.renderAt(t)` desenha o segundo exato.
+- `node fonte/cap.js <pasta> '1,5,9' saida.png` = folha de quadros pra revisar; `node fonte/video.js <pasta> saida.mp4 30 720 1280`
+  = vídeo (≈0,7 s por quadro no swiftshader, ~40 min por vídeo; rodar em segundo plano, um de cada vez).
+- Roteiro = tabela de tempos: legendas (Baloo 2 800 com contorno, palavra-chave colorida), planos de câmera por intervalo
+  (corte seco zera o motion blur), estados de luz (luz da rua, "verde" da lua, "dia") e personagens com papéis por tempo.
+- Cartela final em Creepster + lugar + fonte do caso. Fusca sempre aparece no começo (chegando) e no fim (piadinha: chapéu de bruxa
+  na prancha / pulinho ao ver a ilha / farol falhando com o navio fantasma no horizonte).
+
+## Bonecos (gente.js) ganharam
+`criaPessoa(seed,papel,op)`: op = pele, cab, cabelo, cam, bx, baixo, larg, alt, `bruxa` (chapéu torto, nariz com verruga, olho amarelo,
+saia longa, dente), `palha` (chapéu de pescador), `barba`. Expressões novas: `medo` (olho pequeno, tremendo), `risada`.
+Papéis novos: voa (sentada na vassoura), rema, aponta, assusta, olhaCima, coca (coça a cabeça), esconde, tonto, segura.
+`window.toonK(k)` clareia todos os bonecos (noite .32, dia .6).
+
+## Erros que já aconteceram (checar)
+- Gente com z < -100 é "teleportada" pro começo da rua pelo loop dos pedestres: personagem de cena fica em z ≥ -100 ou fora da lista.
+- Céu/lua/halo claros demais lavam tudo: céu noturno 0x020309→0x0b0920, halo fraco, areia escura (#8a7048) à noite.
+- Bruxa/canoa pequenas na frente da lua: passar a 20-60 m da câmera e cruzar DE LADO (perfil), não indo embora.
+- Brilho do mar (faixas brancas) vira "zebra" perto da câmera em cena sem lua: reduzir `brilho`.
+- Nome de variável repetido entre a base e a história (`est`, `facho`, `VERDE`) quebra a página: conferir no console.
+- Pular direto pra um tempo (preview) com estado que só é calculado em quadros anteriores (rotação do navio): calcular sob demanda.

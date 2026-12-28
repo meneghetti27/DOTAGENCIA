@@ -98,6 +98,8 @@ Tem que ser **3D**, lugar real pesquisado em foto antes, objeto modelado por **g
 luzes emissivas + bloom, reflexo planar e partículas na GPU.
 **Pessoas em animação: estilo cartoon** (cabeção, olhos grandes, contorno preto, toon shading, expressões e comportamentos),
 referência `animacoes/fusca-rosa/referencia-boneco-aprovado.png`. Manequim realista foi reprovado ("horríveis").
+**Histórias com o Fusca (40 s, 9:16)**: `animacoes/historias-litoral/COMO-FAZER.md` (bruxas do Rosa, ilha fantasma da Praia da Vila,
+navio fantasma de Santa Marta). Gerador por história, modo gravação `?cap` e vídeo MP4 sem GPU.
 
 ## Radar de vagas (para o Antônio: design no Brasil e lá fora)
 Tudo em `vagas/COMO-FAZER.md`: painel https://claude.ai/artifact/A7oWm5gPpGMQZcaEEU8Sjq, agente 1x/dia (7h40) (`vagas/AGENTE.md`),
