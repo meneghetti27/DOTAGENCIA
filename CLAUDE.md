@@ -94,7 +94,7 @@ As regras de fundo escuro / League Gothic / Anton deste arquivo valem **só para
 
 ## POA em pixel (Instagram de curiosidades de Porto Alegre, separado da dot)
 Reels em pixel art sobre Porto Alegre, no formato do @floripaporpixel. Ler **`videos/poa-pixel/COMO-FAZER.md`** antes de fazer um novo.
-Bonecos quadrados com contorno preto, cores vivas, título de 2 linhas, placas e legenda. Fonte do fato só na legenda do post, nunca no vídeo. Página **POA EM PIXELS**, meta de **5 reels narrados por dia**, todos terminam com o logo (`narrar.py`). **Não segue as cores da dot.**
+Bonecos quadrados com contorno preto, cores vivas, título de 2 linhas, placas e legenda. Fonte do fato só na legenda do post, nunca no vídeo. Página **POA EM PIXELS** (**@pixelspoa**), meta de **5 reels narrados por dia**, todos terminam com o logo (`narrar.py`). **Não segue as cores da dot.**
 
 ## Sistema Mercado Livre (projeto separado da dot)
 Painel em **`mercadolivre/`** (ler `mercadolivre/README.md`): fornecedor de outro site despacha direto ao cliente com a etiqueta do ML,

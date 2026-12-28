@@ -78,7 +78,7 @@ O dono aprova **20 ideias por vez**. Fluxo:
 Próximas ideias já checadas: `central/lote2-rascunho.md`.
 
 ## Logo: 26 com "POA EM PIXELS" escrito (fechado pelo dono em 28/12/2026: "show!!!")
-Oficial: `logos/perfil-poa.png` (POA branco, EM PIXELS amarelo). Gerador: `logos/logo_final.py`. Nome da página: **POA EM PIXELS**.
+Oficial: `logos/perfil-poa.png` (POA branco, EM PIXELS amarelo). Gerador: `logos/logo_final.py`. Nome da página: **POA EM PIXELS**, Instagram **@pixelspoa**.
 - Levas 1 e 2 (`logos/logos.py`, `logos2.py`): dono achou o Gasômetro (4) "top", mas depois da leva 2 disse "não curti, tem que ser mais **característico**".
 - Regra: nada de chaminé/cuia/boneco genérico. Desenhar o lugar real **a partir de foto** (forma, cor e detalhe que só POA tem).
 - Leva 3 (`logos3.py`, 21 a 26): Usina real (laranja, frontão em degrau com janela redonda, janelões, chaminé fina) e Laçador (bronze, vincha, lenço, laço na mão, tirador com franja).
