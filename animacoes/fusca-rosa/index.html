@@ -249,6 +249,18 @@ particulas(1500,[-3.4,3.4,0.03,0.03,-60,10],`
  void main(){k=fract(t*1.3+seed*17.);vec4 mv=modelViewMatrix*vec4(position,1.);
   gl_PointSize=sz*k/-mv.z;gl_Position=projectionMatrix*mv;}`,`
  varying float k;void main(){float d=length(gl_PointCoord-.5);float r=smoothstep(.06,0.,abs(d-.42));gl_FragColor=vec4(.8,.85,1.,r*(1.-k)*.5);}`,60);
+// ESTILO CARTOON NA CENA TODA: toon shading (3 faixas) + contorno preto (casco invertido em peça lisa, arestas em peça reta)
+{const grad=(()=>{const d=new Uint8Array([60,60,60,255,150,150,150,255,255,255,255,255]);const t=new THREE.DataTexture(d,3,1,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
+ const casco=new THREE.MeshBasicMaterial({color:0x0b0b10,side:THREE.BackSide});casco.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*0.025;')};
+ const linha=new THREE.LineBasicMaterial({color:0x0b0b10});const conv=new Map(),lista=[];
+ S.traverse(o=>{if(!o.isMesh||o.userData.pessoa||o===espelho||o.isInstancedMesh)return;let p=o;while(p){if(p.userData&&p.userData.pessoa)return;p=p.parent}lista.push(o)});
+ for(const o of lista){const m=o.material;if(!m||!(m.isMeshStandardMaterial))continue;
+  if(!conv.has(m)){const t=new THREE.MeshToonMaterial({color:m.metalness>.8?m.color.clone().multiplyScalar(.38):m.color,map:m.map,gradientMap:grad,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,
+    transparent:m.transparent,opacity:m.opacity,alphaMap:m.alphaMap,side:m.side,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits});conv.set(m,t)}
+  o.material=conv.get(m);if(m.transparent||m.emissiveIntensity>1.5)continue;
+  const g=o.geometry,tipo=g.type;
+  if(/Box|Extrude|Plane|Cylinder/.test(tipo)&&g.attributes.position.count<2000){const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,35),linha);o.add(e)}
+  else if(g.attributes.normal&&g.attributes.position.count<200000){const h=new THREE.Mesh(g,casco);h.raycast=()=>{};o.add(h)}}}
 // animação
 let t0=performance.now();
 const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;

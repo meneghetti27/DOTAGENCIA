@@ -24,7 +24,7 @@ window.criaPessoa=function(seed,papel){
   cabelo=fem?pick(['comprido','coque','blackpower','rabo','curto']):pick(['curto','blackpower','careca','bone','topete','curto']),
   baixo=fem?pick(['calca','short','saia']):pick(['calca','short','bermuda']);
  papel=papel||pick(['anda','anda','anda','conversa','celular','acena']);
- const g=new THREE.Group(),raiz=new THREE.Group();raiz.scale.setScalar(alt);g.add(raiz);
+ const g=new THREE.Group(),raiz=new THREE.Group();g.userData.pessoa=1;raiz.scale.setScalar(alt);g.add(raiz);
  const quad=new THREE.Group();quad.position.y=.86;raiz.add(quad);
  // tronco (camiseta) e quadril
  const tr=new THREE.Group();quad.add(tr);
@@ -37,13 +37,16 @@ window.criaPessoa=function(seed,papel){
  const cr=M(new THREE.SphereGeometry(.17,28,20),pele,cab_);cr.scale.set(.95,1.02,.95);
  for(const sx of[-1,1])M(new THREE.SphereGeometry(.035,10,8),pele,cab_,sx*.162,-.005,0).scale.set(.5,1,.8);
  // olhos com pálpebra, pupila, sobrancelha
- const olhos=[],pals=[],sobr=[];
- for(const sx of[-1,1]){const o=new THREE.Group();o.position.set(sx*.06,.025,.142);cab_.add(o);
-  const bra=M(new THREE.SphereGeometry(.042,16,12),branco,o);bra.scale.set(1,1.15,.55);
-  const pup=new THREE.Mesh(new THREE.SphereGeometry(.02,12,10),preto);pup.position.z=.02;pup.scale.z=.4;o.add(pup);
-  const pal=new THREE.Mesh(new THREE.SphereGeometry(.045,16,8,0,Math.PI*2,0,Math.PI/2),toon(pele));pal.scale.set(1,.05,.62);pal.position.y=.012;o.add(pal);
-  const s=new THREE.Mesh(new THREE.BoxGeometry(.055,.012,.012),new THREE.MeshBasicMaterial({color:cab===0xd9b56a?0x8a6a3a:0x1a120c}));s.position.set(0,.065,.012);o.add(s);
-  olhos.push(pup);pals.push(pal);sobr.push(s)}
+ // olhos cartoon: oval branco rente ao rosto (afundado na cabeça), pupila preta grande em disco, brilho branco; piscar = fechar o olho todo
+ const olhos=[],pals=[],sobr=[];const tamOlho=.85+R()*.3;
+ for(const sx of[-1,1]){const o=new THREE.Group();o.position.set(sx*.062,.03,.13);o.rotation.y=sx*.32;o.scale.setScalar(tamOlho);cab_.add(o);
+  const esc=new THREE.Group();o.add(esc);
+  const bra=M(new THREE.SphereGeometry(.05,24,16),branco,esc);bra.scale.set(.85,1.12,.42);
+  const pup=new THREE.Group();pup.position.z=.0215;esc.add(pup);
+  const pd=new THREE.Mesh(new THREE.CircleGeometry(.024,24),preto);pup.add(pd);
+  const br=new THREE.Mesh(new THREE.CircleGeometry(.007,12),branco);br.position.set(.008,.009,.001);pup.add(br);
+  const s=new THREE.Mesh(caixaR(.065,.016,.012,.006),new THREE.MeshBasicMaterial({color:cab===0xd9b56a?0x8a6a3a:0x16100b}));s.position.set(0,.078,.004);o.add(s);
+  olhos.push(pup);pals.push(esc);sobr.push(s)}
  M(new THREE.SphereGeometry(.022,10,8),pele,cab_,0,-.025,.165,false).scale.set(.9,.8,.8); // nariz
  // boca: sorriso (arco) e boca aberta (elipse escura)
  const sorr=new THREE.Mesh(new THREE.TorusGeometry(.035,.007,6,16,Math.PI),preto);sorr.rotation.z=Math.PI;sorr.position.set(0,-.07,.155);cab_.add(sorr);
@@ -76,17 +79,17 @@ window.criaPessoa=function(seed,papel){
  // estado
  const fase=R()*6.28,vel=.85+R()*.35,expr=pick(['sorri','sorri','surpreso','fala','neutro']);let pisca=R()*4;
  const alvo=new THREE.Vector3(),tmp=new THREE.Vector3();
- g.userData={papel,vel:papel==='anda'?vel*1.2:0,anda(t,olhar){
+ Object.assign(g.userData,{papel,vel:papel==='anda'?vel*1.2:0,anda(t,olhar){
   const f=t*vel*5.4+fase,s=Math.sin(f),c=Math.cos(f);
   // olhos: piscar e olhar pro alvo
-  const pis=((t+fase)%4.2)<.12;pals.forEach(p=>p.scale.y=pis?.95:.06);
+  const pis=((t+fase)%4.2)<.11;pals.forEach(p=>p.scale.y=pis?.08:1);
   let ry=0;if(olhar){g.worldToLocal(tmp.copy(olhar));const ang=Math.atan2(tmp.x,tmp.z);if(Math.abs(ang)<1.6&&tmp.length()<14)ry=Math.max(-1,Math.min(1,ang))}
-  cab_.rotation.y+=(ry*.8-cab_.rotation.y)*.1;olhos.forEach(o=>{o.position.x=ry*.008;o.position.y=0});
+  cab_.rotation.y+=(ry*.8-cab_.rotation.y)*.1;olhos.forEach(o=>{o.position.x=Math.max(-.014,Math.min(.014,ry*.02))+Math.sin(t*.9+fase)*.003;o.position.y=(papel==='celular'?-.012:0)});
   // boca e sobrancelha por expressão
   const falando=papel==='conversa'||expr==='fala';
   sorr.visible=expr==='sorri'||(papel==='acena');aberta.visible=!sorr.visible&&(falando||expr==='surpreso');
   if(aberta.visible)aberta.scale.y=expr==='surpreso'?.9:.15+Math.abs(Math.sin(t*9+fase))*.7;
-  sobr.forEach((b,i)=>{b.position.y=.065+(expr==='surpreso'?.015:0);b.rotation.z=(i?-1:1)*(expr==='sorri'?-.12:expr==='surpreso'?.1:0)});
+  sobr.forEach((b,i)=>{b.position.y=.078+(expr==='surpreso'?.016:0);b.rotation.z=(i?-1:1)*(expr==='sorri'?-.12:expr==='surpreso'?.1:0)});
   if(papel==='anda'){per[0].cx.rotation.x=s*.5;per[1].cx.rotation.x=-s*.5;per[0].jo.rotation.x=Math.max(0,-c)*.8+.05;per[1].jo.rotation.x=Math.max(0,c)*.8+.05;
    bra[0].om.rotation.x=-s*.5;bra[1].om.rotation.x=s*.5;bra[0].co.rotation.x=-.35-Math.max(0,s)*.3;bra[1].co.rotation.x=-.35-Math.max(0,-s)*.3;
    quad.position.y=.86+Math.abs(c)*.03;tr.rotation.y=s*.12;tr.rotation.z=s*.03;return}
@@ -95,6 +98,6 @@ window.criaPessoa=function(seed,papel){
    bra[1].om.rotation.x=-.1;bra[1].co.rotation.x=-.2;cab_.rotation.x=Math.sin(t*2.7+fase)*.08}
   if(papel==='celular'){bra[1].om.rotation.x=-.35;bra[1].co.rotation.x=-1.4;bra[0].om.rotation.x=-.3;bra[0].co.rotation.x=-1.3;bra[0].om.rotation.z=.35;cab_.rotation.x=.35}
   if(papel==='acena'){bra[1].om.rotation.z=2.6;bra[1].om.rotation.x=0;bra[1].co.rotation.z=Math.sin(t*7+fase)*.5;bra[1].co.rotation.x=0;bra[0].om.rotation.x=0;bra[0].co.rotation.x=-.2}
- }};
+ }});
  return g};
 })();

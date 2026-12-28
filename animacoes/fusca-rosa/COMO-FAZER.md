@@ -28,6 +28,12 @@ um boneco cartoon: **cabeção redondo, olhos grandes com pupila, contorno preto
   (`onBeforeCompile`: `position + normal*0.014`). Em cena noturna HDR: cores × `window.TOON_K=.32`, senão estouram no bloom.
 - Rosto: olhos (branco + pupila + pálpebra que pisca), sobrancelhas que mudam com a expressão, nariz, boca (sorriso em arco ou boca
   aberta que mexe falando). Expressões: sorri, surpreso, fala, neutro. A cabeça vira pra olhar o Fusca quando ele passa perto.
+- **Olhos (o dono achou estranhos 2x)**: NÃO usar bola branca saltada com pupila esférica e pálpebra de pele. Certo: oval branco
+  achatado e afundado no rosto (girado ±0,32 para acompanhar a cabeça), **pupila = disco preto grande** (~48% do olho) com **brilho branco**,
+  contorno preto, sobrancelha arredondada; piscar = escala Y do olho inteiro; pupila desliza para olhar o alvo. Tamanho do olho varia por pessoa.
+- **A cena inteira no mesmo estilo** (era isso que ele queria, a referência é um mundo cartoon, não só o boneco): depois de montar a cena,
+  trocar todo `MeshStandard/Physical` por `MeshToonMaterial` (mesma cor/mapa/emissivo) e pôr contorno: casco invertido em peça lisa
+  (carro, palmeira) e `EdgesGeometry` em peça reta (lojas, postes). Cromado ×0,38 senão estoura no bloom. Pular pessoas, espelho e instâncias.
 - Variedade por semente: corpo (largura/altura), 6 tons de pele, cabelo (curto, topete, black power, comprido, coque, rabo, careca, boné),
   camiseta, calça/short/bermuda/saia, tênis.
 - Comportamentos: anda (perna, joelho, braço oposto, quique, giro do tronco), conversa em dupla de frente (gesticula, cabeça balança),
