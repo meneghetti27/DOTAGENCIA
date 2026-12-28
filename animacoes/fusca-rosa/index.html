@@ -134,7 +134,7 @@ for(let z=6;z>-110;z-=16){const s=(postes.length%2)?1:-1,x=s*3.9;
  const braco=add(new THREE.BoxGeometry(1.6,.08,.08),M(0x333333),x-s*.8,6.6,z);
  add(new THREE.SphereGeometry(.22,12,8),M(0xffb35a,{emissive:0xff8a2a,emissiveIntensity:3}),x-s*1.6,6.5,z);
  postes.push(new THREE.Vector3(x,7.6,z));
- cone(2.6,6.5,0xff9a3c,.6).position.set(x-s*1.6,6.45,z);
+ cone(2.6,6.5,0xff9a3c,1.0).position.set(x-s*1.6,6.45,z);cone(1.1,6.5,0xffc070,.9).position.set(x-s*1.6,6.45,z);
  const pl=new THREE.PointLight(0xff9a3c,2.2,22,1.6);pl.position.set(x-s*1.6,6.2,z);S.add(pl);}
 const fio=M(0x111111);
 for(let i=0;i<postes.length-1;i++)for(const off of[-.8,0,.8]){
@@ -233,7 +233,7 @@ add(new THREE.BoxGeometry(.02,.045,3.4),M(0xe2557a),0,1.7,-.25,corpo);
 for(const sx of[-1,1]){const sp=new THREE.SpotLight(0xfff1cc,6,30,.45,.5,1.2);sp.position.set(sx*.7,.9,1.95);sp.target.position.set(sx*.5,0,12);car.add(sp,sp.target);if(sx<0){sp.castShadow=true;sp.shadow.mapSize.set(1024,1024)}}
 
 const facho=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-for(const sx of[-1,1]){const c=cone(1.5,10,0xfff0c8,.45,corpo);c.rotation.x=-Math.PI/2+.07;c.position.set(sx*.7,.9,1.85);
+for(const sx of[-1,1]){const c=cone(1.7,11,0xfff0c8,1.0,corpo);const c2=cone(.7,9,0xffffff,.8,corpo);c2.rotation.x=-Math.PI/2+.07;c2.position.set(sx*.7,.9,1.85);c.rotation.x=-Math.PI/2+.07;c.position.set(sx*.7,.9,1.85);
  const h=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));h.position.set(sx*.7,.9,-1.9);corpo.add(h);}
 // varal de lampadinhas atravessando a rua (InstancedMesh)
 const lamp=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),900);const dm=new THREE.Object3D(),corL=new THREE.Color();let nl=0;const baseCor=[];
@@ -264,7 +264,7 @@ function particulas(n,box,vert,frag,size){
 particulas(9000,[-6,6,0,12,-12,12],`
  attribute float seed;uniform float t,sz;uniform vec3 cam;varying float a;
  void main(){vec3 p=position;float y=mod(p.y-t*(7.+seed*3.),12.);p.y=y;p.x+=(12.-y)*.12;
-  p.xz+=cam.xz;vec4 mv=modelViewMatrix*vec4(p,1.);a=.25+seed*.25;
+  p.xz+=cam.xz;vec4 mv=modelViewMatrix*vec4(p,1.);float zz=mod(p.z-6.,16.)-8.;float lx=mod(floor((p.z-6.)/16.),2.)<.5?-2.3:2.3;float dentro=smoothstep(2.6,0.,length(vec2(p.x-lx,zz))*(1.+ (6.5-p.y)*.0))*step(p.y,6.4);a=.2+seed*.2+dentro*1.4;
   gl_PointSize=sz*(1.+seed)/-mv.z;gl_Position=projectionMatrix*mv;}`,`
  varying float a;void main(){vec2 c=gl_PointCoord-.5;float d=smoothstep(.5,0.,length(vec2(c.x*6.,c.y)));gl_FragColor=vec4(.75,.8,1.,d*a);}`,90);
 // vaga-lumes / poeira de luz: flutuam com ruído senoidal e piscam

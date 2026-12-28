@@ -22,7 +22,7 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
 - **Partículas na GPU**: `Points` + `ShaderMaterial`; movimento no vertex shader só com `uniform t` (garoa em `mod()` presa à câmera,
   vaga-lumes com seno e piscar, anéis de respingo no chão). Mistura aditiva, `depthWrite:false`.
 - **Luz volumétrica**: cone aberto (`ConeGeometry` sem tampa, ápice na lâmpada) com `ShaderMaterial` aditivo: intensidade =
-  `|normal·visão|^1.6` (mais forte no miolo) × queda com a distância do ápice × névoa de ruído 3D animada. Postes (força .6) e faróis (.45).
+  `|normal·visão|^1.6` (mais forte no miolo) × queda com a distância do ápice × névoa de ruído 3D animada. Postes (força 1.0) e faróis (1.0), cada um com um 2º cone estreito por dentro (miolo). O dono achou a 1ª versão (.6) fraca demais: fazer bem visível. Gotas de garoa brilham dentro dos fachos.
 - **Materiais PBR procedurais**: mapas gerados em canvas → `normalDe(altura, força)` (Sobel) vira normal map.
   Calçamento: cor + altura (pedra abaulada) → normal + rugosidade (vãos molhados = baixa) + AO (precisa `uv2`). Madeira: veios por seno + frestas.
   Pintura: `MeshPhysicalMaterial` metalness .55 + verniz (clearcoat 1, rugosidade .03) + normal de flocos. Cromo metalness 1 / rugosidade .06;
