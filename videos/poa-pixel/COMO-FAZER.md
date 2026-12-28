@@ -62,3 +62,11 @@ O dono aprova **20 ideias por vez**. Fluxo:
 3. Reel pronto: mandar `nome.mp4` e `nome.jpg` (capa) como arquivos do painel e criar `reels/nome` com a legenda, `status: pendente`.
 4. Reel aprovado vai pro ar. Nunca postar nada sem as duas aprovações.
 5. Quando acabar a fila, montar o próximo lote de 20, sem repetir tema do painel, nem os da lixeira.
+
+Próximas ideias já checadas: `central/lote2-rascunho.md`.
+
+## Logo
+Escolhido pelo dono em 28/12/2026 ("a imagem do gasômetro tá top"): **Gasômetro no pôr do sol**, `logos/perfil-gasometro.png` (1080x1080, já pensado pro recorte redondo). As outras 9 opções estão em `logos/` (`logos.py` gera todas).
+
+## Números de views da referência (PDF do dono, 28/12/2026)
+Réveillon fez 146 mil views; o 2º fez 4.198 e metade não passou de 1,4 mil. Perfil com 637 seguidores, 19 reels em uns 6 dias, 38 a 49 s cada. Um caso só: aposta, não regra.
