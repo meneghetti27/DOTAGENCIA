@@ -92,6 +92,10 @@ No site, o único exemplo de cliente é a **Dra. Victoria** (prints em `site/img
 Fundo **claro** (branco/gelo), azul `#2D7FF0` + navy, Poppins, vetores 2D próprios, fotos do Pexels.
 As regras de fundo escuro / League Gothic / Anton deste arquivo valem **só para a dot**.
 
+## POA em pixel (Instagram de curiosidades de Porto Alegre, separado da dot)
+Reels em pixel art sobre Porto Alegre, no formato do @floripaporpixel. Ler **`videos/poa-pixel/COMO-FAZER.md`** antes de fazer um novo.
+Bonecos quadrados com contorno preto, cores vivas, título de 2 linhas, placas e legenda. **Não segue as cores da dot.**
+
 ## Sistema Mercado Livre (projeto separado da dot)
 Painel em **`mercadolivre/`** (ler `mercadolivre/README.md`): fornecedor de outro site despacha direto ao cliente com a etiqueta do ML,
 margem mínima de 20%. O dono quer tudo o mais automático possível; falta ligar a conta do ML.
