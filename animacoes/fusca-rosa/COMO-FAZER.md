@@ -7,7 +7,7 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
 2. Pesquisar fotos reais antes de modelar (Wanderlog do Centrinho). O centrinho é: rua estreita de calçamento,
    lojinhas baixas de madeira com deck e toldo, postes de madeira com muitos fios, luz de sódio laranja, palmeiras, gente à noite.
 3. Fusca com formas simples (esferas) parecia bolha → reprovado. Pediu "mais realista" **feito com código** (não baixar modelo).
-4. Depois: **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
+4. Depois: luz volumétrica nos postes e faróis; **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
 
 ## Técnicas (copiar nas próximas)
 - **Geometria procedural por loft de superelipses** (`loft()`): o objeto é descrito por "fatias" `[z, meia-largura, topo, base]`;
@@ -21,6 +21,8 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
 - **Reflexo planar**: `THREE.Reflector` logo abaixo do chão + calçamento semitransparente (opacidade .72) com `alphaMap` de poças.
 - **Partículas na GPU**: `Points` + `ShaderMaterial`; movimento no vertex shader só com `uniform t` (garoa em `mod()` presa à câmera,
   vaga-lumes com seno e piscar, anéis de respingo no chão). Mistura aditiva, `depthWrite:false`.
+- **Luz volumétrica**: cone aberto (`ConeGeometry` sem tampa, ápice na lâmpada) com `ShaderMaterial` aditivo: intensidade =
+  `|normal·visão|^1.6` (mais forte no miolo) × queda com a distância do ápice × névoa de ruído 3D animada. Postes (força .6) e faróis (.45).
 - Câmera: atrás → lateral → órbita; suavizar com `1-exp(-dt*5)` (independe do FPS). Raio lateral ≤ 4.6 para não entrar nas lojas.
 
 ## Armadilhas

@@ -85,6 +85,23 @@ for(let z=10;z>-110;z-=11)for(const s of[-1,1]){
  const p=add(new THREE.PlaneGeometry(3.4,.85),(()=>{const t=neonT(nome,NEON[li%NEON.length]);return M(0x000000,{map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:1.6})})(),-s*(d/2+.02),2.45,0,g);p.rotation.y=-s*Math.PI/2;
 }
 
+// LUZ VOLUMÉTRICA: cones com shader (intensidade pela borda/ângulo de visão, queda com a distância e névoa animada por ruído)
+const uTv={value:0};
+function volMat(cor,forca){return new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(cor)},f:{value:forca},t:uTv},
+ vertexShader:`varying float h;varying vec3 wp,wn;uniform float t;
+  void main(){h=clamp(-position.y/${'${H}'},0.,1.);vec4 w=modelMatrix*vec4(position,1.);wp=w.xyz;wn=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform vec3 c;uniform float f,t;varying float h;varying vec3 wp,wn;
+  float hs(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+  float ns(vec3 p){vec3 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);
+   return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),q.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),q.x),q.y),
+              mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),q.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),q.x),q.y),q.z);}
+  void main(){vec3 v=normalize(cameraPosition-wp);float borda=pow(abs(dot(wn,v)),1.6);
+   float queda=pow(1.-h,1.8)*smoothstep(0.,.06,h);
+   float nevoa=.55+.45*ns(wp*1.3+vec3(0.,-t*.4,t*.25))*ns(wp*.5-vec3(t*.15,0.,0.));
+   gl_FragColor=vec4(c*f,borda*queda*nevoa*f);}`,
+ transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide})}
+function cone(raio,alt,cor,forca,parent){const g=new THREE.ConeGeometry(raio,alt,40,24,true);g.translate(0,-alt/2,0);
+ const m=volMat(cor,forca);m.vertexShader=m.vertexShader.replace('${H}',alt.toFixed(2));const o=new THREE.Mesh(g,m);(parent||S).add(o);return o}
 // postes, fios e luz de sódio
 const postes=[];
 for(let z=6;z>-110;z-=16){const s=(postes.length%2)?1:-1,x=s*3.9;
@@ -93,6 +110,7 @@ for(let z=6;z>-110;z-=16){const s=(postes.length%2)?1:-1,x=s*3.9;
  const braco=add(new THREE.BoxGeometry(1.6,.08,.08),M(0x333333),x-s*.8,6.6,z);
  add(new THREE.SphereGeometry(.22,12,8),M(0xffb35a,{emissive:0xff8a2a,emissiveIntensity:3}),x-s*1.6,6.5,z);
  postes.push(new THREE.Vector3(x,7.6,z));
+ cone(2.6,6.5,0xff9a3c,.6).position.set(x-s*1.6,6.45,z);
  const pl=new THREE.PointLight(0xff9a3c,2.2,22,1.6);pl.position.set(x-s*1.6,6.2,z);S.add(pl);}
 const fio=M(0x111111);
 for(let i=0;i<postes.length-1;i++)for(const off of[-.8,0,.8]){
@@ -191,7 +209,7 @@ add(new THREE.BoxGeometry(.02,.045,3.4),M(0xe2557a),0,1.7,-.25,corpo);
 for(const sx of[-1,1]){const sp=new THREE.SpotLight(0xfff1cc,6,30,.45,.5,1.2);sp.position.set(sx*.7,.9,1.95);sp.target.position.set(sx*.5,0,12);car.add(sp,sp.target);if(sx<0){sp.castShadow=true;sp.shadow.mapSize.set(1024,1024)}}
 
 const facho=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
-for(const sx of[-1,1]){const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,9,24,1,true),facho);c.rotation.x=-Math.PI/2+.06;c.position.set(sx*.7,.75,1.85+4.5);corpo.add(c);
+for(const sx of[-1,1]){const c=cone(1.5,10,0xfff0c8,.45,corpo);c.rotation.x=-Math.PI/2+.07;c.position.set(sx*.7,.9,1.85);
  const h=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));h.position.set(sx*.7,.9,-1.9);corpo.add(h);}
 // varal de lampadinhas atravessando a rua (InstancedMesh)
 const lamp=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffffff}),900);const dm=new THREE.Object3D(),corL=new THREE.Color();let nl=0;const baseCor=[];
@@ -260,7 +278,7 @@ function loop(now){
  const dt=Math.min(.1,(now-(loop.l||now))/1000);loop.l=now;cam.position.lerp(cp,t<.05?1:1-Math.exp(-dt*5));cam.lookAt(look);
  pessoas.forEach(p=>{p.g.position.z+=p.v*.016;if(p.g.position.z<-100)p.g.position.z=0;if(p.g.position.z>2)p.g.position.z=-100;p.g.position.y=Math.abs(Math.sin(now/180+p.f))*.05;p.g.rotation.y=p.v>0?0:Math.PI});
  for(let i=0;i<nl;i+=3){const k=baseCor[i],f=.55+.45*Math.sin(now/300+i*1.7);corL.setRGB(k[0]*f,k[1]*f,k[2]*f);lamp.setColorAt(i,corL)}lamp.instanceColor.needsUpdate=true;
- uT.value=now/1000;uCam.value.copy(cam.position);
+ uT.value=now/1000;uTv.value=now/1000;uCam.value.copy(cam.position);
  composer.render();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();r.setSize(W(),H());composer.setSize(W(),H())});
