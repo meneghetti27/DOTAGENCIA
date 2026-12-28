@@ -1,0 +1,30 @@
+# Animação 3D em código: Fusca no centrinho da Praia do Rosa
+
+Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.html` (three.js r128, tudo num arquivo só).
+
+## O que o dono pediu (histórico)
+1. v1 ilustração 2D em SVG na praia → reprovada: **"tem q ser 3D"** e "o centrinho não se parece assim".
+2. Pesquisar fotos reais antes de modelar (Wanderlog do Centrinho). O centrinho é: rua estreita de calçamento,
+   lojinhas baixas de madeira com deck e toldo, postes de madeira com muitos fios, luz de sódio laranja, palmeiras, gente à noite.
+3. Fusca com formas simples (esferas) parecia bolha → reprovado. Pediu "mais realista" **feito com código** (não baixar modelo).
+4. Depois: **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
+
+## Técnicas (copiar nas próximas)
+- **Geometria procedural por loft de superelipses** (`loft()`): o objeto é descrito por "fatias" `[z, meia-largura, topo, base]`;
+  interpolação suave entre fatias; superelipse com expoente `p` (2 = redondo, 4 = quadradão). Modo `cupula` = metade de cima com base reta
+  (cabine, para-lamas). Recorte de roda = função `bot(z)` com equação do círculo. Vidro = cúpula escura; teto/colunas/cintura = mesma
+  cúpula escalada 1.012 só nas faixas `t0..t1` ou `z0..z1`.
+- Pneu = `LatheGeometry` de um perfil + sulcos deslocando vértices pelo ângulo. Cenário (lojas, postes, palmeiras, fios em Bézier) gerado com aleatório.
+- Texturas por canvas: calçamento, madeira, **placas neon** (texto com `shadowBlur` em camadas), máscara de poças.
+- **Emissive + bloom**: `UnrealBloomPass` (força .85, raio .5, limiar .82) + `GammaCorrectionShader` no fim. Vitrines com emissive baixo (.55),
+  senão estoura. Varal de lampadinhas = `InstancedMesh` com `instanceColor` acima de 1 (pisca). Facho do farol = cone aberto aditivo opacidade .07.
+- **Reflexo planar**: `THREE.Reflector` logo abaixo do chão + calçamento semitransparente (opacidade .72) com `alphaMap` de poças.
+- **Partículas na GPU**: `Points` + `ShaderMaterial`; movimento no vertex shader só com `uniform t` (garoa em `mod()` presa à câmera,
+  vaga-lumes com seno e piscar, anéis de respingo no chão). Mistura aditiva, `depthWrite:false`.
+- Câmera: atrás → lateral → órbita; suavizar com `1-exp(-dt*5)` (independe do FPS). Raio lateral ≤ 4.6 para não entrar nas lojas.
+
+## Armadilhas
+- `S.environment = PMREM.fromScene(S)` com a cena inteira deixou tudo preto: usar um mini-cenário só com painéis de luz.
+- Muitas `PointLight` (uma por lâmpada) quebram o shader: lâmpadas só emissivas, PointLight só nos postes.
+- `CapsuleGeometry` não existe no r128.
+- Teste local sem GPU (Playwright `--use-angle=swiftshader`) fica mais lavado e lento que no navegador real.
