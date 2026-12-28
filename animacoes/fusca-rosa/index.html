@@ -31,7 +31,7 @@ const W=()=>innerWidth,H=()=>innerHeight;
 const r=new THREE.WebGLRenderer({antialias:true});
 r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H());
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
-r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;
+r.outputEncoding=THREE.sRGBEncoding;
 document.body.prepend(r.domElement);document.getElementById('load').remove();
 const S=new THREE.Scene();S.background=new THREE.Color(0x0a0c1c);S.fog=new THREE.FogExp2(0x161226,0.022);
 const cam=new THREE.PerspectiveCamera(40,W()/H(),0.1,300);
@@ -106,7 +106,7 @@ for(let z=10;z>-110;z-=11)for(const s of[-1,1]){
  add(new THREE.BoxGeometry(2.4,.15,w),PBRmadeira(0x9a7050),-s*(d/2+1.2),.3,0,g); // deck
  for(const k of[-1,1])add(new THREE.CylinderGeometry(.08,.08,2.8),M(0x4a3020),-s*(d/2+2.2),1.6,k*w*.42,g);
  add(new THREE.BoxGeometry(2.6,.08,w*.95),M(bg,{roughness:.9}),-s*(d/2+1.2),3,0,g).rotation.z=-s*.25; // toldo
- const p=add(new THREE.PlaneGeometry(3.4,.85),(()=>{const t=neonT(nome,NEON[li%NEON.length]);return M(0x000000,{map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:1.6})})(),-s*(d/2+.02),2.45,0,g);p.rotation.y=-s*Math.PI/2;
+ const p=add(new THREE.PlaneGeometry(3.4,.85),(()=>{const t=neonT(nome,NEON[li%NEON.length]);return M(0x000000,{map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:4})})(),-s*(d/2+.02),2.45,0,g);p.rotation.y=-s*Math.PI/2;
 }
 
 // LUZ VOLUMÉTRICA: cones com shader (intensidade pela borda/ângulo de visão, queda com a distância e névoa animada por ruído)
@@ -132,7 +132,7 @@ for(let z=6;z>-110;z-=16){const s=(postes.length%2)?1:-1,x=s*3.9;
  add(new THREE.CylinderGeometry(.12,.16,8),M(0x3b2c22),x,4,z);
  add(new THREE.BoxGeometry(2.2,.12,.12),M(0x3b2c22),x,7.6,z);
  const braco=add(new THREE.BoxGeometry(1.6,.08,.08),M(0x333333),x-s*.8,6.6,z);
- add(new THREE.SphereGeometry(.22,12,8),M(0xffb35a,{emissive:0xff8a2a,emissiveIntensity:3}),x-s*1.6,6.5,z);
+ add(new THREE.SphereGeometry(.22,12,8),M(0xffb35a,{emissive:0xff8a2a,emissiveIntensity:8}),x-s*1.6,6.5,z);
  postes.push(new THREE.Vector3(x,7.6,z));
  cone(2.6,6.5,0xff9a3c,1.0).position.set(x-s*1.6,6.45,z);cone(1.1,6.5,0xffc070,.9).position.set(x-s*1.6,6.45,z);
  const pl=new THREE.PointLight(0xff9a3c,2.2,22,1.6);pl.position.set(x-s*1.6,6.2,z);S.add(pl);}
@@ -197,7 +197,7 @@ for(const sx of[-1,1]){loft({keys:plF,x0:sx*.7,modo:'cupula',p:3,bot:arco(1.3),m
  // farol
  const fr=new THREE.Group();fr.position.set(sx*.7,.9,1.78);fr.rotation.x=-.25;corpo.add(fr);
  add(new THREE.TorusGeometry(.13,.025,10,28),cromo,0,0,0,fr);
- const lente=add(new THREE.SphereGeometry(.125,20,12,0,Math.PI*2,0,Math.PI/2),M(0xfff6dc,{emissive:0xfff0c0,emissiveIntensity:3,roughness:.1}),0,0,0,fr);lente.rotation.x=Math.PI/2;lente.scale.y=.35;
+ const lente=add(new THREE.SphereGeometry(.125,20,12,0,Math.PI*2,0,Math.PI/2),M(0xfff6dc,{emissive:0xfff0c0,emissiveIntensity:9,roughness:.1}),0,0,0,fr);lente.rotation.x=Math.PI/2;lente.scale.y=.35;
  // lanterna
  const ln=add(new THREE.SphereGeometry(.09,16,10),M(0xff2a1a,{emissive:0xff2a1a,emissiveIntensity:2.2,roughness:.2}),sx*.7,.9,-1.84,corpo);ln.scale.set(.7,1.4,.5);
  // pisca dianteiro
@@ -240,7 +240,7 @@ const lamp=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,8,6),new THREE.M
 for(let z=8;z>-100;z-=8){const a=new THREE.Vector3(-4.2,5.6,z),b=new THREE.Vector3(4.2,5.6,z-4),m=a.clone().lerp(b,.5);m.y-=1.2;
  const c=new THREE.QuadraticBezierCurve3(a,m,b);S.add(new THREE.Mesh(new THREE.TubeGeometry(c,20,.015,4),fio));
  for(let i=1;i<24&&nl<900;i++){const p=c.getPoint(i/24);dm.position.set(p.x,p.y-.08,p.z);dm.updateMatrix();lamp.setMatrixAt(nl,dm.matrix);
-  const k=[[1.6,1.0,.45],[1.6,.5,.3],[.6,1.2,1.6],[1.4,.8,1.6],[1.0,1.5,.5]][(i+z)%5&7%5]||[1.6,1,.45];baseCor.push(k);corL.setRGB(...k);lamp.setColorAt(nl,corL);nl++}
+  let k=[[1.6,1.0,.45],[1.6,.5,.3],[.6,1.2,1.6],[1.4,.8,1.6],[1.0,1.5,.5]][(i+z)%5&7%5]||[1.6,1,.45];k=k.map(v=>v*2.4);baseCor.push(k);corL.setRGB(...k);lamp.setColorAt(nl,corL);nl++}
 }
 lamp.count=nl;S.add(lamp);
 // luz de sombra principal
@@ -251,7 +251,34 @@ const pm=new THREE.PMREMGenerator(r);{const es=new THREE.Scene();es.background=n
  es.add(new THREE.Mesh(new THREE.SphereGeometry(50,16,8),em(0x120e22)));
  for(let i=0;i<8;i++){const p=new THREE.Mesh(new THREE.PlaneGeometry(6,2),new THREE.MeshBasicMaterial({color:i%2?0xffa040:0xffd8a0,side:THREE.DoubleSide}));const a=i/8*Math.PI*2;p.position.set(Math.cos(a)*20,6+(i%3)*3,Math.sin(a)*20);p.lookAt(0,0,0);es.add(p)}
  S.environment=pm.fromScene(es,.02).texture;}
-const composer=new THREE.EffectComposer(r);composer.addPass(new THREE.RenderPass(S,cam));const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(W(),H()),.85,.5,.82);composer.addPass(bloom);composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
+// HDR: alvo em ponto flutuante (HalfFloat) — valores acima de 1.0 sobrevivem até o tone mapping final
+const rtHDR=new THREE.WebGLRenderTarget(W()*r.getPixelRatio(),H()*r.getPixelRatio(),{type:THREE.HalfFloatType,format:THREE.RGBAFormat});
+const composer=new THREE.EffectComposer(r,rtHDR);composer.addPass(new THREE.RenderPass(S,cam));
+// MOTION BLUR de câmera: reconstrói a posição do pixel pela profundidade e reprojeta com a câmera do quadro anterior
+const rtProf=new THREE.WebGLRenderTarget(Math.ceil(W()/2),Math.ceil(H()/2));const matProf=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
+const vpAnt=new THREE.Matrix4(),vpInv=new THREE.Matrix4(),vpTmp=new THREE.Matrix4();let temAnt=false;
+const blur=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},tProf:{value:rtProf.texture},inv:{value:vpInv},ant:{value:vpAnt},forca:{value:0}},
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`#include <packing>
+  uniform sampler2D tDiffuse,tProf;uniform mat4 inv,ant;uniform float forca;varying vec2 vUv;
+  void main(){float d=unpackRGBAToDepth(texture2D(tProf,vUv));vec4 w=inv*vec4(vUv*2.-1.,d*2.-1.,1.);w/=w.w;
+   vec4 p=ant*w;vec2 pu=p.xy/p.w*.5+.5;vec2 v=(vUv-pu)*forca;float l=length(v);if(l>.04)v*=.04/l;
+   vec4 c=vec4(0.);for(int i=0;i<12;i++){float k=float(i)/11.-.5;c+=texture2D(tDiffuse,vUv+v*k);}gl_FragColor=c/12.;}`});
+composer.addPass(blur);
+// bloom em HDR: limiar 1.0 = só o que é mais claro que branco (neon, faróis, lâmpadas)
+const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(W(),H()),.9,.6,1.0);composer.addPass(bloom);
+// tone mapping ACES + exposição + sRGB no fim
+const tone=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},exp:{value:1.0}},
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D tDiffuse;uniform float exp;varying vec2 vUv;
+  vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+  void main(){vec3 c=texture2D(tDiffuse,vUv).rgb*exp;c=aces(c);vec2 q=vUv-.5;c*=1.-dot(q,q)*.7;
+   c=pow(c,vec3(1./2.2));gl_FragColor=vec4(c,1.);}`});
+composer.addPass(tone);
+function passoBlur(){vpTmp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);vpInv.copy(vpTmp).invert();
+ blur.uniforms.forca.value=temAnt?.9:0;
+ const ev=espelho.visible;espelho.visible=false;S.overrideMaterial=matProf;r.setRenderTarget(rtProf);r.render(S,cam);r.setRenderTarget(null);S.overrideMaterial=null;espelho.visible=ev;}
+function fimBlur(){vpAnt.copy(vpTmp);temAnt=true}
 // PARTÍCULAS NA GPU: o movimento é calculado no vertex shader a partir do tempo (nada é atualizado na CPU)
 const uT={value:0},uCam={value:new THREE.Vector3()};
 function particulas(n,box,vert,frag,size){
@@ -303,10 +330,10 @@ function loop(now){
  pessoas.forEach(p=>{p.g.position.z+=p.v*.016;if(p.g.position.z<-100)p.g.position.z=0;if(p.g.position.z>2)p.g.position.z=-100;p.g.position.y=Math.abs(Math.sin(now/180+p.f))*.05;p.g.rotation.y=p.v>0?0:Math.PI;p.g.visible=p.g.position.distanceTo(cam.position)>2.2});
  for(let i=0;i<nl;i+=3){const k=baseCor[i],f=.55+.45*Math.sin(now/300+i*1.7);corL.setRGB(k[0]*f,k[1]*f,k[2]*f);lamp.setColorAt(i,corL)}lamp.instanceColor.needsUpdate=true;
  uT.value=now/1000;uTv.value=now/1000;uCam.value.copy(cam.position);
- composer.render();requestAnimationFrame(loop);}
+ cam.updateMatrixWorld();passoBlur();composer.render();fimBlur();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();r.setSize(W(),H());composer.setSize(W(),H())});
-document.getElementById('rep').addEventListener('click',()=>{t0=performance.now()});
+addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();r.setSize(W(),H());composer.setSize(W(),H());rtProf.setSize(Math.ceil(W()/2),Math.ceil(H()/2))});
+document.getElementById('rep').addEventListener('click',()=>{t0=performance.now();temAnt=false});
 }
 </script>
 </body></html>

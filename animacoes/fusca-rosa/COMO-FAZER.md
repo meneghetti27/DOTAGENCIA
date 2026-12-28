@@ -7,7 +7,7 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
 2. Pesquisar fotos reais antes de modelar (Wanderlog do Centrinho). O centrinho é: rua estreita de calçamento,
    lojinhas baixas de madeira com deck e toldo, postes de madeira com muitos fios, luz de sódio laranja, palmeiras, gente à noite.
 3. Fusca com formas simples (esferas) parecia bolha → reprovado. Pediu "mais realista" **feito com código** (não baixar modelo).
-4. Depois: materiais PBR; luz volumétrica nos postes e faróis; **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
+4. Depois: HDR + bloom e motion blur; materiais PBR; luz volumétrica nos postes e faróis; **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
 
 ## Técnicas (copiar nas próximas)
 - **Geometria procedural por loft de superelipses** (`loft()`): o objeto é descrito por "fatias" `[z, meia-largura, topo, base]`;
@@ -27,6 +27,12 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
   Calçamento: cor + altura (pedra abaulada) → normal + rugosidade (vãos molhados = baixa) + AO (precisa `uv2`). Madeira: veios por seno + frestas.
   Pintura: `MeshPhysicalMaterial` metalness .55 + verniz (clearcoat 1, rugosidade .03) + normal de flocos. Cromo metalness 1 / rugosidade .06;
   pneu com `sheen` (no r128 `sheen` é uma `THREE.Color`, não número).
+- **HDR + bloom**: composer com alvo `HalfFloatType` (valores > 1 não estouram); tirar o `toneMapping` do renderer e fazer no fim
+  um `ShaderPass` próprio: ACES + exposição + vinheta + gama 2.2. Emissivos em HDR (neon 4, faróis 9, lâmpadas 8, varal ×2.4) e bloom com
+  limiar 1.0 (só brilha o que é mais claro que branco).
+- **Motion blur de câmera**: profundidade num alvo à parte (meia resolução, `MeshDepthMaterial` RGBA, espelho escondido nessa passada);
+  shader reconstrói a posição do pixel com a inversa da câmera atual, reprojeta com a câmera do quadro anterior e faz 12 amostras na
+  direção do movimento (limite .04). Zerar no "Ver de novo" para não borrar o corte.
 - Câmera: atrás → lateral → órbita; suavizar com `1-exp(-dt*5)` (independe do FPS). Raio lateral ≤ 4.6 para não entrar nas lojas.
 
 ## Armadilhas
