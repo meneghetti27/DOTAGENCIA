@@ -38,6 +38,10 @@ um boneco cartoon: **cabeção redondo, olhos grandes com pupila, contorno preto
   vitrines com **prateleiras de produtos coloridos com contorno** desenhadas em canvas (pranchas na surf shop, roupas na moda), porta colorida
   com maçaneta; **toldos listrados** (cor da loja + creme) com bambinela; lua chapada com contorno e crateras, nuvens chapadas roxas;
   pintura do carro ×0,42 no toon (senão a luz quente desbota pra verde-água). Plano da vitrine tem que ficar NA FRENTE da moldura.
+- **Rodada 2 de melhoria**: textura realista (madeira PBR, pedra) destoa do cartoon → **fachadas pintadas coloridas** (paleta pastel forte)
+  com tábuas de traço preto, rodapé escuro e beiral creme; **pedras com contorno** e brilho chapado; **vidro com faixas brancas diagonais**
+  (shader no vidro usando a posição do objeto); objetos de rua criados ANTES do pass cartoon (ganham contorno): pranchas encostadas,
+  vasos com flores, bancos, placa "PRAIA →".
 - Variedade por semente: corpo (largura/altura), 6 tons de pele, cabelo (curto, topete, black power, comprido, coque, rabo, careca, boné),
   camiseta, calça/short/bermuda/saia, tênis.
 - Comportamentos: anda (perna, joelho, braço oposto, quique, giro do tronco), conversa em dupla de frente (gesticula, cabeça balança),
