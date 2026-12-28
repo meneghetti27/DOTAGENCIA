@@ -7,7 +7,7 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
 2. Pesquisar fotos reais antes de modelar (Wanderlog do Centrinho). O centrinho é: rua estreita de calçamento,
    lojinhas baixas de madeira com deck e toldo, postes de madeira com muitos fios, luz de sódio laranja, palmeiras, gente à noite.
 3. Fusca com formas simples (esferas) parecia bolha → reprovado. Pediu "mais realista" **feito com código** (não baixar modelo).
-4. Depois: luz volumétrica nos postes e faróis; **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
+4. Depois: materiais PBR; luz volumétrica nos postes e faróis; **geometria procedural** melhor, **emissive lighting**, **planar reflections**, **GPU particles**.
 
 ## Técnicas (copiar nas próximas)
 - **Geometria procedural por loft de superelipses** (`loft()`): o objeto é descrito por "fatias" `[z, meia-largura, topo, base]`;
@@ -23,6 +23,10 @@ Página: https://claude.ai/artifact/Xb3KCKufzWSeofQAtmVPNC · Código: `index.ht
   vaga-lumes com seno e piscar, anéis de respingo no chão). Mistura aditiva, `depthWrite:false`.
 - **Luz volumétrica**: cone aberto (`ConeGeometry` sem tampa, ápice na lâmpada) com `ShaderMaterial` aditivo: intensidade =
   `|normal·visão|^1.6` (mais forte no miolo) × queda com a distância do ápice × névoa de ruído 3D animada. Postes (força .6) e faróis (.45).
+- **Materiais PBR procedurais**: mapas gerados em canvas → `normalDe(altura, força)` (Sobel) vira normal map.
+  Calçamento: cor + altura (pedra abaulada) → normal + rugosidade (vãos molhados = baixa) + AO (precisa `uv2`). Madeira: veios por seno + frestas.
+  Pintura: `MeshPhysicalMaterial` metalness .55 + verniz (clearcoat 1, rugosidade .03) + normal de flocos. Cromo metalness 1 / rugosidade .06;
+  pneu com `sheen` (no r128 `sheen` é uma `THREE.Color`, não número).
 - Câmera: atrás → lateral → órbita; suavizar com `1-exp(-dt*5)` (independe do FPS). Raio lateral ≤ 4.6 para não entrar nas lojas.
 
 ## Armadilhas
