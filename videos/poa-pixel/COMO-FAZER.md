@@ -21,7 +21,7 @@ Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **P
 ## Arquivos
 - `pixel.py`: kit reutilizável (boneco, placa, título, legenda, avião, radar, luzes, transição).
 - `ovni.py`: cenas e textos do reel "Iam falar que eu tô louco". Lista `CENAS` = (função, duração, título 1, título 2, legenda; `*` destaca a palavra).
-- `python3 ovni.py folha 0.7 folha.png` (prévia) · `python3 ovni.py video out/arquivo.mp4` (vídeo). Precisa de `pip install numpy pillow` e ffmpeg.
+- `python3 ovni.py folha 0.7 folha.png` (prévia) · `python3 ovni.py video out/arquivo.mp4` (vídeo). Precisa de `pip install numpy pillow playwright` e ffmpeg.
 - `montar.py`: montador comum. Reel novo = arquivo com as cenas + `CENAS` + `rodar(CENAS)` (ver `virada.py` e `zero.py`). Mesmos comandos `folha` e `video`.
 - `virada.py` (agenda) e `zero.py` (série "POA com zero reais", parte 1). Já têm prontos: palco com banda, fogos, mapa, multidão, cachorro, fachadas do MARGS, CCMQ e Iberê, feira, pôr do sol.
 - `legendas.md`: legenda pronta de cada post.
