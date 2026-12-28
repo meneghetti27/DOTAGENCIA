@@ -3,6 +3,8 @@
 Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **Porto Alegre**, com identidade própria
 (gaúchos de boina/lenço/cuia, quero-quero mascote, Gasômetro). Não copiar personagem, logo nem roteiro deles.
 
+**Estilo aprovado pelo dono em 28/12/2026 ("show!!!!")**, com os reels `virada.py` e `zero.py`. Fila de temas em `ideias.md`.
+
 ## O que o dono pediu
 - Ideias = curiosidade local, jovem, polêmica ou sensacionalista, contada como **história**. Fato checado.
 - **Fonte NUNCA aparece no vídeo** (ficou grande e estranha): vai sempre no fim da legenda do post.
