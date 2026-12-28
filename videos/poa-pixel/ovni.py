@@ -198,12 +198,10 @@ def pal(s,dur):
     for x in w: d=(len(x)+2)/tot*(i1-i0); o.append((x.replace('*',''),t,t+d,'*' in x)); t+=d
     return o
 PAL=[pal(c[4],c[1]) for c in CENAS]; DUR=sum(c[1] for c in CENAS); TR=.22
-FTE='FONTE: AGÊNCIA ESTADO E OLHAR DIGITAL'
 def quadro(T):
     t=T%DUR; i=0
     while t>=CENAS[i][1]: t-=CENAS[i][1]; i+=1
     f,dur,a,b,_=CENAS[i]; im=f(t).convert('RGB'); titulo(im,a,b,t); legenda(im,PAL[i],t); d=ImageDraw.Draw(im); d.fontmode='1'
-    d.rectangle((0,364,int(F(9).getlength(FTE))+10,376),fill=PT); d.text((5,364),FTE,font=F(9),fill=(150,210,190))
     
     if t>dur-TR: cortina(im,(t-dur+TR)/TR,[AM,VM,CI][i%3])
     elif t<TR and T>.3: descortina(im,None,t/TR,[AM,VM,CI][(i-1)%3])

@@ -4,14 +4,15 @@ Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **P
 (gaúchos de boina/lenço/cuia, quero-quero mascote, Gasômetro). Não copiar personagem, logo nem roteiro deles.
 
 ## O que o dono pediu
-- Ideias = curiosidade local, jovem, polêmica ou sensacionalista, contada como **história**. Fato checado, com fonte na tela.
+- Ideias = curiosidade local, jovem, polêmica ou sensacionalista, contada como **história**. Fato checado.
+- **Fonte NUNCA aparece no vídeo** (ficou grande e estranha): vai sempre no fim da legenda do post.
 - Primeiro aprova a **imagem**; narração vem depois.
 - A primeira versão (pixel art escura e realista) foi trocada: o estilo é **vivo, quadradão, contorno preto**.
 
 ## Receita visual
 - Desenho em 270x480, ampliado 4x sem suavizar (1080x1920, 30 fps). Fundo em degradê pontilhado, vinheta leve.
 - Uma cena a cada ~3,5 s. Título de 2 linhas (branca + amarela, fonte Jersey 15) entra com quique.
-- Placas que pulam na hora da virada, legenda palavra por palavra (Jersey 10), tarja de fonte, bonecos reagindo embaixo.
+- Placas que pulam na hora da virada, legenda palavra por palavra (Jersey 10), bonecos reagindo embaixo.
 - Troca de cena em colunas de blocos coloridos. A última cena faz uma pergunta A/B para puxar comentário.
 - Não usar Pixelify Sans: o B parece G e o Z parece 2.
 
@@ -20,3 +21,29 @@ Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **P
 - `ovni.py`: cenas e textos do reel "Iam falar que eu tô louco". Lista `CENAS` = (função, duração, título 1, título 2, legenda; `*` destaca a palavra).
 - `python3 ovni.py folha 0.7 folha.png` (prévia) · `python3 ovni.py video out/arquivo.mp4` (vídeo). Precisa de `pip install numpy pillow` e ffmpeg.
 - `vozes/` e `roteiro.py`: falas geradas no ElevenLabs para o roteiro anterior, com o tempo de cada palavra. Ainda não usadas.
+
+## O que a referência ensina (lido no vídeo que o dono mandou, 28/12/2026)
+| Post deles | Tipo | Curtidas | Envios | Salvos |
+|---|---|---|---|---|
+| Virada em Floripa: festa em 4 lugares, de graça | **serviço / agenda** | 5.683 | 6.980 | 1.046 |
+| O bairro com nome de rato | nome curioso | 167 | 51 | 9 |
+| Surfe na areia em Floripa | costume local | 59 | 8 | 2 |
+| A primeira rua calçada de SC? | história | 43 | 8 | 3 |
+| Um triângulo no mar? (fortalezas) | história | 6 | - | - |
+
+- São números de um dia só, de posts com idades diferentes: servem de pista, não de prova.
+- O que explode é o **útil na semana certa** (data, lugar, de graça): a pessoa manda pros amigos. Teve mais envio que curtida.
+- Curiosidade dá identidade e constância. Título = pergunta ou frase estranha curta; legenda começa repetindo o gancho.
+- Uma ideia por vídeo, lugar que todo mundo conhece, bichinho/objeto exagerado no centro da cena.
+
+## Como achar ideia nova (repetir a cada leva)
+1. **Agenda**: o que acontece em POA nos próximos 15 dias, de preferência grátis (prefeitura.poa.br, Jornal do Comércio). Postar 3 a 7 dias antes.
+2. **Nome estranho**: bairro, rua, praça, apelido. 3. **Costume**: xis, chimarrão no calor, "bah", quatro estações num dia.
+4. **História absurda**: crime, fuga, lenda, obra que deu errado. 5. **Treta**: rio ou lago, bairro superestimado.
+Mistura sugerida: 2 de agenda/serviço, 2 de curiosidade e 1 de treta por semana. Checar em pelo menos uma fonte boa; lenda é dita como lenda.
+
+## Legenda do post (modelo)
+Gancho repetido + 2 ou 3 frases + pergunta + `Fonte: ...` na última linha + 3 a 5 hashtags de POA.
+
+"Iam falar que eu tô louco." 👽 Foi isso que um piloto disse à controladora numa noite de novembro de 2022, chegando em Porto Alegre. Ele via três luzes girando em espiral desde Minas. A FAB não achou nada no radar, e astrônomos apontaram reflexo do sol em satélites como o mais provável. E tu, avisava a torre ou ficava quieto?
+Fonte: Agência Estado e Olhar Digital (nov/2022). #portoalegre #poa #curiosidades #pixelart
