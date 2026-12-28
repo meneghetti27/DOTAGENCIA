@@ -3,7 +3,7 @@
 Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **Porto Alegre**, com identidade própria
 (gaúchos de boina/lenço/cuia, quero-quero mascote, Gasômetro). Não copiar personagem, logo nem roteiro deles.
 
-**Estilo aprovado pelo dono em 28/12/2026 ("show!!!!")**, com os reels `virada.py` e `zero.py`. Fila de temas em `ideias.md`.
+**Estilo aprovado pelo dono em 28/12/2026 ("show!!!!")**, com os reels `virada.py` e `zero.py`.
 
 ## O que o dono pediu
 - Ideias = curiosidade local, jovem, polêmica ou sensacionalista, contada como **história**. Fato checado.
@@ -53,3 +53,12 @@ Gancho repetido + 2 ou 3 frases + pergunta + `Fonte: ...` na última linha + 3 a
 
 "Iam falar que eu tô louco." 👽 Foi isso que um piloto disse à controladora numa noite de novembro de 2022, chegando em Porto Alegre. Ele via três luzes girando em espiral desde Minas. A FAB não achou nada no radar, e astrônomos apontaram reflexo do sol em satélites como o mais provável. E tu, avisava a torre ou ficava quieto?
 Fonte: Agência Estado e Olhar Digital (nov/2022). #portoalegre #poa #curiosidades #pixelart
+
+## ⭐ Central POA (aprovação, igual à Central Plágio)
+Painel: https://claude.ai/artifact/U3bt8Cpi94oiEKzSNdVNUP (privado) · código em `central/`.
+O dono aprova **20 ideias por vez**. Fluxo:
+1. Claude pesquisa e checa 20 ideias, grava na coleção `ideias` (id `l<lote>-<nome>`, `status: pendente`). Modelo: `central/lote1.py`.
+2. Dono toca em Aprovar ou Excluir. Claude lê com `db_query` e produz **só** as de `status: aprovado`, começando pelas que têm `prazo`.
+3. Reel pronto: mandar `nome.mp4` e `nome.jpg` (capa) como arquivos do painel e criar `reels/nome` com a legenda, `status: pendente`.
+4. Reel aprovado vai pro ar. Nunca postar nada sem as duas aprovações.
+5. Quando acabar a fila, montar o próximo lote de 20, sem repetir tema do painel, nem os da lixeira.

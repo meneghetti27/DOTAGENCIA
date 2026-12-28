@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central POA</title>
+<meta name="claude:search" content="Painel de aprovação de ideias e vídeos de uma página de curiosidades de Porto Alegre em pixel art. A pessoa lê cada ideia de reel com gancho, história, cena e fonte e toca em Aprovar ou Excluir; também vê os vídeos prontos e a legenda para copiar. Visual de pôr do sol em pixel. Parecido com uma fila de aprovação de conteúdo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17122e);--ink:light-dark(#1b1436,#f6f2ff);--mut:light-dark(#5d5578,#b9b0d8);--line:light-dark(#1b1436,#000);--card:light-dark(#fff,#241c47);--rosa:#c4548f;--am:#ffc82e;--ok:light-dark(#1d7a49,#5fdc95);--no:light-dark(#c22b3f,#ff8290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.topo{background:#423696 url(topo.png) center bottom/auto 100% no-repeat;image-rendering:pixelated;height:clamp(190px,34vw,380px);border-bottom:4px solid #10121a}
+@media(min-width:1270px){.topo{background-size:cover}}
+main{max-width:1240px;margin:auto;padding:28px max(16px,4vw) 72px}
+h1,h2,h3{font-family:"Jersey 15",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(44px,8vw,64px)}
+.lede{margin:8px 0 22px;color:var(--mut);max-width:62ch}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+button{font:700 16px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.abas button[aria-pressed=true]{background:var(--am);color:#1b1436}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+article{background:var(--card);border:3px solid var(--line);box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column}
+.capa{background:linear-gradient(#423696,#c4548f 62%,#fa8260);color:#fff;padding:18px 16px 16px;border-bottom:3px solid var(--line);text-align:center;min-height:132px;display:grid;align-content:center}
+.capa h3{font-size:34px;overflow-wrap:break-word;paint-order:stroke;-webkit-text-stroke:5px #10121a}
+.capa h3 b{display:block;font-weight:400;color:var(--am)}
+.corpo{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.corpo p{margin:0}.tipo{font-weight:700}.cena,.fonte{color:var(--mut);font-size:14px}
+.prazo{background:var(--am);color:#1b1436;font-weight:700;padding:6px 10px}
+.fonte a{color:inherit}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:6px}
+.sim{background:#1d7a49;color:#fff}.nao{color:var(--no)}
+video{width:100%;aspect-ratio:9/16;display:block;background:#10121a;border-bottom:3px solid var(--line)}
+.leg{white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere}
+.nota{border:3px dashed var(--mut);padding:26px 18px;color:var(--mut);text-align:center}
+#aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:max-content;max-width:calc(100% - 32px);background:#10121a;color:#fff;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;z-index:5;border:3px solid var(--am)}
+#aviso button{background:var(--am);color:#1b1436;border:0;min-height:44px}
+</style></head><body>
+<div class="topo" role="img" aria-label="Porto Alegre em pixel no pôr do sol, com três gaúchos, um quero-quero e o Gasômetro"></div>
+<main>
+<h1>Central POA</h1>
+<p class="lede">Aprova ou manda pra lixeira. Só ideia aprovada vira reel, e só reel aprovado vai pro ar.</p>
+<div class="abas" id="abas"></div>
+<p class="nota" id="nota" role="status">Carregando as ideias…</p>
+<div class="lista" id="lista"></div>
+</main>
+<div id="aviso" role="status" hidden><span id="avisotxt"></span><button id="desfazer" type="button">Desfazer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),dados={ideias:null,reels:null},ocupado={};
+const ABAS=[['novas','Ideias novas','ideias','pendente'],['ok','Aprovadas','ideias','aprovado'],['videos','Vídeos','reels',null],['fora','Lixeira','ideias','excluido']];
+let aba='novas',db=null,tempo=null,volta=null;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const itens=a=>(dados[a[2]]||[]).filter(p=>a[3]?p.status===a[3]:p.status!=='excluido').sort((x,y)=>(x.ordem||0)-(y.ordem||0));
+function avisar(t,desf){$('avisotxt').textContent=t;volta=desf||null;$('desfazer').hidden=!desf;$('aviso').hidden=false;clearTimeout(tempo);tempo=setTimeout(()=>$('aviso').hidden=true,desf?7000:9000)}
+async function mudar(col,p,st,semDesfazer){
+  const k=col+p.id;if(!db||ocupado[k])return;ocupado[k]=1;desenhar();const antes=p.status;
+  try{await db.collection(col).doc(p.id).update({status:st,decidido:Date.now()});
+    avisar((st==='aprovado'?'Aprovado: ':st==='excluido'?'Na lixeira: ':'Voltou pra fila: ')+p.t1+' '+p.t2,semDesfazer?null:()=>mudar(col,{...p,status:st},antes,true));
+  }catch(e){avisar('Não salvou ('+(e&&e.code||'erro')+'). Tenta de novo.')}
+  delete ocupado[k];desenhar();
+}
+function botoes(col,p){
+  const a=el('div','acoes'),b=(c,t,st)=>{const x=el('button',c,t);x.type='button';x.disabled=!!ocupado[col+p.id];x.setAttribute('aria-label',t+': '+p.t1+' '+p.t2);x.onclick=()=>mudar(col,p,st);a.append(x)};
+  if(p.status==='pendente'){b('sim','Aprovar','aprovado');b('nao','Excluir','excluido')}
+  else if(p.status==='aprovado'){b('','Voltar pra fila','pendente');b('nao','Excluir','excluido')}
+  else b('','Restaurar','pendente');
+  return a}
+function cartao(col,p){
+  const c=el('article'),b=el('div','corpo');
+  if(col==='reels'&&/^[\w-]+\.mp4$/.test(p.video||'')){const v=el('video');v.src=p.video;v.controls=true;v.playsInline=true;v.preload='none';if(/^[\w-]+\.jpg$/.test(p.capa||''))v.poster=p.capa;c.append(v)}
+  else{const t=el('div','capa'),h=el('h3',null,p.t1);h.append(el('b',null,p.t2));t.append(h);c.append(t)}
+  if(col==='reels'){const h=el('h3',null,p.t1+' '+p.t2);h.style.fontSize='28px';b.append(h)}
+  b.append(el('p','tipo',(p.tipo||'')+(col==='reels'?(p.status==='aprovado'?' · aprovado':' · aguardando você'):'')));
+  if(p.prazo)b.append(el('p','prazo',p.prazo));
+  if(p.historia)b.append(el('p',null,p.historia));
+  if(p.cena)b.append(el('p','cena','Na tela: '+p.cena));
+  if(p.legenda){b.append(el('p','leg',p.legenda));const k=el('button',null,'Copiar legenda');k.type='button';k.onclick=()=>navigator.clipboard.writeText(p.legenda).then(()=>avisar('Legenda copiada.'),()=>avisar('Não deu pra copiar. Seleciona o texto na mão.'));b.append(k)}
+  if(Array.isArray(p.fontes)&&p.fontes.length){const f=el('p','fonte','Fonte: ');p.fontes.forEach((s,i)=>{if(i)f.append(', ');if(/^https:\/\//.test(s.u||'')){const a=el('a',null,s.n);a.href=s.u;a.target='_blank';a.rel='noopener';f.append(a)}else f.append(s.n||'')});b.append(f)}
+  b.append(botoes(col,p));c.append(b);return c}
+let ass='';
+function desenhar(){
+  $('abas').replaceChildren(...ABAS.map(a=>{const b=el('button',null,a[1]+' ('+itens(a).length+')');b.type='button';b.id='aba-'+a[0];b.setAttribute('aria-pressed',a[0]===aba);b.onclick=()=>{aba=a[0];desenhar()};return b}));
+  const a=ABAS.find(x=>x[0]===aba);if(!dados[a[2]])return;const l=itens(a);
+  $('nota').hidden=!!l.length;$('nota').textContent={novas:'Fila zerada! Pede mais 20 no chat.',ok:'Nenhuma ideia aprovada ainda.',videos:'Nenhum vídeo pronto ainda.',fora:'Lixeira vazia.'}[aba];
+  const s=aba+JSON.stringify(l.map(p=>[p,!!ocupado[a[2]+p.id]]));if(s===ass)return;ass=s;
+  $('lista').replaceChildren(...l.map(p=>cartao(a[2],p)));
+}
+$('desfazer').onclick=()=>{const f=volta;$('aviso').hidden=true;volta=null;f&&f()};
+desenhar();
+const demora=setTimeout(()=>{if(!dados.ideias)$('nota').textContent='Tá demorando pra carregar. Recarrega a página.'},10000);
+if(!window.claude?.use){clearTimeout(demora);$('nota').textContent='Abre esta página no claude.ai, na tua conta, pra aprovar.'}
+else claude.use('db').then(d=>{
+  if(!d){clearTimeout(demora);$('nota').textContent='Entra na tua conta do claude.ai pra ver as ideias.';return}
+  db=d;for(const c of ['ideias','reels'])d.collection(c).onSnapshot(s=>{if(c==='ideias')clearTimeout(demora);dados[c]=s.docs.map(x=>({...x.data(),id:x.id}));desenhar()},e=>{clearTimeout(demora);$('nota').hidden=false;$('nota').textContent='Não consegui carregar ('+(e&&e.code||'erro')+'). Recarrega a página.'});
+});
+}
+</script></body></html>

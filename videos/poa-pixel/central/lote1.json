@@ -1,0 +1,476 @@
+[
+ {
+  "op": "set",
+  "path": "ideias/l1-tristeza",
+  "data": {
+   "ordem": 100,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O bairro chamado",
+   "t2": "Tristeza",
+   "tipo": "Curiosidade",
+   "historia": "Imagina teu apelido ser tão forte que vira nome de bairro. O morador José da Silva Guimarães era conhecido como \"o Tristeza\", e pegou.",
+   "cena": "Homem de cara fechada em cada esquina, e a placa do bairro caindo na cabeça dele.",
+   "fontes": [
+    {
+     "n": "Jornal do Comércio",
+     "u": "https://www.jornaldocomercio.com/_conteudo/ge2/noticias/2022/05/848711-negocios-criados-no-bairro-tristeza-puxam-o-crescimento-da-zona-sul-de-porto-alegre.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-rua-da-praia",
+  "data": {
+   "ordem": 104,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "A Rua da Praia",
+   "t2": "não tem praia",
+   "tipo": "Curiosidade",
+   "historia": "Todo mundo chama de Rua da Praia, mas no mapa é Andradas desde 1865. E cadê a praia? O Guaíba chegava ali do lado, até aterrarem.",
+   "cena": "Turista de boia e sunga no meio do Centro, e a água fugindo.",
+   "fontes": [
+    {
+     "n": "Melhores Destinos",
+     "u": "https://guia.melhoresdestinos.com.br/rua-da-praia-em-porto-alegre.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-taxi-hotel",
+  "data": {
+   "ordem": 102,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "Entraram de táxi",
+   "t2": "dentro do hotel",
+   "tipo": "História",
+   "historia": "1994. Presos fogem do Central com reféns, trocam de carro e atravessam a porta do Plaza São Rafael com um táxi. A cidade parou pra ver.",
+   "cena": "Táxi quicando no saguão de vidro. Tom de filme, sem fazer graça das vítimas.",
+   "fontes": [
+    {
+     "n": "Jornal do Comércio",
+     "u": "https://www.jornaldocomercio.com/cadernos/jornal-da-lei/2025/04/1197594-caso-que-mudou-o-carcere-gaucho.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-rio-ou-lago",
+  "data": {
+   "ordem": 103,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O Guaíba é rio",
+   "t2": "ou é lago?",
+   "tipo": "Treta",
+   "historia": "Oficialmente é lago. Só que tem especialista que jura que é rio, e a briga muda até o que pode construir na margem.",
+   "cena": "Ringue com o Rio de um lado e o Lago do outro, e o quero-quero de juiz.",
+   "fontes": [
+    {
+     "n": "Jornal do Comércio",
+     "u": "https://www.jornaldocomercio.com/_conteudo/2018/05/geral/628089-rio-ou-lago-o-guaiba-e-o-que.html"
+    },
+    {
+     "n": "Sul21",
+     "u": "https://sul21.com.br/noticias/meio-ambiente/2024/05/guaiba-e-rio-ou-lago-em-enchente-historica-definicao-sobre-curso-dagua-ganha-espaco/"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-arvoredo",
+  "data": {
+   "ordem": 111,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "Linguiça de gente",
+   "t2": "no Centro?",
+   "tipo": "História",
+   "historia": "1864, Rua do Arvoredo. Os assassinatos aconteceram e chocaram a cidade. Já a linguiça de carne humana nunca foi provada.",
+   "cena": "Açougue à noite, sombra na janela e um carimbo de \"nunca provado\".",
+   "fontes": [
+    {
+     "n": "Prefeitura",
+     "u": "https://prefeitura.poa.br/smc/noticias/viva-o-centro-pe-percorre-cenario-dos-crimes-da-rua-do-arvoredo"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-aeromovel",
+  "data": {
+   "ordem": 113,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O trem que anda",
+   "t2": "no vento",
+   "tipo": "Curiosidade",
+   "historia": "Um gaúcho inventou um trem empurrado a ar. Jacarta, na Indonésia, ganhou linha em 1989. O aeroporto daqui, só em 2013.",
+   "cena": "Trenzinho sendo soprado por um ventilador gigante.",
+   "fontes": [
+    {
+     "n": "Jornal do Comércio",
+     "u": "https://www.jornaldocomercio.com/cadernos/jc-logistica/2023/08/1118908-aeromovel-da-trensurb-completa-10-anos-de-atuacao.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-dores",
+  "data": {
+   "ordem": 116,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "A praga da",
+   "t2": "Igreja das Dores",
+   "tipo": "Lenda",
+   "historia": "Quase 100 anos pra terminar uma igreja. A lenda culpa Josino, um escravizado enforcado que jurou inocência e disse que ninguém veria as torres prontas.",
+   "cena": "Escadaria à noite, andaime que nunca acaba. Contado como lenda, com respeito.",
+   "fontes": [
+    {
+     "n": "Melhores Destinos",
+     "u": "https://guia.melhoresdestinos.com.br/igreja-das-dores-em-porto-alegre.html"
+    },
+    {
+     "n": "Sul21",
+     "u": "https://www.sul21.com.br/cidades/2017/07/patrimonio-ha-mais-de-200-anos-igreja-das-dores-preserva-parte-da-historia-de-porto-alegre/"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-rua-mais-bonita",
+  "data": {
+   "ordem": 115,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "A rua mais bonita",
+   "t2": "do mundo é daqui?",
+   "tipo": "Treta",
+   "historia": "A Gonçalo de Carvalho carrega esse título pelo mundo. Só que não foi concurso nenhum: a fama veio do blog de um biólogo português, em 2008.",
+   "cena": "Túnel de árvores com faixa de miss e uma lupa revelando o blog.",
+   "fontes": [
+    {
+     "n": "Correio Braziliense",
+     "u": "https://www.correiobraziliense.com.br/cbradar/parece-cenario-de-filme-mas-e-no-brasil-onde-fica-a-rua-mais-bonita-do-mundo-com-156-arvores-que-formam-um-tunel-verde-em-uma-capital/"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-tunel-banco",
+  "data": {
+   "ordem": 107,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "Cavaram um túnel",
+   "t2": "até o banco",
+   "tipo": "História",
+   "historia": "2006. A quadrilha cavou no Centro mirando os cofres do Banrisul e da Caixa. A PF já sabia, esperou e prendeu 26 aqui.",
+   "cena": "Corte da rua: povo andando em cima, bandidos cavando embaixo e a PF esperando.",
+   "fontes": [
+    {
+     "n": "Diário do Nordeste",
+     "u": "https://diariodonordeste.verdesmares.com.br/seguranca/estrategia-de-tunel-no-banco-central-nao-serviu-para-outros-furtos-1.2973838"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-ronaldinho",
+  "data": {
+   "ordem": 105,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "Tiraram o passaporte",
+   "t2": "do Ronaldinho",
+   "tipo": "História",
+   "historia": "Um píer sem licença na beira do Guaíba, uma multa que virou mais de R$ 8,5 milhões e a Justiça segurando o passaporte. Depois teve acordo.",
+   "cena": "Craque no portão de embarque e o píer correndo atrás dele.",
+   "fontes": [
+    {
+     "n": "ConJur",
+     "u": "https://www.conjur.com.br/2018-dez-13/stj-mantem-apreensao-passaporte-ronaldinho-gaucho-2//?print=1"
+    },
+    {
+     "n": "Lance!",
+     "u": "https://www.lance.com.br/fora-de-campo/ronaldinho-pagara-milhoes-para-recuperar-passaporte.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-ilha",
+  "data": {
+   "ordem": 118,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "A ilha que",
+   "t2": "já foi prisão",
+   "tipo": "História",
+   "historia": "Tem uma ilha no meio do Guaíba onde presos políticos ficaram na ditadura. Hoje está abandonada, e muita gente olha pra ela sem saber.",
+   "cena": "Barco chegando de noite na ilha de pedra. Tom sério.",
+   "fontes": [
+    {
+     "n": "Porto Alegre Film Commission",
+     "u": "https://poafilmcommission.portoalegre.rs.gov.br/en/locacoes/presidio-island"
+    },
+    {
+     "n": "Brasil de Fato",
+     "u": "https://www.brasildefato.com.br/2024/11/01/documentario-sobre-a-ilha-do-presidio-descomemora-os-60-anos-do-golpe-militar-no-brasil/"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-viaduto",
+  "data": {
+   "ordem": 119,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "Cortaram um morro",
+   "t2": "pra passar a Borges",
+   "tipo": "Curiosidade",
+   "historia": "O Centro tinha um morrinho no caminho. A solução? Rasgar o morro e botar um viaduto em cima. O Otávio Rocha ficou pronto em 1932.",
+   "cena": "Morro sendo fatiado que nem bolo.",
+   "fontes": [
+    {
+     "n": "Prefeitura",
+     "u": "https://prefeitura.poa.br/gp/noticias/concluida-restauracao-do-viaduto-otavio-rocha"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-lacador",
+  "data": {
+   "ordem": 108,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O Laçador existiu",
+   "t2": "e se mudou",
+   "tipo": "Curiosidade",
+   "historia": "A estátua tem modelo de verdade: Paixão Côrtes. E em 2007 ela trocou de endereço por causa de um viaduto.",
+   "cena": "Laçador de 4,45 m com mala na mão, pedindo carona.",
+   "fontes": [
+    {
+     "n": "Melhores Destinos",
+     "u": "https://guia.melhoresdestinos.com.br/lacador-em-porto-alegre.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-azenha",
+  "data": {
+   "ordem": 117,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O que é",
+   "t2": "uma azenha?",
+   "tipo": "Curiosidade",
+   "historia": "O povo fala Azenha todo dia sem saber: é moinho movido a água. O bairro ganhou o nome do moinho do Chico da Azenha.",
+   "cena": "Roda d'água girando no meio da avenida, com ônibus desviando.",
+   "fontes": [
+    {
+     "n": "Jornal do Comércio",
+     "u": "https://www.jornaldocomercio.com/geral/2026/03/1241288-saiba-qual-a-origem-do-nome-do-bairro-azenha.html"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-grenal",
+  "data": {
+   "ordem": 101,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O primeiro Grenal",
+   "t2": "foi 10 a 0",
+   "tipo": "Treta",
+   "historia": "18 de julho de 1909. O Inter tinha acabado de nascer e levou 10 do Grêmio. É até hoje a maior goleada do clássico. Comentário vai pegar fogo.",
+   "cena": "Placar girando sem parar e o goleiro sentado na grama.",
+   "fontes": [
+    {
+     "n": "Trivela",
+     "u": "https://trivela.com.br/brasil/grenais-jogos-historia-artilheiros-gremio-internacional/"
+    },
+    {
+     "n": "90min",
+     "u": "https://www.90min.com/pt-br/posts/as-5-maiores-goleadas-da-historia-dos-gre-nais"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-mercado",
+  "data": {
+   "ordem": 110,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "4 incêndios",
+   "t2": "e 2 enchentes",
+   "tipo": "História",
+   "historia": "O Mercado Público pegou fogo em 1912, 1976, 1979 e 2013. Alagou em 1941 e em 2024. E segue vendendo erva-mate.",
+   "cena": "Mercado com braços e curativos, levando golpe e levantando.",
+   "fontes": [
+    {
+     "n": "Brasil de Fato",
+     "u": "https://www.brasildefato.com.br/2024/05/12/mercado-publico-enfrenta-mais-uma-tragedia-na-sua-historia-de-154-anos/"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-parcao",
+  "data": {
+   "ordem": 114,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O Parcão era",
+   "t2": "pista de cavalo",
+   "tipo": "Curiosidade",
+   "historia": "Antes do pessoal do mate e da corridinha, ali corria cavalo. O hipódromo saiu e o parque abriu em 1972.",
+   "cena": "Corredor de fone sendo ultrapassado por um cavalo.",
+   "fontes": [
+    {
+     "n": "Prefeitura",
+     "u": "https://prefeitura.poa.br/smamus/parque-moinhos-de-vento-parcao"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-muro",
+  "data": {
+   "ordem": 109,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "O Muro da Mauá:",
+   "t2": "derruba ou deixa?",
+   "tipo": "Treta",
+   "historia": "São 2,6 km de concreto entre o Centro e o Guaíba. Feio? Muita gente acha. Mas ele faz parte da proteção contra cheia, e depois de 2024 a conversa mudou.",
+   "cena": "Metade do povo com marreta, metade abraçando o muro.",
+   "fontes": [
+    {
+     "n": "Jornal Já",
+     "u": "https://www.jornalja.com.br/economics/a-retomada-do-projeto-cais-maua-parte-ii/"
+    },
+    {
+     "n": "Prefeitura",
+     "u": "https://prefeitura.poa.br/dmae/noticias/dmae-atua-no-reforco-estrutural-de-trecho-do-muro-da-maua"
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-carnaval",
+  "data": {
+   "ordem": 106,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "Carnaval em POA:",
+   "t2": "cada dia num canto",
+   "tipo": "Agenda",
+   "historia": "20 blocos, 5 circuitos, de 5 a 9 de fevereiro: Restinga, Cruzeiro, Cidade Baixa, Zona Norte e Orla. Confiro tudo de novo antes de postar.",
+   "cena": "Mapa de POA com um bloco pulando em cada bairro.",
+   "fontes": [
+    {
+     "n": "Passeios",
+     "u": "https://www.passeios.org/festas-tipicas/carnaval-de-rua-porto-alegre-2027-programacao/"
+    },
+    {
+     "n": "Prefeitura",
+     "u": "https://prefeitura.poa.br/smc/noticias/prefeitura-abre-edital-para-o-carnaval-de-blocos-de-rua-2027"
+    }
+   ],
+   "prazo": "Postar entre 28/1 e 3/2"
+  }
+ },
+ {
+  "op": "set",
+  "path": "ideias/l1-navegantes",
+  "data": {
+   "ordem": 112,
+   "lote": 1,
+   "status": "pendente",
+   "t1": "A procissão que",
+   "t2": "para a cidade",
+   "tipo": "Agenda",
+   "historia": "2 de fevereiro é dia de Navegantes: uns 10 km a pé do Centro até a Zona Norte. A programação de 2027 ainda não saiu, confirmo antes.",
+   "cena": "Rio de gente visto de cima, com barquinhos no Guaíba.",
+   "fontes": [
+    {
+     "n": "Sul21",
+     "u": "https://sul21.com.br/noticias/geral/2026/02/procissao-de-nossa-senhora-dos-navegantes-acontece-nesta-segunda-feira-2-em-porto-alegre/"
+    }
+   ],
+   "prazo": "Postar entre 28/1 e 1/2"
+  }
+ },
+ {
+  "op": "set",
+  "path": "reels/virada",
+  "data": {
+   "ordem": 1,
+   "status": "pendente",
+   "t1": "Virada em POA",
+   "t2": "de graça!",
+   "tipo": "Agenda · sem som ainda",
+   "video": "virada.mp4",
+   "capa": "virada.jpg",
+   "legenda": "Vai virar o ano em Porto Alegre? Tem festa de graça no Parque Harmonia! 🎆\n📅 31/12, das 19h às 3h\n🎤 Imperadores do Samba, Dalaya, Tchê Guri, Projota e Os Travessos\n🧊 Pode cooler até 34 litros. Vidro não entra, só garrafa de espumante\n🌧️ Se chover, leva capa: guarda-chuva não entra\nManda pra quem vai virar contigo 👇\nFonte: Prefeitura de Porto Alegre, Terra e Porto Alegre 24 Horas (dez/2026)\n#portoalegre #poa #reveillon2027 #parqueharmonia",
+   "prazo": "Postar até 30/12"
+  }
+ },
+ {
+  "op": "set",
+  "path": "reels/zero",
+  "data": {
+   "ordem": 2,
+   "status": "pendente",
+   "t1": "POA com",
+   "t2": "zero reais, parte 1",
+   "tipo": "Serviço · sem som ainda",
+   "video": "zero.mp4",
+   "capa": "zero.jpg",
+   "legenda": "Liso em Porto Alegre? Salva essa lista 💸\n1. MARGS: terça a domingo, 10h às 19h (entra até as 18h)\n2. Casa de Cultura Mario Quintana: terça a domingo, 10h às 20h\n3. Brique da Redenção: domingo\n4. Fundação Iberê: grátis na quinta, 14h às 18h30. Está em recesso e reabre em 7/1\n5. Pôr do sol na Orla: todo dia que o céu ajudar\nQual lugar grátis faltou? Comenta que entra na parte 2 👇\nFonte: sites do MARGS, da CCMQ, da Fundação Iberê e da Prefeitura (dez/2026)\n#portoalegre #poa #oquefazeremportoalegre #gratis",
+   "prazo": "Postar entre 2 e 6/1"
+  }
+ },
+ {
+  "op": "set",
+  "path": "reels/ovni",
+  "data": {
+   "ordem": 3,
+   "status": "pendente",
+   "t1": "\"Iam falar que",
+   "t2": "eu tô louco\"",
+   "tipo": "História · sem som ainda",
+   "video": "ovni.mp4",
+   "capa": "ovni.jpg",
+   "legenda": "\"Iam falar que eu tô louco.\" 👽 Foi isso que um piloto disse à controladora numa noite de novembro de 2022, chegando em Porto Alegre. Ele via três luzes girando em espiral desde Minas. A FAB não achou nada no radar, e astrônomos apontaram reflexo do sol em satélites como o mais provável. E tu, avisava a torre ou ficava quieto?\nFonte: Agência Estado e Olhar Digital (nov/2022). #portoalegre #poa #curiosidades #pixelart"
+  }
+ }
+]
