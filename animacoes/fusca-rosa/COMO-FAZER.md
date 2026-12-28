@@ -34,6 +34,10 @@ um boneco cartoon: **cabeção redondo, olhos grandes com pupila, contorno preto
 - **A cena inteira no mesmo estilo** (era isso que ele queria, a referência é um mundo cartoon, não só o boneco): depois de montar a cena,
   trocar todo `MeshStandard/Physical` por `MeshToonMaterial` (mesma cor/mapa/emissivo) e pôr contorno: casco invertido em peça lisa
   (carro, palmeira) e `EdgesGeometry` em peça reta (lojas, postes). Cromado ×0,38 senão estoura no bloom. Pular pessoas, espelho e instâncias.
+- **Rodada "dá pra fazer melhor"**: menos névoa e bloom (cartoon pede cor limpa: fog .012, cone dos postes .45, bloom .6/limiar 1.2);
+  vitrines com **prateleiras de produtos coloridos com contorno** desenhadas em canvas (pranchas na surf shop, roupas na moda), porta colorida
+  com maçaneta; **toldos listrados** (cor da loja + creme) com bambinela; lua chapada com contorno e crateras, nuvens chapadas roxas;
+  pintura do carro ×0,42 no toon (senão a luz quente desbota pra verde-água). Plano da vitrine tem que ficar NA FRENTE da moldura.
 - Variedade por semente: corpo (largura/altura), 6 tons de pele, cabelo (curto, topete, black power, comprido, coque, rabo, careca, boné),
   camiseta, calça/short/bermuda/saia, tênis.
 - Comportamentos: anda (perna, joelho, braço oposto, quique, giro do tronco), conversa em dupla de frente (gesticula, cabeça balança),
