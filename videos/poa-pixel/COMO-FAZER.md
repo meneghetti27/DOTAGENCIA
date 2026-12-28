@@ -64,6 +64,8 @@ Gancho repetido + 2 ou 3 frases + pergunta + `Fonte: ...` na última linha + 3 a
 "Iam falar que eu tô louco." 👽 Foi isso que um piloto disse à controladora numa noite de novembro de 2022, chegando em Porto Alegre. Ele via três luzes girando em espiral desde Minas. A FAB não achou nada no radar, e astrônomos apontaram reflexo do sol em satélites como o mais provável. E tu, avisava a torre ou ficava quieto?
 Fonte: Agência Estado e Olhar Digital (nov/2022). #portoalegre #poa #curiosidades #pixelart
 
+**Rotina diária ligada:** passo a passo em `ROTINA.md`.
+
 ## ⭐ Central POA (aprovação, igual à Central Plágio)
 Painel: https://claude.ai/artifact/U3bt8Cpi94oiEKzSNdVNUP (privado) · código em `central/`.
 O dono aprova **20 ideias por vez**. Fluxo:
