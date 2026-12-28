@@ -206,6 +206,17 @@ def quadro(T):
     if t>dur-TR: cortina(im,(t-dur+TR)/TR,[AM,VM,CI][i%3])
     elif t<TR and T>.3: descortina(im,None,t/TR,[AM,VM,CI][(i-1)%3])
     return acaba(im)
+NARRA=('misterio',[(c1,'"IAM FALAR QUE','EU TÔ LOUCO"','Um *piloto viu isso aqui chegando em *Porto *Alegre.'),
+(c2,'SÁBADO À NOITE','EM PORTO ALEGRE','Era um *sábado à noite, *novembro de *2022.=6'),
+(c3,'UM PILOTO','CHAMA A TORRE','Tem algum reporte de algum *objeto, praticamente sobre *Porto *Alegre, um pouquinho ao sul?',dict(voz='p1',de=5,radio=1)),
+(c4,'A TORRE','RESPONDE:','*Negativo.',dict(voz='c1',radio=1,pre=.7,min=2.4)),
+(c5,'AÍ OUTRO PILOTO','ABRE O JOGO','Ah, ia informar vocês... mas iam falar que eu tô *louco.',dict(voz='p2',radio=1)),
+(c6,'TRÊS LUZES','EM ESPIRAL','São *três *luzes, girando em *espiral entre elas. Bem *forte.',dict(voz='p3',de=12,radio=1)),
+(c7,'E VINHA DESDE','MINAS GERAIS!','Ele vinha vendo aquilo desde *Confins, em *Minas. São mais de *mil *quilômetros!'),
+(c8,'E O RADAR','DA FAB?','A *Força *Aérea olhou os radares. *Nada.'),
+(c9,'3 NOITES DEPOIS','4 AVIÕES VIRAM','Três noites depois, pilotos de *quatro *aviões viram *luzes de novo.'),
+(c10,'O MAIS PROVÁVEL?','SATÉLITE!','Pra *astrônomos, o mais provável era o *sol batendo em *satélites.'),
+(c11,'E TU, LÁ EM CIMA?','FALAVA OU NÃO?','E tu? *Avisava a torre, ou ficava *quieto?')])
 if __name__=='__main__':
     if sys.argv[1]=='folha':
         q=float(sys.argv[2]) if len(sys.argv)>2 else .72; T=0; fs=[]

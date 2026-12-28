@@ -26,7 +26,17 @@ Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **P
 - `virada.py` (agenda) e `zero.py` (série "POA com zero reais", parte 1). Já têm prontos: palco com banda, fogos, mapa, multidão, cachorro, fachadas do MARGS, CCMQ e Iberê, feira, pôr do sol.
 - `legendas.md`: legenda pronta de cada post.
 - Post de agenda: conferir regra e horário na véspera (ex.: vidro proibido, mas espumante liberado).
-- `vozes/` e `roteiro.py`: falas geradas no ElevenLabs para o roteiro anterior, com o tempo de cada palavra. Ainda não usadas.
+- `vozes/`: mp3 + json com o tempo de cada palavra. `roteiro.py` é o roteiro antigo do OVNI.
+
+## ⭐ Reel narrado com final do logo (padrão desde 28/12/2026; meta do dono: **5 vídeos por dia**)
+1. Escrever a narração: uma frase curta por cena, números por extenso, gancho na 1ª frase, pergunta na última.
+2. ElevenLabs `creative_generate_speech`, `eleven_v4`, 1 geração, voz **Caio** `Vo3lgHqRkD6mBfAYzAGm`, começando com direção em inglês (`[playful, witty storytelling]`). Gasta ~250 créditos por reel.
+3. O status da geração devolve `words`. Salvar `vozes/NOME.mp3` e `vozes/NOME.json` (`[[palavra,início,fim],...]`, sem as palavras entre colchetes).
+4. `NOME.py` com as cenas e `NARRA=(clima,[(função,título1,título2,legenda),...])`. A legenda tem que ter as mesmas palavras faladas; `*` destaca; `*1909,=4` mostra 1909 no lugar de 4 palavras faladas.
+   Climas da trilha: festa, liso, misterio, triste, bola (`som.py`, 8-bit gerado por nós, sem direito autoral).
+5. `python3 narrar.py NOME folha .8 folha.png` (conferir se placa não tampa rosto) · `video out/NOME.mp4` · `capa central/NOME.jpg`.
+- O final com logo, "SEGUE A GENTE!" e a voz de fecho (`vozes/fim.mp3`) entram sozinhos em todo reel. Marca POA EM PIXELS pequena no topo.
+- Personagem com outra voz: `dict(voz='p1',de=5,radio=1)` na cena (ver `ovni.py`; `radio` = som de rádio de avião).
 
 ## O que a referência ensina (lido no vídeo que o dono mandou, 28/12/2026)
 | Post deles | Tipo | Curtidas | Envios | Salvos |
@@ -65,8 +75,8 @@ O dono aprova **20 ideias por vez**. Fluxo:
 
 Próximas ideias já checadas: `central/lote2-rascunho.md`.
 
-## Logo: 26 com "POA EM PIXELS" escrito (pedido do dono em 28/12/2026; parece ser o nome da página)
-`logos/perfil-poa.png` (POA branco) ou `logos/logo-26b-poa-em-pixels.png` (amarelo). Gerador: `logos/logo_final.py`. Falta o dono bater o martelo na cor.
+## Logo: 26 com "POA EM PIXELS" escrito (fechado pelo dono em 28/12/2026: "show!!!")
+Oficial: `logos/perfil-poa.png` (POA branco, EM PIXELS amarelo). Gerador: `logos/logo_final.py`. Nome da página: **POA EM PIXELS**.
 - Levas 1 e 2 (`logos/logos.py`, `logos2.py`): dono achou o Gasômetro (4) "top", mas depois da leva 2 disse "não curti, tem que ser mais **característico**".
 - Regra: nada de chaminé/cuia/boneco genérico. Desenhar o lugar real **a partir de foto** (forma, cor e detalhe que só POA tem).
 - Leva 3 (`logos3.py`, 21 a 26): Usina real (laranja, frontão em degrau com janela redonda, janelões, chaminé fina) e Laçador (bronze, vincha, lenço, laço na mão, tirador com franja).

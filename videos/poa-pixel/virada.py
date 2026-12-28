@@ -117,4 +117,13 @@ CENAS=[(v1,3.2,'VIRADA EM POA','DE GRAÇA!','Vai virar o ano em *Porto *Alegre?'
 (v7,3.7,'FOGOS À','MEIA-NOITE','Fogos de *baixo *ruído. O *cachorro agradece!'),
 (v8,4.4,'PODE LEVAR','TEU COOLER!','*Cooler até *34 *litros. De vidro, só o *espumante!'),
 (v9,3.4,'MANDA PRA QUEM','VAI JUNTO!','*Manda pra quem vai virar o ano contigo!')]
+NARRA=('festa',[(v1,'VIRADA EM POA','DE GRAÇA!','Vai virar o ano em *Porto *Alegre? Tem festa de *graça!'),
+(v2,'SÃO 8 HORAS','DE FESTA!','São *8 horas de festa: das *7 da noite até as *3 da manhã.'),
+(v3,'ONDE? NO','HARMONIA!','É no *Parque *Harmonia, do ladinho do *Gasômetro.'),
+(v4,'ABRE COM','IMPERADORES','Abre com *Imperadores do *Samba e o rapper *Dalaya.'),
+(v5,'DEPOIS VEM','TCHÊ GURI','Depois, *Tchê *Guri bota todo mundo no *vaneirão.'),
+(v6,'PROJOTA E','OS TRAVESSOS','Aí vem *Projota e *Os *Travessos.'),
+(v7,'FOGOS À','MEIA-NOITE','Meia-noite, tem fogos de *baixo *ruído. O *cachorro agradece!'),
+(v8,'PODE LEVAR','TEU COOLER!','Pode levar *cooler de até *34=3 litros. Vidro *não entra, só garrafa de *espumante!'),
+(v9,'MANDA PRA QUEM','VAI JUNTO!','*Manda pra quem vai virar o ano contigo!')])
 if __name__=='__main__': rodar(CENAS)

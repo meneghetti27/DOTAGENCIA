@@ -85,4 +85,12 @@ CENAS=[(z1,3.5,'POA COM','ZERO REAIS','Tá *liso? Dá pra curtir Porto Alegre co
 (z6,3.8,'4. IBERÊ','NA QUINTA','Na *quinta-feira, o *Iberê libera a entrada.'),
 (z7,3.6,'5. PÔR DO SOL','NA ORLA','E o *pôr *do *sol nunca cobrou de ninguém.'),
 (z8,3.6,'QUAL LUGAR','FALTOU?','*Comenta aí que entra na *parte *2!')]
+NARRA=('liso',[(z1,'POA COM','ZERO REAIS','Tá *liso? Dá pra curtir Porto Alegre com *zero *reais.'),
+(z2,'1. MUSEU','DE GRAÇA!','Um: o *MARGS, um museu que não cobra *nada pra entrar.'),
+(z3,'FINGE QUE','ENTENDE!','Dá até pra *fingir que entende de *arte.'),
+(z4,'2. A CASA','DO POETA','Dois: a *Casa de *Cultura Mario Quintana, onde o *poeta morou. Também é *grátis!'),
+(z5,'3. BRIQUE','NO DOMINGO','Três: domingo tem *Brique na *Redenção. Olhar não custa *nada!'),
+(z6,'4. IBERÊ','NA QUINTA','Quatro: o *Iberê, de graça na *quinta. Mas só reabre dia *7 de *janeiro.'),
+(z7,'5. PÔR DO SOL','NA ORLA','Cinco: o *pôr do *sol na *Orla, que nunca cobrou de ninguém.'),
+(z8,'QUAL LUGAR','FALTOU?','Faltou algum? *Comenta aí, que entra na *parte *dois!')])
 if __name__=='__main__': rodar(CENAS)
