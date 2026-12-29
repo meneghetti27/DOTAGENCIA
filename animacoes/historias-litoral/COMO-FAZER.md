@@ -43,6 +43,20 @@ O dono reclamou de take bugado. Antes de cada render: **folha a cada 0,5 s do v�
 - clarão estourando branco → raio mais fraco em parede caiada e pedra.
 Render final em **1080×1920**.
 
+## ⭐ Acabamento de estúdio (v5 do navio, pedido do dono: "mais detalhes" + upgrade visual completo)
+Tudo no começo do `roteiro.js` (bloco "ACABAMENTO DE ESTÚDIO"), reaproveitável em qualquer história:
+- **Antisserrilhado real**: `composer.reset(WebGLMultisampleRenderTarget 4x HalfFloat)`. O `antialias:true` do canvas NÃO vale no composer.
+- **Profundidade de campo**: ShaderPass com disco de Vogel (24 amostras) lendo `rtProf`. Foco = distância câmera→alvo; abertura por plano (`ABERT`).
+  ⚠️ ShaderPass **clona** as uniforms: textura de render target tem que ser religada depois (`dof.uniforms.tProf.value=rtProf.texture`), senão tudo borra.
+- **Gradação de cor** no passe final: aberração cromática nas bordas, ACES, sombras petróleo + luzes âmbar, curva S, saturação, vinheta, grão fino e dither.
+- **Câmera**: `ez()` (mistura linear + smootherstep) em todos os planos e respiração de câmera na mão leve no alvo.
+- **Detalhe no cenário**: escotilha de ripas de verdade, malaguetas com cabos, verga quebrada com vela caída, poças que refletem, balde, remo,
+  corrente, algas na amurada, bitácula; na cabine diário de bordo, tinteiro e pena, relógio de bolso, baralho e vela recém-apagada soltando fumaça;
+  varal balançando na vila; borrifo das ondas nas pedras; fantasmas com shader de borda (fresnel) + linhas de varredura.
+- **Som** (`fonte/som_navio.py`, numpy+scipy): chuva (abafada dentro da cabine), vento, mar, trovão em cada raio, batida, rangidos, drone e golpe no susto.
+  Junta com `ffmpeg -i mudo.mp4 -i som.wav -c:v copy -c:a aac`.
+- Ferramentas de câmera: `fonte/cap2.js` (testa várias posições de câmera num plano) e `fonte/dbgimg.js` (render com JS de depuração).
+
 ## Como é montado
 - Base = a cena do Fusca (`animacoes/fusca-rosa/`): mesmo carro SDF, toon + contorno, HDR bloom, motion blur, reflexo, partículas GPU.
 - `fonte/build.py <história> <pasta>` lê `fusca-rosa/index.html` e injeta: céu em domo com degradê (`ceu.js`), praia/mar/adereços

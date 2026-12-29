@@ -1,6 +1,44 @@
 // ===== O NAVIO FANTASMA v2: roteiro (40 s) =====
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{const k=cl((x-a)/(b-a));return k*k*(3-2*k)},lerp=(a,b,k)=>a+(b-a)*k,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+
+// ===== ACABAMENTO DE ESTÚDIO =====
+// 1) antisserrilhado de verdade: o render HDR vai para um alvo multisample 4x (o antialias do canvas não vale no composer)
+{const pr=r.getPixelRatio(),w=Math.round(W()*pr),h=Math.round(H()*pr);
+ if(r.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget){const ms=new THREE.WebGLMultisampleRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat});ms.samples=4;composer.reset(ms)}}
+// 2) profundidade de campo física (bokeh em disco de Vogel, 24 amostras) a partir do buffer de profundidade
+const VS_='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const dof=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null},tProf:{value:rtProf.texture},foco:{value:5},abert:{value:0},near:{value:cam.near},far:{value:cam.far},asp:{value:W()/H()}},vertexShader:VS_,
+ fragmentShader:`#include <packing>
+ uniform sampler2D tDiffuse,tProf;uniform float foco,abert,near,far,asp;varying vec2 vUv;
+ float lin(vec2 uv){float d=unpackRGBAToDepth(texture2D(tProf,uv));return near*far/(far-d*(far-near));}
+ float coc(float z){return clamp(abs(z-foco)/max(z,.001)*abert,0.,1.);}
+ void main(){vec4 c0=texture2D(tDiffuse,vUv);if(abert<=0.){gl_FragColor=c0;return;}
+  float z=lin(vUv),cc=coc(z);vec4 acc=c0;float ws=1.;
+  for(int i=1;i<25;i++){float a=float(i)*2.39996;float rr=sqrt(float(i))/5.;vec2 o=vec2(cos(a)*asp,sin(a))*rr*.022;
+   float zs=lin(vUv+o*max(cc,.0001));float cs=coc(zs);float r_=max(cc,zs<z?cs:0.);vec2 uv=vUv+o*r_;
+   float wt=smoothstep(rr*.8-.05,rr*.8+.05,r_*1.)+.0001;acc+=texture2D(tDiffuse,uv)*wt;ws+=wt;}
+  gl_FragColor=acc/ws;}`});
+dof.uniforms.tProf.value=rtProf.texture;   // ShaderPass clona as uniforms: religar a textura de profundidade de verdade
+composer.insertPass(dof,2);
+// 3) gradação de cor de cinema: aberração cromática nas bordas, ACES, split-toning (sombras petróleo, luzes âmbar),
+//    curva S suave, saturação, vinheta, grão de filme fino e dither contra faixas
+tone.uniforms.tm={value:0};tone.uniforms.grao={value:.03};tone.uniforms.res={value:new THREE.Vector2(W(),H())};
+tone.material.uniforms=tone.uniforms;
+tone.material.fragmentShader=`uniform sampler2D tDiffuse;uniform float exp,tm,grao;uniform vec2 res;varying vec2 vUv;
+ vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+ float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ void main(){vec2 q=vUv-.5;float r2=dot(q,q);vec2 off=q*r2*.018;
+  vec3 c=vec3(texture2D(tDiffuse,vUv-off).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv+off).b)*exp;
+  c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));
+  c+=vec3(-.025,.012,.05)*(1.-smoothstep(0.,.42,l))+vec3(.045,.018,-.03)*smoothstep(.45,1.,l);
+  c=clamp(mix(vec3(l),c,1.14),0.,1.);c=mix(c,c*c*(3.-2.*c),.28);
+  c*=1.-r2*.85;c=pow(c,vec3(1./2.2));
+  float g=hs(floor(vUv*res)+fract(tm*7.31)*91.7)-.5;c+=g*grao*(1.-l*.6);
+  c+=(hs(vUv*res*1.31+tm)-.5)/255.;gl_FragColor=vec4(c,1.);}`;
+tone.material.needsUpdate=true;
+const ez=x=>{x=cl(x);return x*.35+x*x*x*(x*(x*6-15)+10)*.65};   // smootherstep: câmera acelera e freia
+const ABERT=[0,.06,.05,.5,.22,.3,.28,.3,.55,.28,.2,.08,.18];
 // esconde o centrinho inteiro: essa história tem mundo próprio
 for(const o of antigos){if(o===car||o===key||o===key.target||o===cam)continue;o.visible=false}
 pessoas.forEach(p=>p.g.visible=false);
@@ -55,7 +93,9 @@ pes[2].userData.partes.bra[1].co.add(lampiao);lampiao.position.set(0,-.3,0);
 const lamp2=lampiao.clone(true);lamp2.traverse(o=>{if(o.isMesh)o.material=o.material.clone()});lamp2.userData.luz=lamp2.children.find(c=>c.isPointLight);pes[0].userData.partes.bra[1].co.add(lamp2);lamp2.position.set(0,-.3,0);
 casas[0].updateMatrixWorld(true);const portaC=casas[0].localToWorld(V(-5.2*.18,0,3.6/2+.9));const ida=[[portaC.x,portaC.z,27.4,5.0],[portaC.x+.7,portaC.z-.6,28.2,3.4],[portaC.x-.5,portaC.z+.5,26.8,6.8]];
 // ---- fantasmas da tripulação (só aparecem no clarão do relâmpago)
-const ghM=new THREE.MeshBasicMaterial({color:new THREE.Color(.55,.75,1).multiplyScalar(.9),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false});
+const ghM=new THREE.ShaderMaterial({uniforms:{t:{value:0},op:{value:1}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:'varying vec3 vN,vV;varying float vY;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vY=(modelMatrix*vec4(position,1.)).y;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform float t,op;varying vec3 vN,vV;varying float vY;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2);float sc=.8+.2*sin(vY*110.-t*9.);float pe=smoothstep(.05,.75,vY);vec3 c=vec3(.4,.68,1.)*(.06+f*1.5)*sc*pe*op;gl_FragColor=vec4(c,1.);}'});
 const fantasmas=[[-.75,-1.25,.25],[.75,-1.3,-.2],[-1.25,-.35,.9],[1.3,-.5,-.9]].map(([x,z,ry],i)=>{const g=criaPessoa(400+i*7,'parado',{alt:1.06,baixo:'calca',cabelo:i%2?'curto':'careca'});
  g.traverse(o=>{if(o.isMesh)o.material=o.material.side===THREE.BackSide?new THREE.MeshBasicMaterial({visible:false}):ghM});g.position.set(x,0,z);g.rotation.y=ry;cabine.userData.mesa.add(g);g.userData.expr='neutro';g.visible=false;return g});
 // ---- navio fantasma do final
@@ -142,39 +182,46 @@ function quadro(now){
  cabine.visible=dentro;mundo.visible=!dentro;chuva.visible=!dentro;
  cabine.userData.lt.rotation.z=Math.sin(t*1.1)*.2;cabine.userData.lt.rotation.x=Math.sin(t*.8)*.1;cabine.userData.porta.rotation.y=1.9+Math.sin(t*.9)*.15;cabine.rotation.z=.11+Math.sin(t*.7)*.012;
  const fj=dentro?fl:0;cabine.userData.fora.color.setRGB(.035+fj*.9,.06+fj*1,.09+fj*1.2);cabine.userData.luzJanela.intensity=fj*9;cabine.userData.azul.intensity=(lI<.5?.9:.3)+fj*2;
- fantasmas.forEach(g=>{g.visible=shot===9&&fl>.35;g.userData.anda(t,null)});
+ ghM.uniforms.t.value=t;ghM.uniforms.op.value=Math.min(1,(fl-.3)*3)*(.85+Math.random()*.3);fantasmas.forEach(g=>{g.visible=shot===9&&fl>.35;g.userData.anda(t,null)});
  // ---------- farol de hoje + Fusca
  farolG.visible=giro.visible=hoje;fachoL.intensity=hoje?7:0;giro.rotation.y=t*.9+1.2;marUni.farolI.value=hoje?1.3:0;
  if(hoje){marUni.farolP.value.copy(giro.position);tmp.set(-1,-16/80,0).normalize().applyAxisAngle(V(0,1,0),giro.rotation.y);marUni.farolD.value.copy(tmp)}
  car.visible=shot===12;if(car.visible){const x=32.2,z=5.8;car.position.set(x,TER(x,z)+.02,z);car.rotation.set(0,-Math.PI/2-.12,0);corpo.position.y=Math.sin(t*3)*.004;
   const falha=t>38.2&&(Math.sin(t*37)>.3||t>38.9);farS[1].intensity=farS[-1].intensity=falha?0:3;farC[1].concat(farC[-1]).forEach(c=>c.visible=!falha)}
- fant.visible=shot===12;if(fant.visible){const k=(t-37)/3;fant.position.set(lerp(-62,-44,k),-.2,lerp(-30,-20,k));fant.rotation.set(0,1.15,0);fantM.opacity=.22+Math.sin(t*5)*.06+(giroNoNavio()?.35:0)}
+ fant.visible=shot===12;if(fant.visible){const k=(t-37)/3;fant.position.set(lerp(-24,-11,k),-.2,lerp(-18,-15,k));fant.rotation.set(0,1.15,0);fantM.opacity=.22+Math.sin(t*5)*.06+(giroNoNavio()?.35:0)}
  // ---------- câmera
  let cp,lk,tremor=0;
  if(shot===0){const k=t/5.2;cp=V(-72+k*3,2.3+Math.sin(t*.9)*.25,-50+k*2);lk=tmp.copy(navio.position).add(V(0,4,0)).clone()}
  else if(shot===1){const k=ease((t-5.2)/4.2);cp=V(lerp(23.4,24.2,k),TER(24,-4)+6.6,lerp(-5,-4.4,k));lk=V(lerp(31,29.5,k),6.4,lerp(10,8,k))}
- else if(shot===2){const k=(t-9.4)/2.2;cp=navio.localToWorld(V(-21,2.2,lerp(6,-1,k)));cp.y=Math.max(cp.y,ondaJS(cp.x,cp.z,t)+1.2);lk=navio.localToWorld(V(0,5,lerp(1,-1,k)))}
- else if(shot===3){const k=(t-11.6)/1.8;cp=navio.localToWorld(V(lerp(1.7,1.3,k),3.35,zS(0)+3.4));lk=navio.localToWorld(V(0,2.6,zS(0)+1.4))}
- else if(shot===4){const k=(t-13.4)/4;cp=V(lerp(31.2,30.6,k),TER(30.8,5.6)+2.4,lerp(6.2,5.8,k));lk=V(-8,2.6,0);tremor=t>BATE&&t<BATE+1.4?(BATE+1.4-t)*.07:0}
- else if(shot===5){const k=(t-17.4)/3.2;cp=navio.localToWorld(V(-1.4,2.7,lerp(3.6,2.6,k)));lk=navio.localToWorld(V(2.2,1.6,.8))}
+ else if(shot===2){const k=ez((t-9.4)/2.2);cp=navio.localToWorld(V(-21,2.2,lerp(6,-1,k)));cp.y=Math.max(cp.y,ondaJS(cp.x,cp.z,t)+1.2);lk=navio.localToWorld(V(0,5,lerp(1,-1,k)))}
+ else if(shot===3){const k=ez((t-11.6)/1.8);cp=navio.localToWorld(V(lerp(1.7,1.3,k),3.35,zS(0)+3.4));lk=navio.localToWorld(V(0,2.6,zS(0)+1.4))}
+ else if(shot===4){const k=ez((t-13.4)/4);cp=V(lerp(31.2,30.6,k),TER(30.8,5.6)+2.4,lerp(6.2,5.8,k));lk=V(-8,2.6,0);tremor=t>BATE&&t<BATE+1.4?(BATE+1.4-t)*.07:0}
+ else if(shot===5){const k=ez((t-17.4)/3.2);cp=navio.localToWorld(V(lerp(-2.6,-2.3,k),lerp(2.75,2.6,k),lerp(4.9,4.4,k)));lk=navio.localToWorld(V(2.0,1.75,.6))}
  else if(shot===6){const k=ease(cl((t-20.6)/3.4));cp=cabine.localToWorld(V(lerp(-.08,0,k),lerp(1.58,1.45,k),lerp(3.0,1.9,k)));lk=cabine.localToWorld(V(0,.9,-.5))}
  else if(shot===7){const k=ease((t-24)/3.4);cp=cabine.localToWorld(V(lerp(-.1,-.35,k),1.42,lerp(1.3,1,k)));lk=cabine.localToWorld(V(lerp(-.6,-2.1,k),lerp(.9,.85,k),lerp(-.7,-1.4,k)))}
  else if(shot===8){const g=pes[2];cp=g.localToWorld(V(-.15,1.62,1.3));lk=g.localToWorld(V(0,1.6,0))}
  else if(shot===9){cp=cabine.localToWorld(V(.15,1.45,2.5));lk=cabine.localToWorld(V(0,1,-1))}
- else if(shot===10){const k=(t-30.2)/4.4;cp=navio.localToWorld(V(lerp(3,1.4,k),lerp(2.6,1.9,k),zS(0)-lerp(9,4.5,ease(k))));cp.y=Math.max(cp.y,ondaJS(cp.x,cp.z,t)+1.2);lk=navio.localToWorld(V(0,1.4,zS(0)))}
- else if(shot===11){const k=(t-34.6)/2.4;cp=V(lerp(49.5,50.5,k),TER(50,9)+1.8,lerp(9.5,8.5,k));lk=V(FX,FY+lerp(10,15,k),FZ)}
- else{const k=(t-37)/3;cp=V(39.5-k*.5,TER(32.2,5.8)+3.2,7.4);lk=V(-40,3.5-k,-18)}
+ else if(shot===10){const k=ez((t-30.2)/4.4);cp=navio.localToWorld(V(lerp(3,1.4,k),lerp(2.6,1.9,k),zS(0)-lerp(9,4.5,ease(k))));cp.y=Math.max(cp.y,ondaJS(cp.x,cp.z,t)+1.2);lk=navio.localToWorld(V(0,1.4,zS(0)))}
+ else if(shot===11){const k=ez((t-34.6)/2.4);cp=V(lerp(49.5,50.5,k),TER(50,9)+1.8,lerp(9.5,8.5,k));lk=V(FX,FY+lerp(10,15,k),FZ)}
+ else{const k=ez((t-37)/3);cp=V(39.5-k*.5,TER(32.2,5.8)+3.2,7.4);lk=V(-40,3.5-k,-18)}
  const FOV=[50,55,58,50,52,60,64,64,45,64,50,55,52][shot];if(cam.fov!==FOV){cam.fov=FOV;cam.updateProjectionMatrix()}
  if(shot!==shotAnt){temAnt=false;shotAnt=shot}
+ {const dd=cp.distanceTo(lk);if(!tremor)lk.add(V(Math.sin(t*.53)*.0045*dd,Math.sin(t*.71+1)*.003*dd,Math.sin(t*.37)*.003*dd));
+  dof.uniforms.abert.value=ABERT[shot];dof.uniforms.foco.value=shot===12?cp.distanceTo(car.position)+.4:shot===4?cp.distanceTo(navio.position)-4:dd;tone.uniforms.tm.value=t}
+ if(window._ov&&window._ov[shot]){const o=window._ov[shot];cp=navio.localToWorld(V(...o[0]));lk=navio.localToWorld(V(...o[1]))}
  cam.position.copy(cp);if(tremor)cam.position.add(V(Math.sin(t*61)*tremor,Math.sin(t*47)*tremor,0));cam.lookAt(lk);
  fillF.intensity=shot===8?1.6:0;if(shot===8)fillF.position.copy(cam.position).add(V(.3,.2,0));
  // ---------- key light: lampião com sombra dentro/convés, raio lá fora
- if(dentro||shot===5){lampiao.getWorldPosition(key.position);key.target.position.copy(dentro?cabine.localToWorld(V(0,.6,-1)):navio.localToWorld(V(0,1,0)));key.color.setHex(0xffa050);key.intensity=lI*1.1;key.angle=1.1;key.penumbra=.8;key.distance=14;key.decay=1.6}
+ if(dentro||shot===5){lampiao.getWorldPosition(key.position);key.target.position.copy(dentro?cabine.localToWorld(V(0,.6,-1)):navio.localToWorld(V(0,1,0)));key.color.setHex(0xffa050);key.intensity=lI*(dentro?1.1:.7);key.angle=1.1;key.penumbra=.8;key.distance=14;key.decay=1.6}
  else if(shot===1||shot===4){lamp2.getWorldPosition(key.position);key.position.y+=.3;key.target.position.copy(key.position).add(V(-3,-2,0));key.color.setHex(0xff9a40);key.intensity=2;key.angle=1.2;key.distance=10}
  else{key.intensity=0}
  key.target.updateMatrixWorld();
  // ---------- névoa derivando
  nevoa.forEach(s=>{s.position.x+=s.userData.v*dt*2;if(s.position.x>40)s.position.x=-90;s.material.opacity=(shot===10?.28:.16)*(1+fl*2)});
+ // borrifo das ondas batendo nas pedras (lá fora), fumaça da vela recém-apagada (cabine), roupa no varal
+ if(!dentro&&!hoje&&dt>0){for(const [x,z,rr] of LAJE)if(Math.random()<dt*2.2)emite(V(x,rr*.5,z),10,rr*1.2,2.5,[.42,.46,.52],1.1,7,4.5)}
+ if(dentro&&dt>0&&Math.random()<dt*14){const vp=cabine.userData.mesa.localToWorld(cabine.userData.vela.clone());emite(vp,1,.01,.02,[.07,.065,.06],2.2,-.05,.18)}
+ roupas.forEach((g,i)=>{g.rotation.x=Math.sin(t*4.3+i*1.3)*.35+Math.sin(t*9.1+i)*.08+.25});
  passoP(dt);
  // ---------- texto
  const li_=LEG.findIndex(l=>t>=l[0]&&t<l[1]);if(li_!==legAt){legAt=li_;if(li_>=0)legEl.innerHTML=LEG[li_][2];legEl.style.opacity=li_>=0?1:0}

@@ -144,6 +144,11 @@ const casas=CASAS.map(c=>casa(...c));
  for(const [x,z,ry] of[[20.5,1,.3],[22,-2.5,.1],[19,5,.6],[23.5,-6,-.2]]){const y=TER(x,z);const o=add(canoaG,M(0xffffff,{map:cm,side:THREE.DoubleSide}),x,y+.42,z,mundo);o.rotation.set(Math.PI,ry,0)}
  for(const [x,z] of[[23,12.5],[29,14]]){const y=TER(x,z);add(new THREE.CylinderGeometry(.08,.1,3,6),M(0x3a2a1a),x,y+1.5,z,mundo);add(new THREE.BoxGeometry(.8,.07,.07),M(0x3a2a1a),x+.35,y+2.95,z,mundo)}}
 
+// varal com roupa balançando no vento (entre a casa 0 e a casa 1)
+const roupas=[];{const pM=M(0x6a5a44);const A=[33.2,7.8],B=[35.8,8.5];for(const [x,z] of[A,B]){add(new THREE.CylinderGeometry(.05,.06,2.1,6),pM,x,TER(x,z)+1.05,z,mundo)}
+ const yA=TER(...A)+1.95,yB=TER(...B)+1.95;const fio=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(A[0],yA,A[1]),new THREE.Vector3((A[0]+B[0])/2,(yA+yB)/2-.15,(A[1]+B[1])/2),new THREE.Vector3(B[0],yB,B[1])]);mundo.add(new THREE.Line(fio,new THREE.LineBasicMaterial({color:0x222222})));
+ const cores=[0xd8d0c0,0x8a3a2a,0x3a4a6a,0xc8c0a0];for(let k=0;k<4;k++){const f=(k+.7)/4.6,x=A[0]+(B[0]-A[0])*f,z=A[1]+(B[1]-A[1])*f,y=yA+(yB-yA)*f-Math.sin(f*Math.PI)*.15;
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=-Math.atan2(B[1]-A[1],B[0]-A[0]);mundo.add(g);const pl=add(new THREE.PlaneGeometry(.45,.55+k%2*.15),M(cores[k],{side:THREE.DoubleSide,roughness:.95}),0,-(.28+k%2*.07),0,g);roupas.push(g)}}
 // ---------- O BRIGUE OSCAR: casco lofteado, tabuado, cobre abaixo d'água, convés, tombadilho, mastros, vergas, velas rasgadas, cordame ----------
 const navio=new THREE.Group();mundo.add(navio);const casco_=new THREE.Group();navio.add(casco_);
 const NL=24,NB=6.4;
@@ -244,7 +249,7 @@ const zS=s=>(s-.5)*NL;
   const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));casco_.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x17110b})))}
  // convés: escotilha gradeada, cabrestante, barris, rolos de cabo, leme (roda) no tombadilho, lampião apagado
  const grade=tex(64,64,(c,w,h)=>{c.fillStyle='#120c06';c.fillRect(0,0,w,h);c.fillStyle='#6a4a2a';for(let i=0;i<w;i+=8){c.fillRect(i,0,5,h);c.fillRect(0,i,w,5)}});
- add(new THREE.BoxGeometry(2,.3,2.6),M(0xffffff,{map:grade}),0,1.2,zS(.55),casco_);add(new THREE.BoxGeometry(2.2,.32,.15),M(0x4a3020),0,1.2,zS(.55)+1.35,casco_);
+ add(new THREE.BoxGeometry(2,.3,2.6),M(0x070403),0,1.2,zS(.55),casco_);add(new THREE.BoxGeometry(2.2,.32,.15),M(0x4a3020),0,1.2,zS(.55)+1.35,casco_);
  const cab=new THREE.Group();cab.position.set(0,1.05,zS(.8));casco_.add(cab);add(new THREE.CylinderGeometry(.35,.45,.9,12),M(0x5a3a20),0,.45,0,cab);for(let k=0;k<4;k++)add(new THREE.BoxGeometry(1.6,.07,.07),M(0x4a3020),0,.8,0,cab).rotation.y=k*.78;
  for(const [x,z,dz] of[[1.8,.47,0],[1.4,.5,0],[-1.9,.62,0],[1.9,.24,0]]){const bz=zS(z);add(new THREE.CylinderGeometry(.33,.33,.85,14),M(0x6a4428),x,1.48,bz,casco_);for(const yy of[-.3,0,.3])add(new THREE.CylinderGeometry(.345,.345,.05,14),M(0x1a1a1a,{metalness:.5}),x,1.48+yy,bz,casco_)}
  for(const [x,z] of[[-1.6,.45],[1.5,.75],[-1.2,.3]]){const r_=add(new THREE.TorusGeometry(.32,.07,6,16),M(0x8a7a5a),x,1.12,zS(z),casco_);r_.rotation.x=Math.PI/2;add(new THREE.TorusGeometry(.22,.06,6,14),M(0x8a7a5a),x,1.2,zS(z),casco_).rotation.x=Math.PI/2}
@@ -253,7 +258,40 @@ const zS=s=>(s-.5)*NL;
  for(let k=0;k<8;k++){const a=k/8*6.283;const sp=add(new THREE.CylinderGeometry(.025,.03,1.5,6),M(0x6a4428),0,0,0,roda);sp.rotation.z=a;add(new THREE.CylinderGeometry(.035,.03,.22,6),M(0x6a4428),Math.sin(-a)*.78,Math.cos(a)*.78,0,roda).rotation.z=a}
  add(new THREE.BoxGeometry(.2,1,.2),M(0x4a3020),0,-.65,-.12,roda);navio.userData.roda=roda;
  const lamp=new THREE.Group();lamp.position.set(0,3.6,zS(0)+.25);casco_.add(lamp);add(new THREE.BoxGeometry(.22,.3,.22),M(0x101418,{roughness:.2,emissive:0x000000}),0,0,0,lamp);add(new THREE.ConeGeometry(.17,.14,4),M(0x1a1a1a),0,.22,0,lamp).rotation.y=.78;navio.userData.lamp=lamp;
- add(new THREE.CylinderGeometry(.05,.05,1.2,6),M(0x4a3020),0,3.1,zS(0)+.25,casco_)}
+ add(new THREE.CylinderGeometry(.05,.05,1.2,6),M(0x4a3020),0,3.1,zS(0)+.25,casco_)
+ // ===== DETALHES DO CONVÉS =====
+ {const mad=M(0x6a4a2c),madE=M(0x3a2414),lat=M(0xa08040,{metalness:.75,roughness:.3}),cabo=M(0x8a7a5a),ferro=M(0x202022,{metalness:.6,roughness:.5});
+  const hz=zS(.55);
+  for(const [w,d,x,z] of[[2.3,.14,0,hz-1.36],[2.3,.14,0,hz+1.36],[.14,2.86,-1.08,hz],[.14,2.86,1.08,hz]])add(new THREE.BoxGeometry(w,.44,d),madE,x,1.27,z,casco_);
+  for(let i=-4;i<=4;i++)add(new THREE.BoxGeometry(.07,.05,2.6),mad,i*.22,1.42,hz,casco_);
+  for(let j=-5;j<=5;j++)add(new THREE.BoxGeometry(2,.05,.07),mad,0,1.46,hz+j*.24,casco_);
+  // malaguetas em volta dos mastros, com cabos enrolados pendurados
+  for(const mz of[zS(.38),zS(.69)]){for(const [w,d,x,z] of[[1.4,.1,0,mz-.65],[1.4,.1,0,mz+.65],[.1,1.4,-.65,mz],[.1,1.4,.65,mz]])add(new THREE.BoxGeometry(w,.08,d),mad,x,1.65,z,casco_);
+   for(const [x,z] of[[-.65,mz-.65],[.65,mz-.65],[-.65,mz+.65],[.65,mz+.65]])add(new THREE.BoxGeometry(.09,.6,.09),madE,x,1.35,z,casco_);
+   for(let k=0;k<4;k++){const a=k*1.5708,ox=Math.round(Math.cos(a))*.65,oz=Math.round(Math.sin(a))*.65;for(const q of[-.3,.3]){const x=ox?ox:q,z=oz?mz+oz:mz+q;add(new THREE.CylinderGeometry(.022,.028,.3,6),madE,x,1.76,z,casco_);
+    const t_=add(new THREE.TorusGeometry(.13,.022,5,14),cabo,x*1.04,1.55,z,casco_);t_.rotation.y=ox?Math.PI/2:0;t_.scale.y=1.7}}}
+  // verga quebrada caída no convés, com a vela rasgada por cima
+  const vg=new THREE.Group();vg.position.set(-2.45,1.18,-3.4);vg.rotation.y=.1;casco_.add(vg);add(new THREE.CylinderGeometry(.11,.13,4.4,10),M(0x6a4a2c),0,0,0,vg).rotation.x=Math.PI/2;
+  for(let k=0;k<6;k++){const c=add(new THREE.ConeGeometry(.03,.35+Math.random()*.25,4),M(0x8a6a44),Math.cos(k)*.07,Math.sin(k)*.07,2.3,vg);c.rotation.x=Math.PI/2}
+  add(new THREE.TorusGeometry(.14,.03,6,12),ferro,0,0,-1.2,vg);add(new THREE.TorusGeometry(.14,.03,6,12),ferro,0,0,1.2,vg);
+  {const g=new THREE.PlaneGeometry(1.5,2.2,14,20);g.rotateX(-Math.PI/2);const pa=g.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i);pa.setY(i,Math.max(.02,.2-Math.abs(x+.25)*.55)+Math.sin(z*5+x*3)*.025+Math.sin(x*9)*.012)}g.computeVertexNormals();
+   const vm=M(0x8e8472,{side:THREE.DoubleSide,roughness:.95});const vs=add(g,vm,-2.2,1.05,-4.1,casco_);vs.rotation.y=.1}
+  // poças d'água no convés (refletem o lampião)
+  const poca=M(0x120d09,{roughness:.04,metalness:.55});
+  for(const [x,z,r,s] of[[.6,-1.7,.5,1.6],[-1.1,3.7,.42,1.4],[2.1,5.3,.38,1.8],[-.6,6.3,.33,1.2],[2.2,1.0,.28,1.3],[-1.3,-6.2,.4,1.5]]){const pc=add(new THREE.CircleGeometry(r,22),poca,x,1.064,z,casco_);pc.rotation.x=-Math.PI/2;pc.scale.set(s,1,1);pc.castShadow=false}
+  // balde virado, remo solto, corrente da âncora
+  const bd=add(new THREE.CylinderGeometry(.16,.12,.32,12,1,true),M(0x5a4028,{side:THREE.DoubleSide}),-.75,1.21,5.2,casco_);bd.rotation.set(0,.6,Math.PI/2);
+  add(new THREE.TorusGeometry(.16,.012,4,14,Math.PI),ferro,-.75,1.21,5.2,casco_).rotation.set(0,.6+Math.PI/2,0);
+  const rm=add(new THREE.BoxGeometry(.1,.04,2.6),M(0x7a5a38),1.75,1.09,6.6,casco_);rm.rotation.y=-.35;add(new THREE.BoxGeometry(.24,.03,.6),M(0x7a5a38),1.75+Math.sin(-.35)*1.4,1.09,6.6+Math.cos(-.35)*1.4,casco_).rotation.y=-.35;
+  for(let k=0;k<16;k++){const e=add(new THREE.TorusGeometry(.07,.022,4,8),ferro,-1.4+k*.03,1.08,7.4+k*.12,casco_);e.rotation.set(Math.PI/2,0,k%2?Math.PI/2:0);if(k%2)e.rotation.set(0,0,0)}
+  // algas penduradas pra fora da amurada (lado que a câmera vê chegando)
+  const alga=M(0x2c4626,{side:THREE.DoubleSide,roughness:.6});
+  for(let k=0;k<26;k++){const s=.22+k*.022;if(Math.random()<.3)continue;const x=-meia(s)-.05,z=zS(s),L=.5+Math.random()*1.1;const a=add(new THREE.PlaneGeometry(.07+Math.random()*.06,L,1,4),alga,x,1.95-L/2,z,casco_);a.rotation.set(0,Math.PI/2,(Math.random()-.5)*.25)}
+  // bitácula (agulha de marear) na frente do leme
+  const bi=new THREE.Group();bi.position.set(-.85,1.89,zS(0)+2.6);casco_.add(bi);add(new THREE.CylinderGeometry(.16,.22,.85,8),mad,0,.42,0,bi);
+  add(new THREE.SphereGeometry(.2,16,10,0,Math.PI*2,0,Math.PI/2),lat,0,.86,0,bi);add(new THREE.SphereGeometry(.07,10,8),lat,.26,.8,0,bi);add(new THREE.SphereGeometry(.07,10,8),lat,-.26,.8,0,bi);
+ }
+}
 
 // ---------- FANTASMA DO NAVIO (pro fim): cópia translúcida azul-gelo ----------
 const fantM=new THREE.MeshBasicMaterial({color:new THREE.Color(0x9fdcff).multiplyScalar(.6),transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
@@ -312,6 +350,18 @@ const CW=5.2,CD=6.4,CH=2.35;
  for(let k=0;k<8;k++){const b=add(new THREE.BoxGeometry(.11,.022,.11),M(0xd0a868),-.45+Math.random()*.1,.835,.12+Math.random()*.08,mesa);b.rotation.y=Math.random()*3}
  const vidros=[0x2a5a2e,0x4a2a14,0x2a5a2e,0x1e3a24];vidros.forEach((c,k)=>{const x=-.05+k*.11,z=-.38;const gm=M(c,{roughness:.15,metalness:.1});add(new THREE.CylinderGeometry(.045,.045,.22,12),gm,x,.93,z,mesa);add(new THREE.CylinderGeometry(.016,.04,.08,10),gm,x,1.08,z,mesa);add(new THREE.CylinderGeometry(.018,.018,.03,8),M(0x8a6a3a),x,1.13,z,mesa)});
  const fc=add(new THREE.BoxGeometry(.2,.01,.025),estanho,.4,.83,.3,mesa);fc.rotation.y=.5;
+ // diário de bordo aberto, tinteiro e pena, relógio de bolso parado, baralho, toco de vela recém-apagado
+ {const pg=tex(64,96,(c,w,h)=>{c.fillStyle='#d8ccaa';c.fillRect(0,0,w,h);c.fillStyle='#4a3a2a';for(let y=10;y<h-6;y+=5)c.fillRect(6,y,8+Math.random()*44,1)});const pm=M(0xffffff,{map:pg,roughness:.9});
+  for(const s of[-1,1]){const f=add(new THREE.BoxGeometry(.15,.008,.21),pm,.06+s*.078,.838,.4,mesa);f.rotation.z=-s*.07}
+  add(new THREE.BoxGeometry(.33,.012,.23),M(0x4a2414),.06,.828,.4,mesa);
+  add(new THREE.CylinderGeometry(.028,.032,.05,10),M(0x0a0a10,{roughness:.1,metalness:.3}),.3,.845,.46,mesa);
+  const pe=add(new THREE.PlaneGeometry(.035,.2),M(0xe8e2d0,{side:THREE.DoubleSide}),.33,.93,.46,mesa);pe.rotation.set(0,.4,-.35);
+  const rl=new THREE.Group();rl.position.set(.62,.827,.02);mesa.add(rl);add(new THREE.CylinderGeometry(.045,.045,.014,20),M(0xb89040,{metalness:.8,roughness:.3}),0,0,0,rl);
+  add(new THREE.CircleGeometry(.036,20),M(0xf0ead8),0,.0075,0,rl).rotation.x=-Math.PI/2;add(new THREE.BoxGeometry(.003,.002,.028),M(0x111111),0,.009,-.01,rl).rotation.y=.6;add(new THREE.BoxGeometry(.003,.002,.02),M(0x111111),.005,.009,.004,rl).rotation.y=-1.1;
+  for(let k=0;k<7;k++)add(new THREE.TorusGeometry(.012,.003,4,8),M(0xb89040,{metalness:.8}),-.06-k*.02,.004,.02+Math.sin(k)*.02,rl).rotation.x=Math.PI/2;
+  for(let k=0;k<6;k++){const cd=add(new THREE.BoxGeometry(.05,.003,.075),M(k===2?0xb02020:0xf0ece0),-.62+k*.012,.825+k*.002,0,mesa);cd.rotation.y=-.6+k*.22}
+  const vl=add(new THREE.CylinderGeometry(.024,.027,.07,10),M(0xe8dcc0),-.86,.86,-.04,mesa);for(let k=0;k<4;k++)add(new THREE.SphereGeometry(.009,6,5),M(0xe8dcc0),-.86+Math.cos(k*1.7)*.025,.84+k*.01,-.04+Math.sin(k*1.7)*.025,mesa);
+  add(new THREE.CylinderGeometry(.002,.002,.02,4),M(0x111111),-.86,.905,-.04,mesa);cabine.userData.vela=new THREE.Vector3(-.86,.92,-.04)}
  const lpar=new THREE.Group();lpar.position.set(-.2,.82,.28);mesa.add(lpar);add(new THREE.CylinderGeometry(.06,.08,.08,12),M(0x6a5a2a,{metalness:.6}),0,.04,0,lpar);add(new THREE.CylinderGeometry(.035,.035,.12,10,1,true),M(0xccddee,{transparent:true,opacity:.35}),0,.14,0,lpar);
  // cadeiras (uma afastada, como se alguém tivesse acabado de levantar)
  const cadeira=(x,z,ry)=>{const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;mesa.add(c);add(new THREE.BoxGeometry(.45,.05,.45),M(0xffffff,{map:madeiraNN}),0,.46,0,c);
