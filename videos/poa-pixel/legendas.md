@@ -248,3 +248,85 @@ A cor vem de algas minúsculas que gostam da água fria e cheia de nutrientes qu
 Chocolatão raiz ou só entra se for azul? 👇
 Fonte: Ceclimar/UFRGS (via ABC Mais) e estudos da FURG na praia do Cassino
 #litoralgaucho #portoalegre #marchocolatao #curiosidades
+
+## O último carro do ano · `out/uber.mp4`
+
+4h da manhã, 3% de bateria e o motorista cancelou 🫠
+Todo réveillon tem um que volta a pé. Marca ele aqui 👇
+#reveillon #portoalegre #poa #anonovo #humor
+
+## Praia gaúcha ou catarinense? · `out/rsxsc.mp4`
+
+Eles têm água clara. A gente tem personalidade 🌊🍫
+Time chocolatão ou time água clara? Defende o teu lado nos comentários 👇
+#litoralgaucho #santacatarina #portoalegre #verao #humor
+
+## Paredão dos bairros de POA · `out/paredao.mp4`
+
+É noite de paredão em Porto Alegre 👁️
+Moinhos, Cidade Baixa, Centro ou Zona Sul: quem sai da casa? Vota nos comentários (é brincadeira, a gente ama todos) 👇
+#portoalegre #poa #cidadebaixa #moinhosdevento #zonasul #humor
+
+## O que mais irrita em POA · `out/ranking.mp4`
+
+O primeiro lugar tá vazio de propósito 🏆
+O que mais te irrita em Porto Alegre? O comentário mais curtido leva o troféu 👇
+#portoalegre #poa #ranking #humor #gaucho
+
+## O paulista e o gauchês · `out/gauches.mp4`
+
+"Sobe a lomba e me traz um cacetinho" 🥖😳
+Dicionário básico pra quem chega em Porto Alegre. Qual palavra faltou? Ensina aí e manda pra um paulista 👇
+#gauches #portoalegre #poa #gaucho #humor
+
+## O gaúcho que foi pro céu · `out/ceu.mp4`
+
+Paz eterna ele aceitou. Ficar sem erva, não 🧉☁️
+Se trovejar hoje em Porto Alegre, já sabe quem é. Marca o gaúcho que faria isso 👇
+#gaucho #portoalegre #chimarrao #churrasco #humor
+
+## Zona Norte x Zona Sul · `out/zonas.mp4`
+
+Namoro entre Zona Norte e Zona Sul é namoro à distância 💔
+Tu é da Norte ou da Sul? E já namorou alguém do outro lado? Conta 👇
+#portoalegre #poa #zonasul #zonanorte #humor
+
+## O jacaré no Menino Deus · `out/jacare.mp4`
+
+Maio de 2024. No meio da enchente, moradores do Menino Deus filmaram um jacaré nadando na rua alagada 🐊
+A Secretaria do Meio Ambiente recebeu os relatos e pediu distância: "ele não é agressivo e apenas ataca se for para se defender". Os jornais divergem se a própria equipe chegou a avistar o animal.
+Tu viu esse vídeo na época? Conta aí 👇
+Fonte: Brasil de Fato (7/5/2024) e Diário do Nordeste (8/5/2024)
+#portoalegre #poa #meninodeus #enchente2024 #historia
+
+## A santa do povo: Maria Degolada · `out/degolada.mp4`
+
+O nome dela era Maria Francelina Trenes 🕯️
+Ela tinha 21 anos quando foi morta pelo companheiro, em novembro de 1899, no Partenon. Mais de um século depois, o povo ainda leva velas, flores e bilhetes à gruta no morro Maria da Conceição.
+Tu já conhecia essa história?
+📞 Violência contra a mulher: ligue 180. Emergência: 190.
+Fonte: Sul21 e Jornal do Comércio
+#portoalegre #poa #mariadegolada #partenon #historia
+
+## Bob Dylan em Porto Alegre · `out/dylan.mp4`
+
+Em 1991, Bob Dylan veio tocar no Gigantinho, lavou a própria roupa no hotel e ainda provou a Bomba Royal na Banca 40 🎸🍨
+Tu pedia foto ou fingia costume? 👇
+Fonte: Jornal do Comércio (GeraçãoE, 2019) e Amajazz (2021)
+#portoalegre #poa #bobdylan #mercadopublico #historia
+
+## 8 dias de carreta até a praia · `out/carreta.mp4`
+
+Da próxima vez que a freeway parar, lembra disso 🐂
+No fim do século 19 e começo do 20, a viagem de Porto Alegre a Tramandaí em carreta de boi levava uns 8 dias, em comboio, com pouso em fazendas. E muita gente ia por recomendação de saúde: banho de mar era tratamento.
+Tu encarava? Marca quem reclamaria no primeiro dia 👇
+Fonte: Correa (História, Ciências, Saúde, Fiocruz, 2010) e Lima, "De Brighton a Tramandaí"
+#litoralgaucho #tramandai #portoalegre #freeway #historia
+
+## Os botos pescadores de Tramandaí · `out/botos.mp4`
+
+O colega de trabalho mais confiável do litoral 🐬
+Em Tramandaí, os botos cercam as tainhas e avisam com a cabeça a hora de jogar a tarrafa. Os pescadores conhecem eles pelo nome, e em março de 2026 a parceria virou patrimônio cultural do Brasil pelo Iphan.
+Que nome tu daria pra um boto? 👇
+Fonte: UFRGS e Sul21
+#tramandai #litoralgaucho #botos #portoalegre #curiosidades
