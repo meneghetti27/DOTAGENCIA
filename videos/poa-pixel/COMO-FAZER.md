@@ -95,3 +95,5 @@ Réveillon fez 146 mil views; o 2º fez 4.198 e metade não passou de 1,4 mil. P
 - **Não refazer reel já postado** nem gastar crédito com ele.
 - Ideias novas vão sempre na mensagem final, não no meio do trabalho.
 - `kit.py` junta os desenhos prontos (carro, ônibus, táxi, polícia, PF, prédio, cidade, água, placa, gente): `from kit import *`.
+- **Central POA tem teto de 256 MB**: subir nela uma cópia leve (`ffmpeg -vf scale=540:960:flags=area -crf 26`), nunca o original; o PDF aponta pro original em `out/`. Mandar no máximo ~8 vídeos por vez.
+- `pecas.py`: celular, troféu, carreta de boi, boto, jacaré, velas. A fonte não tem `º` nem `→`.
