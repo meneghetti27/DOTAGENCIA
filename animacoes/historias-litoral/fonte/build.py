@@ -40,8 +40,13 @@ R("particulas(700,","const vaga=particulas(700,")
 R("particulas(1500,","const resp=particulas(1500,")
 R("// ESTILO CARTOON NA CENA TODA",open(''+H+'praia.js').read()+"// ESTILO CARTOON NA CENA TODA")
 a=s.index("// animação");b=s.index("addEventListener('resize'")
-s=s[:a]+open(''+H+'roteiro.js').read()+"\n"+s[b:]
+import os
+EXTRA=open(H+'estudio.js').read() if os.path.exists(H+'estudio.js') else ''
+s=s[:a]+open(''+H+'roteiro.js').read()+"\n"+EXTRA+"\n"+s[b:]
 R("document.getElementById('rep').addEventListener('click',()=>{t0=performance.now();temAnt=false});","document.getElementById('rep').addEventListener('click',()=>{T0=performance.now();ultimo=null;temAnt=false});")
 s=s.replace('#a6ff5e',m['cor']).replace('#6bff3a88',m['cor']+'88');s=s.replace("'YXZ');}}","'YXZ');}return g}",1)
+if os.path.exists(H+'head.html'):
+    k=s.index('<script src="carro.js"')
+    s=s[:k]+open(H+'head.html').read()+s[k:]
 open(OUT+'/index.html','w').write(s)
 print('ok')

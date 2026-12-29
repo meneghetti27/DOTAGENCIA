@@ -403,3 +403,6 @@ const nevT=tex(128,128,(c,w,h)=>{const g=c.createRadialGradient(64,64,4,64,64,64
  c.globalCompositeOperation='destination-out';for(let i=0;i<40;i++){c.fillStyle=`rgba(0,0,0,${Math.random()*.25})`;c.beginPath();c.arc(Math.random()*w,Math.random()*h,8+Math.random()*20,0,7);c.fill()}});
 const nevoa=[];for(let i=0;i<46;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:nevT,color:0x5a6878,transparent:true,opacity:.16,depthWrite:false}));
  s.position.set(rnd(-90,30),rnd(1,6),rnd(-150,30));s.scale.set(rnd(22,40),rnd(7,12),1);s.userData.v=rnd(.4,1.2);mundo.add(s);nevoa.push(s)}
+
+// guarda os materiais PBR originais (antes da conversão cartoon) para o roteiro devolver o realismo ao cenário
+window.M0=new WeakMap();for(const root of[mundo,cabine])root.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)M0.set(o,o.material)});

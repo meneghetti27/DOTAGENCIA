@@ -82,3 +82,24 @@ Papéis novos: voa (sentada na vassoura), rema, aponta, assusta, olhaCima, coca 
 - Brilho do mar (faixas brancas) vira "zebra" perto da câmera em cena sem lua: reduzir `brilho`.
 - Nome de variável repetido entre a base e a história (`est`, `facho`, `VERDE`) quebra a página: conferir no console.
 - Pular direto pra um tempo (preview) com estado que só é calculado em quadros anteriores (rotação do navio): calcular sob demanda.
+
+## ⭐ v6: personagens com rig e render de cinema (navio fantasma)
+O dono pediu: "rigged characters, eles tão duros" + ruído procedural, mapa de normais/rugosidade, AO, céu HDRI,
+sombra suave, reflexo planar, dispersão de luz, luz volumétrica, motion blur e correção de cor "pra virar filme".
+(Obs.: o prompt dele dizia "em C", mas o projeto é JavaScript/three.js.)
+- **Rig** (`fonte/hist/navio2/gente.js`): juntas de punho (`pu`) e tornozelo (`tz`); `anda(t,olhar)` = pose base + camadas
+  (balanço do quadril, contra-rotação do tronco, cabeça estabilizada, rolagem do pé, braço com atraso, respiração,
+  peso trocando no parado, cabeça olhando em volta) + suavização exponencial de todas as juntas (14/s ao trocar de papel,
+  30/s normal). Papel novo `escala` (subir a amurada alternando braços e pernas).
+- **Estúdio** (`fonte/hist/navio2/estudio.js`, injetado pelo `build.py` depois do roteiro):
+  - cenário volta a ser PBR (praia guarda o material original em `M0` antes da conversão cartoon); personagens seguem cartoon;
+  - ruído 3D fbm no shader (cor de cavidade, normal perturbada, rugosidade variável, superfícies molhadas + poças) e
+    normal/rugosidade derivadas das texturas por Sobel;
+  - HDRI Poly Haven (`kloofendal_overcast_puresky`) embutido em base64 (`hdri.js`) → PMREM (iluminação) e nuvens do céu;
+    `envMapIntensity` baixíssimo (.07 fora, .015 na cabine) senão vira dia;
+  - VSM (sombra suave), SAO, in-scattering analítico dos lampiões + névoa iluminada pelo relâmpago (CUIDADO: sem limite
+    o lampião perto da câmera estoura tudo de branco; h mínimo .35 e compressão `ins/(1+ins*.25)`);
+  - buffer de velocidade por objeto (matriz anterior por objeto) → motion blur 16 amostras, obturador 180°; também dá
+    a profundidade linear para DOF/AO/névoa;
+  - Reflector nas poças do convés com respingos; grade de filme AgX + look de cópia + halation (tinta quente no bloom) + grão;
+  - render em 24 q/s. Testar movimento com `fonte/clip.js dir t0 t1 fps out.mp4` (render sequencial).

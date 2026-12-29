@@ -167,7 +167,7 @@ function quadro(now){
    u.andando=k<1;u.papel=i===2?'lanterna':i===0?'lanterna':'parado';u.vel=1.1;if(k>=1){g.rotation.y=-Math.PI/2-.2;u.papel=i===1?'aponta':'lanterna'}}
   if(shot===4){g.visible=true;if(g.parent!==S)S.add(g);const[, ,x1,z1]=ida[i];g.position.set(x1,TER(x1,z1)-.05,z1);g.rotation.set(0,-Math.PI/2-.25+i*.12,0);u.papel=t>BATE?(i===1?'assusta':i===0?'vigia':'lanterna'):(i===1?'aponta':'lanterna');u.expr=t>BATE?'surpreso':'medo'}
   if(shot===5){g.visible=true;if(g.parent!==navio)navio.add(g);const kk=cl((t-17.4-i*.5)/1.6);const sob=ease(kk);
-   const P=[[1.6,0,1.6],[2.1,0,-1.8],[1.2,0,3.2]][i];const k1=cl(kk/.55),k2=cl((kk-.55)/.45);g.position.set(kk<.55?3.95:lerp(3.95,P[0],ease(k2)),kk<.55?lerp(-1.1,1.0,ease(k1)):lerp(1.0,1.05,k2)+Math.sin(Math.PI*k2)*.3,P[2]);if(kk<.55)u.papel='segura';g.rotation.set(0,-Math.PI/2+.4-i*.3,0);if(kk>=.55||kk===0)u.papel=i===2?'lanterna':i===0?'lanterna':'parado';u.andando=kk>.55&&kk<1;u.vel=.7}
+   const P=[[1.6,0,1.6],[2.1,0,-1.8],[1.2,0,3.2]][i];const k1=cl(kk/.55),k2=cl((kk-.55)/.45);g.position.set(kk<.55?3.95:lerp(3.95,P[0],ease(k2)),kk<.55?lerp(-1.1,1.0,ease(k1)):lerp(1.0,1.05,k2)+Math.sin(Math.PI*k2)*.3,P[2]);if(kk<.55)u.papel='escala';g.rotation.set(0,-Math.PI/2+.4-i*.3,0);if(kk>=.55||kk===0)u.papel=i===2?'lanterna':i===0?'lanterna':'parado';u.andando=kk>.55&&kk<1;u.vel=.7}
   if(dentro&&i===2){g.visible=true;if(g.parent!==cabine)cabine.add(g);const k=cl((t-20.6)/5);g.position.set(lerp(.95,.55,ease(k)),0,lerp(2.6,2.0,ease(k)));if(shot===9)g.visible=false;g.rotation.set(0,Math.PI+.15,0);u.papel='lanterna';u.andando=k>0&&k<1;u.vel=.55;
    if(shot>=7)g.rotation.y=Math.PI+.15+Math.sin((t-24)*.8)*.35}
   if(g.visible)u.anda(t+i*1.7,shot===5?cabine.position:navio.position)});
@@ -205,10 +205,10 @@ function quadro(now){
  else if(shot===11){const k=ez((t-34.6)/2.4);cp=V(lerp(49.5,50.5,k),TER(50,9)+1.8,lerp(9.5,8.5,k));lk=V(FX,FY+lerp(10,15,k),FZ)}
  else{const k=ez((t-37)/3);cp=V(39.5-k*.5,TER(32.2,5.8)+3.2,7.4);lk=V(-40,3.5-k,-18)}
  const FOV=[50,55,58,50,52,60,64,64,45,64,50,55,52][shot];if(cam.fov!==FOV){cam.fov=FOV;cam.updateProjectionMatrix()}
- if(shot!==shotAnt){temAnt=false;shotAnt=shot}
+ if(shot!==shotAnt){temAnt=false;EST.corte();shotAnt=shot}
  {const dd=cp.distanceTo(lk);if(!tremor)lk.add(V(Math.sin(t*.53)*.0045*dd,Math.sin(t*.71+1)*.003*dd,Math.sin(t*.37)*.003*dd));
   dof.uniforms.abert.value=ABERT[shot];dof.uniforms.foco.value=shot===12?cp.distanceTo(car.position)+.4:shot===4?cp.distanceTo(navio.position)-4:dd;tone.uniforms.tm.value=t}
- if(window._ov&&window._ov[shot]){const o=window._ov[shot];cp=navio.localToWorld(V(...o[0]));lk=navio.localToWorld(V(...o[1]))}
+ if(window._ov&&window._ov[shot]){const o=window._ov[shot];if(o[2]==='p'){const g=pes[o[3]];cp=g.localToWorld(V(...o[0]));lk=g.localToWorld(V(...o[1]))}else{cp=navio.localToWorld(V(...o[0]));lk=navio.localToWorld(V(...o[1]))}}
  cam.position.copy(cp);if(tremor)cam.position.add(V(Math.sin(t*61)*tremor,Math.sin(t*47)*tremor,0));cam.lookAt(lk);
  fillF.intensity=shot===8?1.6:0;if(shot===8)fillF.position.copy(cam.position).add(V(.3,.2,0));
  // ---------- key light: lampião com sombra dentro/convés, raio lá fora
@@ -228,7 +228,7 @@ function quadro(now){
  fimEl.style.opacity=t>=37.6?1:0;
  fadeEl.style.opacity=t<.15?1:t<.6?1-(t-.15)/.45*(fl>.2?1:.4):(t>29.5&&t<30.5?(t<30.2?sm(29.5,30.1,t):1-(t-30.2)/.3):(t>34.3&&t<34.9?(t<34.6?sm(34.3,34.6,t):1-(t-34.6)/.3):0));
  uT.value=t;uTv.value=t;marUni.t.value=t;marUni.cam.value.copy(cam.position);ceuUni.t.value=t;chuvaU.t.value=t;chuvaU.cam.value.copy(cam.position);uCam.value.copy(cam.position);
- cam.updateMatrixWorld();passoBlur();composer.render();fimBlur();
+ cam.updateMatrixWorld();EST.quadro(t,shot,dentro,fl);EST.passoVel();composer.render();EST.fimVel();
  if(capT===null)requestAnimationFrame(quadro)}
 function giroNoNavio(){tmp2.copy(fant.position).sub(giro.position).normalize();return tmp2.dot(marUni.farolD.value)>.97}
 if(!CAP)requestAnimationFrame(quadro);else window.pronto=true;
