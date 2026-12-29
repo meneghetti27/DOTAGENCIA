@@ -15,6 +15,24 @@ Vídeos 9:16 (720×1280, 30 fps): `videos/*.mp4`.
 Pesquisa: não existe "história de terror" documentada só da Praia do Rosa; usar lenda regional ou caso real noticiado e citar.
 Casos de afogamento reais (notícias de 2024/2025) NÃO viram entretenimento.
 
+## ⚠️ Críticas do dono à 1ª leva (corrigir sempre)
+- **Não começar toda história com a cena do Fusca** ("kkkk"). Cada história abre no próprio mundo dela; o Fusca entra no meio ou no fim.
+- **Nível de detalhe do centrinho é o mínimo**: "tá muito simples, tem que ser bonito, detalhado". Cenário próprio da história,
+  modelado com o mesmo capricho da rua do Rosa (muitas peças, texturas, luzes quentes × frias, névoa, chuva, reflexos, sombras).
+  Céu chapado, mar listrado e objeto feito de 3 caixas foram reprovados.
+- Ele prefere **uma história bem feita** a três simples. Sombria de verdade.
+
+## Navio fantasma v2 (`navio2/`, resposta às críticas)
+- Mundo próprio: `praia.js` guarda `antigos=S.children` e o roteiro esconde o centrinho inteiro.
+- Mar de verdade: malha 300×300 que segue a câmera, ondas somadas (mesma conta em JS `ondaJS` pro navio boiar), espuma em crista e nas pedras,
+  fresnel, clarão do raio, facho do farol varrendo a água. Céu de tempestade em ruído fbm iluminado por dentro; raios em tubo HDR com galhos.
+- Terreno do cabo por função de altura (`TER`), vila açoriana (casas caiadas, telha, janelas quentes tremulando, redes, canoas, muro, capela).
+- Brigue lofteado (tabuado, cobre abaixo d'água, tombadilho, corrimão com balaústres, gurupés, âncoras, turcos vazios, 6 velas rasgadas
+  com alphaMap balançando, cordame com enfrechates, leme girando sozinho). Cabine interna separada (mesa posta, beliches, carta náutica…),
+  lampião do pescador com sombra (key spotlight) e fantasmas que só aparecem no clarão.
+- **Retrato 9:16 estreita o campo horizontal**: FOV por plano (45 close, 50–58 aberto, 64 interior), senão tudo parece colado.
+- Câmera e personagens: conferir o terreno (`node ter.js` imprime a grade de alturas) pra não cair dentro de casa, pedra ou rede.
+
 ## Como é montado
 - Base = a cena do Fusca (`animacoes/fusca-rosa/`): mesmo carro SDF, toon + contorno, HDR bloom, motion blur, reflexo, partículas GPU.
 - `fonte/build.py <história> <pasta>` lê `fusca-rosa/index.html` e injeta: céu em domo com degradê (`ceu.js`), praia/mar/adereços
