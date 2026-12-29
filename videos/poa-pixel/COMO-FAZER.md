@@ -86,3 +86,11 @@ Oficial: `logos/perfil-poa.png` (POA branco, EM PIXELS amarelo). Gerador: `logos
 
 ## Números de views da referência (PDF do dono, 28/12/2026)
 Réveillon fez 146 mil views; o 2º fez 4.198 e metade não passou de 1,4 mil. Perfil com 637 seguidores, 19 reels em uns 6 dias, 38 a 49 s cada. Um caso só: aposta, não regra.
+
+
+## Correções do dono em 29/12/2026 (valem sempre)
+- **Voz inteira, sem corte**: `narrar.py` toca a gravação contínua; a cena é que se ajusta à fala. Nunca picotar frase nem usar loudnorm.
+- **Variar as vozes** entre os reels do dia: Caio `Vo3lgHqRkD6mBfAYzAGm`, Elvis `zNEsdgTUa3ndwKry8Xcq`, Rafael `dX7gRq1dIvLTgUaWpEFn`, Davi `2CECaLAGTS5NRGxgbcxr`, Ana Alice `ORgG8rwdAiMYRug8RJwR`.
+- **Não refazer reel já postado** nem gastar crédito com ele.
+- Ideias novas vão sempre na mensagem final, não no meio do trabalho.
+- `kit.py` junta os desenhos prontos (carro, ônibus, táxi, polícia, PF, prédio, cidade, água, placa, gente): `from kit import *`.

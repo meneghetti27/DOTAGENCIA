@@ -45,3 +45,79 @@ E em 1923, quando chegou a luz elétrica, o bairro comemorou com o "enterro do l
 E o teu apelido, daria nome de bairro? Comenta 👇
 Fonte: Jornal do Comércio (GeraçãoE, 2022), com o pesquisador Vinícius Mitto
 #portoalegre #poa #zonasul #curiosidades
+
+## O táxi que entrou no hotel · `out/taxi.mp4`
+Um táxi atravessou a porta de um hotel no Centro de Porto Alegre 🚕
+Foi em julho de 1994: um motim no Presídio Central virou fuga com reféns, perseguição pela cidade e horas de cerco no Plaza São Rafael. A rendição veio horas antes de Brasil x Holanda, na Copa.
+Cinco pessoas morreram.
+Tu lembrava dessa história? Conta aí 👇
+Fonte: Jornal do Comércio (abr/2025)
+#portoalegre #poa #historia #anos90
+
+## O Guaíba é rio ou lago? · `out/guaiba.mp4`
+A pergunta que acaba com qualquer churrasco em Porto Alegre: rio ou lago? 🥊
+Time do rio: a água corre e se renova em uns 9 dias. Time do lago: tem delta ali em cima e a maior parte da água fica retida.
+Oficialmente é lago, mas os especialistas ainda discutem. E o nome mexe até com a faixa protegida na margem: até 500 m num rio, 30 m num lago.
+Tu fala qual? Comenta 👇
+Fonte: Jornal do Comércio (2018) e IHU/Sul21 (2024)
+#portoalegre #poa #guaiba #curiosidades
+
+## O túnel pra roubar dois bancos · `out/tunel.mp4`
+Teve gente cavando um túnel embaixo do Centro de Porto Alegre pra roubar dois bancos 🕳️
+Foi em 2006. O alvo eram os cofres do Banrisul e da Caixa, e o plano era levar até R$ 200 milhões. Só que a Polícia Federal já acompanhava tudo: 26 presos na cidade.
+Tu passaria ali em cima sem desconfiar? 👇
+Fonte: Diário do Nordeste (2006)
+#portoalegre #poa #historia #curiosidades
+
+## O Laçador se mudou · `out/lacador.mp4`
+O Laçador existiu de verdade! O modelo foi o folclorista Paixão Côrtes, que posou pro escultor Antônio Caringi 🗿
+São 4,45 m e 3,8 toneladas. Ele foi inaugurado em 1958 e, em 2007, andou uns 600 metros por causa de um viaduto. Hoje mora no Sítio do Laçador.
+Tu já tirou foto com ele? 👇
+Fonte: Prefeitura de Porto Alegre
+#portoalegre #poa #lacador #gaucho
+
+## Tu derrubaria o Muro da Mauá? · `out/muro.mp4`
+Derruba ou deixa? 🧱
+O Muro da Mauá tem 2,6 km. São 3 metros pra cima e mais 3 enterrados, pronto em 1974 pra proteger a cidade das cheias. Muita gente sempre quis tirar pra ver o Guaíba. Aí veio 2024.
+Qual é a tua? Comenta com respeito, que esse assunto é sério pra muita gente 👇
+Fonte: Prefeitura/DMAE e UFRGS
+#portoalegre #poa #murodamaua #guaiba
+
+## 5 tipos de gaúcho na virada · `out/tipos.mp4`
+5 tipos de gaúcho na virada 🎆
+1. O do churrasco 🍖
+2. O do chimarrão 🧉
+3. O que passou a virada na freeway 🚗
+4. A tia do branco 🌊
+5. O que jurou que não ia beber 🍻
+Marca aí quem é quem no teu grupo 👇
+#portoalegre #poa #gaucho #anonovo
+
+## POA vazia, praia lotada · `out/vazia.mp4`
+Ficou em Porto Alegre? Parabéns, a cidade é tua 👑
+A concessionária da freeway espera cerca de 280 mil veículos no sentido praias entre 28/12 e 4/1, só no pedágio de Santo Antônio da Patrulha.
+E tu: praia lotada ou cidade vazia? 👇
+Fonte: Motiva Gaúcha, via Litoral na Rede (dez/2026)
+#portoalegre #poa #litoralgaucho #anonovo
+
+## Como ir e voltar da virada · `out/volta.mp4`
+Vai pra virada no Harmonia? Salva esse post 📌
+🚧 Edvaldo Pereira Paiva fechada a partir das 6h de quinta (31), entre a Rótula do Gasômetro e a das Cuias
+🚗 Desvio: Loureiro da Silva
+🚕 Táxi: Augusto de Carvalho, Edvaldo e Ibanor José Tartarotti
+📱 Aplicativo: Augusto de Carvalho e Loureiro da Silva
+🚌 8 ônibus extras às 3h: eixos Norte, Leste e Sul
+☎️ Dúvidas: 156, opção 1, ou 118
+Manda pra quem vai contigo 👇
+Fonte: EPTC, via Porto Alegre 24 Horas (dez/2026)
+#portoalegre #poa #reveillon2027 #parqueharmonia
+
+## O que abre e fecha na virada · `out/abre.mp4`
+Deixou tudo pra última hora? Salva 📌
+🟡 Mercado Público: 31/12 das 8h às 16h, 1º/1 fechado
+🟣 Iguatemi: 31/12 das 10h às 16h. 1º/1 opcional: alimentação das 11h às 20h, lojas das 14h às 20h
+🛒 Supermercados: cada rede define o seu, confere antes
+Horário de feriado pode mudar, dá uma olhada no canal oficial antes de sair.
+Manda pra quem sempre esquece alguma coisa 👇
+Fonte: Porto Alegre 24 Horas e BOABreja (dez/2026)
+#portoalegre #poa #mercadopublico #anonovo
