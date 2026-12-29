@@ -33,6 +33,16 @@ Casos de afogamento reais (notícias de 2024/2025) NÃO viram entretenimento.
 - **Retrato 9:16 estreita o campo horizontal**: FOV por plano (45 close, 50–58 aberto, 64 interior), senão tudo parece colado.
 - Câmera e personagens: conferir o terreno (`node ter.js` imprime a grade de alturas) pra não cair dentro de casa, pedra ou rede.
 
+## ⚠️ "Coisa atravessando a outra" (reprovado no v2) — checklist antes de renderizar
+O dono reclamou de take bugado. Antes de cada render: **folha a cada 0,5 s do vídeo inteiro** (`ffmpeg -vf fps=2`) e caçar:
+- mar atravessando casco/convés → ondas amortecidas numa elipse em volta do navio (`navU` no shader) + navio boiando pouco;
+- navio dentro das pedras → pedras posicionadas fora da pegada do casco encalhado (`noCasco`);
+- personagem saindo de dentro de casa/muro/convés → começar na porta (`localToWorld` com `updateMatrixWorld` antes!), subir pelo costado e passar por cima da borda;
+- câmera dentro de parede/casa/coluna e braço/lampião cruzando a lente → conferir posição de câmera × objetos de cada plano;
+- objeto preso em membro gira junto (lampião de lado) → corrigir a rotação no mundo a cada quadro (pendurado de pé);
+- clarão estourando branco → raio mais fraco em parede caiada e pedra.
+Render final em **1080×1920**.
+
 ## Como é montado
 - Base = a cena do Fusca (`animacoes/fusca-rosa/`): mesmo carro SDF, toon + contorno, HDR bloom, motion blur, reflexo, partículas GPU.
 - `fonte/build.py <história> <pasta>` lê `fusca-rosa/index.html` e injeta: céu em domo com degradê (`ceu.js`), praia/mar/adereços

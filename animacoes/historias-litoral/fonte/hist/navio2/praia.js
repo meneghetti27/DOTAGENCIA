@@ -19,13 +19,13 @@ const glslOndas=ONDAS.map(([dx,dz,a,l,f])=>{const L=Math.hypot(dx,dz),k=6.283/l;
 // ---------- MAR: malha densa que segue a câmera, ondas de verdade, espuma, relâmpago e facho do farol ----------
 const marUni={t:{value:0},forca:{value:1},cam:{value:new THREE.Vector3()},flash:{value:0},fogC:{value:new THREE.Color(0x0b1218)},fogD:{value:.02},
  ceuC:{value:new THREE.Color(0x1a2633)},rk:{value:[]},farolP:{value:new THREE.Vector3(55,30,-6)},farolD:{value:new THREE.Vector3(1,0,0)},farolI:{value:0},
- lanP:{value:new THREE.Vector3(0,-99,0)},lanI:{value:0}};
+ lanP:{value:new THREE.Vector3(0,-99,0)},lanI:{value:0},navU:{value:new THREE.Vector4(0,0,1,0)}};
 const marG=new THREE.PlaneGeometry(320,320,300,300);marG.rotateX(-Math.PI/2);
 const mar=new THREE.Mesh(marG,new THREE.ShaderMaterial({uniforms:marUni,
- vertexShader:`uniform float t,forca;uniform vec3 cam;varying vec3 wp;varying vec3 nn;varying float hh;
+ vertexShader:`uniform float t,forca;uniform vec3 cam;uniform vec4 navU;varying vec3 wp;varying vec3 nn;varying float hh;varying float ee;
   void main(){vec3 p0=position;p0.xz+=floor(cam.xz/2.)*2.;vec2 p=p0.xz;float h=0.;vec2 g=vec2(0.);${glslOndas}
-   h*=forca;g*=forca;wp=vec3(p.x,h,p.y);nn=normalize(vec3(-g.x,1.,-g.y));hh=h;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
- fragmentShader:`uniform float t,flash,fogD,farolI,lanI;uniform vec3 cam,fogC,ceuC,farolP,farolD,lanP;uniform vec4 rk[10];varying vec3 wp;varying vec3 nn;varying float hh;
+   vec2 q=p-navU.xy;float al=dot(q,navU.zw),ac=dot(q,vec2(-navU.w,navU.z));ee=length(vec2(al/13.5,ac/4.6));float dm=mix(.12,1.,smoothstep(.95,1.9,ee));h*=forca*dm;g*=forca*dm;wp=vec3(p.x,h,p.y);nn=normalize(vec3(-g.x,1.,-g.y));hh=h;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
+ fragmentShader:`uniform float t,flash,fogD,farolI,lanI;uniform vec3 cam,fogC,ceuC,farolP,farolD,lanP;uniform vec4 rk[10];varying vec3 wp;varying vec3 nn;varying float hh;varying float ee;
   float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){return vn(p)*.5+vn(p*2.1)*.25+vn(p*4.3)*.125+vn(p*8.7)*.0625;}
@@ -35,8 +35,8 @@ const mar=new THREE.Mesh(marG,new THREE.ShaderMaterial({uniforms:marUni,
    float esp=smoothstep(.85,1.35,hh+fb(wp.xz*.7+t*.3)*.45)*.8;
    float zona=0.;for(int i=0;i<10;i++){float d=length(wp.xz-rk[i].xy)-rk[i].z;zona=max(zona,smoothstep(3.5,0.,d)*rk[i].w);}
    float rasgo=fb(wp.xz*2.2-t*vec2(.6,.2));esp=max(esp*smoothstep(.35,.7,rasgo+.2),zona*smoothstep(.3,.75,rasgo+zona*.35));
-   vec3 ec=vec3(.32,.38,.42);c=mix(c,ec,esp*.8);
-   c+=vec3(.55,.65,.9)*flash*(.18+fr*1.4+esp*.9);
+   esp=max(esp,smoothstep(1.35,1.0,ee)*smoothstep(.85,1.,ee)*smoothstep(.3,.7,rasgo+.15)*.8);vec3 ec=vec3(.32,.38,.42);c=mix(c,ec,esp*.8);
+   c+=vec3(.55,.65,.9)*flash*(.12+fr*.9+esp*.5);
    vec3 rf=reflect(-v,n);vec3 lf=normalize(vec3(-.4,.6,-.7));c+=vec3(.6,.7,.9)*pow(max(dot(rf,lf),0.),60.)*flash*3.;
    if(farolI>0.){vec3 q=wp-farolP;float ang=dot(normalize(q),farolD);float b=smoothstep(.975,.998,ang);c+=vec3(1.,.9,.65)*b*farolI*(.25+fr*2.+esp)*exp(-length(q)*.006);}
    if(lanI>0.){float d=length(wp-lanP);c+=vec3(1.,.55,.2)*lanI*(.4+fr*2.)/(1.+d*d*.25);}
@@ -90,8 +90,10 @@ const pedraM=M(0x4a4e57,{roughness:.55});const pedraM2=M(0x33363d,{roughness:.5}
 function rocha(x,y,z,r,sx=1,sy=1,sz=1,m=pedraM){const g=new THREE.IcosahedronGeometry(r,2),p=g.attributes.position;const s=Math.random()*50;
  for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),k=1+(fbm(vx/r*1.4+s,vy/r*1.4,vz/r*1.4)-.5)*.75;p.setXYZ(i,vx*k*sx,vy*k*sy,vz*k*sz)}
  g.computeVertexNormals();const o=add(g,m,x,y,z,mundo);o.rotation.set(rnd(0,3),rnd(0,3),rnd(0,3));return o}
-const LAJE=[[2,0,3.2],[-3.5,4,2.4],[6,-3,2.6],[9,4,2.2],[-1,-6,1.8],[13,-1,3],[17,6,3.4],[4,9,1.6]];
-for(const [x,z,r] of LAJE){rocha(x,-.4,z,r,1.3,.75,1.2);for(let k=0;k<3;k++)rocha(x+rnd(-r,r)*1.4,-.8,z+rnd(-r,r)*1.4,r*rnd(.35,.6),1,.8,1,pedraM2)}
+const LAJE=[[1.6,0,3],[-6,-7,2.2],[6,-4.5,2.6],[9,5,2.2],[-13,7.6,2.4],[13,-1,3],[17,6,3.4],[-1.5,8.5,1.6]];
+// casco encalhado (centro -15,0, rumo +x): nenhuma pedra pode entrar nele
+const noCasco=(x,z,r)=>x+r>-28&&x-r<-2.8&&Math.abs(z)-r<3.7;
+for(const [x,z,r] of LAJE){rocha(x,-.4,z,r,1.3,.75,1.2);for(let k=0;k<3;k++){const xx=x+rnd(-r,r)*1.4,zz=z+rnd(-r,r)*1.4,rr=r*rnd(.35,.6);if(noCasco(xx,zz,rr*1.2)||(xx<x-r*.6&&Math.abs(zz)<4.5))continue;rocha(xx,-.8,zz,rr,1,.8,1,pedraM2)}}
 for(let i=0;i<70;i++){const a=rnd(0,6.28),R_=rnd(0,1);const x=rnd(15,22),z=rnd(-30,40),y=TER(x,z);if(y<-1.5||y>6)continue;rocha(x,y-.2,z,rnd(.6,2.2),1.2,.7,1.1,i%2?pedraM:pedraM2)}
 marUni.rk.value=LAJE.map(([x,z,r])=>new THREE.Vector4(x,z,r*1.2,1)).concat([new THREE.Vector4(24,0,6,.8),new THREE.Vector4(22,22,6,.8)]);
 
@@ -130,7 +132,7 @@ const casas=CASAS.map(c=>casa(...c));
  add(new THREE.SphereGeometry(.35,12,8,0,6.3,0,1.8),M(0x6a5a2a,{metalness:.6,roughness:.4}),0,4.9,3.92,c);
  add(new THREE.BoxGeometry(1.2,2.2,.1),M(0xffffff,{map:madeiraNN}),0,1.1,3.02,c);janela(c,0,4.4,3.92,0,true)}
 // muro de pedra seca, varais de rede, canoas viradas, lampião no poste
-{const mm=M(0x5a5852,{roughness:.95});for(let i=0;i<22;i++){const x=19+i*.5,z=3+Math.sin(i*.4)*1.5+i*.12,y=TER(x,z);const b=add(new THREE.DodecahedronGeometry(rnd(.25,.42),0),mm,x,y+.25,z,mundo);b.rotation.set(rnd(0,3),rnd(0,3),0);if(i%2)add(new THREE.DodecahedronGeometry(rnd(.2,.32),0),mm,x+.2,y+.62,z,mundo)}
+{const mm=M(0x5a5852,{roughness:.95});for(let i=0;i<14;i++){const x=19+i*.5,z=3+Math.sin(i*.4)*1.5+i*.12,y=TER(x,z);const b=add(new THREE.DodecahedronGeometry(rnd(.25,.42),0),mm,x,y+.25,z,mundo);b.rotation.set(rnd(0,3),rnd(0,3),0);if(i%2)add(new THREE.DodecahedronGeometry(rnd(.2,.32),0),mm,x+.2,y+.62,z,mundo)}
  const rede=tex(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(190,170,130,.9)';g.lineWidth=1.4;for(let i=-w;i<w*2;i+=10){g.beginPath();g.moveTo(i,0);g.lineTo(i+h,h);g.stroke();g.beginPath();g.moveTo(i,h);g.lineTo(i+h,0);g.stroke()}},[3,1]);
  for(const [x,z,ry] of[[21,14,1.2],[25,23,.4],[37,23,-.9]]){const y=TER(x,z);const v=new THREE.Group();v.position.set(x,y,z);v.rotation.y=ry;mundo.add(v);
   for(const s of[-2.4,2.4]){add(new THREE.CylinderGeometry(.07,.09,2.6,6),M(0x4a3420),s,1.3,0,v);add(new THREE.BoxGeometry(.06,.06,.9),M(0x4a3420),s,2.5,0,v)}
