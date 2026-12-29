@@ -6,7 +6,7 @@ def x1(t):
     s=novo(70,40); e=ImageDraw.Draw(s); e.polygon([(6,36),(4,8),(20,22),(35,4),(50,22),(66,8),(64,36)],fill=AM); e.rectangle((6,28,64,36),fill=(236,160,40)); e.rectangle((32,29,38,35),fill=VM)
     if q>.05: cola(im,contorno(s,2),135,240+y,q*.95,0,'b')
     r=random.Random(4); [ImageDraw.Draw(im).rectangle((x:=r.randrange(L),(v:=(r.randrange(A)+t*r.randrange(50,120))%A),x+4,v+4),fill=[AM,VM,CI,BR][k%4]) for k in range(26)]
-    placa(im,'TUA! SÓ TUA!',198,190,t-2.4,AM,PT,22,-5); return im
+    placa(im,'TUA! SÓ TUA!',198,150,t-2.4,AM,PT,22,-5); return im
 def x2(t):
     im=degrade([(90,190,250),(210,240,255)],0,240); d=ImageDraw.Draw(im); d.polygon([(0,480),(0,300),(100,196),(170,196),(270,300),(270,480)],fill=(74,76,100)); d.rectangle((0,196,L,199),fill=PT); [d.line((135+dx*.12,199,135+dx*1.7,480),fill=BR,width=3) for dx in (-70,70)]
     placa(im,'PRAIAS →' if False else 'PRAIAS',135,164,t+1,(40,140,80),BR,26,0)
@@ -28,13 +28,13 @@ def x4(t):
     im=dia(t,280); cidade(im,300,t,((210,160,130),(180,170,210),(150,190,190))); d=ImageDraw.Draw(im); asfalto(im,300,t,0,180); [d.line((x,304,x-14,366),fill=BR,width=3) for x in range(50,L+30,52)]
     b=querochero(t); s=novo(120,130); cola(im,b,135,312,1.35); g=novo(60,16); e=ImageDraw.Draw(g); 
     if t>3.0: e=novo(90,60); g=ImageDraw.Draw(e); g.polygon([(6,6),(20,6),(74,48),(74,56),(62,56),(6,16)],fill=(40,160,80)); g.polygon([(6,10),(20,10),(74,52),(68,56)],fill=AM); cola(im,e,135,318,.8*pop(t-3.0)); placa(im,'SR. PREFEITO',135,232,t-3.6,AM,PT,22,-3)
-    placa(im,'SOBRA VAGA',68,170,t-1.5,BR,PT,19,5); placa(im,'FILA? QUE FILA?',188,196,t-2.4,BR,PT,17,-4); x=(t*40)%340-30; d=ImageDraw.Draw(im); r=9; d.ellipse((x-r,404-r,x+r,404+r),outline=(150,110,60),width=3); a=t*6; d.line((x-math.cos(a)*7,404-math.sin(a)*7,x+math.cos(a)*7,404+math.sin(a)*7),fill=(150,110,60),width=2); return im
+    placa(im,'SOBRA VAGA',68,170,t-1.5,BR,PT,19,5); placa(im,'FILA? QUE FILA?',188,196,t-2.4,BR,PT,17,-4); x=(t*40)%340-30; d=ImageDraw.Draw(im); r=9; [d.arc((x-r+q,404-r+q//2,x+r-q//2,404+r-q),int(t*200)+q*70,int(t*200)+q*70+250,fill=((150,110,60),(200,160,90))[q%2],width=2) for q in range(5)]; return im
 def x5(t):
     im=degrade([(66,54,150),(196,84,150),(250,130,96)],0,280); asfalto(im,262,t,0,218); cs=[AM,VM,AZ,BR,(180,70,140),(90,170,110)]
     for r,y in enumerate((302,350,398,446)):
         for k in range(4): x=((k*84+r*40-t*12)%340)-34; cola(im,carro(cs[(r*2+k)%6],'',t*.2).transpose(Image.FLIP_LEFT_RIGHT),x,y+int(math.sin(t*20+k+r)),.6,anc='b')
     for k,(x,y) in enumerate(((60,190),(206,216),(120,236))): placa(im,['FOM!','BIII!','FOOOM!'][k],x,y,t-1.0-k*.45,[AM,BR,VM][k],BR if k==2 else PT,22+k*2,(-1)**k*6)
-    placa(im,'TODO MUNDO JUNTO',135,160,t-2.2,BR,PT,18,-3); return im
+    placa(im,'TODO MUNDO JUNTO',135,146,t-2.2,BR,PT,18,-3); return im
 def x6(t):
     a=np.zeros((A,L,3),'uint8'); m=XX+(YY-240)*.25<135+math.sin(t*3)*6; a[m]=(255,206,120); a[~m]=(120,180,220); r=((XX+YY+int(t*30))//22%2==0); a[r]=(a[r]*.93).astype('uint8'); im=Image.fromarray(a); r=random.Random(5)
     for k in range(16): b=gente(t,k%4,[(62,38,32),(30,22,24),(200,150,60)][k%3],[VM,AZ,AM,VD,(180,70,140)][k%5],1,1,k*.3); cola(im,b,8+k%4*32,190+k//4*34+int(abs(math.sin(t*5+k))*-4),.48,anc='t')

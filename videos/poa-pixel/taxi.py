@@ -42,7 +42,7 @@ def x4(t):
 def x5(t):
     im=degrade([(70,60,140),(170,100,160),(240,150,130)],0,270); cidade(im,276,t,((90,70,130),(120,80,140))); asfalto(im,276,t,220 if t<2.9 else 0,204)
     p=ease(t,1.7,2.4); cola(im,carro(AZ,'tv',t),135-260*p,322,1.25,anc='b'); cola(im,carro(VI,'taxi',t,0),400-265*p,446,1.2,anc='b')
-    placa(im,'1º: CARRO DE TV',98,160,t-.9,BR,PT,18,3); placa(im,'2º: UM TÁXI',190,196,t-2.0,AM,PT,20,-4); return im
+    placa(im,'1: CARRO DE TV',98,160,t-.9,BR,PT,18,3); placa(im,'2: UM TÁXI',190,196,t-2.0,AM,PT,20,-4); return im
 def x6(t):
     im=raios((110,34,44),(142,46,52),t,135,260); s=novo(270,250); d=ImageDraw.Draw(s); d.rounded_rectangle((10,20,260,250),26,fill=VI); d.rounded_rectangle((26,36,244,170),18,fill=(130,190,226)); d.rectangle((0,170,270,250),fill=esc_(VI,.7)); cola(im,contorno(s,2),135,262)
     k=int(math.sin(t*30)*1.5); grande(im,gente(t,0,(120,110,104),(236,226,200),1,2,olhar=(0,-1),aces=('bigode',)),135+k,166,1.7); d=ImageDraw.Draw(im)

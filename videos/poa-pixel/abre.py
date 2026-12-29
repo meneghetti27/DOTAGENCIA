@@ -14,22 +14,22 @@ def x1(t):
     for k in range(4): q=(t*1.2+k/4)%1; d.rectangle((96+k*24,236+q*50,100+k*24,244+q*50),fill=CI)
     cola(im,relogio(t*5),222,176,pop(t-.2),int(math.sin(t*30)*8)); placa(im,'E O PERU?!',62,176,t-.9,BR,PT,20,6); placa(im,'ANOTA!',135,408,t-2.6,AM,PT,34,-4); return im
 def x2(t):
-    im=dia(t,300); im=calcada(im,336); cola(im,mercado(t),135,344,1.08,anc='b'); q=ease(t,2.0,4.6); placa(im,'31/12',50,140,t-.1,VM,BR,26,-4); placa(im,'8H ÀS 16H',150,140 if False else 142,t-2.2,AM,PT,28,3); cola(im,relogio(8+q*8),238,170,pop(t-.6)*.8)
+    im=dia(t,300); im=calcada(im,336); cola(im,mercado(t),135,344,1.08,anc='b'); q=ease(t,2.0,4.6); placa(im,'31/12',44,132,t-.1,VM,BR,26,-4); placa(im,'8H ÀS 16H',158,148,t-2.2,AM,PT,28,3); cola(im,relogio(8+q*8),238,170,pop(t-.6)*.8)
     for k in range(3): x=((t*(34+k*8)+k*110)%330)-30; b=gente(t,k,[(62,38,32),(30,22,24),(200,200,206)][k],[VM,VD,(180,70,140)][k],1,1,k,longo=k==1); fig(im,b,x,376,t*2,k); cola(im,sacola(t,[AM,CI,VM][k]),x+32,440)
     return im
 def x3(t):
-    im=degrade([(120,130,160),(180,186,204)],0,336); im=calcada(im,336); cola(im,mercado(t,1),135,344,1.08,anc='b'); placa(im,'1º/1',50,140,t-.1,VM,BR,26,-4); placa(im,'FECHADO!',150,280,t-1.9,VM,BR,40,-6); fig(im,gente(t,1,(30,22,24),VD,0,1,olhar=(0,-4)),96,376,t*.5); cola(im,querochero(t),196,424,.8); return im
+    im=degrade([(120,130,160),(180,186,204)],0,336); im=calcada(im,336); cola(im,mercado(t,1),135,344,1.08,anc='b'); placa(im,'01/01',50,140,t-.1,VM,BR,26,-4); placa(im,'FECHADO!',150,280,t-1.9,VM,BR,40,-6); fig(im,gente(t,1,(30,22,24),VD,0,1,olhar=(0,-4)),96,376,t*.5); cola(im,querochero(t),196,424,.8); return im
 def shop(t):
     im=dia(t,300); im=calcada(im,346); s=novo(250,150); d=ImageDraw.Draw(s); d.rectangle((6,34,244,146),fill=(214,220,236)); d.rectangle((6,34,244,40),fill=BR); d.rectangle((60,8,190,60),fill=(120,50,90)); f=F(22); d.fontmode='1'; d.text((125-f.getlength('IGUATEMI')/2,20),'IGUATEMI',font=f,fill=BR)
     for x in range(14,236,28): d.rectangle((x,72,x+22,104),fill=(150,220,250)); d.rectangle((x,72,x+22,75),fill=BR)
     d.rectangle((90,110,160,146),fill=(70,60,90)); o=int(abs(math.sin(t*1.6))*16); d.rectangle((92,112,124-o,146),fill=(150,220,250)); d.rectangle((126+o,112,158,146),fill=(150,220,250)); cola(im,contorno(s,2),135,352,1,anc='b'); return im
 def x4(t):
-    im=shop(t); placa(im,'31/12',50,140,t-.3,VM,BR,26,-4); placa(im,'10H ÀS 16H',160,150,t-1.9,AM,PT,28,3)
+    im=shop(t); placa(im,'31/12',44,132,t-.3,VM,BR,26,-4); placa(im,'10H ÀS 16H',174,152,t-1.9,AM,PT,28,3)
     for k,x in enumerate((60,206)): fig(im,gente(t,k+2,(40,26,26),[(255,150,60),(180,70,140)][k],2,1,k,longo=k==1),x,376,t*2,k); cola(im,sacola(t,[CI,AM][k]),x+34,440)
     return im
 def x5(t):
-    im=shop(t); placa(im,'1º/1',50,140,t-.1,VM,BR,26,-4); placa(im,'OPCIONAL',170,146,t-1.0,BR,PT,24,3)
-    fig(im,gente(t,0,(62,38,32),BR,2,1),60,376,t); s=novo(60,50); d=ImageDraw.Draw(s); d.rectangle((6,8,54,20),fill=(230,160,80)); d.rectangle((4,20,56,26),fill=(110,60,40)); d.rectangle((4,26,56,30),fill=VD); d.rectangle((6,30,54,42),fill=(230,160,80)); cola(im,contorno(s,2),98,416,pop(t-2.4)); cola(im,sacola(t,(180,70,140)),226,416,1.2*pop(t-4.2)); placa(im,'COMIDA: 11H',72,196,t-3.4,AM,PT,18,4); placa(im,'LOJA: 14H',206,212,t-5.0,CI,PT,18,-4); return im
+    im=shop(t); placa(im,'01/01',50,140,t-.1,VM,BR,26,-4); placa(im,'OPCIONAL',170,146,t-1.0,BR,PT,24,3)
+    fig(im,gente(t,0,(62,38,32),BR,2,1),60,376,t); s=novo(60,50); d=ImageDraw.Draw(s); d.rectangle((6,8,54,20),fill=(230,160,80)); d.rectangle((4,20,56,26),fill=(110,60,40)); d.rectangle((4,26,56,30),fill=VD); d.rectangle((6,30,54,42),fill=(230,160,80)); cola(im,contorno(s,2),104,446,pop(t-2.4)); cola(im,sacola(t,(180,70,140)),226,416,1.2*pop(t-4.2)); placa(im,'COMIDA: 11H',72,196,t-3.4,AM,PT,18,4); placa(im,'LOJA: 14H',206,212,t-5.0,CI,PT,18,-4); return im
 def x6(t):
     im=Image.new('RGB',(L,A),(236,240,246)); d=ImageDraw.Draw(im); [d.rectangle((0,y,L,y+6),fill=(170,176,196)) for y in (190,246,302)]; r=random.Random(4)
     for y in (190,246,302):

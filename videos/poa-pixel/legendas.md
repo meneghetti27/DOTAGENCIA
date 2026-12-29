@@ -103,7 +103,8 @@ Fonte: Motiva Gaúcha, via Litoral na Rede (dez/2026)
 ## Como ir e voltar da virada · `out/volta.mp4`
 Vai pra virada no Harmonia? Salva esse post 📌
 🚧 Edvaldo Pereira Paiva fechada a partir das 6h de quinta (31), entre a Rótula do Gasômetro e a das Cuias
-🚗 Desvio: Loureiro da Silva
+🚗 Desvio no sentido Centro-bairro: Loureiro da Silva
+⚠️ A Augusto de Carvalho também pode fechar na tarde de quinta
 🚕 Táxi: Augusto de Carvalho, Edvaldo e Ibanor José Tartarotti
 📱 Aplicativo: Augusto de Carvalho e Loureiro da Silva
 🚌 8 ônibus extras às 3h: eixos Norte, Leste e Sul
@@ -121,3 +122,27 @@ Horário de feriado pode mudar, dá uma olhada no canal oficial antes de sair.
 Manda pra quem sempre esquece alguma coisa 👇
 Fonte: BOABreja (dez/2026)
 #portoalegre #poa #mercadopublico #anonovo
+
+## A virada em cada bairro de POA · `out/bairros.mp4`
+Como é a meia-noite no teu bairro? 🎆
+🥂 Moinhos no espumante
+🍻 Cidade Baixa no litrão
+🪘 Restinga no pagode
+🧉 Bom Fim no mate e no vinil
+🍖 Zona Sul no churrasco
+🎇 Centro com o vizinho apressado
+Faltou o teu? Comenta aí como é e marca um vizinho 👇
+(É brincadeira, tá? A gente ama todos)
+#portoalegre #poa #bairrosdepoa #anonovo
+
+## E se o Laçador saísse pra virada? · `out/lacafesta.mp4`
+E se o Laçador descesse do pedestal pra curtir a virada? 🗿🎆
+Ônibus, pista, foguete e correria pra voltar antes do sol nascer. Só esqueceu de um detalhe 😎
+Manda pra quem também vai chegar em casa de manhã 👇
+#portoalegre #poa #lacador #anonovo
+
+## Porto Alegre em 2050 · `out/poa2050.mp4`
+Porto Alegre, virada de 2050 🚀
+Carro voador, Laçador robô, Grenal na Lua... e a obra da rua? Quase pronta 🚧
+O que tu acha que nunca vai mudar em POA? Comenta 👇
+#portoalegre #poa #futuro #anonovo
