@@ -48,8 +48,8 @@ Fonte: Jornal do Comércio (GeraçãoE, 2022), com o pesquisador Vinícius Mitto
 
 ## O táxi que entrou no hotel · `out/taxi.mp4`
 Um táxi atravessou a porta de um hotel no Centro de Porto Alegre 🚕
-Foi em julho de 1994: um motim no Presídio Central virou fuga com reféns, perseguição pela cidade e horas de cerco no Plaza São Rafael. A rendição veio horas antes de Brasil x Holanda, na Copa.
-Cinco pessoas morreram.
+Foi em julho de 1994: um motim no Presídio Central virou fuga com reféns, perseguição pela cidade e horas de cerco no Plaza São Rafael. A rendição veio pouco antes de Brasil x Holanda, na Copa.
+Cinco pessoas morreram e 11 ficaram feridas.
 Tu lembrava dessa história? Conta aí 👇
 Fonte: Jornal do Comércio (abr/2025)
 #portoalegre #poa #historia #anos90
@@ -119,5 +119,5 @@ Deixou tudo pra última hora? Salva 📌
 🛒 Supermercados: cada rede define o seu, confere antes
 Horário de feriado pode mudar, dá uma olhada no canal oficial antes de sair.
 Manda pra quem sempre esquece alguma coisa 👇
-Fonte: Porto Alegre 24 Horas e BOABreja (dez/2026)
+Fonte: BOABreja (dez/2026)
 #portoalegre #poa #mercadopublico #anonovo
