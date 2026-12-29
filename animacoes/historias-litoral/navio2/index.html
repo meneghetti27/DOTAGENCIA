@@ -31,6 +31,7 @@ button{pointer-events:auto;font:600 16px system-ui;min-height:44px;padding:10px 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
 <script src="hdri.js"></script>
 <script src="carro.js"></script>
@@ -1027,6 +1028,20 @@ EST.dentroDe=o=>{let p=o;while(p){if(p===cabine)return true;p=p.parent}return fa
   o.material=conv.get(m0);o.receiveShadow=true;n++});
  EST.nPBR=n}
 
+// ---------- 1b) nada quadrado demais: caixas com cantos chanfrados, cilindros e tubos com mais lados, pedras mais orgânicas ----------
+{const novo=new Map();let nb=0;
+ const troca=(g)=>{if(novo.has(g.uuid))return novo.get(g.uuid);const P=g.parameters||{};let n=null;
+  if(g.type==='BoxGeometry'&&THREE.RoundedBoxGeometry){const m=Math.min(P.width,P.height,P.depth);if(m>.004){const rr=Math.min(m*.22,.06);n=new THREE.RoundedBoxGeometry(P.width,P.height,P.depth,2,rr);
+   // mantém o mapeamento de textura proporcional (as caixas texturizadas usavam UV 0..1 por face)
+  }}
+  else if(g.type==='CylinderGeometry'&&P.radialSegments>=5&&P.radialSegments<16)n=new THREE.CylinderGeometry(P.radiusTop,P.radiusBottom,P.height,Math.max(18,P.radialSegments*2),P.heightSegments,P.openEnded,P.thetaStart,P.thetaLength);
+  else if(g.type==='TubeGeometry'&&P.radialSegments<8)n=new THREE.TubeGeometry(P.path,P.tubularSegments,P.radius,8,P.closed);
+  else if(g.type==='TorusGeometry'&&P.radialSegments<8)n=new THREE.TorusGeometry(P.radius,P.tube,8,Math.max(P.tubularSegments,24),P.arc);
+  else if(g.type==='DodecahedronGeometry'&&P.detail===0){n=new THREE.IcosahedronGeometry(P.radius,2);const p=n.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const k=1+Math.sin(x*7.1/P.radius+y*3.3)*.06+Math.sin(z*5.7/P.radius-x*2.)*.05;p.setXYZ(i,x*k,y*k*.8,z*k)}n.computeVertexNormals()}
+  novo.set(g.uuid,n);return n};
+ for(const root of[mundo,cabine])root.traverse(o=>{if(!o.isMesh||o===mar||o===ceuN||o.isReflector)return;let p=o,pes=false;while(p){if(p.userData&&p.userData.pessoa){pes=true;break}p=p.parent}if(pes)return;
+  const n=troca(o.geometry);if(n){o.geometry=n;nb++}});EST.nArred=nb}
+
 // ---------- 2) céu HDRI (nublado de verdade, escurecido pra noite de tempestade) + luz ambiente por imagem ----------
 {const bin=atob(window.HDRI_B64||''),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
  const ld=new THREE.RGBELoader();ld.setDataType(THREE.HalfFloatType);const d=ld.parse(u8.buffer);
@@ -1055,14 +1070,33 @@ const rtVel=new THREE.WebGLRenderTarget(Math.ceil(W()*r.getPixelRatio()/2),Math.
 const velM=new THREE.ShaderMaterial({uniforms:{prevModel:{value:new THREE.Matrix4()},prevVP:{value:new THREE.Matrix4()}},
  vertexShader:'uniform mat4 prevModel,prevVP;varying vec4 cc,pc;varying float vz;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;cc=gl_Position;pc=prevVP*prevModel*vec4(position,1.);vz=-mv.z;}',
  fragmentShader:'varying vec4 cc,pc;varying float vz;void main(){vec2 v=(cc.xy/cc.w-pc.xy/pc.w)*.5;gl_FragColor=vec4(v,vz,1.);}'});
+const rtFundo=new THREE.WebGLRenderTarget(rtVel.width,rtVel.height,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:false});
+const copiaQ=(()=>{const cmM=new THREE.ShaderMaterial({uniforms:{t:{value:null}},vertexShader:VS_,fragmentShader:'uniform sampler2D t;varying vec2 vUv;void main(){gl_FragColor=texture2D(t,vUv);}',depthTest:false,depthWrite:false});const sc=new THREE.Scene(),oc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),cmM));return{material:cmM,render:rr=>rr.render(sc,oc)}})();
+mar.layers.enable(1);
+// ---------- espuma de contato: o mar "vê" pedras, casco e areia (diferença de profundidade) ----------
+{const U=mar.material.uniforms;U.tFundo={value:rtFundo.texture};U.telaPx={value:new THREE.Vector2(1,1)};
+ mar.material.fragmentShader=mar.material.fragmentShader.replace('uniform vec4 rk[10];','uniform vec4 rk[10];uniform sampler2D tFundo;uniform vec2 telaPx;')
+  .replace('vec3 ec=vec3(.32,.38,.42);c=mix(c,ec,esp*.8);',`vec3 ec=vec3(.32,.38,.42);c=mix(c,ec,esp*.8);
+   {vec2 uvF=gl_FragCoord.xy/telaPx;vec2 dF=1./telaPx*2.;float z0=texture2D(tFundo,uvF).b,z1=texture2D(tFundo,uvF+vec2(dF.x,0.)).b,z2=texture2D(tFundo,uvF-vec2(dF.x,0.)).b,z3=texture2D(tFundo,uvF+vec2(0.,dF.y)).b,z4=texture2D(tFundo,uvF-vec2(0.,dF.y)).b;float zF=z0<=0.?1e4:z0;float zMx=max(max(z1,z2),max(z3,z4)),zMn=min(min(z1,z2),min(z3,z4));if(zMn<=0.||zMx-zMn>max(.6,z0*.12))zF=1e4;float zM=-(viewMatrix*vec4(wp,1.)).z;float dz=max(zF-zM,0.)+smoothstep(25.,45.,zM)*9.;
+    float nb=fb(wp.xz*3.1+vec2(t*.5,-t*.3));
+    float cont=1.-smoothstep(.0,.25+nb*.55,dz);                                     // espuma grudada na pedra
+    float onda=smoothstep(.55,.95,sin(dz*4.5-t*2.6+nb*4.))*(1.-smoothstep(.3,2.4,dz))*smoothstep(.35,.65,nb+.15); // anéis de ressaca indo e vindo
+    float esc=(1.-smoothstep(0.,1.2,dz))*.35;                                        // água rasa mais clara em volta
+    c=mix(c,vec3(.1,.14,.15),esc);c=mix(c,vec3(.55,.6,.62),clamp(cont*.95+onda*.6,0.,1.));}`)
+ mar.material.needsUpdate=true}
 const antM=new WeakMap(),vpAnt2=new THREE.Matrix4(),vpAgora=new THREE.Matrix4();let temAnt2=false;const escondidos=[],objs=[];
 function ganchoVel(o){if(o.userData._vg)return;o.userData._vg=1;const f0=o.onBeforeRender;
  o.onBeforeRender=function(rr,sc,ca,ge,ma,gr){if(ma===velM){velM.uniforms.prevModel.value.copy(temAnt2&&antM.has(o)?antM.get(o):o.matrixWorld);velM.uniformsNeedUpdate=true}else if(f0)f0.apply(this,arguments)}}
 function passoVel(){vpAgora.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);velM.uniforms.prevVP.value.copy(temAnt2?vpAnt2:vpAgora);
- objs.length=0;escondidos.length=0;S.traverseVisible(o=>{if(o.isMesh||o.isLineSegments||o.isPoints){const m=o.material;
-  if(o.isPoints||(m&&(m.transparent||m.blending===THREE.AdditiveBlending||m.depthWrite===false))||o===espelho||o.isReflector||o===ceuN){escondidos.push(o)}else{ganchoVel(o);objs.push(o)}}});
+ objs.length=0;escondidos.length=0;S.traverseVisible(o=>{if(o.isMesh||o.isLineSegments||o.isPoints||o.isSprite||o.isLine){const m=o.material;
+  if(o.isPoints||o.isSprite||o.isLine||Array.isArray(m)||(m&&(m.transparent||m.blending===THREE.AdditiveBlending||m.depthWrite===false))||o===espelho||o.isReflector||o===ceuN){escondidos.push(o)}else{ganchoVel(o);objs.push(o)}}});
  escondidos.forEach(o=>o.visible=false);const bg=S.background,fg=S.fog;S.background=null;S.fog=null;S.overrideMaterial=velM;
- r.setRenderTarget(rtVel);r.setClearColor(0x000000,0);r.clear();r.render(S,cam);r.setRenderTarget(null);S.overrideMaterial=null;S.background=bg;S.fog=fg;escondidos.forEach(o=>o.visible=true);
+ // 1º sem o mar (profundidade do que está "dentro" da água: pedras, casco, praia) -> rtFundo; depois o mar por cima
+ const marVis=mar.visible;mar.visible=false;
+ r.setRenderTarget(rtVel);r.setClearColor(0x000000,0);r.clear();r.render(S,cam);
+ S.overrideMaterial=null;copiaQ.material.uniforms.t.value=rtVel.texture;r.setRenderTarget(rtFundo);copiaQ.render(r);
+ mar.visible=marVis;S.overrideMaterial=velM;if(marVis&&mundo.visible){const ac=r.autoClear;r.autoClear=false;cam.layers.set(1);r.setRenderTarget(rtVel);r.render(S,cam);cam.layers.set(0);r.autoClear=ac}
+ r.setRenderTarget(null);S.overrideMaterial=null;S.background=bg;S.fog=fg;escondidos.forEach(o=>o.visible=true);
  dof.uniforms.tProf.value=rtVel.texture;blur.uniforms.tVel.value=rtVel.texture;ao.uniforms.tVel.value=rtVel.texture;atm.uniforms.tVel.value=rtVel.texture;
  blur.uniforms.forca.value=temAnt2?.5:0}   // obturador de 180°
 function fimVel(){for(const o of objs){let m=antM.get(o);if(!m){m=new THREE.Matrix4();antM.set(o,m)}m.copy(o.matrixWorld)}vpAnt2.copy(vpAgora);temAnt2=true}
@@ -1144,7 +1178,7 @@ tone.material.needsUpdate=true;tone.uniforms.grao.value=.038;
 
 // ---------- atualização por quadro ----------
 const _v=new THREE.Vector3();
-EST.quadro=(t,shot,dentro,fl)=>{EST.uTempo.value=t;atm.uniforms.tempo.value=t;
+EST.quadro=(t,shot,dentro,fl)=>{r.getDrawingBufferSize(mar.material.uniforms.telaPx.value);EST.uTempo.value=t;atm.uniforms.tempo.value=t;
  const tf=Math.tan(cam.fov*Math.PI/360);const tv=new THREE.Vector2(tf*cam.aspect,tf);ao.uniforms.tanF.value.copy(tv);atm.uniforms.tanF.value.copy(tv);
  // luzes que espalham no ar: os dois lampiões e o lampião da cabine; relâmpago ilumina a névoa toda
  const Ls=[];const vis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};const add_=(obj,int,cor)=>{if(!obj||int<=0||!vis(obj))return;obj.getWorldPosition(_v);_v.applyMatrix4(cam.matrixWorldInverse);Ls.push([_v.clone(),new THREE.Vector3(...cor).multiplyScalar(int)])};
@@ -1154,7 +1188,7 @@ EST.quadro=(t,shot,dentro,fl)=>{EST.uTempo.value=t;atm.uniforms.tempo.value=t;
  poçaRef.visible=shot===5||shot===3;
  tone.uniforms.resp.value=Math.sin(t*24*1.7)*.006+Math.sin(t*3.1)*.004;blur.uniforms.semente.value=t};
 EST.passoVel=passoVel;EST.fimVel=fimVel;
-window._E={r,S,key,EST,cam,composer,ao,atm,blur};
+window._E={r,S,key,EST,cam,composer,ao,atm,blur,rtFundo,rtVel,mar};
 
 addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();r.setSize(W(),H());composer.setSize(W(),H());rtProf.setSize(Math.ceil(W()/2),Math.ceil(H()/2))});
 document.getElementById('rep').addEventListener('click',()=>{T0=performance.now();ultimo=null;temAnt=false});
