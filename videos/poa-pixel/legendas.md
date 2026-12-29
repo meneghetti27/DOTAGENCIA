@@ -177,3 +177,74 @@ Em 2026 terminou a restauração, que custou R$ 18,7 milhões e reabriu escadari
 Tu já subiu, ou só passou por baixo? 👇
 Fonte: Prefeitura de Porto Alegre e Jornal do Comércio (2026)
 #portoalegre #poa #viadutodaborges #centrohistorico
+
+## 5 tipos de gaúcho na praia · `out/tipospraia.mp4`
+
+Qual deles é o teu amigo? 🏖️😂
+1. O que leva a casa inteira
+2. O que não tira a bombacha
+3. O que dormiu no sol e virou camarão
+4. A tia da caixa de som
+5. O que só reclama e volta amanhã
+Marca aí quem é quem (vale marcar mais de um) 👇
+#portoalegre #poa #praia #gaucho #humor
+
+## Os 5 estágios da freeway em janeiro · `out/freeway.mp4`
+
+Animação, trânsito, fome, briga e silêncio 🚗🚗🚗
+Em qual estágio tu tá agora? Marca quem sempre diz "eu conheço um atalho" 👇
+#portoalegre #poa #freeway #litoralgaucho #humor
+
+## Qual é a melhor praia gaúcha? · `out/qualpraia.mp4`
+
+Hoje a gente resolve no ringue 🥊
+Tramandaí, Capão da Canoa, Atlântida ou Torres? E Cidreira, que ficou de fora e já veio tirar satisfação?
+Vota nos comentários e defende a tua praia 👇
+#litoralgaucho #tramandai #capaodacanoa #torres #portoalegre
+
+## 40 graus e ele no mate quente · `out/mate40.mp4`
+
+O turista pediu água gelada. O gaúcho pediu água quente 🧉🔥
+Mate quente no verão ou só tererê? Comenta e marca quem não larga a cuia nem a 40 graus 👇
+#chimarrao #portoalegre #poa #gaucho #humor
+
+## A assembleia dos mosquitos · `out/mosquitos.mp4`
+
+Vazou a reunião dos mosquitos na beira do Dilúvio 🦟
+Eles já dividiram a cidade. Qual bairro de POA tem mais mosquito? Comenta o teu 👇
+#portoalegre #poa #verao #zonasul #humor
+
+## Dá pra nadar no Guaíba? · `out/banho.mp4`
+
+Dá, mas só em 2 pontos 🏊
+✅ Lami, posto 1 (perto da segunda guarita)
+✅ Lami, posto 2 (em frente à primeira guarita)
+❌ Lami, posto 3
+❌ Belém Novo, nenhum ponto liberado
+Esse é o boletim divulgado em 25/12, e o resultado muda. Confere o mais recente no site da prefeitura antes de ir.
+Tu entraria? 👇
+Fonte: Prefeitura de Porto Alegre / Dmae
+#portoalegre #poa #guaiba #lami #verao
+
+## Piscina de graça em POA · `out/piscina.mp4`
+
+Salva esse pra não esquecer 💦
+Piscinas públicas de Porto Alegre:
+📍 Cecores: Restinga
+📍 Cecopam: Cavalhada
+📍 Cevi: Passo das Pedras
+📍 Cecoflor: Cristo Redentor
+📍 Ceprima: Santa Maria Goretti
+Banho livre de terça a domingo, à tarde (o horário muda em cada uma). Precisa de carteirinha, feita na unidade: identidade, CPF, comprovante de residência e foto 3x4, mais uma oficina de orientação. Menor de idade vai com responsável ou autorização.
+⚠️ Fechadas em 31/12 e 1º/1. Temporada até 28/2/2027.
+Manda pra quem tá derretendo 👇
+Fonte: Prefeitura de Porto Alegre
+#portoalegre #poa #piscina #verao #degraca
+
+## Por que o mar gaúcho é chocolatão? · `out/chocolatao.mp4`
+
+Não é sujeira, é alga 🌊🍫
+A cor vem de algas minúsculas que gostam da água fria e cheia de nutrientes que vem do sul. O vento e as ondas levantam elas do fundo e juntam na beira. Segundo pesquisador do Ceclimar/UFRGS, é sinal de mar cheio de vida.
+Chocolatão raiz ou só entra se for azul? 👇
+Fonte: Ceclimar/UFRGS (via ABC Mais) e estudos da FURG na praia do Cassino
+#litoralgaucho #portoalegre #marchocolatao #curiosidades

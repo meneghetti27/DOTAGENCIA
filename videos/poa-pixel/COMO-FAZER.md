@@ -35,6 +35,7 @@ Referência de formato mandada pelo dono: @floripaporpixel. O nosso é sobre **P
 4. `NOME.py` com as cenas e `NARRA=(clima,[(função,título1,título2,legenda),...])`. A legenda tem que ter as mesmas palavras faladas; `*` destaca; `*1909,=4` mostra 1909 no lugar de 4 palavras faladas.
    Climas da trilha: festa, liso, misterio, triste, bola (`som.py`, 8-bit gerado por nós, sem direito autoral).
 5. `python3 narrar.py NOME folha .8 folha.png` (conferir se placa não tampa rosto) · `video out/NOME.mp4` · `capa central/NOME.jpg`.
+   Peças de praia e verão prontas (areia, mar, guarda-sol, cooler, mosquito): `praia.py`. Na legenda, `*texto=N` = texto que cobre N palavras faladas.
 - O final com logo, "SEGUE A GENTE!" e a voz de fecho (`vozes/fim.mp3`) entram sozinhos em todo reel. Marca POA EM PIXELS pequena no topo.
 - Personagem com outra voz: `dict(voz='p1',de=5,radio=1)` na cena (ver `ovni.py`; `radio` = som de rádio de avião).
 
