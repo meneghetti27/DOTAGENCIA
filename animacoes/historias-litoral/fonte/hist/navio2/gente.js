@@ -8,6 +8,7 @@ const grad=(()=>{const d=new Uint8Array([70,70,70,255,160,160,160,255,255,255,25
 const cache={};const toon=c=>cache[c]||(cache[c]=new THREE.MeshToonMaterial({color:new THREE.Color(c).multiplyScalar(window.TOON_K||1),gradientMap:grad}));
 // muda o brilho de todos os bonecos (noite = .32, dia = mais claro)
 window.toonK=k=>{for(const c in cache)cache[c].color.setHex(+c).multiplyScalar(k)};
+const memMat=[];window.toonK=(k=>{const f0=window.toonK;return kk=>{f0(kk);memMat.forEach(m=>m.color.setRGB(kk,kk,kk))}})();
 const preto=new THREE.MeshBasicMaterial({color:0x0a0a0a}),branco=new THREE.MeshBasicMaterial({color:0xffffff});
 // contorno: cópia do mesh com faces de trás, empurrada pela normal no shader
 const contorno=new THREE.MeshBasicMaterial({color:0x0b0b0e,side:THREE.BackSide});
@@ -32,8 +33,9 @@ window.criaPessoa=function(seed,papel,op={}){
  const quad=new THREE.Group();quad.position.y=.86;raiz.add(quad);
  // tronco (camiseta) e quadril
  const tr=new THREE.Group();quad.add(tr);
- M(caixaR(.36*larg,.5,.22*Math.min(larg,1.1),.08),cam,tr,0,.3);
- M(caixaR(.33*larg,.16,.21,.06),bx,quad,0,.02);
+ {const pr=[[0,.13],[.03,.158],[.1,.17],[.22,.172],[.34,.182],[.42,.184],[.47,.17],[.5,.14],[.52,.1],[.535,.05],[.54,0]].map(([y,r])=>new THREE.Vector2(r,y+.04));
+  const tg=new THREE.LatheGeometry(pr,28);const to=M(tg,cam,tr,0,0);to.scale.set(larg,1,.62*Math.min(larg,1.1)/1);
+  const ph=[[0,0],[.01,.1],[.04,.15],[.1,.165],[.16,.16],[.2,.12]].map(([y,r])=>new THREE.Vector2(r,y-.1));const qo=M(new THREE.LatheGeometry(ph,28),bx,quad,0,0);qo.scale.set(larg,1,.66)}
  if(baixo==='saia'&&!op.bruxa){const s=M(new THREE.CylinderGeometry(.17*larg,.27*larg,.3,16),bx,quad,0,-.1);s.scale.z=.75}
  if(op.bruxa){const s=M(new THREE.CylinderGeometry(.17,.34,.62,18),bx,quad,0,-.25);s.scale.z=.8}
  // cabeça grande
@@ -75,19 +77,19 @@ window.criaPessoa=function(seed,papel,op={}){
  if(op.palha){const c=0xe8c873;M(new THREE.CylinderGeometry(.3,.3,.02,26),c,cab_,0,.12,0).rotation.x=-.1;M(new THREE.CylinderGeometry(.15,.17,.13,20),c,cab_,0,.19,-.01);M(new THREE.CylinderGeometry(.172,.172,.03,20),0x8a2b1f,cab_,0,.15,-.01,false)}
  if(op.barba){const b=M(new THREE.SphereGeometry(.15,20,12,0,Math.PI*2,Math.PI*.5,Math.PI*.4),op.barba,cab_,0,-.03,.02);b.scale.set(1,1,1.05)}
  // braços: ombro → cotovelo → mão redonda (manga curta até o meio do braço)
- const bra=[];
+ const bra=[],rig_=[];
  for(const sx of[-1,1]){const om=new THREE.Group();om.position.set(sx*(.18*larg+.035),.5,0);tr.add(om);
-  M(tubo(.066,.06,.12),cam,om);M(tubo(.052,.05,.15),pele,om,0,-.12);
-  const co=new THREE.Group();co.position.y=-.29;om.add(co);M(tubo(.05,.045,.22),pele,co);
+  rig_.push(M(tubo(.066,.06,.12),cam,om),M(tubo(.052,.05,.15),pele,om,0,-.12));
+  const co=new THREE.Group();co.position.y=-.29;om.add(co);rig_.push(M(tubo(.05,.045,.22),pele,co));
   const pu=new THREE.Group();pu.position.y=-.25;co.add(pu);const mao=M(new THREE.SphereGeometry(.05,14,10),pele,pu,0,-.02,.0);mao.scale.set(.85,1,.75);
   om.rotation.z=sx*.1;bra.push({om,co,mao,pu,sx})}
  // pernas
  const per=[];
  for(const sx of[-1,1]){const cx=new THREE.Group();cx.position.set(sx*.085*larg,-.04,0);quad.add(cx);
   const curto=baixo==='short'||baixo==='saia';
-  M(tubo(.085,.072,curto?.12:.36),bx,cx);if(curto)M(tubo(.068,.062,.26),pele,cx,0,-.12);
+  rig_.push(M(tubo(.085,.072,curto?.12:.36),bx,cx));if(curto)rig_.push(M(tubo(.068,.062,.26),pele,cx,0,-.12));
   const jo=new THREE.Group();jo.position.y=-.4;cx.add(jo);
-  M(tubo(.068,.058,.34),baixo==='calca'?bx:pele,jo);
+  rig_.push(M(tubo(.068,.058,.34),baixo==='calca'?bx:pele,jo));
   const tz=new THREE.Group();tz.position.y=-.39;jo.add(tz);const pe=M(caixaR(.12,.07,.22,.03),pick(TENIS),tz,0,-.03,.04);per.push({cx,jo,tz,sx})}
  if(papel==='celular'){const c=M(caixaR(.07,.12,.012,.005),0x111111,bra[1].co,0,-.3,.05);c.rotation.x=-1.2}
  // estado
@@ -177,5 +179,44 @@ window.criaPessoa=function(seed,papel,op={}){
    const a=1-Math.exp(-w0*dt);e.r.x+=(o.rotation.x-e.r.x)*a;e.r.y+=(o.rotation.y-e.r.y)*a;e.r.z+=(o.rotation.z-e.r.z)*a;o.rotation.set(e.r.x,e.r.y,e.r.z);
    e.p.lerp(o.position,a);o.position.copy(e.p)}
  };
+ // ======== MEMBROS CONTÍNUOS: cada braço/perna é um tubo único que dobra em curva no cotovelo/joelho ========
+ // (malha de anéis atualizada por quadro sobre uma Bézier que passa pela articulação; cor por faixa = manga/pele, calça/pele)
+ rig_.forEach(m=>m.visible=false);
+ // ombros e quadris redondos: esferas na junção para o membro "nascer" do corpo sem quina
+ bra.forEach(b=>{const o=M(new THREE.SphereGeometry(.072,20,14),cam,tr,b.om.position.x-b.sx*.012,b.om.position.y-.03,0);o.scale.set(1,1.05,.95)});
+ per.forEach(p=>{const o=M(new THREE.SphereGeometry(.094,20,14),bx,quad,p.cx.position.x,p.cx.position.y-.01,0);o.scale.set(1,.9,.95)});
+ const NA=14,NR=14;const membros=[];
+ const corV=(c)=>new THREE.Color(c);
+ function membro(j0,j1,j2,raios,faixas){const geo=new THREE.BufferGeometry();const pos=new Float32Array((NA+1)*NR*3),col=new Float32Array((NA+1)*NR*3),idx=[];
+  for(let i=0;i<NA;i++)for(let k=0;k<NR;k++){const a=i*NR+k,b=i*NR+(k+1)%NR,c=a+NR,d=b+NR;idx.push(a,b,c,b,d,c)}
+  for(let i=0;i<=NA;i++){const u=i/NA;let cc=faixas[faixas.length-1][1];for(const [lim,c] of faixas)if(u<=lim){cc=c;break}const C=corV(cc);for(let k=0;k<NR;k++){const q=(i*NR+k)*3;col[q]=C.r;col[q+1]=C.g;col[q+2]=C.b}}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setIndex(idx);
+  const mt=new THREE.MeshToonMaterial({color:new THREE.Color(1,1,1).multiplyScalar(window.TOON_K||1),vertexColors:true,gradientMap:grad});memMat.push(mt);
+  const m=new THREE.Mesh(geo,mt);m.castShadow=true;m.frustumCulled=false;g.add(m);const b=new THREE.Mesh(geo,contorno);b.frustumCulled=false;m.add(b);
+  membros.push({m,geo,j0,j1,j2,raios})}
+ const camC=cam,peleC=pele,bxC=bx;
+ bra.forEach(b=>membro(b.om,b.co,b.pu,[.064,.058,.05,.044],[[.27,camC],[1,peleC]]));
+ per.forEach(p=>{const fx=baixo==='calca'?[[1,bxC]]:baixo==='bermuda'?[[.62,bxC],[1,peleC]]:[[.3,bxC],[1,peleC]];membro(p.cx,p.jo,p.tz,[.088,.074,.064,.056],fx)});
+ const A=new THREE.Vector3(),B=new THREE.Vector3(),C_=new THREE.Vector3(),P=new THREE.Vector3(),T=new THREE.Vector3(),N=new THREE.Vector3(),Bn=new THREE.Vector3(),up=new THREE.Vector3(),Ctl=new THREE.Vector3(),P0=new THREE.Vector3(),ref=new THREE.Vector3();
+ const rk=(r,u)=>u<.5?THREE.MathUtils.lerp(r[0],r[1],u*2)+Math.sin(u*Math.PI*2)*(r[0]-r[1])*.25:THREE.MathUtils.lerp(r[2],r[3],(u-.5)*2)+Math.sin((u-.5)*Math.PI*2)*.004;
+ g.userData.membros=function(){g.updateMatrixWorld(true);const esc=raiz.scale.x;
+  for(const mb of membros){mb.j0.getWorldPosition(A);mb.j1.getWorldPosition(B);mb.j2.getWorldPosition(C_);g.worldToLocal(A);g.worldToLocal(B);g.worldToLocal(C_);
+   // ponto de controle tal que a curva passa exatamente pela articulação no meio
+   Ctl.copy(B).multiplyScalar(2).sub(P.copy(A).add(C_).multiplyScalar(.5));
+   // estende o começo um pouco pra dentro do tronco
+   P0.copy(A).sub(Ctl).normalize().multiplyScalar(.02*esc).add(A);
+   const pos=mb.geo.attributes.position.array;ref.set(1,0,0);
+   for(let i=0;i<=mb.raios.length*0+NA;i++){const u=i/NA,v=1-u;
+    P.copy(P0).multiplyScalar(v*v).addScaledVector(Ctl,2*v*u).addScaledVector(C_,u*u);
+    T.copy(Ctl).sub(P0).multiplyScalar(2*v).addScaledVector(C_.clone().sub(Ctl),2*u).normalize();
+    N.copy(ref).sub(T.clone().multiplyScalar(ref.dot(T))).normalize();Bn.crossVectors(T,N);ref.copy(N);
+    const r=rk(mb.raios,u)*esc*(1+.08*Math.pow(Math.sin(u*Math.PI),8));
+    for(let k=0;k<NR;k++){const a=k/NR*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),q=(i*NR+k)*3;
+     pos[q]=P.x+(N.x*ca+Bn.x*sa)*r;pos[q+1]=P.y+(N.y*ca+Bn.y*sa)*r;pos[q+2]=P.z+(N.z*ca+Bn.z*sa)*r}}
+   mb.geo.attributes.position.needsUpdate=true;mb.geo.computeVertexNormals();
+   // tampas: os anéis das pontas ficam escondidos dentro do tronco/mão/pé
+  }};
+ const andaOrig=g.userData.anda;g.userData.anda=function(t,o){andaOrig(t,o);g.userData.membros()};
+ g.userData.membros();
  g.userData.partes={bra,per,cab_,tr,quad};return g};
 })();

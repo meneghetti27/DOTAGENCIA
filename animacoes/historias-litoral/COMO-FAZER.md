@@ -103,3 +103,19 @@ sombra suave, reflexo planar, dispersão de luz, luz volumétrica, motion blur e
     a profundidade linear para DOF/AO/névoa;
   - Reflector nas poças do convés com respingos; grade de filme AgX + look de cópia + halation (tinta quente no bloom) + grão;
   - render em 24 q/s. Testar movimento com `fonte/clip.js dir t0 t1 fps out.mp4` (render sequencial).
+
+## ⭐ v7: críticas da v6 ("bonecos robóticos, a água não vê as pedras, tudo quadrado")
+- **Membros contínuos** (`gente.js`, bloco MEMBROS CONTÍNUOS): os segmentos rígidos ficam invisíveis (só servem de
+  esqueleto) e cada braço/perna vira UM tubo de anéis atualizado por quadro sobre uma Bézier que passa exatamente pelo
+  cotovelo/joelho (ponto de controle = 2·junta − média das pontas). Cor por faixa (manga/pele, calça/pele) em vertex color.
+  Tronco e quadril torneados (Lathe, seção oval) + esferas no ombro e no quadril. Índices dos triângulos: `a,b,c / b,d,c`
+  (ao contrário, a face fica pra dentro e o contorno cobre o boneco de preto).
+- **Mar que vê as pedras**: no passe de profundidade, render 1 sem o mar → `rtFundo`; depois só o mar (layer 1) por cima.
+  O shader do mar compara a própria profundidade com a do fundo: espuma colada (dz pequeno), anéis de ressaca indo e
+  vindo e água rasa mais clara. Filtro NEAREST e rejeição de borda de silhueta (vizinhos com salto grande), senão aparece
+  uma linha fina contornando o casco embaixo d'água. Some com a distância (> 25 m).
+- **Bug achado**: Sprites (brilhos/névoa) entravam no passe de profundidade como placas opacas → estragavam AO, névoa e
+  DOF. Esconder `isSprite`/`isLine` junto com os transparentes. Ferramenta: `fonte/dbgrt.js` mostra o buffer de profundidade.
+- **Nada quadrado**: no cenário, toda `BoxGeometry` vira `RoundedBoxGeometry` (raio 22% do menor lado, máx. 6 cm),
+  cilindros/tubos/toros ganham mais lados, dodecaedros viram pedra orgânica (1126 malhas trocadas). Cone de 4 lados
+  (telhado) fica como está.
