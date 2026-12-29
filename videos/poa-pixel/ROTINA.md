@@ -14,3 +14,4 @@ Painel Central POA: slug `db03ba52-4a7c-4728-9f3c-b95c64e4cda8` · receita: `COM
    5 horários no próprio dia, com pelo menos 1 h entre eles, variando de um dia pro outro (faixas 11h30-13h30 e 17h-21h30). Só depois do push, e testar se os links baixam.
    O reel da rotina ainda está pendente: avisar que ele deve ver os vídeos antes de mandar o PDF. Reel recusado sai do PDF.
 10. Mandar no chat o PDF, os vídeos e um resumo curto. Não postar em lugar nenhum: quem agenda é o dono, com o Claude no Chrome.
+    O pedido pro Claude no Chrome já vai escrito no topo do PDF: o dono só anexa e envia. Nunca mandar texto separado pra ele colar.

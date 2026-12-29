@@ -13,6 +13,7 @@ for b in re.split(r'^## ',(R/'legendas.md').read_text(),flags=re.M)[1:]:
 for n,_ in fila: assert n in sec and (R/f'out/{n}.mp4').exists(),n
 rows=''.join(f'<tr><td>{i}</td><td>{E(DIA[n])}</td><td><b>{h}</b></td><td>{E(sec[n][0])}</td><td>{n}.mp4</td></tr>' for i,(n,h) in enumerate(fila,1))
 pg=[f'''<section><div class="tag">@pixelspoa · POA EM PIXELS · agendamento · {E(dia)} · {len(fila)} Reels aprovados</div><h1>Agendar no Instagram</h1>
+<div class="p"><b>Claude, este é o meu pedido:</b> segue as instruções deste PDF e agenda os {len(fila)} Reels no Instagram <b>@pixelspoa</b>. Só nessa conta, nunca na @plagio.zip. Lê tudo antes de começar, pode começar sem esperar outra mensagem minha e, no fim, me mostra a tabela do que foi agendado.</div>
 <h2>Instruções para o Claude no Chrome (leia tudo antes)</h2><ol>
 <li>Abra <b>business.facebook.com</b> &gt; Planejador e confirme que a conta é o Instagram <b>@pixelspoa</b> (POA EM PIXELS). <b>NUNCA poste estes vídeos no @plagio.zip</b> nem em outra conta deste gerenciador. Se a conta @pixelspoa não aparecer na lista, pare e avise o usuário: não use outra no lugar.</li>
 <li><b>Só Instagram.</b> Em "Publicar em", deixe só o Instagram @pixelspoa. Desligue Facebook e Story.</li>
@@ -32,7 +33,7 @@ for i,(n,h) in enumerate(fila,1):
 <div class="g"><img src="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"><div><p><b>Conta: @pixelspoa (não é a @plagio.zip)</b></p><p><b>Reels · só Instagram · Agendar</b></p><p>Arquivo: <b>{n}.mp4</b></p><p><a class="b" href="{u}">Baixar vídeo</a></p><p class="u">{u}</p></div></div>
 <p><b>Legenda (copiar exatamente)</b></p><div class="l">{E(l)}</div></section>''')
 css='''@page{size:A4;margin:14mm}body{font-family:Helvetica,Arial,"Noto Color Emoji",sans-serif;color:#111;font-size:10.5pt;line-height:1.4}section{break-after:page}section:last-child{break-after:auto}
-.tag{font-size:9pt;color:#555}h1{font-size:28pt;margin:4px 0 8px}h1.q{font-size:22pt}h2{font-size:14pt;margin:0 0 10px}li{margin:4px 0}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}
+.p{border:2px solid #15348a;background:#eef3ff;padding:10px 12px;margin:0 0 12px;font-size:11.5pt}.tag{font-size:9pt;color:#555}h1{font-size:28pt;margin:4px 0 8px}h1.q{font-size:22pt}h2{font-size:14pt;margin:0 0 10px}li{margin:4px 0}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}
 .g{display:grid;grid-template-columns:190px 1fr;gap:16px}.g img{width:190px}.b{display:inline-block;background:#15348a;color:#fff;padding:8px 14px;text-decoration:none;font-weight:bold}.u{font-size:8pt;color:#555;word-break:break-all}.l{white-space:pre-wrap;border:1px solid #bbb;padding:10px}'''
 pathlib.Path(saida).parent.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
