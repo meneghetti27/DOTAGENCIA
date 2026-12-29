@@ -24,17 +24,32 @@ def monta(nome):
         if j<len(V): fi=min(fi,(V[j-1][2]+V[j][1])/2)
         pre=ex.get('pre',PRE); dur=max(ex.get('min',2.5),pre+fi-ini+ex.get('pos',POS)); C.append(dict(f=f,a=a,b=b,dur=dur,cap=[(p,x-ini+pre,y-ini+pre,d) for p,x,y,d in cap],src=src,ini=ini,fi=fi,pre=pre,radio=ex.get('radio')))
     assert i==len(W),f'{nome}: {i} palavras usadas de {len(W)}: {[w[0] for w in W[i:i+6]]}'
-    C[-1]['dur']+=.5; return clima,C
+    # voz contínua: cenas seguidas da mesma gravação tocam o arquivo inteiro, sem corte nem silêncio enxertado
+    k=0; B=[]
+    while k<len(C):
+        g=k
+        while g+1<len(C) and C[g+1]['src']==C[k]['src'] and abs(C[g+1]['ini']-C[g]['fi'])<1.5: g+=1
+        n=C[k]['src']; V=palavras(n); fimarq=len(audio(n))/som.SR; pri=C[k]['ini']; ult=C[g]['fi']
+        de=0 if pri<.6 else pri; ate=fimarq if V[-1][2]-ult<.3 else ult; lim=[de]+[(C[j]['fi']+C[j+1]['ini'])/2 for j in range(k,g)]+[ate]
+        for j in range(k,g+1):
+            c=C[j]; x0=lim[j-k]; pre=PRE if j==k else 0; desl=c['ini']-c['pre']; c['cap']=[(p,x+desl-x0+pre,y+desl-x0+pre,d) for p,x,y,d in c['cap']]
+            c['dur']=lim[j-k+1]-x0+pre+(POS if j==g else 0); c['pre']=pre; c['ini'],c['fi']=x0,lim[j-k+1]
+        B.append((k,g,n,de,ate)); k=g+1
+    C[-1]['dur']+=.5; C[0]['blocos']=B; return clima,C
 def mistura(clima,C,saida):
-    tot=sum(c['dur'] for c in C); voz=np.zeros(int(tot*som.SR)+10); fx=np.zeros_like(voz); T=0
+    tot=sum(c['dur'] for c in C); voz=np.zeros(int(tot*som.SR)+10); fx=np.zeros_like(voz); ini=[]; T=0
     for k,c in enumerate(C):
-        x=audio(c['src'])[int(c['ini']*som.SR):int(c['fi']*som.SR)].copy(); n=int(.012*som.SR); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); x*=.11/max(1e-4,np.sqrt(np.mean(x[np.abs(x)>.01]**2)))
-        if c['radio']: x=som.radio(x)*.5
-        som.bota(voz,x,T+c['pre']); som.bota(fx,som.moeda()*.16 if k==len(C)-1 else som.pulo()*.10,T+.1)
-        if k: som.bota(fx,som.troca()*.22,T-.14)
+        ini.append(T); som.bota(fx,som.moeda()*.12 if k==len(C)-1 else som.pulo()*.035,T+.1)
+        if k: som.bota(fx,som.troca()*.05,T-.14)
         T+=c['dur']
-    env=som.baixa((np.abs(voz)>.01).astype(float),int(.25*som.SR)); m=som.trilha(clima,tot); m=np.pad(m,(0,len(voz)-len(m)))[:len(voz)]*(.13-.075*np.clip(env*1.6,0,1)); f=int(.7*som.SR); m[-f:]*=np.linspace(1,0,f)
-    y=np.tanh((voz+fx+m)*1.05); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','1','-ar',str(som.SR),'-i','-','-af','loudnorm=I=-15:TP=-1.5:LRA=9','-ar','48000','-ac','2',saida],input=y.astype('<f4').tobytes(),check=True); return tot
+    for k,g,n,de,ate in C[0]['blocos']:
+        x=audio(n)[int(de*som.SR):int(ate*som.SR)].copy(); x*=.12/max(1e-4,np.sqrt(np.mean(x[np.abs(x)>.01]**2)))
+        for c in C[k:g+1]:
+            if c['radio']: p,q=int((c['ini']-de)*som.SR),int((c['fi']-de)*som.SR); x[p:q]=som.radio(x[p:q])[:len(x[p:q])]*.5
+        som.bota(voz,x,ini[k]+PRE)
+    # trilha baixa e fixa embaixo da voz; ganho único no fim (loudnorm em 1 passada bombeava o volume)
+    m=som.trilha(clima,tot); m=np.pad(m,(0,len(voz)-len(m)))[:len(voz)]*.035; f=int(.7*som.SR); m[-f:]*=np.linspace(1,0,f)
+    y=(voz+fx+m)*.8; subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','1','-ar',str(som.SR),'-i','-','-af','volume=6.5dB,alimiter=limit=0.84:attack=3:release=60:level=0,aresample=48000','-ac','2',saida],input=y.astype('<f4').tobytes(),check=True); return tot
 # ── final: logo ──
 _lg=None
 def logo():
@@ -66,7 +81,7 @@ if __name__=='__main__':
     elif modo=='capa': Image.fromarray(quadro(min(cc[0]['dur']-.4,2.2))).resize((1080,1920),0).save(sys.argv[3],quality=88)
     else:
         w='/tmp/'+nome+'.wav'; tot=mistura(clima,cc,w); from multiprocessing import Pool
-        p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {L}x{A} -r 30 -i - -i {w} -vf scale=1080:1920:flags=neighbor -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart {sys.argv[3]}'.split(),stdin=subprocess.PIPE)
+        p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {L}x{A} -r 30 -i - -i {w} -vf scale=1080:1920:flags=neighbor -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart {sys.argv[3]}'.split(),stdin=subprocess.PIPE)
         with Pool(4) as po:
             for q in po.imap(quadro,[n/30 for n in range(round(tot*30))],8): p.stdin.write(q.tobytes())
         p.stdin.close(); p.wait(); print(nome,round(tot,1),'s')
