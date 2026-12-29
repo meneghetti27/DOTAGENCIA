@@ -146,3 +146,34 @@ Porto Alegre, virada de 2050 🚀
 Carro voador, Laçador robô, Grenal na Lua... e a obra da rua? Quase pronta 🚧
 O que tu acha que nunca vai mudar em POA? Comenta 👇
 #portoalegre #poa #futuro #anonovo
+
+## Linguiça de gente? Os crimes da Rua do Arvoredo · `out/arvoredo.mp4`
+Porto Alegre já comeu linguiça de gente? 😱
+Em 1864, a polícia achou restos humanos enterrados no porão de uma casa da Rua do Arvoredo, no Centro. José Ramos e Catarina Palse foram processados. O boato da linguiça correu a cidade, mas nunca foi provado.
+A rua existe até hoje: é a Fernando Machado.
+Verdade ou lenda? Comenta e marca quem mora ali perto 👇
+Fonte: Jornal do Comércio (2019) e Wikipédia
+#portoalegre #poa #historia #lendasurbanas
+
+## A praga da Igreja das Dores · `out/dores.mp4`
+Praga ou coincidência? ⛪
+Conta a lenda que Josino, um homem escravizado que trabalhava na obra da Igreja das Dores, foi acusado injustamente de roubo e condenado. Antes de morrer, teria dito que ninguém veria as torres prontas.
+A obra começou em 1807 e só terminou em 1904.
+Tu já subiu os 65 degraus? Conta aí 👇
+Fonte: Sul21 (2017) e Melhores Destinos
+#portoalegre #poa #igrejadasdores #lendasurbanas
+
+## A prisão no meio do Guaíba · `out/ilha.mp4`
+Tem uma prisão abandonada no meio do Guaíba, e muita gente olha pra ela sem saber 🏝️
+A Ilha das Pedras Brancas guardou pólvora no século 19, virou presídio nos anos 50 e, entre 1965 e 1973, teve mais de 100 presos por motivos políticos. Hoje é patrimônio tombado.
+Tu sabia dessa história? Manda pra alguém que precisa saber 👇
+Fonte: Porto Alegre Film Commission, Brasil de Fato (2024) e Sul21
+#portoalegre #poa #guaiba #historia
+
+## Cortaram um morro pra passar a Borges · `out/viaduto.mp4`
+Cortaram um morro no meio de Porto Alegre! ⛏️
+O Centro ficava separado das zonas Leste e Sul por um "morrinho". Abriram a Borges de Medeiros no meio dele, e a rua de cima ganhou um viaduto: o Otávio Rocha, inaugurado em 1932.
+Em 2026 terminou a restauração, que custou R$ 18,7 milhões e reabriu escadarias fechadas desde os anos 80.
+Tu já subiu, ou só passou por baixo? 👇
+Fonte: Prefeitura de Porto Alegre e Jornal do Comércio (2026)
+#portoalegre #poa #viadutodaborges #centrohistorico
