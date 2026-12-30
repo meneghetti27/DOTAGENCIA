@@ -6,6 +6,15 @@ Ideias só viram reel depois que o dono aprovar. Fonte só na legenda.
 - Garopaba: shows grátis em 4 praias (Central, Ferrugem, Siriú, Gamboa) e 11 min de fogos na Central. https://garopaba.sc/entretenimento/reveillon-2027-garopaba-programacao-shows-quatro-praias/
 - Tempo: Defesa Civil prevê fim da chuva até a metade da noite de 31, sujeito a ajuste. https://visornoticias.com.br/tempo-virada-sc-temporais-quarta-chuva-para-antes-meia-noite/
 
+### Rolês da virada (páginas abertas em 30/12/2026; reconferir antes de postar)
+- Agenda por dia (Céu, Ben Jor, Pico da Tribo, Omar, Aloha): https://www.pensanoevento.com.br/eventos/busca/imbituba-sc
+- Aloha Bar, Centrinho, 31/12 22h às 5h, open bar, 18+, venda online encerrada: https://www.pensanoevento.com.br/eventos/106315/reveillon-aloha-2027
+- Solaris, Belezinha/Beleza Pura Bistrô de Mar, 31/12 21h às 5h30, 150 convidados, open food até 23h30: https://www.sympla.com.br/evento/solaris-reveillon-2027-praia-do-rosa/3596192
+- Virada Mágica, Fazenda do Rosa (Rose Farm), 31/12 21h às 6h: https://voyagevoyage.com.br/reveillon-praia-do-rosa/
+- Greece, Mar Del Rosa, 31/12 22h às 5h: https://reveillonsnobrasil.com.br/evento/reveillon-greece
+- Tantrarosa fica em Garopaba. Início 31/12 diverge (20h ou 21h). Transfer pago sai do Posto Rodoil no Rosa 19h às 22h, volta 3h às 6h30: https://www.sympla.com.br/evento/lgc/3413113
+- Preço: só achado de outubro (Solaris); não citar valor como atual.
+
 ## Histórias
 - Nome: Dorvino Manoel da Rosa; antes Praia do Porto Novo. Ofício e década divergem (não citar data nem "pescador"). https://www.nsctotal.com.br/noticias/imagens-de-satelite-mostram-20-anos-de-evolucao-de-praia-queridinha-do-brasil · https://villagerosa.com/blog/20-anos-de-historia-do-village-pela-familia-cifali-parte-1/
 - Última baleia-franca caçada no Brasil: Imbituba, 1973 (relato oral, UFSC). https://ojs.sites.ufsc.br/index.php/sceh/article/download/50/50 · 90 baleias em sobrevoo de ago/2026: https://www.nsctotal.com.br/meio-ambiente/baleias-francas-tomam-conta-de-praia-de-sc-e-24-animais-com-filhotes-sao-avistados-e-um-recorde

@@ -11,6 +11,7 @@ Mesmo formato do POA em pixel: ler antes `../poa-pixel/COMO-FAZER.md`. Aqui fica
 ## Regras do dono
 - **Mostrar a lista de ideias primeiro**; só fazer as que ele escolher.
 - Reel de virada ou estrada **começa já falando "virada no Rosa"**, na voz e no título.
+- Virada: o dono quer reel **informativo** (rolês, agenda, serviço), **não piadinha**. Lista de ideias já com nomes, horários e fonte.
 - Nunca postar na @pixelspoa nem na @plagio.zip: é outra página.
 - Lenda é lenda: dizer na legenda, sem inventar fonte.
 - Informação de estrada/segurança: conferir se vale para o Rosa mesmo. O km 264 da BR-101 é acesso de Garopaba; o trevo do Rosa é no km 273/274.
