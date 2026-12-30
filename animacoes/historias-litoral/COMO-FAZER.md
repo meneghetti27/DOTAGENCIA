@@ -128,3 +128,23 @@ Escolha de tema: curiosidade sombria **real** de SC (o dono pediu "mais atual" e
 - Mundo submerso separado (`cabine` em z=-420): fundo entre paredões, cardume instanciado, tartaruga, baleia-franca, plâncton, cáusticas, janela de Snell.
 - Erros desta vez: árvore/terreno na frente da câmera (checar com raycast do centro da câmera); a **superfície vista de baixo** fazia linha dura no horizonte → esmaecer pra cor do fog (`supU.fogc/fogd`), domo com a mesma cor; objetos com depthWrite entram no buffer de profundidade da névoa.
 - Fluxo combinado com o dono: **prévia em 360×640 com som (~20 min) → ok → final 1080**. Som sintetizado: `fonte/som_arvoredo.py`.
+
+## A maré da Barra · Barra da Lagoa (60 s, ficção de terror)
+Vídeo: `videos/mare-da-barra.mp4` (1080×1920, 60 s, com som) · página: `barra/` · fonte: `fonte/hist/barra/` · quadros: `quadros-barra.png`.
+Pedido do dono: "pega uma história de terror foda e adapta pra SC". Escolhida: *A Sombra sobre Innsmouth* (Lovecraft, 1936, domínio público).
+O cartão final credita como ficção inspirada no conto.
+- Montagem: `fonte/mk_barra.sh` junta `praia_base + texturas_casa + barra_terra + barra_vila + barra_fundo` → praia.js. Saída em `$OUT` (padrão `/home/user/barra`).
+- Cenário:
+  - canal da Barra com `CW(x)` e `CZ(x)`, ponte pênsil com tábuas que afundam com o peso, molhes, costão e morro;
+  - vila de casas caiadas e a pousada com sacada, postes com luz, trapiches, barcos e canoas;
+  - rede do arrastão com boias, cordas e peixe instanciado, e a mancha do cardume no shader do mar (`cardP`).
+- Gente (`gente.js`):
+  - `op.peixe` dá olhão sem piscar, boca de fenda e guelras;
+  - `op.guelras` deixa as guelras escondidas, e `userData.guelra` e `olhoK` fazem a transformação;
+  - papéis novos: `puxa`, `nada` e `ajoelha`.
+- Fundo: a COISA com 14 tentáculos animados no vertex shader e o olho em shader (esclera com veias, íris que brilha, pupila em fenda, pálpebras com `abreOlho`). Lampiões afundando.
+- Render final em 4 pedaços paralelos cortados nos limites dos planos: `fonte/vchunk.js`. Assim o motion blur não quebra no meio de um plano.
+- Som: `fonte/som_barra.py`. O grito "Tainha!" é sintetizado por formantes. Usar `uniform_filter1d` no `sm`, porque `np.convolve` em 60 s trava.
+- Erros desta vez:
+  - nome repetido com o código base (`postes`, `tabuas`) e uso de `V`/`lerp` antes de existirem: renomear e criar `V3`/`lerp3` no cenário;
+  - câmera de costas pro personagem e foco errado no dolly (abertura do DOF alta demais).

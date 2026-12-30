@@ -1,0 +1,7 @@
+const caiado=tex(256,256,(g,w,h)=>{g.fillStyle='#d9d2c2';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){const v=180+Math.random()*60|0;g.fillStyle=`rgba(${v},${v-8},${v-22},.35)`;g.fillRect(Math.random()*w,Math.random()*h,Math.random()*6,Math.random()*4)}
+ const gr=g.createLinearGradient(0,h*.7,0,h);gr.addColorStop(0,'rgba(60,50,30,0)');gr.addColorStop(1,'rgba(60,50,30,.55)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<14;i++){g.strokeStyle='rgba(70,60,40,.35)';g.lineWidth=1+Math.random()*2;const x=Math.random()*w;g.beginPath();g.moveTo(x,0);g.lineTo(x+rnd(-8,8),rnd(20,90));g.stroke()}});
+const telha=tex(128,128,(g,w,h)=>{g.fillStyle='#5a2a1a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=12)for(let x=(y/12%2)*8;x<w;x+=16){const v=110+Math.random()*50|0;g.fillStyle=`rgb(${v},${v*.45|0},${v*.3|0})`;g.beginPath();g.ellipse(x+8,y+7,7,6,0,0,Math.PI);g.fill();g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x,y+11,16,1)}
+ for(let i=0;i<60;i++){g.fillStyle=`rgba(40,60,30,${Math.random()*.4})`;g.fillRect(Math.random()*w,Math.random()*h,4,3)}},[3,2]);
+const madeiraNN=tex(128,256,(g,w,h)=>{g.fillStyle='#3a2616';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){const v=60+Math.random()*30|0;g.fillStyle=`rgb(${v},${v*.65|0},${v*.4|0})`;g.fillRect(x+1,0,14,h);
+ for(let k=0;k<9;k++){g.strokeStyle='rgba(20,12,6,.5)';g.beginPath();const y=Math.random()*h;g.moveTo(x+2,y);g.bezierCurveTo(x+6,y+10,x+10,y-10,x+14,y+5);g.stroke()}g.fillStyle='#120a04';g.fillRect(x,0,1.5,h)}});
