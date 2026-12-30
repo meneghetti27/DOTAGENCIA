@@ -23,7 +23,7 @@ pg=[f'''<section><div class="tag">ROSA EM PIXELS · Praia do Rosa · agendamento
 <li>Capa: escolha um quadro do próprio vídeo por volta de 2 segundos, igual à imagem da página. Se não der, siga sem capa.</li>
 <li>Legenda: copie <b>exatamente</b>, com quebras de linha, emojis, fonte e hashtags.</li>
 <li>Sempre <b>Agendar</b>, no horário de Brasília (GMT-3). Nunca "Publicar agora" nem "Impulsionar".</li>
-<li>Se um horário já passou ou o site recusar por estar perto demais, use o próximo horário possível e mantenha pelo menos 1 hora entre os posts, na mesma ordem. Se algum for cair em dia diferente do indicado na tabela, pergunte antes.</li>
+<li>Se um horário já passou ou o site recusar por estar perto demais, use o próximo horário possível e mantenha pelo menos 20 minutos entre os posts, na mesma ordem. Todos têm que sair hoje: se algum não couber até 23:55, pergunte antes.</li>
 <li>Login, verificação, erro ou tela estranha: pare e pergunte. Na dúvida, não publique.</li>
 <li>No fim, mostre uma tabela: hora, título, agendado agora ou já existia, e o que foi pulado.</li></ol>
 <table><tr><th>#</th><th>Dia</th><th>Hora</th><th>Reel</th><th>Arquivo</th></tr>{rows}</table></section>''']

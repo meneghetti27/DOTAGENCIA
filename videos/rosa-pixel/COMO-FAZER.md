@@ -5,7 +5,7 @@ Mesmo formato do POA em pixel: ler antes `../poa-pixel/COMO-FAZER.md`. Aqui fica
 - `rosa.py` = peças do Rosa (baía dia/noite/tarde/cinza, morro, BR, casa, baleia, fusca, prancha, caixa de som, gelo, imperador a cavalo, hippies, trio fixo).
 - `narrar.py` usa o motor do POA com logo, vozes e fecho daqui: `python3 narrar.py REEL folha .8 x.png | video out/REEL.mp4 | capa capas/REEL.jpg`.
 - `baixar_vozes.py` salva mp3 e tempos das palavras. `render.sh` renderiza vários. `agendar.py` faz o PDF único para o Claude no Chrome.
-- Logo provisório: `logos/perfil-2.png` (baleia). Se o dono escolher outro, trocar `n.LOGO` em `narrar.py` e renderizar de novo.
+- Logo do final **varia entre os 8** (pedido do dono): registrar cada reel novo em `LOGOS`, no `narrar.py`.
 - Fatos conferidos e links em `pesquisa.md`. Legendas em `legendas.md`.
 
 ## Regras do dono
