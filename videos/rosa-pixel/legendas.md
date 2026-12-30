@@ -361,3 +361,349 @@ Caiu? Avisa o banco na hora (pede o MED, a devolução do Pix) e registra o bole
 Manda pra quem tá procurando casa 👇
 Fonte: Polícia Civil de SC, via Notisul e ND Mais, e Agência Brasil
 #praiadorosa #imbituba #golpe #aluguelportemporada #reveillon2027
+
+## O morro do Rosa deu entrevista · `out/morrofala.mp4`
+
+O morro resolveu falar ⛰️
+
+Quem já subiu de primeira com o carro cheio sabe que ele não perdoa.
+
+Marca o motorista da turma 👇
+
+#praiadorosa #morrodorosa #imbituba #humor #verao2027
+
+## Diário de um siri em janeiro · `out/siri.mp4`
+
+Dia 1º: os humanos chegaram 🦀
+
+Ele só quer paz, sombra e que tu leve o teu lixo embora.
+
+E se achar um siri na areia, olha de longe e deixa ele em paz.
+
+Marca quem perde chinelo todo verão 👇
+
+#praiadorosa #siri #praialimpa #humor #verao2027
+
+## A jornada do chinelo perdido · `out/chineloperdido.mp4`
+
+Ele só queria chegar no mar 🩴
+
+Todo verão um chinelo se perde no morro do Rosa.
+
+Esse contou a versão dele.
+
+Marca quem volta da praia com um pé só 👇
+
+#praiadorosa #chinelo #imbituba #humor #verao2027
+
+## Um hippie de 1975 acorda no Rosa de 2027 · `out/hippie75.mp4`
+
+Dormiu em 1975, acordou em 2027 ✌️
+
+Nos anos 70, o Rosa era refúgio de hippie e surfista.
+
+O resto da história é invenção nossa.
+
+O que ele ia achar mais estranho hoje? 👇
+
+#praiadorosa #anos70 #hippie #humor #verao2027
+
+## O Rosa em 2050 · `out/rosa2050.mp4`
+
+Rosa, ano 2050 🚀
+
+Carro voa, pastel vem de drone e vaga continua não existindo.
+
+É tudo invenção nossa, menos o morro.
+
+O que não pode mudar nunca? 👇
+
+#praiadorosa #2050 #futuro #humor #imbituba
+
+## 24 horas no Rosa em 30 segundos · `out/vintequatro.mp4`
+
+Do primeiro surfista ao último perdido 🕕
+
+Um dia inteiro no Rosa em poucos segundos.
+
+Tu é do time das 6h da manhã ou das 3h?
+
+Conta aqui 👇
+
+#praiadorosa #lagoadomeio #centrinhodorosa #verao2027 #humor
+
+## Plantão Rosa News: acabou o gelo · `out/rosanews.mp4`
+
+Interrompemos a tua praia 🚨
+
+Jornal de mentira, problema de verdade.
+
+Manda a tua manchete do Rosa aqui embaixo que a gente bota no próximo plantão 👇
+
+#praiadorosa #plantao #humor #centrinhodorosa #verao2027
+
+## Tribunal do Rosa: o caso do guarda-sol · `out/tribunal.mp4`
+
+Culpado ou inocente? 👨‍⚖️
+
+Praia vazia e o cidadão monta a 30 centímetros de ti.
+
+Qual crime de praia a gente julga no próximo? 👇
+
+#praiadorosa #tribunaldorosa #guardasol #humor #verao2027
+
+## O Rosa é Garopaba ou Imbituba? · `out/garopabaouimbituba.mp4`
+
+Garopaba ou Imbituba? 📍
+
+A Praia do Rosa fica em Imbituba, mas é vizinha de Garopaba e muita gente troca.
+
+Na Assembleia, o PL 758/2026 quer corrigir a divisa entre as duas cidades.
+
+A notícia não diz quais áreas mudariam.
+
+Marca quem sempre fala errado 👇
+
+Fonte: Alesc (dezembro de 2026) e Viagens e Caminhos
+
+#praiadorosa #imbituba #garopaba #curiosidades #santacatarina
+
+## O Rosa no BBB · `out/rosabbb.mp4`
+
+Do Rosa pra casa mais vigiada do Brasil 📺
+
+A Samira entrou no BBB 26 como moradora da Praia do Rosa.
+
+O reality do Rosa é invenção nossa, mas a gente assistia.
+
+Marca quem ia ser eliminado primeiro 👇
+
+Fonte: NSC Total (13/01/2026)
+
+#praiadorosa #bbb26 #imbituba #curiosidades #humor
+
+## O Rosa visto do espaço: 2003 a 2025 · `out/satelite.mp4`
+
+2003 x 2025, visto de cima 🛰️
+
+Lugar que não tinha casa ganhou casa, estrada e passagem.
+
+São cerca de 5 mil moradores e, no verão, de 15 a 20 mil pessoas por dia.
+
+O desenho é nosso, uma ilustração: as imagens reais estão na reportagem.
+
+Melhorou ou piorou?
+
+Conta aqui 👇
+
+Fonte: NSC Total, com imagens do Google Earth
+
+#praiadorosa #imbituba #anteseedepois #curiosidades #santacatarina
+
+## A praia onde carro não chega · `out/vermelha.mp4`
+
+Só se chega a pé 🥾
+
+A trilha da Praia Vermelha sai do canto do Rosa Norte: uns 45 minutos, nível médio, com escada e quase tudo no sol.
+
+Leva água, protetor e traz o lixo de volta.
+
+Com chuva, deixa pra outro dia.
+
+Marca quem vai contigo 👇
+
+Fonte: Pousada Caminho do Rei e UAI (19/05/2026)
+
+#praiadorosa #praiavermelha #trilha #imbituba #garopaba
+
+## A trilha que termina numa praia escondida · `out/trilhaluz.mp4`
+
+Meia hora de trilha e uma praia quase vazia 🌳
+
+Do fim da rua Caminho do Rei até a Praia do Luz: uns 30 minutos, com sombra e uma descida forte no final.
+
+Vai de tênis e leva água.
+
+Com chuva, a descida fica perigosa.
+
+Luz ou Vermelha?
+
+Comenta 👇
+
+Fonte: Pousada Caminho do Rei e Tá na Minha Rota
+
+#praiadorosa #praiadoluz #ibiraquera #trilha #imbituba
+
+## O melhor pôr do sol do Rosa não é na praia · `out/pordosol.mp4`
+
+Tá olhando pro lado errado 🌅
+
+A praia olha pro leste, então ali o sol nasce.
+
+Pra ver ele se pôr, sobe pra rua Caminho do Rei e olha pra Lagoa de Ibiraquera.
+
+No começo de janeiro ele se põe por volta das 19h15 (conta nossa).
+
+Manda pra quem tu levaria 👇
+
+Fonte: Correio Braziliense
+
+#praiadorosa #pordosol #ibiraquera #caminhodorei #imbituba
+
+## A piscina escondida nas pedras do Rosa Norte · `out/piscinanatural.mp4`
+
+Piscina com vista pro mar, de graça 🪨💦
+
+Fica no canto do Rosa Norte: começa na trilha da Praia Vermelha e desvia pelas pedras, uns 5 a 10 minutos.
+
+Só com maré baixa e mar calmo.
+
+Com onda, a água bate nas pedras e fica perigoso.
+
+A pedra escorrega, e ninguém vai sozinho.
+
+Salva pra um dia de mar calmo 👇
+
+Fonte: ND Mais, Melhores Destinos e Meu Mapa-múndi
+
+#praiadorosa #rosanorte #piscinanatural #imbituba #dicas
+
+## O que fazer no Rosa com chuva · `out/rosachuva.mp4`
+
+Choveu?
+
+Salva esse 🌧️
+
+1. Café demorado no Centrinho.
+
+2. Volta de carro até a Lagoa de Ibiraquera.
+
+3. Museu da Baleia, em Imbituba, com visita gratuita. No feriado, liga antes pra ver se abre.
+
+4. Panela no fogo e baralho.
+
+Com raio, nada de mar nem de trilha.
+
+Manda no grupo da casa 👇
+
+Fonte: Correio Braziliense (21/03/2026) e blog Descanso do Rei
+
+#praiadorosa #imbituba #chuva #museudabaleia #dicas
+
+## Um dia no Rosa gastando quase nada · `out/poucagrana.mp4`
+
+Liso, mas no Rosa 💸
+
+Nascer do sol, piscina natural com mar calmo, sanduíche de casa, Lagoa do Meio e pôr do sol no Caminho do Rei.
+
+Tudo de graça.
+
+O que pesa é estacionamento: se der, vai a pé.
+
+Marca o amigo liso da turma 👇
+
+Fonte: Tur.com, Worldpackers e Garopaba Trip
+
+#praiadorosa #viagembarata #lagoadomeio #imbituba #dicas
+
+## Um dia perfeito no Rosa · `out/diaperfeito.mp4`
+
+Um dia só no Rosa?
+
+Copia esse 🗓️
+
+7h Rosa Norte vazio
+
+8h30 trilha da Praia Vermelha (uns 45 min)
+
+12h almoço no Centrinho
+
+15h Lagoa do Meio
+
+17h Rosa Sul
+
+19h pôr do sol no Caminho do Rei
+
+21h Centrinho
+
+Com chuva, troca a trilha por café.
+
+É sugestão nossa.
+
+O que faltou? 👇
+
+Fonte: Garopaba Trip e Pousada Caminho do Rei
+
+#praiadorosa #roteiro #imbituba #lagoadomeio #dicas
+
+## A ilha que todo mundo vê e quase ninguém pisa · `out/batuta.mp4`
+
+A ilha mais encarada do Rosa 🏝️
+
+A Ilha do Batuta aparece da trilha do Luz e de Ibiraquera.
+
+A pé não dá, só de barco, e ela serve de ninho pra aves do mar.
+
+Admira de longe e não tenta ir nadando.
+
+O que tu acha que tem lá? 👇
+
+Fonte: Guia Viagens Brasil, Ibirahill e Pousada Caminho do Rei
+
+#praiadorosa #ilhadobatuta #ibiraquera #imbituba #curiosidades
+
+## 5 tipos de pessoa na Praia do Rosa · `out/tiposrosa.mp4`
+
+Tem um desses na tua turma 👀
+
+1. O surfista de areia
+
+2. O nômade em reunião
+
+3. A mãe da mudança
+
+4. O camarão
+
+5. O inimigo do fim
+
+Marca cada um deles 👇
+
+#praiadorosa #humor #turma #verao2027 #imbituba
+
+## Morar no Rosa: expectativa x realidade · `out/morarnorosa.mp4`
+
+Todo mundo já pensou nisso uma vez 🏡
+
+Expectativa: surfe, amigos e paz.
+
+Realidade: boleto, colchão na sala e fila pro pão em janeiro.
+
+Tu moraria no Rosa?
+
+Responde aqui 👇
+
+#praiadorosa #expectativaxrealidade #humor #morarnapraia #imbituba
+
+## Como reconhecer um gaúcho no Rosa · `out/gauchonorosa.mp4`
+
+Bah, tu também? 🧉
+
+Mate no calorão, dono da churrasqueira e especialista em horário de estrada.
+
+Marca o gaúcho que já se acha morador do Rosa 👇
+
+#praiadorosa #gaucho #bah #humor #verao2027
+
+## Promessas de ano novo de quem foi pro Rosa · `out/promessas.mp4`
+
+Promessa feita na areia vale? 🎆
+
+Aprender a surfar, largar tudo, acordar cedo.
+
+A única que todo mundo cumpre é voltar pro Rosa.
+
+Qual foi a tua?
+
+Escreve aqui, que ano que vem a gente cobra 👇
+
+#praiadorosa #anonovo #promessas #humor #feliz2027
