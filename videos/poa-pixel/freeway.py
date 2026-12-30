@@ -5,11 +5,11 @@ def estrada(t,vel=0,cheia=1):
     im=dia(t,262); d=ImageDraw.Draw(im); d.rectangle((0,240,L,266),fill=(90,170,100)); asfalto(im,262,t,vel,A-262)
     if cheia: [cola(im,carro(CS[(k+3)%6],'',0),((k*92-t*vel*.4)%370)-50,312+int(math.sin(t*20+k)*.7),.62,anc='b') for k in range(4)]
     return im
-def dentro(t,ps,c=(60,150,220)):
+def dentro(t,ps,c=(60,150,220),pl='POA 40'):
     """Carro visto de frente com a turma dentro. ps = [(boneco,...)]"""
     s=novo(250,190); d=ImageDraw.Draw(s); d.rounded_rectangle((26,6,223,110),18,fill=c); d.rounded_rectangle((38,16,211,96),10,fill=(196,232,250)); 
     for k,b in enumerate(ps): z=b.crop((0,0,b.width,86)); x=[42,88,134][k] if len(ps)==3 else [56,122][k]; s.paste(z,(x,12),z)
-    d=ImageDraw.Draw(s); d.rounded_rectangle((8,92,241,166),14,fill=c); d.rectangle((8,92,241,97),fill=esc_(c,1.25)); d.rectangle((70,116,180,140),fill=PT); [d.rectangle((74,y,176,y+2),fill=(120,126,150)) for y in (122,130)]; [d.ellipse((x,110,x+36,146),fill=(255,244,180)) for x in (20,194)]; d.rectangle((98,144,152,160),fill=BR); d.fontmode='1'; d.text((103,138),'POA 40',font=F(15),fill=PT); [d.rectangle((x,164,x+34,184),fill=PT) for x in (22,194)]
+    d=ImageDraw.Draw(s); d.rounded_rectangle((8,92,241,166),14,fill=c); d.rectangle((8,92,241,97),fill=esc_(c,1.25)); d.rectangle((70,116,180,140),fill=PT); [d.rectangle((74,y,176,y+2),fill=(120,126,150)) for y in (122,130)]; [d.ellipse((x,110,x+36,146),fill=(255,244,180)) for x in (20,194)]; d.rectangle((98,144,152,160),fill=BR); d.fontmode='1'; d.text((103,138),pl,font=F(15),fill=PT); [d.rectangle((x,164,x+34,184),fill=PT) for x in (22,194)]
     return contorno(s,2)
 def tr(t,b,o,ol=((0,-2),)*3): return [gente(t,0,(62,38,32),VM,b[0],o[0],0,olhar=ol[0]),gente(t,3,(40,26,26),(230,90,140),b[1],o[1],.7,olhar=ol[1]),gente(t,2,(150,90,50),VD,b[2],o[2],1.3,olhar=ol[2])]
 def x1(t):

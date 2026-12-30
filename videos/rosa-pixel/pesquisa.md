@@ -19,7 +19,7 @@ Ideias só viram reel depois que o dono aprovar. Fonte só na legenda.
 - Clube das baías: membro ativo, NÃO é título da UNESCO. https://world-bays.com/web/
 
 ## Dicas
-- BR-101 sul: entrada do km 264 fechada até jun/2027, usar km 265. https://horahiper.com.br/geral/motiva-costeira-fecha-acesso-a-garopaba-no-km-264-da-br-101-a-partir-desta-segunda-feira-198066
+- BR-101 sul: acesso a GAROPABA no km 264 fechado até jun/2027, usar km 265. Atenção: a saída direta do Rosa é outra, o trevo da SC-434 no km 273/274 (viajaquepassa.com.br, queroviajarmais.com). https://horahiper.com.br/geral/motiva-costeira-fecha-acesso-a-garopaba-no-km-264-da-br-101-a-partir-desta-segunda-feira-198066
 - Multa no Rosa Norte: R$ 130,16 / R$ 293,47 (vaga de idoso), pode guinchar. https://ndmais.com.br/transito/estacionamento-na-praia-do-rosa-pm-multa/
 - Água: Rosa próprio (IMA, coleta de 28/12/2026); evitar banho 24 a 48 h depois de chuva forte. https://balneabilidade.ima.sc.gov.br/relatorio/pdf
 

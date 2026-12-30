@@ -4,7 +4,7 @@ Cada REEL.py traz NARRA=(clima,[(função,título1,título2,legenda),...]). Lege
 import sys, json, subprocess, importlib, os
 from montar import *
 import som
-AQV=AQ+'/vozes/'; PRE,POS=.2,.38
+AQV=AQ+'/vozes/'; MARCA='POA EM PIXELS'; LOGO=AQ+'/logos/perfil-poa.png'; FECHO='*Segue a gente, pra ver mais *Porto *Alegre em *pixels!'; PRE,POS=.2,.38
 _a={}
 def audio(n):
     if n not in _a: _a[n]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',AQV+n+'.mp3','-f','f32le','-ac','1','-ar',str(som.SR),'-'],capture_output=True,check=True).stdout,'<f4').astype(float)
@@ -12,7 +12,7 @@ def audio(n):
 def palavras(n): return [w for w in json.load(open(AQV+n+'.json')) if w[1]>=0]
 def monta(nome):
     M=importlib.import_module(nome); clima,cs=M.NARRA; W=palavras(nome); i=0; C=[]
-    for f,a,b,leg,*ex in cs+[(fim,'','','*Segue a gente, pra ver mais *Porto *Alegre em *pixels!',dict(voz='fim'))]:
+    for f,a,b,leg,*ex in cs+[(fim,'','',FECHO,dict(voz='fim'))]:
         ex=ex[0] if ex else {}; src=ex.get('voz',nome); V=W if src==nome else palavras(src); j=i if src==nome else ex.get('de',0); j0=j; cap=[]
         for tk in leg.split():
             d=tk.startswith('*'); tk=tk.lstrip('*'); q=1
@@ -55,7 +55,7 @@ _lg=None
 def logo():
     global _lg
     if _lg is None:
-        z=Image.open(AQ+'/logos/perfil-poa.png').convert('RGBA').resize((160,160),0); m=Image.new('L',(160,160),0); ImageDraw.Draw(m).ellipse((0,0,159,159),fill=255); s=novo(180,180); d=ImageDraw.Draw(s); d.ellipse((2,2,177,177),fill=BR); d.ellipse((7,7,172,172),fill=PT); s.paste(z,(10,10),m); _lg=contorno(s,2)
+        z=Image.open(LOGO).convert('RGBA').resize((160,160),0); m=Image.new('L',(160,160),0); ImageDraw.Draw(m).ellipse((0,0,159,159),fill=255); s=novo(180,180); d=ImageDraw.Draw(s); d.ellipse((2,2,177,177),fill=BR); d.ellipse((7,7,172,172),fill=PT); s.paste(z,(10,10),m); _lg=contorno(s,2)
     return _lg
 def fim(t):
     im=degrade([(66,54,150),(196,84,150),(250,130,96)],0,480); a=np.array(im); an=np.arctan2(YY-196,XX-135)+t*.3; m=np.floor(an/(math.pi/10))%2==0; a[m]=np.clip(a[m]*1.13+6,0,255); im=Image.fromarray(a.astype('uint8')); d=ImageDraw.Draw(im); r=random.Random(3)
@@ -68,11 +68,11 @@ def quadro(T):
     t=T; i=0
     while i<len(_C)-1 and t>=_C[i]['dur']: t-=_C[i]['dur']; i+=1
     c=_C[i]; im=c['f'](t).convert('RGB'); titulo(im,c['a'],c['b'],t); legenda(im,c['cap'],t)
-    if i<len(_C)-1: z=txt('POA EM PIXELS',11,BR,b=1,sombra=0); cola(im,z,135,30)
+    if i<len(_C)-1: z=txt(MARCA,11,BR,b=1,sombra=0); cola(im,z,135,30)
     if t>c['dur']-TR and i<len(_C)-1: cortina(im,(t-c['dur']+TR)/TR,[AM,VM,CI][i%3])
     elif t<TR and i: descortina(im,None,t/TR,[AM,VM,CI][(i-1)%3])
     return acaba(im)
-if __name__=='__main__':
+def principal():
     nome,modo=sys.argv[1:3]; clima,cc=monta(nome); _C[:]=cc
     if modo=='folha':
         q=float(sys.argv[3]); T=0; fs=[]
@@ -85,3 +85,4 @@ if __name__=='__main__':
         with Pool(4) as po:
             for q in po.imap(quadro,[n/30 for n in range(round(tot*30))],8): p.stdin.write(q.tobytes())
         p.stdin.close(); p.wait(); print(nome,round(tot,1),'s')
+if __name__=='__main__': principal()
