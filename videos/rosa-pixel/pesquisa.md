@@ -34,3 +34,16 @@ Ideias só viram reel depois que o dono aprovar. Fonte só na legenda.
 
 ## Não usar como fato
 Tesouro no Caminho do Rei, peixe gigante da Lagoa do Meio, terreno trocado por eletrodoméstico, D. João VI na região.
+
+## Lote de 31/12/2026 (virada, dia 1º e volta; páginas lidas em 30/12/2026)
+- Tempo, Litoral Sul 36→23 °C, temporal perde força na virada: https://hcnoticias.com.br/geral/sul-do-estado-se-despede-de-2026-com-calor-e-chuva-saiba-como-ficara-o-tempo-na-virada-202205 · Garopaba 31, 1 e 2: https://hojesc.com/ano-novo-clima-previsao-do-tempo-santa-catarina/
+- BR-101 Sul, pico domingo 3/1 (221 mil), antes das 7h ou depois das 20h: https://sctd.com.br/geral/br-101-em-sc-deve-receber-mais-de-22-milhoes-de-veiculos-no-natal-e-ano-novo/ · Norte, pico 2/1: https://sctd.com.br/geral/br-101-deve-receber-mais-de-32-milhoes-de-veiculos-durante-natal-e-ano-novo-em-sc/
+- Pedágios SC R$ 3,00 ×4: https://sctd.com.br/geral/pedagio-da-br-101-sul-em-sc-sobe-para-r-3-a-partir-de-sexta/ · RS R$ 6,90 ×3: https://folhapopular.info/index.php/2026/08/21/viasul-informa-alteracao-de-tarifa-de-pedagio/
+- Ponte de Laguna, 2 faixas por sentido desde 13/12, sem acostamento: https://hcnoticias.com.br/geral/ponte-anita-garibaldi-tera-trafego-liberado-nas-duas-faixas-a-partir-de-domingo-13-200453
+- Motiva Costeira 0800 255 5550: https://rodovias.motiva.com.br/costeira/central-de-ajuda/ · pane e triângulo: https://www.portaldotransito.com.br/noticias/atente-aos-cuidados-quando-seu-carro-der-pane-durante-a-viagem-2/
+- Lei Seca R$ 2.934,70: https://garagem360.com.br/lei-seca-adota-novos-codigos-em-outubro/ · álcool no sangue: https://canaltech.com.br/saude/por-quanto-tempo-o-alcool-fica-no-sangue-e-possivel-acelerar-sua-eliminacao-221614/
+- Pet no carro e cadeirinha: https://www.portaldotransito.com.br/noticias/fiscalizacao-e-legislacao/dirigir-com-cachorro-no-colo-da-multa-veja-o-que-diz-o-ctb-e-como-transportar-seu-pet/
+- Fogos com estampido, Lei 5.182/2020 (valor da multa não achado): https://www.notisul.com.br/imbituba-noite-da-virada-tera-show-de-fogos-silenciosos/
+- Estacionar, caminhar, trilha e ônibus grátis (tabela de março/2026): https://garopabatrip.com/praia-do-rosa/guia-pratico/ · https://garopabatrip.com/praia-do-rosa/guia-pratico/transporte/ · https://garopabatrip.com/praia-do-rosa/roteiros/
+- Ônibus Garopaba–Porto Alegre (horários divergem entre sites): https://www.passagemonibuspenha.com.br/horario/onibus/garopaba-sc/porto-alegre-rs/
+- Golpe do falso aluguel: https://www.notisul.com.br/falso-aluguel-temporada-sc-policia-civil/

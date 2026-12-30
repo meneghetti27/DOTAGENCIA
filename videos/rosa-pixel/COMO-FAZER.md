@@ -15,3 +15,8 @@ Mesmo formato do POA em pixel: ler antes `../poa-pixel/COMO-FAZER.md`. Aqui fica
 - Nunca postar na @pixelspoa nem na @plagio.zip: é outra página.
 - Lenda é lenda: dizer na legenda, sem inventar fonte.
 - Informação de estrada/segurança: conferir se vale para o Rosa mesmo. O km 264 da BR-101 é acesso de Garopaba; o trevo do Rosa é no km 273/274.
+
+
+## Jeito rápido (lote de 31/12/2026): `cenas.py`
+`cena(fundo, itens..., g=turma)` monta uma cena em 1 linha: `P(texto,x,y,atraso,cor,tam)` placa, `S(peça,x,y,atraso,escala)`, `N(1)` número, `D('31','QUINTA')` calendário, `X(x,y)` xis, `FG_()` fogos. Fundos: B/BN/BT_/BC/BCN (baía dia, noite, tarde, chuva, chuva à noite), MO/MN morro, ES/EP/EN/AU estrada, FI fila na BR, SA/SC sala, LG lagoa, PA palco, `mapa_('')` mapa Norte/Sul. Celular com texto: `fone(('PIX','FEITO'))`. Exemplo: qualquer reel desse lote (`previsao.py`).
+Conferir sempre: placa em cima de rosto, bonecos dentro da água, comida que combina com o texto (nada de hambúrguer em 'come leve').

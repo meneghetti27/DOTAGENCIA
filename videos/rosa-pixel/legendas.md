@@ -174,3 +174,190 @@ Depois de chuva forte, a orientação é evitar o banho de mar por 24 a 48 horas
 Manda no grupo da virada 👇
 Fonte: Corpo de Bombeiros de SC, via NSC Total, e IMA/SC
 #praiadorosa #imbituba #garopaba #reveillon2027 #seguranca
+
+## Virada no Rosa: a previsão do tempo · `out/previsao.mp4`
+
+Vai chover na virada? ⛈️
+Quinta 31: frente fria, chuva e temporal, que perdem força perto da meia-noite. Ainda podem cair pancadas.
+Sexta 1 e sábado 2: mais chuva na região.
+Previsão muda rápido: olha de novo antes de sair. Com raio, ninguém na areia nem no mar.
+Manda pra turma da virada 👇
+Fonte: HC Notícias (28/12/2026) e HojeSC (29/12/2026), previsão para o Litoral Sul de SC e Garopaba
+#praiadorosa #imbituba #garopaba #reveillon2027 #previsaodotempo
+
+## Virada no Rosa: vai esfriar · `out/esfria.mp4`
+
+De 36 pra 23 graus, de um dia pro outro 🥶
+A queda é prevista pro Litoral Sul da quarta 30 pra quinta 31. Em Garopaba, aqui do lado, a mínima fica perto dos 19.
+Casaco e roupa seca na mala. A previsão pode mudar, confere antes de sair.
+Marca quem só levou biquíni 👇
+Fonte: HC Notícias (28/12/2026) e HojeSC (29/12/2026)
+#praiadorosa #imbituba #garopaba #reveillon2027 #previsaodotempo
+
+## Virada no Rosa: o que levar pra areia · `out/mala.mp4`
+
+Salva o checklist 🎒
+Leva: água e comida, capa de chuva, lanterna, bateria cheia e um saco pro lixo.
+Deixa em casa: vidro, caixa de som e o cachorro.
+O que mais não pode faltar? Conta aqui 👇
+Fonte: Lei 1.593/1996 de Imbituba (animais na areia) e HoraHiper (caixas de som apreendidas no Rosa Norte, 29/12/2026). O resto é dica da casa.
+#praiadorosa #rosanorte #imbituba #reveillon2027 #dicas
+
+## Virada no Rosa: fogos com barulho são proibidos · `out/silencio.mp4`
+
+Sabia dessa? 🤫🎆
+Em Imbituba, a Lei 5.182/2020 proíbe soltar e vender fogos com estampido. Vale até pra festa particular.
+Quem agradece são os cachorros, os bebês e os bichos do mato.
+Marca quem ama um rojão 👇
+Fonte: Notisul e Imbituba.sc
+#praiadorosa #imbituba #reveillon2027 #fogos #vocesabia
+
+## Virada no Rosa: que horas sair de casa · `out/sairdecasa.mp4`
+
+Não deixa pra última hora ⏰
+No Rosa Norte é proibido estacionar nas laterais. Do estacionamento pago até o mar são uns 15 minutos a pé. Do Centrinho, pela rua, uns 40.
+Nossa dica: sai umas 2 horas antes, de tênis, e já combina a volta.
+Sai de onde? Conta aqui 👇
+Fonte: Garopaba Trip (atualizado em 12/12/2026). As 2 horas são sugestão nossa.
+#praiadorosa #rosanorte #imbituba #reveillon2027 #dicas
+
+## Passou a virada no Rosa: o que fazer no dia 1º · `out/dia1.mp4`
+
+Dia 1º no Rosa, por onde começar? ☀️
+De manhã, praia mais vazia. Depois, Lagoa do Meio. Com perna, a trilha do Rosa Norte até a Praia Vermelha (1,2 km, com subida). Choveu? Deixa a trilha pra outro dia.
+De noite, 22h: Felp 22 no Pico da Tribo e Deu Samba 360 no Ben Jor. Confere ingresso e horário com a casa.
+E tu, acorda que horas? 👇
+Fonte: Garopaba Trip e Pensanoevento (consulta em 30/12/2026)
+#praiadorosa #lagoadomeio #praiavermelha #reveillon2027 #verao2027
+
+## Virada no Rosa: acordou de ressaca? · `out/ressaca.mp4`
+
+Calma, vai passar 🥴
+Água aos poucos, comida leve, sombra e descanso. Café acorda, mas não cura. Só o tempo resolve.
+Muito mal, desmaio ou confusão: liga 192 (SAMU).
+Marca quem vai precisar 👇
+Dicas gerais, não substituem atendimento médico.
+#praiadorosa #imbituba #reveillon2027 #ressaca #dicas
+
+## Virada no Rosa: posso entrar no mar no dia 1º? · `out/marum.mp4`
+
+Antes de mergulhar, confere 🌊
+Choveu forte? Espera de 24 a 48 horas. Bandeira vermelha: não entra. Preta: posto sem guarda-vidas. Bebeu? Fica na areia.
+No relatório do IMA com coleta de 28/12, o Rosa deu próprio pra banho. Confere o mais novo em balneabilidade.ima.sc.gov.br
+Salva pra amanhã 👇
+Fonte: IMA/SC e Corpo de Bombeiros de SC, via NSC Total
+#praiadorosa #imbituba #reveillon2027 #balneabilidade #dicas
+
+## Passou a virada no Rosa: melhor hora pra voltar · `out/horavolta.mp4`
+
+Quer pegar menos fila na BR-101 Sul? 🚗
+A concessionária recomenda viajar antes das 7h ou depois das 20h, até segunda, 4 de janeiro.
+Dorme bem e não bebe na véspera.
+Manda pro motorista da turma 👇
+Fonte: Motiva Costeira, via SCTODODIA (21/12/2026)
+#praiadorosa #br101 #imbituba #reveillon2027 #estrada
+
+## Passou a virada no Rosa: o pior dia pra voltar · `out/diavolta.mp4`
+
+Domingo é o dia 😬
+Na BR-101 Sul (Paulo Lopes a Passo de Torres), a previsão pro dia 3 é de 221 mil veículos. No trecho norte, o pico previsto é sábado, dia 2.
+Só dá no domingo? Sai antes das 7h.
+Tu volta que dia? 👇
+Fonte: Motiva Costeira e Arteris Litoral Sul, via SCTODODIA (dezembro de 2026)
+#praiadorosa #br101 #imbituba #reveillon2027 #estrada
+
+## Passou a virada no Rosa: a volta pra Porto Alegre · `out/voltapoa.mp4`
+
+Gauchada, separa o dinheiro 🧉
+SC: Laguna, Tubarão, Araranguá e São João do Sul, R$ 3,00 cada.
+RS: Três Cachoeiras, Santo Antônio da Patrulha e Gravataí, R$ 6,90 cada.
+Total pra carro: R$ 32,70 (soma nossa).
+A ponte de Laguna voltou a ter duas faixas por sentido em 13/12, mas segue sem acostamento.
+Manda pra quem vai descer 👇
+Fonte: SCTODODIA, Folha Popular (21/08/2026) e HC Notícias (dezembro de 2026)
+#praiadorosa #portoalegre #br101 #freeway #reveillon2027
+
+## Bebeu na virada do Rosa: quando dá pra dirigir? · `out/bebeu.mp4`
+
+Não existe hora certa 🚫🍺
+O álcool pode ficar no sangue de 12 a 24 horas, e café ou banho gelado não aceleram nada.
+Multa: R$ 2.934,70 e 12 meses sem dirigir. Recusar o bafômetro dá a mesma punição.
+Quem vai ser o motorista da vez? Marca aqui 👇
+Fonte: Canaltech, Nutritotal e Garagem 360
+#praiadorosa #imbituba #reveillon2027 #leiseca #sebebernaodirija
+
+## Acabou a virada no Rosa: confere antes de sair · `out/antesdesair.mp4`
+
+O checklist da saída ✅
+Carregador, geladeira, chuveiro e varal, lixo, foto da casa, pneu, água, tanque, documento e dinheiro do pedágio.
+E conta as pessoas: sempre tem um dormindo na rede.
+O que tu já esqueceu? Conta aqui 👇
+Dicas da casa
+#praiadorosa #imbituba #reveillon2027 #checklist #viagem
+
+## Virada no Rosa sem ingresso · `out/semingresso.mp4`
+
+Tá liso? Dá pra curtir igual 🎆
+Fogos anunciados no Rosa Norte, ceia em casa, show na Praia Central de Garopaba a partir das 18h e contagem regressiva no pé do mar.
+Com temporal, a programação pode mudar: confere antes de sair.
+Marca o amigo liso 👇
+Fonte: Prefeitura de Imbituba, via SCTODODIA (27/11/2026), e Prefeitura de Garopaba, via Garopaba.sc (23/12/2026)
+#praiadorosa #rosanorte #garopaba #reveillon2027 #degraca
+
+## Virada no Rosa: Rosa Norte ou Rosa Sul? · `out/nortesul.mp4`
+
+Escolhe o teu time 🌊
+Norte: fogos anunciados, mas com morro e carro longe.
+Sul: mais estrutura e estacionamento perto da areia, só que lota e não tá na lista dos fogos.
+Time Norte ou time Sul? Comenta 👇
+Fonte: Garopaba Trip (12/12/2026) e Prefeitura de Imbituba, via SCTODODIA (27/11/2026)
+#praiadorosa #rosanorte #rosasul #imbituba #reveillon2027
+
+## Virada no Rosa: plano B se chover · `out/planob.mp4`
+
+A previsão é de chuva, então salva ☔
+Lugar coberto, comida sem brasa, música baixada, capa, toalha seca e lanterna.
+Com raio, ninguém na areia nem no mar.
+Qual é o plano B de vocês? 👇
+Fonte da previsão: HojeSC (29/12/2026) e HC Notícias (28/12/2026). O resto é dica da casa.
+#praiadorosa #imbituba #reveillon2027 #chuva #dicas
+
+## Volta da virada no Rosa: o carro parou na BR? · `out/pane.mp4`
+
+Salva antes de pegar a estrada 📲
+Acostamento e pisca-alerta. Triângulo a pelo menos 30 passos (de noite ou com chuva, dobra). Todo mundo fora do carro, longe da pista.
+BR-101 Sul em SC (Paulo Lopes a Passo de Torres), Motiva Costeira: 0800 255 5550, 24 horas.
+PRF: 191
+Atenção: na ponte de Laguna não tem acostamento.
+Manda no grupo da volta 👇
+Fonte: Motiva Costeira e Portal do Trânsito
+#praiadorosa #br101 #reveillon2027 #estrada #seguranca
+
+## Volta da virada no Rosa: criança e cachorro no carro · `out/criancapet.mp4`
+
+Confere antes de ligar o carro 👶🐶
+Criança sem a cadeirinha certa: R$ 293,47.
+Cachorro no colo do motorista: R$ 130,16. Solto na caçamba: R$ 195,23.
+Usa caixa de transporte ou cinto próprio, faz paradas e nunca deixa ninguém no carro fechado.
+Marca quem viaja com a turma toda 👇
+Fonte: Código de Trânsito, via Portal do Trânsito
+#praiadorosa #br101 #petnaestrada #cadeirinha #reveillon2027
+
+## Passou a virada no Rosa: volta de ônibus · `out/busao.mp4`
+
+Vai de busão? Lê isso 🚌
+Pra Porto Alegre e Floripa, o ônibus sai de Garopaba. Pra Floripa são umas 2 horas.
+Do Rosa até Garopaba tem ônibus de graça, mas em feriado e fim de semana o último volta às 13h (tabela de março de 2026). Ele não entra no Centrinho.
+Os horários mudam: confirma com a empresa antes de comprar.
+Manda pra quem vai de busão 👇
+Fonte: Garopaba Trip, Penha e BlaBlaCar (consulta em 30/12/2026)
+#praiadorosa #garopaba #portoalegre #florianopolis #reveillon2027
+
+## Virada no Rosa: o golpe da casa perfeita · `out/golpe.mp4`
+
+A história é inventada, mas o golpe existe 🏚️
+Casa linda, preço bom demais e pressa no Pix. Antes de pagar: confere o nome da conta, pesquisa as fotos e pede um vídeo ao vivo da casa.
+Caiu? Avisa o banco na hora (pede o MED, a devolução do Pix) e registra o boletim.
+Manda pra quem tá procurando casa 👇
+Fonte: Polícia Civil de SC, via Notisul e ND Mais, e Agência Brasil
+#praiadorosa #imbituba #golpe #aluguelportemporada #reveillon2027
