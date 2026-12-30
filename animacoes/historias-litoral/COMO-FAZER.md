@@ -119,3 +119,12 @@ sombra suave, reflexo planar, dispersão de luz, luz volumétrica, motion blur e
 - **Nada quadrado**: no cenário, toda `BoxGeometry` vira `RoundedBoxGeometry` (raio 22% do menor lado, máx. 6 cm),
   cilindros/tubos/toros ganham mais lados, dodecaedros viram pedra orgânica (1126 malhas trocadas). Cone de 4 lados
   (telhado) fica como está.
+
+## ⭐ A ilha proibida · Ilha do Arvoredo (aprovada: "foda demais")
+Vídeo: `videos/ilha-do-arvoredo.mp4` (1080×1920, 40 s, com som) · página: `arvoredo/` · fonte: `fonte/hist/arvoredo/` · quadros: `quadros-arvoredo.png`.
+Escolha de tema: curiosidade sombria **real** de SC (o dono pediu "mais atual" e engajamento), legenda fiel às fontes (ICMBio, REBIO 1990).
+- Montagem: `fonte/mk.sh` junta `praia_base + texturas_casa + praia_ilha + praia_ilha2 + praia_fundo` → praia.js e `acab + roteiro_corpo (+part)` → roteiro.js, depois `build.py`.
+- Ilha por heightmap `TER(x,z)` (elipse + esporão + sela + lóbulo de laje), floresta instanciada com vento, farol de 1883 com lente de Fresnel girando, casas dos faroleiros, pedra com gravuras (canvas → cor + normal), sambaqui com corte de conchas, barco com pescadores (papel `leme`).
+- Mundo submerso separado (`cabine` em z=-420): fundo entre paredões, cardume instanciado, tartaruga, baleia-franca, plâncton, cáusticas, janela de Snell.
+- Erros desta vez: árvore/terreno na frente da câmera (checar com raycast do centro da câmera); a **superfície vista de baixo** fazia linha dura no horizonte → esmaecer pra cor do fog (`supU.fogc/fogd`), domo com a mesma cor; objetos com depthWrite entram no buffer de profundidade da névoa.
+- Fluxo combinado com o dono: **prévia em 360×640 com som (~20 min) → ok → final 1080**. Som sintetizado: `fonte/som_arvoredo.py`.
