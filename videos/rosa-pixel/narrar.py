@@ -4,7 +4,7 @@ import sys,os; A_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,
 import importlib.util as u
 e=u.spec_from_file_location('motor',A_+'/../poa-pixel/narrar.py'); n=u.module_from_spec(e); sys.modules['motor']=n; e.loader.exec_module(n)
 # o dono pediu pra variar o logo do final entre os 8
-LOGOS=dict(rebaixado=1,nomerosa=1,baleias=2,gratis=2,multa=3,caixas=3,entrada=4,casa23=4,hippies=5,gelo=5,imperador=6,peixao=6,fogosrosa=7,semluz=7,chuva=8,tesouro=8)
+LOGOS=dict(rebaixado=1,nomerosa=1,baleias=2,gratis=2,multa=3,caixas=3,entrada=4,casa23=4,hippies=5,gelo=5,imperador=6,peixao=6,fogosrosa=7,semluz=7,chuva=8,tesouro=8,festas=1,agenda=4,voltafesta=7,tranquila=8,emergencia=5)
 n.AQV=A_+'/vozes/'; n.MARCA='ROSA EM PIXELS'; n.LOGO=A_+f'/logos/perfil-{LOGOS.get(sys.argv[1] if len(sys.argv)>1 else "",2)}.png'; n.FECHO='*Segue a gente, pra ver mais *Praia do *Rosa em *pixels!'
 from rosa import TU,MI,JO; n.GAU=lambda t,b=1,o=2:(TU(t,b,o,1),MI(t,b,o),JO(t,b,o))
 if __name__=='__main__': n.principal()

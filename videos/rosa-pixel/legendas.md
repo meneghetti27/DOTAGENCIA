@@ -119,3 +119,58 @@ Dizem que tem ouro enterrado no Caminho do Rei. A gente só achou um chinelo �
 Teu avô conta essa história diferente? 👇
 É lenda, sem nenhuma prova. Não cava na trilha: aproveita a vista!
 #praiadorosa #caminhodorei #lenda #imbituba #trilha
+
+## Virada no Rosa: onde vai ser? · `out/festas.mp4`
+
+Salva pra não esquecer 🎆
+Virada Mágica (Fazenda do Rosa): 21h às 6h
+Solaris (Belezinha Bistrô de Mar): 21h às 5h30
+Omar (Rosa Norte): 20h30
+Aloha Bar (Centrinho): 22h às 5h, só open bar, vai jantado
+Greece (Mar Del Rosa): 22h às 5h
+São festas pagas, com ingresso limitado. A venda online do Aloha já encerrou: confere com cada casa antes de ir.
+Qual vai ser a tua? 👇
+Fonte: Pensanoevento, Sympla, Voyage Voyage e Réveillons no Brasil (consulta em 30/12/2026)
+#praiadorosa #imbituba #reveillon2027 #festa #santacatarina
+
+## Virada no Rosa: a agenda até domingo · `out/agenda.mp4`
+
+Print nessa agenda 📅
+Qua 30: Pré-Réveillon no Céu (18h30), 2ZDinniz no Pico da Tribo e País Tropical no Ben Jor (22h)
+Qui 31: festas a partir das 20h30
+Sex 1: Felp 22 no Pico e Deu Samba 360 no Ben Jor (22h)
+Sáb 2: Klank no Pico e Salve Simpatia no Ben Jor (22h)
+Dom 3: Festival Roomba no Pico (22h) e Rolêzin no Céu (18h30)
+Programação pode mudar: confere com a casa antes de sair.
+Marca quem vai contigo 👇
+Fonte: Pensanoevento (consulta em 30/12/2026)
+#praiadorosa #imbituba #reveillon2027 #agenda #verao2027
+
+## Virada no Rosa: como voltar da festa · `out/voltafesta.mp4`
+
+A ida é fácil. E a volta? 🚕
+Combina táxi ou motorista antes, conhece o caminho de dia, leva lanterna e marca um ponto de encontro.
+Quem vai na Tantrarosa (em Garopaba) tem transfer pago, vendido por data: sai do Posto Rodoil das 19h às 22h e volta das 3h às 6h30.
+Sabe de outro transporte na madrugada? Conta aqui 👇
+Se beber, não dirija.
+Fonte: Sympla/Grupo Matiz e Voyage Voyage (consulta em 30/12/2026)
+#praiadorosa #garopaba #imbituba #reveillon2027 #dicas
+
+## Virada no Rosa sem balada · `out/tranquila.mp4`
+
+Nem todo mundo quer pista lotada 🌅
+Ceia em casa, fogos no Rosa Norte e praia vazia no dia 1º. Tem criança ou cachorro? As dicas tão no vídeo.
+Quer show de graça: Praia Central de Garopaba, a partir das 18h.
+Manda pra quem prefere paz 👇
+Fonte: Prefeitura de Imbituba, via SCTODODIA (27/11/2026), e Prefeitura de Garopaba, via Garopaba.sc (23/12/2026)
+#praiadorosa #rosanorte #garopaba #reveillon2027 #familia
+
+## Virada no Rosa: salva esses números · `out/emergencia.mp4`
+
+Tomara que tu não precise, mas salva 📲
+193 Bombeiros · 192 SAMU · 190 Polícia Militar
+Bandeiras: verde é risco baixo, amarela é risco médio, vermelha é risco alto, lilás é água-viva e preta é posto sem guarda-vidas.
+Depois de chuva forte, a orientação é evitar o banho de mar por 24 a 48 horas.
+Manda no grupo da virada 👇
+Fonte: Corpo de Bombeiros de SC, via NSC Total, e IMA/SC
+#praiadorosa #imbituba #garopaba #reveillon2027 #seguranca
